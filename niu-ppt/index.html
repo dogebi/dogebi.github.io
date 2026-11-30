@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NTT CSC AI 智能运维助手 — 整体系统架构（演示版）</title>
+<style>
+/* ============================================================
+   舞台 / 版式
+   1600×900 固定舞台，等比缩放。平涂色块，无渐变、无阴影、无发光。
+   ============================================================ */
+:root{
+  --bg:#0e1116; --stage:#11161d; --panel:#161c24; --panel-2:#1b222c;
+  --line:#2b3542; --line-2:#3a4655;
+  --ink:#eef2f7; --dim:#93a0b0; --dim-2:#6d7a8a;
+  --blue:#4b8ef7; --purple:#a970f0; --green:#35c08a; --orange:#f0824a; --teal:#2bc4bd; --red:#e5484d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+#stage{width:1600px;height:900px;position:relative;background:var(--stage);
+  transform-origin:center center;overflow:hidden}
+
+/* 幻灯片 */
+.slide{position:absolute;inset:0;padding:74px 92px 88px;display:none;
+  opacity:1}
+.slide.active{display:flex;flex-direction:column;justify-content:center}
+.slide.active > *{flex:none}
+.slide.enter-cut{animation:none}
+.slide.enter-fade{animation:fadeIn .55s ease both}
+.slide.enter-wipe{animation:wipeIn .62s cubic-bezier(.22,.8,.2,1) both}
+.slide.enter-rise{animation:riseIn .6s cubic-bezier(.22,.8,.2,1) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes wipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* 页眉页脚（照搬视频里每页的小页眉 / 页码） */
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:15px;letter-spacing:.16em;
+  color:var(--dim-2);text-transform:uppercase}
+.eyebrow .rule{width:46px;height:1px;background:var(--line-2)}
+.pageno{position:absolute;right:52px;bottom:34px;font-size:15px;color:var(--dim-2);
+  font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.footer-mark{position:absolute;left:92px;bottom:34px;font-size:14px;color:var(--dim-2);letter-spacing:.1em}
+
+/* 标题系统 */
+h1.display{font-size:88px;line-height:1.05;font-weight:650;letter-spacing:-.02em;color:var(--ink)}
+h2.display{font-size:60px;line-height:1.1;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.lede{font-size:24px;line-height:1.6;color:var(--dim);max-width:900px}
+.tiny{font-size:14px;letter-spacing:.14em;color:var(--dim-2);text-transform:uppercase}
+.big-num{font-size:200px;line-height:.9;font-weight:600;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* 打字机 + 光标 */
+.type .caret{display:inline-block;width:3px;height:.92em;background:var(--ink);
+  vertical-align:-.12em;margin-left:4px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+/* 逐词显影：模糊→清晰（视频里 “for you can see.” 的做法） */
+.word{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(8px)}
+.in .word{animation:wordIn .78s cubic-bezier(.22,.8,.2,1) both}
+@keyframes wordIn{to{opacity:1;filter:blur(0);transform:none}}
+
+/* 通用入场 */
+[data-anim]{opacity:0}
+.in [data-anim="rise"]{animation:riseA .72s cubic-bezier(.22,.8,.2,1) both}
+.in [data-anim="fade"]{animation:fadeA .8s ease both}
+.in [data-anim="clip"]{animation:clipA .8s cubic-bezier(.22,.8,.2,1) both}
+.in [data-anim="scale"]{animation:scaleA .72s cubic-bezier(.22,.8,.2,1) both}
+@keyframes riseA{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fadeA{from{opacity:0}to{opacity:1}}
+@keyframes clipA{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes scaleA{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+
+/* Ken Burns：停留期间缓慢推近 */
+.kb{will-change:transform}
+.slide.active .kb{animation:kenburns 14s ease-out both}
+@keyframes kenburns{from{transform:scale(1.10)}to{transform:scale(1.0)}}
+
+/* ============ 封面 ============ */
+.cover-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;flex:1;align-items:center}
+.cover h1{margin:22px 0 26px}
+.cover .meta{display:flex;gap:36px;margin-top:38px;color:var(--dim);font-size:17px}
+.cover .meta b{display:block;color:var(--ink);font-size:26px;font-weight:600;margin-bottom:4px}
+.agenda{margin-top:38px;display:grid;gap:14px;max-width:560px}
+.agenda li{list-style:none;display:flex;gap:16px;align-items:baseline;font-size:19px;color:var(--dim)}
+.agenda li i{font-style:normal;font-size:13px;color:var(--dim-2);width:22px;font-variant-numeric:tabular-nums}
+/* 封面右侧：四条色带，S2 时 morph 成完整分层 */
+.preview{display:flex;flex-direction:column;gap:14px;justify-content:center;height:100%;padding-left:20px}
+.preview .bar{height:52px;border:1px solid var(--line-2);border-radius:2px;position:relative;
+  display:flex;align-items:center;padding:0 18px;font-size:16px;color:var(--dim);
+  background:var(--panel)}
+.preview .bar em{font-style:normal;font-size:12px;letter-spacing:.14em;color:var(--dim-2);margin-right:14px}
+.preview .bar.b1{border-left:3px solid var(--blue);color:var(--ink)}
+.preview .bar.b2{border-left:3px solid var(--green);color:var(--ink)}
+.preview .bar.b3{border-left:3px solid var(--purple);color:var(--ink)}
+.preview .bar.b4{border-left:3px solid var(--orange);color:var(--ink)}
+
+/* ============ 分层架构总览 ============ */
+.stack{display:flex;flex-direction:column;gap:14px;margin-top:34px}
+.band{border:1px solid var(--line);border-radius:3px;padding:18px 24px;background:var(--panel);
+  display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:center}
+.band .bname{font-size:22px;font-weight:600}
+.band .bcomps{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line-2);padding:6px 12px;border-radius:2px;font-size:14px;color:var(--dim)}
+.band.ent{border-left:3px solid var(--blue)}
+.band.ent .bname{color:var(--blue)}
+.band.plat{border-left:3px solid var(--green)}
+.band.plat .bname{color:var(--green)}
+.band.ai{border-left:3px solid var(--purple)}
+.band.ai .bname{color:var(--purple)}
+.band.ext{border-left:3px solid var(--orange)}
+.band.ext .bname{color:var(--orange)}
+.band .bnum{font-size:12px;color:var(--dim-2);letter-spacing:.14em;display:block;margin-bottom:4px}
+.connectors{display:flex;gap:12px;margin:10px 0 10px 210px}
+.connectors span{font-size:12.5px;color:var(--dim-2);border-top:1px solid var(--line-2);padding-top:6px;flex:1}
+.support-row,.data-row{display:grid;gap:10px;margin-top:16px}
+.support-row{grid-template-columns:repeat(6,1fr)}
+.data-row{grid-template-columns:repeat(5,1fr)}
+.pill{border:1px solid var(--line);padding:12px 14px;font-size:13.5px;color:var(--dim);
+  background:var(--panel);border-radius:2px;min-height:62px}
+.pill b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:6px}
+.pill.d{border-top:2px solid var(--teal)}
+
+/* ============ 详情页（左侧迷你栈 + 右侧主面板） ============ */
+.detail{display:grid;grid-template-columns:330px 1fr;gap:64px;flex:1;min-height:0}
+.mini{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.mini .mband{border:1px solid var(--line);border-left:3px solid var(--line-2);padding:14px 16px;
+  font-size:15px;color:var(--dim-2);background:var(--panel);border-radius:2px;
+  transition:color .35s,border-color .35s,background .35s}
+.mini .mband.on{color:var(--ink);background:var(--panel-2)}
+.mini .mband.ent.on{border-left-color:var(--blue)}
+.mini .mband.plat.on{border-left-color:var(--green)}
+.mini .mband.ai.on{border-left-color:var(--purple)}
+.mini .mband.ext.on{border-left-color:var(--orange)}
+.mini .mfoot{margin-top:16px;display:grid;gap:8px}
+.mini .mfoot span{font-size:12.5px;color:var(--dim-2);border-top:1px solid var(--line);padding-top:8px}
+.hero{display:flex;flex-direction:column;justify-content:center;gap:30px}
+.hero .hlabel{display:flex;align-items:baseline;gap:18px}
+.hero .hlabel h2{font-size:62px;font-weight:600;letter-spacing:-.02em}
+.hero .hlabel .k{font-size:15px;letter-spacing:.16em;color:var(--dim-2)}
+.cards{display:grid;gap:18px}
+.cards.two{grid-template-columns:1fr 1fr}
+.cards.four{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:22px 24px}
+.card.t{border-top:2px solid var(--line-2)}
+.card.t.blue{border-top-color:var(--blue)} .card.t.green{border-top-color:var(--green)}
+.card.t.purple{border-top-color:var(--purple)} .card.t.orange{border-top-color:var(--orange)}
+.card.t.teal{border-top-color:var(--teal)}
+.card h3{font-size:23px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;
+  align-items:baseline;gap:12px;margin-bottom:14px}
+.card h3 em{font-style:normal;font-size:12.5px;letter-spacing:.1em;color:var(--dim-2);font-weight:400}
+.card ul{display:grid;gap:8px}
+.card li{list-style:none;font-size:16px;color:var(--dim);line-height:1.5;padding-left:14px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:1px;background:var(--line-2)}
+
+/* 数据层格阵（视频里日历格的做法：逐格落位） */
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:12px}
+.cell{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:26px 20px;
+  min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.cell .cn{font-size:26px;font-weight:600;color:var(--ink)}
+.cell .cd{font-size:14.5px;color:var(--dim);line-height:1.55}
+.cell .ct{font-size:12px;letter-spacing:.12em;color:var(--dim-2)}
+.in .cell{animation:cellIn .5s cubic-bezier(.22,.8,.2,1) both}
+@keyframes cellIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+/* 端到端流程：连线绘制 + 步进高亮 */
+.flow-wrap{margin-top:52px;position:relative}
+.flow-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;
+  border-top:1px solid var(--line)}
+.flow-notes > div{padding:26px 28px 0 0}
+.flow-notes > div + div{border-left:1px solid var(--line);padding-left:28px}
+.flow-line{height:1px;background:var(--line-2);position:relative;margin:0 0 0 0}
+.flow-line .prog{position:absolute;left:0;top:0;height:1px;background:var(--ink);width:0;
+  transition:width .5s ease}
+.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:0}
+.step{padding:0 14px;position:relative;opacity:.32;transition:opacity .45s}
+.step.on{opacity:1}
+.step .dot{width:9px;height:9px;background:var(--line-2);border-radius:50%;margin:0 0 18px -4px;
+  transition:background .3s,transform .3s}
+.step.on .dot{background:var(--ink);transform:scale(1.25)}
+.step .n{font-size:12px;letter-spacing:.12em;color:var(--dim-2);margin-bottom:6px}
+.step .nm{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.3}
+.step p{font-size:13.5px;color:var(--dim);line-height:1.55;margin-bottom:10px}
+.step .who{font-size:11.5px;color:var(--dim-2);letter-spacing:.06em;display:block;
+  border-top:1px solid var(--line);padding-top:7px}
+.counter{display:flex;align-items:baseline;gap:16px;margin-top:8px}
+.counter .cval{font-size:96px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* 蒙太奇 / 幻灯片浏览（视频 120s 处的做法） */
+.montage{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 18px;margin-top:26px}
+.thumb{border:1px solid var(--line);background:var(--panel);aspect-ratio:16/9;padding:0;
+  position:relative;overflow:hidden;cursor:pointer;transition:border-color .2s,background .2s}
+.thumb .thumbclone{position:absolute!important;left:0;top:0;width:1600px;height:900px;
+  display:flex!important;flex-direction:column;justify-content:center;transform-origin:top left;
+  pointer-events:none;padding:74px 92px 88px!important}
+.thumb .tno{position:absolute;left:8px;top:6px;z-index:2;font-size:11px;color:var(--dim-2);
+  letter-spacing:.12em;background:var(--panel);padding:1px 4px}
+.thumb .cap{position:absolute;left:8px;bottom:6px;z-index:2;font-size:11.5px;color:var(--ink);
+  background:rgba(14,17,22,.82);padding:1px 5px}
+.thumb:hover{border-color:var(--line-2);background:var(--panel-2)}
+.thumb .tno{font-size:11px;color:var(--dim-2);letter-spacing:.12em}
+.thumb.seen{border-color:#313b48}
+.thumb.cur{border-color:var(--ink)}
+.thumb.on{border-color:var(--blue)}
+.thumb .mt{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.thumb .mbar{height:3px;background:#232b36}
+.thumb .mrow{display:flex;gap:4px;height:26px;flex:none}
+.thumb .mrow i{background:#232b36;flex:1;border-radius:1px}
+.thumb .mlines{display:grid;gap:4px;align-content:start}
+.thumb .mlines i{height:2px;background:#2a333f;width:100%}
+.thumb .mlines i:nth-child(2){width:78%}
+.thumb .mlines i:nth-child(3){width:62%}
+.thumb .mstack{display:grid;gap:3px;flex:none}
+.thumb .mstack i{height:11px;background:#1d242e;border-left:2px solid #313b48}
+.thumb .mdots{display:flex;gap:6px;align-items:center;height:22px;flex:none}
+.thumb .mdots i{width:3px;height:3px;border-radius:50%;background:#3d4855;flex:none}
+.thumb .mdots b{height:1px;background:#2a333f;flex:1}
+.in .thumb{animation:cellIn .5s cubic-bezier(.22,.8,.2,1) both}
+
+/* 结尾：Any questions? + 编辑态 */
+.finale{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:34px}
+.finale h2{font-size:74px;font-weight:500;letter-spacing:-.02em;color:var(--ink);text-align:center}
+.answer{position:relative;font-size:30px;color:var(--ink);min-height:48px;min-width:420px;text-align:center;
+  padding:6px 10px}
+/* 选择框 + 缩放手柄（照搬 PPT 选中态） */
+.handles{position:absolute;inset:-8px;border:1px solid var(--blue);display:none}
+.handles.show{display:block}
+.handles i{position:absolute;width:8px;height:8px;background:#fff;border:1px solid var(--blue)}
+.handles i:nth-child(1){left:-4px;top:-4px} .handles i:nth-child(2){right:-4px;top:-4px}
+.handles i:nth-child(3){left:-4px;bottom:-4px} .handles i:nth-child(4){right:-4px;bottom:-4px}
+.handles i:nth-child(5){left:50%;top:-4px;margin-left:-4px}
+.handles i:nth-child(6){left:50%;bottom:-4px;margin-left:-4px}
+.handles i:nth-child(7){top:50%;left:-4px;margin-top:-4px}
+.handles i:nth-child(8){top:50%;right:-4px;margin-top:-4px}
+.rot{position:absolute;left:50%;top:-30px;width:10px;height:10px;margin-left:-5px;
+  border:1px solid var(--blue);border-radius:50%;background:#fff}
+
+/* 右键菜单 */
+.ctx{position:absolute;min-width:206px;background:#f4f5f7;color:#1a2233;border:1px solid #c9ced6;
+  font-size:14.5px;padding:6px 0;display:none;z-index:40}
+.ctx.show{display:block}
+.ctx div{padding:7px 18px;display:flex;justify-content:space-between;gap:24px}
+.ctx div span{color:#7b8494;font-size:12.5px}
+.ctx div:hover{background:#dfe6f2}
+
+/* 控制条 */
+#hud{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:nowrap;align-items:center;
+  gap:14px;padding:10px 18px;font-size:13px;color:#8b97a6;background:rgba(14,17,22,.9);
+  border-top:1px solid #1d242c;font-variant-numeric:tabular-nums;z-index:60;overflow:hidden}
+#hud > *{white-space:nowrap;flex:none}
+#hud .bar{flex:1 1 auto;min-width:60px}
+#hud .hints{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1180px){ #hud .hints{display:none} }
+@media (max-width:760px){ #hud #hud-title{display:none} }
+#hud .bar{flex:1;height:2px;background:#242c36;position:relative}
+#hud .bar i{position:absolute;left:0;top:0;height:2px;background:#e6ebf2;width:0;transition:width .25s}
+#hud button{background:none;border:1px solid #2b3542;color:#c8d1dc;padding:4px 10px;
+  font-size:12.5px;border-radius:2px;cursor:pointer;font-family:inherit}
+#hud button:hover{border-color:#4a5768;color:#fff}
+#hud kbd{border:1px solid #2b3542;padding:1px 5px;border-radius:2px;font-size:11px;color:#9aa6b4}
+#hud .sp{width:8px}
+#hud .corp{color:#6d7a8a;font-size:12px;letter-spacing:.04em}
+/* morph 飞行层 */
+#flyer{position:fixed;inset:0;pointer-events:none;z-index:70}
+
+    .internal-badge {
+        position: fixed;
+        top: 20px;
+        right: -60px;
+        width: 200px;
+        text-align: center;
+        background: #ffeb3b;
+        color: #d32f2f;
+        font-weight: bold;
+        font-size: 16px;
+        padding: 8px 0;
+        transform: rotate(45deg);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        pointer-events: none;
+    }
+    .footer{
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--text-faint);
+      font-size: 0.75rem;
+    }
+</style>
+</head>
+<body>
+  <div class="internal-badge">NTT社内用</div>
+
+<div id="viewport"><div id="stage">
+
+<!-- ══════════════ 01 封面 / 议程 ══════════════ -->
+<section class="slide cover active" data-title="议程">
+  <div class="cover-grid">
+    <div>
+      <div class="eyebrow"><span>NTT CSC</span><span class="rule"></span><span>Architecture</span></div>
+      <h1 class="display" style="font-size:80px"><span class="type" id="cover-type"></span></h1>
+      <div style="font-size:34px;font-weight:500;color:var(--dim);letter-spacing:-.01em;margin-top:6px">整体系统架构</div>
+      <p class="lede" data-anim="fade" data-delay="900">从入口、平台、智能体到数据，八步闭环。</p>
+      <div class="meta" data-anim="fade" data-delay="1150">
+        <div><b>4</b>分层</div><div><b>8</b>步闭环</div><div><b>6</b>支撑项</div><div><b>5</b>数据存储</div>
+      </div>
+      <ul class="agenda" id="agenda">
+        <li data-anim="rise" data-delay="1300"><i>01</i>用户与入口层</li>
+        <li data-anim="rise" data-delay="1420"><i>02</i>平台管理层</li>
+        <li data-anim="rise" data-delay="1540"><i>03</i>AI 智能体层</li>
+        <li data-anim="rise" data-delay="1660"><i>04</i>外部系统与响应</li>
+        <li data-anim="rise" data-delay="1780"><i>05</i>平台支撑 · 数据层 · 端到端流程</li>
+      </ul>
+    </div>
+    <div class="preview">
+      <div class="bar b1" data-morph="m-ent" data-anim="fade" data-delay="1350"><em>LAYER 01</em>用户与入口层</div>
+      <div class="bar b2" data-morph="m-plat" data-anim="fade" data-delay="1450"><em>LAYER 02</em>平台管理层</div>
+      <div class="bar b3" data-morph="m-ai" data-anim="fade" data-delay="1550"><em>LAYER 03</em>AI 智能体层</div>
+      <div class="bar b4" data-morph="m-ext" data-anim="fade" data-delay="1650"><em>LAYER 04</em>外部系统与响应</div>
+    </div>
+  </div>
+  <div class="footer-mark">NTT CSC AI 智能运维助手</div>
+  <div class="pageno">1 / 11</div>
+</section>
+
+<!-- ══════════════ 02 分层架构总览 ══════════════ -->
+<section class="slide" data-title="分层架构总览">
+  <div class="eyebrow"><span>01</span><span class="rule"></span><span>分层架构</span></div>
+  <h2 class="display" style="margin-top:18px" data-anim="rise" data-words>四层结构 一条链路</h2>
+  <div class="stack kb">
+    <div class="band ent" data-morph="m-ent" data-anim="rise" data-delay="180">
+      <div><span class="bnum">LAYER 01</span><div class="bname">用户与入口层</div></div>
+      <div class="bcomps"><span class="chip">浏览器插件 · Chrome MV3</span><span class="chip">用户 Web · Vue3 + Vite</span></div>
+    </div>
+    <div class="connectors" data-anim="fade" data-delay="240">
+      <span>Webhook 工单事件</span><span>任务传递 · REST API</span><span>MCP 工具</span>
+    </div>
+    <div class="band plat" data-morph="m-plat" data-anim="rise" data-delay="300">
+      <div><span class="bnum">LAYER 02</span><div class="bname">平台管理层</div></div>
+      <div class="bcomps"><span class="chip">服务配置 · 执行方案</span><span class="chip">后台配置 · Laravel</span></div>
+    </div>
+    <div class="band ai" data-morph="m-ai" data-anim="rise" data-delay="420">
+      <div><span class="bnum">LAYER 03</span><div class="bname">AI 智能体层</div></div>
+      <div class="bcomps"><span class="chip">Agent Engine</span><span class="chip">MCP 服务</span><span class="chip">LLM 私有推理</span><span class="chip">知识检索 · RAG</span></div>
+    </div>
+    <div class="band ext" data-morph="m-ext" data-anim="rise" data-delay="540">
+      <div><span class="bnum">LAYER 04</span><div class="bname">外部系统与响应</div></div>
+      <div class="bcomps"><span class="chip">Jira / JSM</span><span class="chip">Zabbix</span></div>
+    </div>
+  </div>
+  <div class="support-row">
+    <div class="pill" data-anim="fade" data-delay="660">K8s Cluster · PROD</div>
+    <div class="pill" data-anim="fade" data-delay="700">API 网关 · 权限校验</div>
+    <div class="pill" data-anim="fade" data-delay="740">MySQL / PG / MinIO</div>
+    <div class="pill" data-anim="fade" data-delay="780">审计与留痕</div>
+    <div class="pill" data-anim="fade" data-delay="820">模型与知识库管理</div>
+    <div class="pill" data-anim="fade" data-delay="860">度量分析 · 核心指标</div>
+  </div>
+  <div class="data-row">
+    <div class="pill d" data-anim="fade" data-delay="900"><b>MySQL</b>aigc_* 业务数据</div>
+    <div class="pill d" data-anim="fade" data-delay="940"><b>PostgreSQL</b>会话 · 记忆</div>
+    <div class="pill d" data-anim="fade" data-delay="980"><b>MinIO</b>知识文档</div>
+    <div class="pill d" data-anim="fade" data-delay="1020"><b>Qdrant</b>向量索引</div>
+    <div class="pill d" data-anim="fade" data-delay="1060"><b>OCR GW</b>文档转换</div>
+  </div>
+  <div class="pageno">2 / 11</div>
+</section>
+
+<!-- ══════════════ 03 入口层 ══════════════ -->
+<section class="slide" data-title="用户与入口层">
+  <div class="detail">
+    <div class="mini">
+      <div class="mband ent on">用户与入口层</div>
+      <div class="mband plat">平台管理层</div>
+      <div class="mband ai">AI 智能体层</div>
+      <div class="mband ext">外部系统与响应</div>
+      <div class="mfoot"><span>↓ 平台支撑与监控</span><span>↓ 数据层（持久化 · 文档处理）</span></div>
+    </div>
+    <div class="hero">
+      <div class="hlabel" data-anim="rise"><span class="k">LAYER 01</span><h2>用户与入口层</h2></div>
+      <p class="lede type" id="s3-lede"></p>
+      <div class="cards two">
+        <div class="card t blue" data-anim="rise" data-delay="260">
+          <h3>浏览器插件 <em>CHROME MV3</em></h3>
+          <ul><li>Jira 内嵌 · 侧边栏对话</li><li>安全及自动更新版本</li></ul>
+        </div>
+        <div class="card t blue" data-anim="rise" data-delay="380">
+          <h3>用户 Web <em>VUE3 + VITE</em></h3>
+          <ul><li>对话式诊断入口</li><li>报告查看 · 方案确认</li></ul>
+        </div>
+      </div>
+      <div class="card" data-anim="fade" data-delay="520" style="border-left:2px solid var(--blue)">
+        <div style="display:flex;gap:34px;align-items:baseline;flex-wrap:wrap">
+          <span class="tiny">下发</span><span style="font-size:17px;color:var(--dim)">Webhook 工单事件 → 平台管理层</span>
+          <span class="tiny">返回</span><span style="font-size:17px;color:var(--dim)">诊断结论 · 处置方案 · 工单回写</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">3 / 11</div>
+</section>
+
+<!-- ══════════════ 04 平台管理层 ══════════════ -->
+<section class="slide" data-title="平台管理层">
+  <div class="detail">
+    <div class="mini">
+      <div class="mband ent">用户与入口层</div>
+      <div class="mband plat on">平台管理层</div>
+      <div class="mband ai">AI 智能体层</div>
+      <div class="mband ext">外部系统与响应</div>
+      <div class="mfoot"><span>↓ 平台支撑与监控</span><span>↓ 数据层（持久化 · 文档处理）</span></div>
+    </div>
+    <div class="hero">
+      <div class="hlabel" data-anim="rise"><span class="k">LAYER 02</span><h2>平台管理层</h2></div>
+      <p class="lede">方案匹配、权限镜像、知识与模型配置都在这一层收敛。</p>
+      <div class="cards two">
+        <div class="card t green" data-anim="rise" data-delay="240">
+          <h3>服务配置 <em>执行方案</em></h3>
+          <ul><li>任务方案 · 自动化策略</li><li>数据蒸馏</li><li>知识库</li></ul>
+        </div>
+        <div class="card t green" data-anim="rise" data-delay="360">
+          <h3>后台配置 <em>LARAVEL</em></h3>
+          <ul><li>业务 API · 权限 · Webhook</li><li>LLM 模型</li><li>智能体 Agent · 工作流</li></ul>
+        </div>
+      </div>
+      <div style="display:flex;gap:56px;align-items:flex-end" data-anim="fade" data-delay="520">
+        <div class="counter"><span class="cval" data-count="3">0</span><span class="tiny">类执行方案<br>数据蒸馏 · 知识库 · 自动化</span></div>
+        <div class="counter"><span class="cval" data-count="1">0</span><span class="tiny">个权限源<br>SSO 令牌透传 · 镜像缓存</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">4 / 11</div>
+</section>
+
+<!-- ══════════════ 05 AI 智能体层 ══════════════ -->
+<section class="slide" data-title="AI 智能体层">
+  <div class="detail">
+    <div class="mini">
+      <div class="mband ent">用户与入口层</div>
+      <div class="mband plat">平台管理层</div>
+      <div class="mband ai on">AI 智能体层</div>
+      <div class="mband ext">外部系统与响应</div>
+      <div class="mfoot"><span>↓ 平台支撑与监控</span><span>↓ 数据层（持久化 · 文档处理）</span></div>
+    </div>
+    <div class="hero">
+      <div class="hlabel" data-morph="m-ai" data-anim="rise"><span class="k">LAYER 03</span><h2>AI 智能体层</h2></div>
+      <div class="cards four">
+        <div class="card t purple" data-anim="rise" data-delay="200">
+          <h3>Agent Engine <em>FASTAPI</em></h3>
+          <ul><li>自主规划 · 编排 · 调用</li><li>Main / Sub Agent · SKILL</li></ul>
+        </div>
+        <div class="card t purple" data-anim="rise" data-delay="310">
+          <h3>MCP 服务 <em>工具协议</em></h3>
+          <ul><li>Jira · Zabbix · 各种工具接入</li><li>标准工具协议调用</li></ul>
+        </div>
+        <div class="card t purple" data-anim="rise" data-delay="420">
+          <h3>LLM 私有推理 <em>本地部署</em></h3>
+          <ul><li>私有化本地部署</li><li>数据不出域 · GPU 集群外置</li></ul>
+        </div>
+        <div class="card t purple" data-anim="rise" data-delay="530">
+          <h3>知识检索 <em>RAG</em></h3>
+          <ul><li>混合检索：BM25 + 向量</li><li>历史案例 · 运维知识库召回</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">5 / 11</div>
+</section>
+
+<!-- ══════════════ 06 外部系统 ══════════════ -->
+<section class="slide" data-title="外部系统与响应">
+  <div class="detail">
+    <div class="mini">
+      <div class="mband ent">用户与入口层</div>
+      <div class="mband plat">平台管理层</div>
+      <div class="mband ai">AI 智能体层</div>
+      <div class="mband ext on">外部系统与响应</div>
+      <div class="mfoot"><span>↓ 平台支撑与监控</span><span>↓ 数据层（持久化 · 文档处理）</span></div>
+    </div>
+    <div class="hero">
+      <div class="hlabel" data-morph="m-ext" data-anim="rise"><span class="k">LAYER 04</span><h2>外部系统与响应</h2></div>
+      <p class="lede">工单与告警从两侧进来，结论从原路回去。</p>
+      <div class="cards two">
+        <div class="card t orange" data-anim="rise" data-delay="260">
+          <h3>Jira / JSM <em>工单源</em></h3>
+          <ul><li>权限镜像 / 缓存</li><li>Webhook 事件推送</li></ul>
+        </div>
+        <div class="card t orange" data-anim="rise" data-delay="380">
+          <h3>Zabbix <em>监控告警</em></h3>
+          <ul><li>监控 · 告警接入</li><li>告警联动诊断</li></ul>
+        </div>
+      </div>
+      <div style="border:1px solid var(--line);padding:26px 28px" data-anim="fade" data-delay="520">
+        <div class="tiny" style="margin-bottom:12px">双向一致性</div>
+        <div style="display:flex;gap:28px;align-items:center;font-size:17px;color:var(--dim)">
+          <span style="color:var(--ink)">ESM 工单状态</span>
+          <span>—— 镜像 ——</span>
+          <span style="color:var(--ink)">Jira 工单状态</span>
+          <span style="margin-left:auto;color:var(--dim-2);font-size:14px">冲突以 ESM 为准 · 留痕可审计</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">6 / 11</div>
+</section>
+
+<!-- ══════════════ 07 平台支撑 ══════════════ -->
+<section class="slide" data-title="平台支撑与监控">
+  <div class="eyebrow"><span>02</span><span class="rule"></span><span>平台支撑</span></div>
+  <h2 class="display" style="margin-top:18px" data-anim="rise" data-words>六件事 底座一次给全</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:1px solid var(--line)">
+    <div style="padding:34px 30px 34px 0;border-bottom:1px solid var(--line)" data-anim="rise" data-delay="160">
+      <div class="tiny">01 · RUNTIME</div><div style="font-size:28px;font-weight:600;margin:10px 0 8px">K8s Cluster</div>
+      <p style="font-size:15px;color:var(--dim);line-height:1.6">PROD 集群 · namespace: csc</p></div>
+    <div style="padding:34px 30px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)" data-anim="rise" data-delay="250">
+      <div class="tiny">02 · GATEWAY</div><div style="font-size:28px;font-weight:600;margin:10px 0 8px">API 网关</div>
+      <p style="font-size:15px;color:var(--dim);line-height:1.6">统一入口 · 权限校验 · 限流</p></div>
+    <div style="padding:34px 0 34px 30px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)" data-anim="rise" data-delay="340">
+      <div class="tiny">03 · STORAGE</div><div style="font-size:28px;font-weight:600;margin:10px 0 8px">数据存储</div>
+      <p style="font-size:15px;color:var(--dim);line-height:1.6">MySQL · PostgreSQL · MinIO</p></div>
+    <div style="padding:34px 30px 34px 0" data-anim="rise" data-delay="430">
+      <div class="tiny">04 · AUDIT</div><div style="font-size:28px;font-weight:600;margin:10px 0 8px">审计与留痕</div>
+      <p style="font-size:15px;color:var(--dim);line-height:1.6">全链路操作记录 · 可追溯</p></div>
+    <div style="padding:34px 30px;border-left:1px solid var(--line)" data-anim="rise" data-delay="520">
+      <div class="tiny">05 · GOVERNANCE</div><div style="font-size:28px;font-weight:600;margin:10px 0 8px">模型与知识库管理</div>
+      <p style="font-size:15px;color:var(--dim);line-height:1.6">版本 · 灰度 · 权限</p></div>
+    <div style="padding:34px 0 34px 30px;border-left:1px solid var(--line)" data-anim="rise" data-delay="610">
+      <div class="tiny">06 · METRICS</div><div style="font-size:28px;font-weight:600;margin:10px 0 8px">度量分析</div>
+      <p style="font-size:15px;color:var(--dim);line-height:1.6">核心指标 · 效果评估</p></div>
+  </div>
+  <div class="pageno">7 / 11</div>
+</section>
+
+<!-- ══════════════ 08 数据层 ══════════════ -->
+<section class="slide" data-title="数据层">
+  <div class="eyebrow"><span>03</span><span class="rule"></span><span>数据层</span></div>
+  <h2 class="display" style="margin-top:18px" data-anim="rise">五种存储，各管一段</h2>
+  <div class="cells">
+    <div class="cell" style="border-top:2px solid var(--teal)"><div class="ct">RELATIONAL</div><div class="cn">MySQL 主从</div><div class="cd">aigc_* 业务数据</div></div>
+    <div class="cell" style="border-top:2px solid var(--teal)"><div class="ct">RELATIONAL</div><div class="cn">PostgreSQL</div><div class="cd">会话 · 记忆（双向读写）</div></div>
+    <div class="cell" style="border-top:2px solid var(--teal)"><div class="ct">OBJECT</div><div class="cn">MinIO</div><div class="cd">知识文档对象存储</div></div>
+    <div class="cell" style="border-top:2px solid var(--teal)"><div class="ct">VECTOR</div><div class="cn">Qdrant</div><div class="cd">向量数据库 · RAG 索引</div></div>
+    <div class="cell" style="border-top:2px solid var(--teal)"><div class="ct">PIPELINE</div><div class="cn">OCR Gateway</div><div class="cd">文档转换 · 文本抽取</div></div>
+  </div>
+  <div style="margin-top:56px;display:flex;gap:70px;align-items:flex-end">
+    <div data-anim="rise"><div class="big-num" data-count="5" style="font-size:150px">0</div><div class="tiny">存储职责分离</div></div>
+    <div style="padding-bottom:26px" data-anim="fade" data-delay="300">
+      <p style="font-size:19px;color:var(--dim);line-height:1.75;max-width:620px">
+        业务数据、会话记忆、原始文档、向量索引、解析文本各自独立；
+        写入以 ESM 为主源，检索侧只读索引，避免双写不一致。</p>
+    </div>
+  </div>
+  <div class="pageno">8 / 11</div>
+</section>
+
+<!-- ══════════════ 09 端到端流程 ══════════════ -->
+<section class="slide" data-title="端到端流程">
+  <div class="eyebrow"><span>04</span><span class="rule"></span><span>端到端流程</span></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px">
+    <h2 class="display" data-anim="rise">一次诊断，八步走完</h2>
+    <div class="counter" data-anim="fade" data-delay="200">
+      <span class="cval" data-count="8" style="font-size:110px">0</span><span class="tiny">步 · 全链路<br>自动 · 可审计</span>
+    </div>
+  </div>
+  <div class="flow-wrap">
+    <div class="flow-line"><div class="prog" id="flowprog"></div></div>
+    <div class="steps" id="steps">
+      <div class="step"><div class="dot"></div><div class="n">STEP 01</div><div class="nm">用户发起</div><p>插件侧边栏或 Web 对话提交诊断请求</p><span class="who">入口层 · 插件 / Web</span></div>
+      <div class="step"><div class="dot"></div><div class="n">STEP 02</div><div class="nm">工单事件触发</div><p>Jira Webhook 推送工单事件，SSO 令牌透传</p><span class="who">Jira / JSM</span></div>
+      <div class="step"><div class="dot"></div><div class="n">STEP 03</div><div class="nm">ESM 方案路由</div><p>匹配执行方案，创建会话，镜像权限</p><span class="who">ESM · Laravel</span></div>
+      <div class="step"><div class="dot"></div><div class="n">STEP 04</div><div class="nm">Agent 分步执行</div><p>Main / Sub Agent 拆解任务，按 SKILL 调度</p><span class="who">Agent Engine</span></div>
+      <div class="step"><div class="dot"></div><div class="n">STEP 05</div><div class="nm">MCP 工具调用</div><p>读取 Jira 工单上下文与 Zabbix 告警</p><span class="who">MCP 服务</span></div>
+      <div class="step"><div class="dot"></div><div class="n">STEP 06</div><div class="nm">知识检索</div><p>RAG 混合检索（BM25 + 向量）召回案例</p><span class="who">RAG · Qdrant</span></div>
+      <div class="step"><div class="dot"></div><div class="n">STEP 07</div><div class="nm">私有推理</div><p>本地私有化模型推理，生成诊断与方案</p><span class="who">LLM</span></div>
+      <div class="step"><div class="dot"></div><div class="n">STEP 08</div><div class="nm">回写与归档</div><p>结论回写工单，会话记忆落库，审计留痕</p><span class="who">ESM ↔ PostgreSQL</span></div>
+    </div>
+  </div>
+  <div class="flow-notes">
+    <div data-anim="rise" data-delay="2300">
+      <div class="tiny">自动化边界</div>
+      <p style="font-size:17px;color:var(--dim);line-height:1.7;margin-top:10px">
+        第 1–7 步全自动；涉及生产变更的处置动作停在方案，等人工确认。</p>
+    </div>
+    <div data-anim="rise" data-delay="2420">
+      <div class="tiny">失败回落</div>
+      <p style="font-size:17px;color:var(--dim);line-height:1.7;margin-top:10px">
+        任一步超时或工具报错，会话转人工并保留已完成的调用记录。</p>
+    </div>
+    <div data-anim="rise" data-delay="2540">
+      <div class="tiny">留痕</div>
+      <p style="font-size:17px;color:var(--dim);line-height:1.7;margin-top:10px">
+        结论、引用案例、模型版本与工具参数一并入库，可按工单回放。</p>
+    </div>
+  </div>
+  <div class="pageno">9 / 11</div>
+</section>
+
+<!-- ══════════════ 10 蒙太奇 ══════════════ -->
+<section class="slide" data-title="全片回看">
+  <div class="eyebrow"><span>05</span><span class="rule"></span><span>回看</span></div>
+  <h2 class="display" style="margin-top:18px" data-anim="rise">九页，一条线</h2>
+  <div class="montage" id="montage"></div>
+  <div class="pageno">10 / 11</div>
+</section>
+
+<!-- ══════════════ 11 结尾 / 编辑态 ══════════════ -->
+<section class="slide" data-title="Q&A">
+  <div class="finale">
+    <h2 id="qa-title" style="position:relative">Any questions?
+      <span class="handles" id="qa-handles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="rot"></span></span>
+    </h2>
+    <div class="answer" id="answer-box">
+      <span id="answer-text"></span>
+      <div class="handles" id="ans-handles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="rot"></span></div>
+    </div>
+    <div class="ctx" id="ctx">
+      <div>剪切 <span>Ctrl+X</span></div>
+      <div>复制 <span>Ctrl+C</span></div>
+      <div>粘贴 <span>Ctrl+V</span></div>
+      <div>另存为图片…</div>
+      <div>设置形状格式…</div>
+      <div>新增批注 <span>Ctrl+Alt+M</span></div>
+    </div>
+    <div class="tiny" id="hint" style="opacity:0">在这里直接打字</div>
+  </div>
+  <div class="pageno">11 / 11</div>
+</section>
+
+<div id="flyer"></div>
+</div></div>
+
+<div id="hud">
+  <span id="hud-page">1 / 11</span>
+  <div class="bar"><i id="hud-bar"></i></div>
+  <span id="hud-title">议程</span>
+  <span class="sp"></span>
+  <button id="btn-prev">← 上一页</button>
+  <button id="btn-next">下一页 →</button>
+  <button id="btn-play">自动播放</button>
+  <button id="btn-full">全屏</button>
+  <span class="sp"></span>
+  <span class="hints"><kbd>←</kbd><kbd>→</kbd> 翻页 · <kbd>E</kbd> 编辑态 · <kbd>F</kbd> 全屏</span>
+  <span class="corp">NTT社内用 · Copyright NTT Communications China 2026</span>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ───────── 舞台缩放 ───────── */
+var stage = document.getElementById('stage');
+function fit(){
+  var vw = document.documentElement.clientWidth || window.innerWidth;
+  var vh = (window.innerHeight || document.documentElement.clientHeight) - 46;
+  var s = Math.min(vw/1600, vh/900);
+  if(!isFinite(s) || s <= 0) s = 1;
+  stage.style.transform = 'scale(' + s.toFixed(4) + ')';
+}
+window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', fit);
+document.addEventListener('fullscreenchange', function(){ setTimeout(fit, 60); });
+window.visualViewport && window.visualViewport.addEventListener('resize', fit);
+fit();
+setTimeout(fit, 120);
+
+/* ───────── 幻灯片控制 ───────── */
+var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var idx = 0, playing = false, playTimer = null, timers = [];
+var TRANS = ['enter-fade','enter-wipe','enter-rise','enter-cut'];
+
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+/* 同一页重播入场 */
+function replay(){
+  var s = slides[idx];
+  s.classList.remove('in','enter-fade','enter-wipe','enter-rise','enter-cut');
+  stopInner();
+  s.querySelectorAll('[data-anim]').forEach(function(el){ el.style.animation = 'none'; });
+  void s.offsetWidth;
+  s.querySelectorAll('[data-anim]').forEach(function(el){
+    el.style.animation = getAnim(el.dataset.anim) + ' .72s cubic-bezier(.22,.8,.2,1) both';
+    el.style.animationDelay = (parseInt(el.dataset.delay||0,10)) + 'ms';
+  });
+  afterEnter(s);
+}
+
+function resetSlide(slide){
+  slide.classList.remove('in');
+  slide.querySelectorAll('[data-anim]').forEach(function(el){
+    el.style.animation = '';
+    el.style.opacity = '';
+  });
+}
+
+
+/* 逐词显影：把标题拆成词，按序模糊→清晰（视频里 “for you can see.” 的做法） */
+function splitHeadline(slide){
+  slide.querySelectorAll('h2.display[data-words]').forEach(function(h){
+    if(h.dataset.split) return;
+    h.dataset.split = '1';
+    var text = h.textContent.trim();
+    var parts = text.split(/(\s+)/);
+    h.textContent = '';
+    var k = 0;
+    parts.forEach(function(seg){
+      if(!seg) return;
+      if(/^\s+$/.test(seg)){ h.appendChild(document.createTextNode(seg)); return; }
+      var sp = document.createElement('span');
+      sp.className = 'word';
+      sp.textContent = seg;
+      sp.style.animationDelay = (160 + k*95) + 'ms';
+      h.appendChild(sp);
+      k++;
+    });
+    h.classList.add('in');
+  });
+}
+
+/* 打字机 */
+function typeInto(el, text, speed, done){
+  if(!el) return;
+  el.textContent = '';
+  var caret = document.createElement('span'); caret.className = 'caret';
+  el.appendChild(caret);
+  var i = 0;
+  (function step(){
+    if(i >= text.length){ if(done) setTimeout(done, 320); return; }
+    caret.insertAdjacentText('beforebegin', text.charAt(i));
+    i++;
+    timers.push(setTimeout(step, speed));
+  })();
+}
+
+/* 数字滚动 */
+function countUp(el){
+  var target = parseInt(el.dataset.count || '0', 10), t0 = null, dur = 900;
+  function frame(ts){
+    if(!t0) t0 = ts;
+    var p = Math.min(1, (ts-t0)/dur), e = 1-Math.pow(1-p,3);
+    el.textContent = Math.round(target*e);
+    if(p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ───────── Morph（共享元素飞行，舞台坐标）───────── */
+function stageRect(el){
+  var s = stage.getBoundingClientRect();
+  var r = el.getBoundingClientRect();
+  var k = s.width / 1600;
+  return { left:(r.left - s.left)/k, top:(r.top - s.top)/k, width:r.width/k, height:r.height/k };
+}
+function morphMap(slide){
+  var m = {};
+  slide.querySelectorAll('[data-morph]').forEach(function(el){
+    m[el.dataset.morph] = { el: el, r: stageRect(el) };
+  });
+  return m;
+}
+function clearGhosts(){ document.getElementById('flyer').innerHTML = ''; }
+function runMorph(fromMap, toMap){
+  var flyer = document.getElementById('flyer');
+  var ghosts = [];
+  Object.keys(toMap).forEach(function(k){
+    var a = fromMap[k], b = toMap[k];
+    if(!a || !b) return;
+    var w1 = a.r.width, h1 = a.r.height, w2 = b.r.width, h2 = b.r.height;
+    if(w1 < 4 || h1 < 4 || w2 < 4 || h2 < 4) return;
+    var ghost = a.el.cloneNode(true);
+    ghost.removeAttribute('data-morph');
+    ghost.querySelectorAll('[data-anim]').forEach(function(n){ n.style.animation='none'; n.style.opacity='1'; });
+    ghost.style.cssText = 'position:absolute;left:'+a.r.left+'px;top:'+a.r.top+'px;'+
+      'width:'+w1+'px;height:'+h1+'px;margin:0;pointer-events:none;opacity:1;'+
+      'transform-origin:top left;';
+    flyer.appendChild(ghost);
+    ghosts.push(ghost);
+    var dx = b.r.left - a.r.left, dy = b.r.top - a.r.top;
+    var sx = w2/w1, sy = h2/h1;
+    b.el.style.visibility = 'hidden';
+    try{
+      ghost.animate(
+        [{ transform:'translate(0,0) scale(1,1)' }, { transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')' }],
+        { duration: 620, easing:'cubic-bezier(.22,.8,.2,1)', fill:'forwards' }
+      );
+    }catch(err){}
+    setTimeout(function(){ b.el.style.visibility = ''; }, 660);
+  });
+  setTimeout(clearGhosts, 760);
+}
+
+/* ───────── 进入／退出 ───────── */
+function goTo(n, opts){
+  opts = opts || {};
+  n = Math.max(0, Math.min(slides.length-1, n));
+  if(n === idx && !opts.force) { replay(); return; }
+  clearTimers();
+  stopInner();
+  clearGhosts();
+
+  var cur = slides[idx], next = slides[n];
+  var fromMap = morphMap(cur);
+  cur.classList.remove('active','in','enter-fade','enter-wipe','enter-rise','enter-cut');
+  cur.style.display = '';
+  cur.style.visibility = '';
+
+  next.classList.remove('in','enter-fade','enter-wipe','enter-rise','enter-cut');
+  next.style.display = '';
+  next.style.visibility = '';
+  next.classList.add('active');
+  void next.offsetWidth;
+
+  var toMap = morphMap(next);
+  var kind = opts.trans || TRANS[(n % (TRANS.length))];
+  void next.offsetWidth;
+  next.classList.add(kind);
+
+  runMorph(fromMap, toMap);
+
+  // 入场动画：每个元素按自己的 delay 播放一次
+  next.querySelectorAll('[data-anim]').forEach(function(el){
+    el.style.animation = 'none';
+    el.style.opacity = '1';
+  });
+  void next.offsetWidth;
+  next.querySelectorAll('[data-anim]').forEach(function(el){
+    var d = parseInt(el.dataset.delay||0,10);
+    el.style.animation = getAnim(el.dataset.anim) + ' .72s cubic-bezier(.22,.8,.2,1) both';
+    el.style.animationDelay = d + 'ms';
+  });
+  next.classList.add('in');
+  splitHeadline(next);
+
+  idx = n;
+  afterEnter(next);
+  syncHud();
+}
+
+function getAnim(kind){
+  return ({rise:'riseA', fade:'fadeA', clip:'clipA', scale:'scaleA'})[kind] || 'fadeA';
+}
+
+/* 每页特有行为 */
+var innerTimers = [];
+function stopInner(){ innerTimers.forEach(clearTimeout); innerTimers = []; }
+
+function afterEnter(slide){
+  var t = slide.dataset.title || '';
+  if(t === '议程'){
+    typeInto(document.getElementById('cover-type'), 'AI 智能运维助手', 62);
+  }
+  if(t === '用户与入口层'){
+    typeInto(document.getElementById('s3-lede'), '两个入口，一套会话：Jira 里问，Web 里查，结果回写同一张工单。', 22);
+  }
+  slide.querySelectorAll('[data-count]').forEach(function(el){
+    el.textContent = '0';
+    innerTimers.push(setTimeout(function(){ countUp(el); }, 420));
+  });
+  if(t === '端到端流程'){ runFlow(); }
+  if(t === '全片回看'){ buildMontage(); }
+  if(t === 'Q&A'){ runFinale(); }
+  // 逐词显影
+  slide.querySelectorAll('.words').forEach(function(w){ w.classList.add('in'); });
+}
+
+/* 流程步进 */
+function runFlow(){
+  var steps = Array.prototype.slice.call(document.querySelectorAll('#steps .step'));
+  var prog = document.getElementById('flowprog');
+  steps.forEach(function(s){ s.classList.remove('on'); });
+  prog.style.width = '0%';
+  steps.forEach(function(s, i){
+    innerTimers.push(setTimeout(function(){
+      s.classList.add('on');
+      prog.style.width = (((i+1)/steps.length)*100) + '%';
+    }, 500 + i*430));
+  });
+}
+
+/* 幻灯片浏览：把每一页真实克隆成缩略图（视频 120s 处的叠图手法），点击跳页 */
+function buildMontage(){
+  var box = document.getElementById('montage');
+  if(box.dataset.built) return;
+  box.dataset.built = '1';
+  slides.forEach(function(src, i){
+    if(i >= 9) return;
+    var d = document.createElement('div');
+    d.className = 'thumb';
+    d.dataset.go = i;
+    var no = document.createElement('div'); no.className = 'tno';
+    no.textContent = String(i+1).padStart(2,'0'); d.appendChild(no);
+
+    var c = src.cloneNode(true);
+    c.classList.remove('active','in','enter-fade','enter-wipe','enter-rise','enter-cut');
+    c.classList.add('thumbclone');
+    c.removeAttribute('data-title');
+    c.querySelectorAll('[data-morph]').forEach(function(el){ el.removeAttribute('data-morph'); });
+    c.querySelectorAll('[data-anim], .word').forEach(function(el){
+      el.style.animation = 'none'; el.style.opacity = '1'; el.style.filter = 'none';
+      el.style.transform = 'none'; el.style.visibility = '';
+    });
+    c.querySelectorAll('[id]').forEach(function(el){ el.removeAttribute('id'); });
+    c.querySelectorAll('.handles, .ctx, #hint').forEach(function(el){ el.style.display = 'none'; });
+    c.querySelectorAll('[data-count]').forEach(function(el){ el.textContent = el.dataset.count; });
+    d.appendChild(c);
+
+    var cap = document.createElement('div'); cap.className = 'cap';
+    cap.textContent = src.dataset.title || ''; d.appendChild(cap);
+
+    if(i === idx) d.classList.add('cur'); else if(i < idx) d.classList.add('seen');
+    d.onclick = function(){ goTo(i); };
+    box.appendChild(d);
+
+    requestAnimationFrame(function(){
+      var k = d.clientWidth / 1600;
+      c.style.transform = 'scale(' + k + ')';
+    });
+  });
+  window.addEventListener('resize', function(){
+    box.querySelectorAll('.thumb').forEach(function(t){
+      var cl = t.querySelector('.thumbclone');
+      if(cl) cl.style.transform = 'scale(' + (t.clientWidth/1600) + ')';
+    });
+  });
+}
+
+/* 结尾：输入动画 + 选中态 */
+var typed = false;
+function runFinale(){
+  if(typed) return; typed = true;
+  var box = document.getElementById('answer-box');
+  var handles = document.getElementById('ans-handles');
+  var ctx = document.getElementById('ctx');
+  innerTimers.push(setTimeout(function(){ handles.classList.add('show'); }, 700));
+  innerTimers.push(setTimeout(function(){
+    typeInto(document.getElementById('answer-text'), '下一步，从哪一层开始？', 90, function(){
+      innerTimers.push(setTimeout(function(){
+        var t = document.getElementById('qa-handles');
+        t.classList.add('show');
+        handles.classList.remove('show');
+        var r = box.getBoundingClientRect();
+        ctx.style.left = (r.left) + 'px';
+        ctx.style.top  = (r.bottom + 10) + 'px';
+        ctx.classList.add('show');
+        innerTimers.push(setTimeout(function(){
+          ctx.classList.remove('show');
+          document.getElementById('hint').style.opacity = '.7';
+        }, 2600));
+      }, 500));
+    });
+  }, 1200));
+}
+
+/* ───────── HUD ───────── */
+function syncHud(){
+  document.getElementById('hud-page').textContent = (idx+1) + ' / ' + slides.length;
+  document.getElementById('hud-bar').style.width = (((idx)/(slides.length-1))*100) + '%';
+  document.getElementById('hud-title').textContent = slides[idx].dataset.title || '';
+}
+
+/* ───────── 交互 ───────── */
+function next(){ goTo(idx+1); }
+function prev(){ goTo(idx-1); }
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); next(); }
+  else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+  else if(e.key === 'Home'){ goTo(0); }
+  else if(e.key === 'End'){ goTo(slides.length-1); }
+  else if(e.key === 'f' || e.key === 'F'){ toggleFull(); }
+  else if(e.key === 'e' || e.key === 'E'){ editMode(); }
+  else if(e.key === 'p' || e.key === 'P'){ togglePlay(); }
+});
+document.getElementById('btn-next').onclick = next;
+document.getElementById('btn-prev').onclick = prev;
+document.getElementById('btn-play').onclick = togglePlay;
+document.getElementById('btn-full').onclick = toggleFull;
+
+function togglePlay(){
+  playing = !playing;
+  document.getElementById('btn-play').textContent = playing ? '暂停' : '自动播放';
+  if(playing){ tick(); } else { clearTimeout(playTimer); }
+}
+function tick(){
+  clearTimeout(playTimer);
+  playTimer = setTimeout(function(){
+    if(!playing) return;
+    if(idx >= slides.length-1){ playing = false; document.getElementById('btn-play').textContent='自动播放'; return; }
+    next(); tick();
+  }, 7200);
+}
+function toggleFull(){
+  if(!document.fullscreenElement){ document.documentElement.requestFullscreen?.(); }
+  else { document.exitFullscreen?.(); }
+}
+/* 编辑态：标题进入可选中状态 */
+function editMode(){
+  var h = document.getElementById('qa-handles');
+  if(idx !== slides.length-1){ goTo(slides.length-1); }
+  setTimeout(function(){
+    h.classList.add('show');
+    document.getElementById('hint').style.opacity = '.7';
+  }, 300);
+}
+/* 点击左右半屏翻页 */
+document.getElementById('viewport').addEventListener('click', function(e){
+  if(e.target.closest('#answer-box') || e.target.closest('.ctx')) return;
+  if(e.clientX > window.innerWidth*0.62) next();
+  else if(e.clientX < window.innerWidth*0.38) prev();
+});
+
+/* 起步 */
+syncHud();
+document.querySelectorAll('.slide').forEach(resetSlide);
+timers.push(setTimeout(function(){ goTo(0, {force:true}); }, 60));
+})();
+</script>
+<p class="footer">Copyright NTT Communications China 2026</p>
+</body>
+</html>
