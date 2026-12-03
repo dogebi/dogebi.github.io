@@ -1,0 +1,120 @@
+﻿<!doctype html>
+<!-- 로컬 AI 장비 선택 기준과 메모리 계산을 제공하는 안내 페이지 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="로컬 LLM과 영상 생성 장비를 메모리, 처리량, 작업 흐름 기준으로 비교합니다.">
+<title>로컬 AI 하드웨어 가이드</title>
+<style>
+:root{color-scheme:light;--paper:#f6f4ef;--ink:#22211e;--muted:#59544d;--rule:#d5cfc4;--accent:#a33d22;--card:#fffdf8;font-family:system-ui,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.72;word-break:keep-all;overflow-wrap:anywhere}
+.shell{max-width:1130px;margin:auto;padding-inline:clamp(18px,5vw,52px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--rule);padding-block:18px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--ink);text-decoration:none}.top nav{display:flex;flex-wrap:wrap;gap:16px;font-size:.9rem}
+a{color:var(--accent);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.table:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:12px;top:12px;transform:translateY(-160%);background:var(--card);padding:8px}.skip:focus{transform:none}
+.hero{padding:clamp(52px,10vw,125px) 0 clamp(40px,8vw,90px);border-bottom:1px solid var(--rule)}
+.kicker{font-size:.86rem;font-weight:750;color:var(--accent);margin:0 0 10px}
+h1,h2{font-family:Georgia,"Batang","AppleMyungjo",serif;letter-spacing:-.053em;line-height:1.16;margin:0;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(42px,8vw,99px);max-width:14ch}h2{font-size:clamp(30px,5vw,55px);margin-bottom:18px}h3{font-size:1.15rem;margin:0 0 5px}
+.lead{font-size:clamp(17px,2.3vw,24px);color:var(--muted);max-width:35em;margin:22px 0}
+.btn{display:inline-block;border:1px solid var(--accent);padding:8px 15px;border-radius:6px;text-decoration:none;background:var(--card)}
+section{padding-block:clamp(35px,6vw,70px);border-bottom:1px solid var(--rule)}
+.narrow{max-width:73ch}.muted{color:var(--muted)}.table{overflow:auto;border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;min-width:660px;background:var(--card);font-size:.94rem}
+th,td{padding:14px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}thead{background:#ede7dd}
+tbody th{width:23%}.rows>div{display:grid;grid-template-columns:minmax(140px,1fr) 2.4fr;gap:20px;border-top:1px solid var(--rule);padding:15px 0}.rows p{margin:0}
+.estimator{margin:20px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:18px}
+label,input,select{display:block;width:100%}input,select{margin-top:5px;padding:7px 8px;border:1px solid var(--rule);border-radius:5px;background:var(--paper);font:inherit;color:inherit}
+output{display:block;grid-column:1/-1;color:var(--accent);font-weight:750;font-variant-numeric:tabular-nums;border-top:1px solid var(--rule);padding-top:10px}
+ol li{margin:.5em 0}footer{padding:20px 0 45px;font-size:.9rem}
+@media(max-width:600px){.rows>div{grid-template-columns:1fr;gap:3px}.estimator{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top shell">
+  <a class="brand" href="./">로컬 AI 하드웨어 가이드</a>
+  <nav aria-label="목차"><a href="#compare">장비 비교</a><a href="#memory">메모리 계산</a><a href="#benchmark">실측 방법</a><a href="#sources">출처</a></nav>
+</header>
+<main id="main" class="shell">
+  <header class="hero">
+    <p class="kicker">로컬 LLM · 이미지와 영상 생성</p>
+    <h1>내 작업에 맞는 로컬 AI 장비</h1>
+    <p class="lead">모델이 메모리에 들어가는지, 응답이 얼마나 빨리 시작되는지, 목표 해상도로 영상이 완성되는지를 따로 확인합니다.</p>
+    <a class="btn" href="#compare">장비 비교 보기 ↓</a>
+  </header>
+  <section id="compare">
+    <p class="kicker">선택 기준</p>
+    <h2>대용량 메모리와 빠른 생성은 다른 조건입니다</h2>
+    <p class="narrow muted">원문은 대용량 Mac Studio, 연결한 DGX Spark 계열 장비, 96GB RTX 워크스테이션을 기존 RTX 5090 환경과 비교합니다. 아래 표는 구매 순위가 아닌 작업별 검증 기준입니다.</p>
+    <div class="table" tabindex="0" role="region" aria-label="장비 비교표">
+      <table>
+        <thead><tr><th scope="col">구성</th><th scope="col">확인할 작업</th><th scope="col">사전에 측정할 항목</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mac Studio 256GB 구성</th><td>대형 LLM을 단일 장비 메모리에 올려 개인용으로 실행</td><td>OS와 앱 사용량을 뺀 가용 메모리, 목표 컨텍스트의 첫 토큰 지연과 생성 속도</td></tr>
+          <tr><th scope="row">DGX Spark 계열 2대</th><td>분산 추론 또는 요청을 여러 장비로 나누는 실험</td><td>런타임의 분산 방식, 노드 간 통신, 단일 요청 지연과 동시 요청 처리량</td></tr>
+          <tr><th scope="row">RTX PRO 6000 96GB 구성</th><td>현재 GPU 메모리에서 실행하기 어려운 고해상도 영상 워크플로</td><td>목표 해상도·길이에서의 최대 VRAM과 완성 시간, CPU 오프로딩 여부</td></tr>
+          <tr><th scope="row">기존 RTX 5090 구성</th><td>현재 프로젝트의 기준선 측정</td><td>이미 실행 가능한 영상 파이프라인의 화질과 처리 시간. 해상도나 길이를 높이면 어떤 단계에서 실패하는지 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">원문의 사례에서 LLM 순위는 요청 수에 따라 달라졌고, 영상에서 더 큰 VRAM은 실행할 수 있는 설정 범위를 넓혔습니다. 속도와 가격은 원문의 측정 조건 및 구매 시점과 함께 확인하세요. <a href="https://sudoremove.com/knowledge/articles/local-ai-hardware/">원문 실측과 구매 정보</a></p>
+  </section>
+  <section id="memory">
+    <p class="kicker">메모리</p>
+    <h2>가중치부터 계산하고 실제 여유를 더합니다</h2>
+    <p class="narrow">가중치 메모리는 파라미터 수 × 저장 비트 수 ÷ 8로 근사합니다. 실제 양자화 파일에는 부가 데이터가 들어가므로 파일 크기를 확인하세요. KV 캐시, 활성화, 런타임과 다른 앱의 메모리는 별도로 고려합니다.</p>
+    <form class="estimator" id="estimator">
+      <label>파라미터 수 (B)<input name="params" type="number" min="0.1" max="10000" step="any" value="70" required></label>
+      <label>가중치 정밀도<select name="bits"><option>4</option><option>8</option><option>16</option></select></label>
+      <label>추가 메모리 (GiB)<input name="extra" type="number" min="0" max="10000" step="any" value="8" required></label>
+      <label>가용 메모리 (GiB)<input name="available" type="number" min="0" max="10000" step="any" value="24" required></label>
+      <output id="estimate" aria-live="polite"></output>
+    </form>
+    <p class="muted">추가 메모리 기본값 8 GiB는 예시입니다. 동시 요청과 컨텍스트를 바꾸면 실제 피크를 다시 측정하세요. <a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md">llama.cpp 메모리와 분산 실행 문서</a></p>
+  </section>
+  <section id="benchmark">
+    <p class="kicker">검증 절차</p>
+    <h2>내 프롬프트와 출력 조건으로 비교</h2>
+    <div class="rows">
+      <div><h3>LLM 응답</h3><p>같은 모델 파일과 입력을 사용해 첫 토큰까지 걸리는 시간, 생성 속도, 여러 요청을 넣었을 때의 전체 처리량을 각각 기록합니다.</p></div>
+      <div><h3>영상 생성</h3><p>프롬프트, 시드, 해상도, 길이를 고정합니다. 양자화와 샘플링 설정을 한 번에 하나씩 바꾸며 작업 시간, 메모리 피크, 결과 화질을 같이 비교합니다.</p></div>
+      <div><h3>구성 결정</h3><p>현재 장비에서 실패하는 작업을 먼저 기록합니다. 새 장비가 그 작업을 완료하는지와 반복 운영 비용을 확인한 다음 구성을 정합니다.</p></div>
+    </div>
+  </section>
+  <section id="sources">
+    <h2>참고 자료</h2>
+    <ul>
+      <li><a href="https://sudoremove.com/knowledge/articles/local-ai-hardware/">sudoremove · 로컬 AI 하드웨어 분석 원문</a></li>
+      <li><a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md">llama.cpp · 다중 GPU 실행</a></li>
+      <li><a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">llama.cpp · 서버 설정 및 오프로딩 옵션</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="shell"><a href="#main">맨 위로 ↑</a></footer>
+<script>
+// 입력한 가중치와 추가 메모리로 용량 차이를 계산한다.
+const form = document.getElementById('estimator');
+const estimate = document.getElementById('estimate');
+const units = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+function update() {
+  if (!form.checkValidity()) {
+    estimate.textContent = '입력 범위를 확인하세요.';
+    return;
+  }
+  const fields = form.elements;
+  const weights = fields.params.valueAsNumber * 1e9 * Number(fields.bits.value) / 8 / (1024 ** 3);
+  const total = weights + fields.extra.valueAsNumber;
+  const margin = fields.available.valueAsNumber - total;
+  estimate.textContent = '가중치 ' + units.format(weights) + ' GiB · 예상 합계 ' + units.format(total) + ' GiB · ' +
+    (margin >= 0 ? '입력 기준 여유 ' : '입력 기준 부족 ') + units.format(Math.abs(margin)) + ' GiB';
+}
+form.addEventListener('input', update);
+form.addEventListener('submit', event => event.preventDefault());
+update();
+</script>
+</body>
+</html>
