@@ -32,7 +32,7 @@ ol li{margin:.5em 0}footer{padding:20px 0 45px;font-size:.9rem}
 @media(max-width:600px){.rows>div{grid-template-columns:1fr;gap:3px}.estimator{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* ??? ??? ??? ???? ?? ??? ????. */
+/* 회녹색 배경과 편집형 조판으로 장비 비교를 안내한다. */
 :root{--paper:#ebf0ed;--ink:#13212a;--muted:#4a5a61;--rule:#c5d2d0;--accent:#0c746f;--card:#f7faf8}
 .shell{max-width:1440px;padding-inline:clamp(22px,5.5vw,80px)}
 .top{border:0;padding-block:24px}.brand{font-family:Georgia,"Batang",serif}.top nav{gap:8px}.top nav a{border:1px solid var(--rule);border-radius:24px;padding:7px 14px;text-decoration:none;color:var(--muted);background:var(--card)}.top nav a:hover{border-color:var(--accent);color:var(--accent)}
@@ -54,19 +54,19 @@ section{padding-block:54px}.estimator{border-radius:4px;padding:26px;gap:20px}in
 </header>
 <main id="main" class="shell">
   <header class="hero">
-    <p class="kicker">로컬 LLM · 이미지와 영상 생성</p>
-    <h1>내 작업에 맞는 로컬 AI 장비</h1>
+    <div class="hero-copy"><p class="kicker">로컬 LLM · 이미지와 영상 생성</p>
+    <h1>내 작업에 맞는<br>로컬 <em>AI</em> 장비</h1>
     <p class="lead">모델이 메모리에 들어가는지, 응답이 얼마나 빨리 시작되는지, 목표 해상도로 영상이 완성되는지를 따로 확인합니다.</p>
     <a class="btn" href="#compare">장비 비교 보기 ↓</a>
   </div>
-    <aside class="memory-panel" aria-label="??? ??? ??">
-      <h2>??? ??? ??</h2>
-      <p class="panel-note">??? ??? ?? ? ?? ??? 256GB ??</p>
-      <div class="capacity"><span>Mac ?? ???</span><div class="track"><span style="width:100%"></span></div><b>256 GB</b></div>
-      <div class="capacity"><span>DGX Spark ? 2</span><div class="track"><span style="width:100%"></span></div><b>256 GB</b></div>
+    <aside class="memory-panel" aria-label="장비별 메모리 용량">
+      <h2>모델이 머무는 공간</h2>
+      <p class="panel-note">장비별 메모리 용량 · 막대 길이는 256GB 기준</p>
+      <div class="capacity"><span>Mac 통합 메모리</span><div class="track"><span style="width:100%"></span></div><b>256 GB</b></div>
+      <div class="capacity"><span>DGX Spark × 2</span><div class="track"><span style="width:100%"></span></div><b>256 GB</b></div>
       <div class="capacity"><span>RTX PRO 6000</span><div class="track"><span style="width:37.5%"></span></div><b>96 GB</b></div>
       <div class="capacity"><span>RTX 5090</span><div class="track"><span style="width:12.5%"></span></div><b>32 GB</b></div>
-      <p class="panel-foot">Mac? ?? ???, Spark? ? ??? ??, RTX? GPU ??????. ??? ???? ?? ? ?? ??? ?? ?? ??? ????.</p>
+      <p class="panel-foot">Mac은 통합 메모리, Spark는 두 노드의 합계, RTX는 GPU 메모리입니다. 시스템 예약량과 노드 간 통신 때문에 실제 사용 조건은 다릅니다.</p>
     </aside>
   </header>
   <section id="compare">
