@@ -6,6 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="로컬 LLM과 영상 생성 장비를 메모리, 처리량, 작업 흐름 기준으로 비교합니다.">
 <title>로컬 AI 하드웨어 가이드</title>
+<script>
+// 저장된 테마를 첫 화면 그리기 전에 적용한다.
+let storedTheme;
+try { storedTheme = localStorage.getItem('hardware-theme'); } catch {}
+document.documentElement.dataset.theme = ['light', 'dark'].includes(storedTheme) ? storedTheme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
 <style>
 :root{color-scheme:light;--paper:#f6f4ef;--ink:#22211e;--muted:#59544d;--rule:#d5cfc4;--accent:#a33d22;--card:#fffdf8;font-family:system-ui,"Malgun Gothic",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.72;word-break:keep-all;overflow-wrap:anywhere}
@@ -44,13 +50,43 @@ h1{font-size:clamp(54px,6.5vw,94px);max-width:9ch;line-height:1.13;font-weight:5
 .memory-panel h2{font-size:24px;margin-bottom:8px}.panel-note{font-size:12px;color:var(--muted);margin:0 0 24px}.capacity{display:grid;grid-template-columns:110px 1fr 55px;align-items:center;gap:12px;font-size:13px;margin:20px 0}.track{height:8px;background:#dbe5e2}.track span{display:block;height:100%;background:var(--accent)}.capacity b{font-family:monospace;font-weight:400;text-align:right}.panel-foot{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px;margin-bottom:0}
 section{padding-block:54px}.estimator{border-radius:4px;padding:26px;gap:20px}input,select{background:var(--card);padding:10px;border-radius:3px}thead{background:#e0e9e5}table{background:transparent}th,td{padding-block:20px}.rows>div{padding-block:22px}footer{padding-top:30px}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:24px;gap:40px}h1{max-width:12ch}.memory-panel:before{height:40px}.top{gap:20px}.top nav a{font-size:12px;padding:5px 10px}.capacity{grid-template-columns:100px 1fr 48px;gap:8px}.memory-panel{padding:22px}}
+/* 언어·테마 선택과 발표 화면의 조작 및 진입 효과를 제공한다. */
+html[data-theme="dark"]{color-scheme:dark;--paper:#111b22;--ink:#e8eeea;--muted:#aabcbf;--rule:#34464c;--accent:#79d1c5;--card:#1b2931}
+html[data-theme="dark"] h1 em{color:#efa3be}html[data-theme="dark"] thead{background:#25373e}html[data-theme="dark"] .track{background:#34464c}
+.preferences{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.languages{display:flex;gap:2px;border:1px solid var(--rule);border-radius:24px;padding:3px;background:var(--card)}
+button{font:inherit;color:var(--ink);cursor:pointer}button:disabled{opacity:.35;cursor:default}.languages button{border:0;background:transparent;padding:6px 10px;border-radius:20px;font-size:12px}.languages button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.control{background:var(--card);border:1px solid var(--rule);border-radius:24px;padding:8px 14px;font-size:13px}.control:hover{border-color:var(--accent)}.top{column-gap:24px}.top nav{margin-left:auto}
+.hero{perspective:1100px}.memory-panel{transform-style:preserve-3d;transition:transform .2s ease-out;isolation:isolate}.memory-panel:before{background:radial-gradient(circle,var(--accent) 1px,transparent 1.5px) 0 0/8px 8px;opacity:.2}
+.track{overflow:hidden}.track span{transform-origin:left}.capacity b{font-variant-numeric:tabular-nums}
+.read-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--accent);z-index:20;pointer-events:none}
+.headline-word{display:inline-block;white-space:nowrap}.headline-char{display:inline-block;white-space:pre}.headline-enter .headline-char{animation:word-focus .65s cubic-bezier(.22,.8,.2,1) both;animation-delay:calc(var(--i)*24ms)}
+@keyframes word-focus{from{opacity:0;filter:blur(9px);transform:translateY(16px)}to{opacity:1;filter:blur(0);transform:none}}
+.reveal-enter{animation:section-rise .7s cubic-bezier(.22,.8,.2,1) both}@keyframes section-rise{from{opacity:.15;transform:translateY(24px)}to{opacity:1;transform:none}}
+.bar-enter{animation:bar-grow .9s cubic-bezier(.22,.8,.2,1) both}@keyframes bar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.deck-toolbar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:10px 14px;border:1px solid var(--rule);background:var(--card);border-radius:20px;box-shadow:0 8px 40px #0002;max-width:calc(100% - 24px);width:max-content}
+[hidden]{display:none!important}.deck-count{font-family:monospace;min-width:42px;text-align:center}.deck-hint{font-size:12px;color:var(--muted);flex-basis:100%;text-align:center}.deck-mode main{min-height:calc(100dvh - 130px);padding-bottom:145px}.deck-mode main>.deck-page{min-height:50vh}.deck-mode section{border:0}.deck-mode footer{display:none}.deck-mode .hero{padding-bottom:15px}.deck-mode .deck-page.deck-enter{animation:deck-arrive .65s cubic-bezier(.22,.8,.2,1) both}
+@keyframes deck-arrive{from{opacity:0;transform:perspective(1200px) translateY(22px) rotateX(3deg) scale(.98)}to{opacity:1;transform:none}}
+:lang(en) h1{letter-spacing:-.045em;max-width:12ch}:lang(zh-CN) h1,:lang(ja) h1{letter-spacing:-.04em}:lang(zh-CN) body,:lang(ja) body{word-break:normal}
+@media(max-width:800px){.top nav{margin-left:0}.preferences{width:100%}.hero{perspective:none}.memory-panel{transform:none!important}.deck-mode main{padding-bottom:180px}.deck-toolbar{bottom:8px}.deck-toolbar .control{padding:7px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.memory-panel{transform:none!important}}
 </style>
 </head>
 <body>
+<div class="read-progress" aria-hidden="true"></div>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top shell">
   <a class="brand" href="./">로컬 AI 하드웨어 가이드</a>
   <nav aria-label="목차"><a href="#compare">장비 비교</a><a href="#memory">메모리 계산</a><a href="#benchmark">실측 방법</a><a href="#sources">출처</a></nav>
+  <div class="preferences">
+    <div class="languages" role="group" aria-label="언어">
+      <button type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="true">KO</button>
+      <button type="button" data-lang="cn" lang="zh-CN" aria-label="简体中文" aria-pressed="false">CN</button>
+      <button type="button" data-lang="jp" lang="ja" aria-label="日本語" aria-pressed="false">JP</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="control" id="theme-toggle" aria-pressed="false">다크 모드</button>
+    <button type="button" class="control" id="deck-toggle" aria-pressed="false">발표 모드</button>
+  </div>
 </header>
 <main id="main" class="shell">
   <header class="hero">
@@ -118,26 +154,15 @@ section{padding-block:54px}.estimator{border-radius:4px;padding:26px;gap:20px}in
   </section>
 </main>
 <footer class="shell"><a href="#main">맨 위로 ↑</a></footer>
-<script>
-// 입력한 가중치와 추가 메모리로 용량 차이를 계산한다.
-const form = document.getElementById('estimator');
-const estimate = document.getElementById('estimate');
-const units = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
-function update() {
-  if (!form.checkValidity()) {
-    estimate.textContent = '입력 범위를 확인하세요.';
-    return;
-  }
-  const fields = form.elements;
-  const weights = fields.params.valueAsNumber * 1e9 * Number(fields.bits.value) / 8 / (1024 ** 3);
-  const total = weights + fields.extra.valueAsNumber;
-  const margin = fields.available.valueAsNumber - total;
-  estimate.textContent = '가중치 ' + units.format(weights) + ' GiB · 예상 합계 ' + units.format(total) + ' GiB · ' +
-    (margin >= 0 ? '입력 기준 여유 ' : '입력 기준 부족 ') + units.format(Math.abs(margin)) + ' GiB';
-}
-form.addEventListener('input', update);
-form.addEventListener('submit', event => event.preventDefault());
-update();
-</script>
+<div class="deck-toolbar" id="deck-toolbar" role="region" aria-label="발표 제어" hidden>
+  <button type="button" class="control" id="deck-prev" aria-label="이전 장면">←</button>
+  <span class="deck-count" aria-live="polite">1 / 5</span>
+  <button type="button" class="control" id="deck-next" aria-label="다음 장면">→</button>
+  <button type="button" class="control" id="deck-play" aria-pressed="false">자동 재생</button>
+  <button type="button" class="control" id="deck-full">전체 화면</button>
+  <button type="button" class="control" id="deck-exit">문서로 돌아가기</button>
+  <span class="deck-hint">← → 장면 이동 · P 자동 재생 · F 전체 화면 · Esc 나가기</span>
+</div>
+<script src="./app.js"></script>
 </body>
 </html>
