@@ -83,6 +83,36 @@
     '입력 기준 여유': ['按输入计算的剩余空间', '入力値に基づく余裕', 'Headroom for these inputs'],
     '입력 기준 부족': ['按输入计算的缺口', '入力値に基づく不足', 'Shortfall for these inputs']
   };
+  Object.assign(copy, {
+    '속도 비교': ['速度对比', '速度比較', 'Speed comparison'],
+    '활성 파라미터별 프리필·디코드 비교': ['按激活参数比较预填充与解码', '有効パラメータ別のプリフィル・デコード比較', 'Prefill and decode by active parameter count'],
+    '프리필은 입력 토큰 처리, 디코드는 출력 토큰 생성입니다. 아래는 실측이 아닌 단순 roofline 상한입니다. 활성 파라미터 순으로 정렬했으며 실제 속도 순위를 보장하지 않습니다.': ['预填充处理输入 token，解码生成输出 token。以下是简化 roofline 上限，不是实测。按激活参数从小到大排列，不保证实际速度排名。', 'プリフィルは入力トークン処理、デコードは出力トークン生成です。以下は実測ではなく単純なroofline上限です。有効パラメータ順であり実際の速度順位を保証しません。', 'Prefill processes input tokens; decode generates output tokens. These are simplified roofline ceilings, not measurements. Rows follow active parameter count, not a guaranteed speed ranking.'],
+    'Flash-Next는 125B 본체·6B 활성에 51B n-gram 임베딩과 4B MTP가 추가됩니다. 27B는 Dense입니다. 35B-A3B는 버전 미지정 비교 프로필입니다.': ['Flash-Next 为 125B 主体、6B 激活，另有 51B n-gram 嵌入和 4B MTP。27B 为 Dense。35B-A3B 是版本未指定的比较配置。', 'Flash-Nextは本体125B・有効6Bに51Bのn-gram埋め込みと4BのMTPを追加した構成です。27BはDenseです。35B-A3Bはバージョン未指定の比較用構成です。', 'Flash-Next has a 125B core with 6B active, plus 51B n-gram embeddings and 4B MTP. The 27B model is dense. The 35B-A3B row is a version-unspecified comparison profile.'],
+    '유효 연산량 (TFLOP/s)': ['有效算力（TFLOP/s）', '実効演算性能（TFLOP/s）', 'Effective compute (TFLOP/s)'],
+    '유효 대역폭 (GB/s)': ['有效带宽（GB/s）', '実効帯域幅（GB/s）', 'Effective bandwidth (GB/s)'],
+    '가중치 비트': ['权重位数', '重みのビット数', 'Weight bits'],
+    '메모리 예산 (GiB)': ['内存预算（GiB）', 'メモリ予算（GiB）', 'Memory budget (GiB)'],
+    '추가 예약 (GiB)': ['额外预留（GiB）', '追加予約（GiB）', 'Extra reservation (GiB)'],
+    '입력 토큰': ['输入 token', '入力トークン', 'Input tokens'],
+    '출력 토큰': ['输出 token', '出力トークン', 'Output tokens'],
+    '기본값은 가상 시나리오이며 특정 GPU의 성능이 아닙니다. 유효 연산량은 선택한 정밀도에서 실제로 활용하는 연산량으로 입력하세요. 제조사의 최대 TOPS를 그대로 대입하지 마세요.': ['默认值是假设场景，不代表特定 GPU。有效算力应填写所选精度下实际可用的算力，不要直接代入厂商峰值 TOPS。', '初期値は仮想シナリオであり特定GPUの性能ではありません。実効演算性能には選択した精度で実際に利用できる値を入力し、メーカーの最大TOPSをそのまま使わないでください。', 'Defaults are a hypothetical scenario, not a GPU specification. Enter compute actually usable at the selected precision; do not substitute advertised peak TOPS.'],
+    '활성 파라미터 속도 비교표': ['激活参数速度对比表', '有効パラメータ速度比較表', 'Active parameter speed comparison table'],
+    '모델 / 활성 / 전체': ['模型 / 激活 / 总量', 'モデル / 有効 / 全体', 'Model / active / total'],
+    '프리필 상한 (tok/s)': ['预填充上限（tok/s）', 'プリフィル上限（tok/s）', 'Prefill ceiling (tok/s)'],
+    '디코드 상한 (tok/s)': ['解码上限（tok/s）', 'デコード上限（tok/s）', 'Decode ceiling (tok/s)'],
+    '입력 처리 하한 (s)': ['输入处理下限（s）', '入力処理下限（s）', 'Input time floor (s)'],
+    '출력 생성 하한 (s)': ['输出生成下限（s）', '出力生成下限（s）', 'Output time floor (s)'],
+    '가중치 + 예약 (GiB)': ['权重 + 预留（GiB）', '重み + 予約（GiB）', 'Weights + reserve (GiB)'],
+    '적재 판단': ['加载判断', '搭載判定', 'Loading check'],
+    '프리필 상한 = 연산량 ÷ (2 × 활성 파라미터). 디코드 상한 = min(연산 상한, 대역폭 ÷ 활성 가중치 바이트). 배치 1·전체 적재·일반 단일 토큰 디코드를 가정합니다. Attention, KV 캐시 읽기, 라우팅, 임베딩 조회, 양자화 부가 비용과 통신은 생략합니다. 시간 하한은 토큰 수 ÷ 속도 상한이며 실제 첫 응답 시간이 아닙니다.': ['预填充上限 = 算力 ÷ (2 × 激活参数)。解码上限 = min(计算上限, 带宽 ÷ 激活权重字节数)。假设批量为 1、模型完全加载、普通单 token 解码。忽略 Attention、KV 缓存读取、路由、嵌入查询、量化开销和通信。时间下限 = token 数 ÷ 速度上限，不是实际首响应时间。', 'プリフィル上限 = 演算性能 ÷ (2 × 有効パラメータ)。デコード上限 = min(演算上限, 帯域幅 ÷ 有効重みバイト数)。バッチ1・全体搭載・通常の1トークンデコードを仮定します。Attention、KV読み出し、ルーティング、埋め込み検索、量子化コスト、通信を省略しています。時間下限はトークン数÷速度上限であり実際の初回応答時間ではありません。', 'Prefill ceiling = compute / (2 × active parameters). Decode ceiling = min(compute ceiling, bandwidth / active weight bytes). Assumes batch 1, full residency and ordinary one-token decode. Attention, KV reads, routing, embedding lookups, quantization overhead and communication are omitted. Time floors are tokens / speed ceilings, not actual time to first response.'],
+    '적재 판단은 전체 언어 가중치의 원시 크기와 입력한 예약량만 비교합니다. 비전 인코더와 파일 부가 데이터는 별도이며, MTP 가중치는 크기에 포함하지만 추측 디코딩 가속은 계산하지 않습니다. 메모리가 부족하면 tok/s를 표시하지 않습니다. 동일 GPU·런타임·정밀도·컨텍스트로 측정한 프리필과 디코드를 각각 대조하세요.': ['加载判断仅比较原始语言权重大小与输入的预留量。视觉编码器和文件额外数据另计；MTP 权重计入大小，但不计算推测解码加速。内存不足时不显示 tok/s。请分别对照同一 GPU、运行时、精度和上下文下的预填充与解码实测。', '搭載判定は言語重みの生サイズと入力した予約量のみを比較します。視覚エンコーダとファイルの追加データは別途必要です。MTP重みはサイズに含みますが投機的デコードの高速化は計算しません。メモリ不足時はtok/sを表示しません。同じGPU・ランタイム・精度・コンテキストでの実測と各段階を比較してください。', 'Loading checks compare raw language weights plus your reservation only. Vision encoders and file overhead require extra space. MTP weights count toward size, but speculative decoding acceleration is not modeled. No tok/s is shown when memory is insufficient. Compare both phases against measurements on the same GPU, runtime, precision and context.'],
+    'Qwen3.8-Flash-Next · 공식 모델 카드': ['Qwen3.8-Flash-Next · 官方模型卡', 'Qwen3.8-Flash-Next・公式モデルカード', 'Qwen3.8-Flash-Next · official model card'],
+    'Qwen3.8-27B · 공식 모델 카드': ['Qwen3.8-27B · 官方模型卡', 'Qwen3.8-27B・公式モデルカード', 'Qwen3.8-27B · official model card'],
+    '가상 조건 · 이론 상한 / 시간 하한 · 실측 아님': ['假设条件 · 理论速度上限 / 时间下限 · 非实测', '仮想条件・理論速度上限 / 時間下限・実測ではありません', 'Hypothetical conditions · speed ceilings / time floors · not measured'],
+    '원시 용량 기준 적재 가능': ['按原始容量可加载', '生サイズ基準で搭載可能', 'Fits raw-size budget'],
+    '메모리 부족 · 오프로딩 미계산': ['内存不足 · 未计算卸载', 'メモリ不足・オフロード未計算', 'Insufficient memory · offload not modeled'],
+    '버전 미지정': ['版本未指定', 'バージョン未指定', 'Version unspecified']
+  });
   const codes = { ko: 'ko', cn: 'zh-CN', jp: 'ja', en: 'en' };
   let language = 'ko';
   let presenting = false, current = 0, timer = null, ownedFullscreen = false;
@@ -151,6 +181,39 @@
     const units = new Intl.NumberFormat(codes[language], { maximumFractionDigits: 2 });
     estimate.textContent = `${t('가중치')} ${units.format(weights)} GiB · ${t('예상 합계')} ${units.format(total)} GiB · ${t(margin >= 0 ? '입력 기준 여유' : '입력 기준 부족')} ${units.format(Math.abs(margin))} GiB`;
   }
+  function updateSpeed() {
+    const speedForm = $('speed-form'), rows = $('speed-rows');
+    if (!speedForm || !rows) return;
+    rows.replaceChildren();
+    if (!speedForm.checkValidity()) { $('speed-status').textContent = t('입력 범위를 확인하세요.'); return; }
+    const values = Object.fromEntries([...speedForm.querySelectorAll('input,select')].map(el => [el.name, Number(el.value)]));
+    const format = value => new Intl.NumberFormat(codes[language], { maximumFractionDigits: 2 }).format(value);
+    const profiles = [
+      { name: `35B-A3B · ${t('버전 미지정')}`, active: 3, total: 35 },
+      { name: 'Qwen3.8-Flash-Next', active: 6, total: 180 },
+      { name: 'Qwen3.8-27B', active: 27, total: 27 }
+    ];
+    for (const profile of profiles) {
+      const prefill = values.compute * 1e12 / (2 * profile.active * 1e9);
+      const decode = Math.min(prefill, values.bandwidth * 1e9 / (profile.active * 1e9 * values.precision / 8));
+      const required = profile.total * 1e9 * values.precision / 8 / 1024 ** 3 + values.reserve;
+      const fits = required <= values.capacity;
+      const row = document.createElement('tr');
+      row.dataset.active = profile.active;
+      const cells = [`${profile.name} / A${profile.active}B / ${profile.total}B`,
+        fits ? format(prefill) : '—', fits ? format(decode) : '—',
+        fits ? format(values.prompt / prefill) : '—', fits ? format(values.generation / decode) : '—',
+        format(required), t(fits ? '원시 용량 기준 적재 가능' : '메모리 부족 · 오프로딩 미계산')];
+      cells.forEach((text, i) => {
+        const cell = document.createElement(i === 0 ? 'th' : 'td');
+        if (i === 0) cell.scope = 'row';
+        cell.textContent = text;
+        row.append(cell);
+      });
+      rows.append(row);
+    }
+    $('speed-status').textContent = t('가상 조건 · 이론 상한 / 시간 하한 · 실측 아님');
+  }
   function renderControls() {
     const dark = document.documentElement.dataset.theme === 'dark';
     $('theme-toggle').textContent = t(dark ? '라이트 모드' : '다크 모드');
@@ -182,7 +245,7 @@
         history.replaceState(null, '', url);
       }
     }
-    renderControls(); update(); animateHeading();
+    renderControls(); update(); updateSpeed(); animateHeading();
   }
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { stop(); setLanguage(b.dataset.lang); }));
   $('theme-toggle').addEventListener('click', () => {
@@ -196,6 +259,9 @@
   form.addEventListener('input', update);
   form.addEventListener('submit', e => e.preventDefault());
   form.addEventListener('focusin', () => stop());
+  $('speed-form')?.addEventListener('input', updateSpeed);
+  $('speed-form')?.addEventListener('submit', e => e.preventDefault());
+  $('speed-form')?.addEventListener('focusin', () => stop());
 
   function stop() { clearInterval(timer); timer = null; renderControls(); }
   function show(index, focus = false) {
