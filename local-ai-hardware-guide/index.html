@@ -76,7 +76,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}button:disabled{opacity:.35;
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top shell">
   <a class="brand" href="./">로컬 AI 하드웨어 가이드</a>
-  <nav aria-label="목차"><a href="#compare">장비 비교</a><a href="#memory">메모리 계산</a><a href="#benchmark">실측 방법</a><a href="#sources">출처</a></nav>
+  <nav aria-label="목차"><a href="#compare">장비 비교</a><a href="#memory">메모리 계산</a><a href="#speed">속도 비교</a><a href="#benchmark">실측 방법</a><a href="#sources">출처</a></nav>
   <div class="preferences">
     <div class="languages" role="group" aria-label="언어">
       <button type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="true">KO</button>
@@ -134,6 +134,32 @@ button{font:inherit;color:var(--ink);cursor:pointer}button:disabled{opacity:.35;
       <output id="estimate" aria-live="polite"></output>
     </form>
     <p class="muted">추가 메모리 기본값 8 GiB는 예시입니다. 동시 요청과 컨텍스트를 바꾸면 실제 피크를 다시 측정하세요. <a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md">llama.cpp 메모리와 분산 실행 문서</a></p>
+  </section>
+  <section id="speed">
+    <p class="kicker">3B → 6B → 27B</p>
+    <h2>활성 파라미터별 프리필·디코드 비교</h2>
+    <p class="narrow">프리필은 입력 토큰 처리, 디코드는 출력 토큰 생성입니다. 아래는 실측이 아닌 단순 roofline 상한입니다. 활성 파라미터 순으로 정렬했으며 실제 속도 순위를 보장하지 않습니다.</p>
+    <p class="muted">Flash-Next는 125B 본체·6B 활성에 51B n-gram 임베딩과 4B MTP가 추가됩니다. 27B는 Dense입니다. 35B-A3B는 버전 미지정 비교 프로필입니다.</p>
+    <form class="estimator" id="speed-form">
+      <label><span>유효 연산량 (TFLOP/s)</span><input name="compute" type="number" min="0.1" max="100000" step="any" value="30" required></label>
+      <label><span>유효 대역폭 (GB/s)</span><input name="bandwidth" type="number" min="0.1" max="100000" step="any" value="300" required></label>
+      <label><span>가중치 비트</span><select name="precision"><option>4</option><option>8</option><option>16</option></select></label>
+      <label><span>메모리 예산 (GiB)</span><input name="capacity" type="number" min="0.1" max="100000" step="any" value="96" required></label>
+      <label><span>추가 예약 (GiB)</span><input name="reserve" type="number" min="0" max="100000" step="any" value="8" required></label>
+      <label><span>입력 토큰</span><input name="prompt" type="number" min="1" max="10000000" step="1" value="4096" required></label>
+      <label><span>출력 토큰</span><input name="generation" type="number" min="1" max="1000000" step="1" value="512" required></label>
+      <output id="speed-status" aria-live="polite"></output>
+    </form>
+    <p class="muted">기본값은 가상 시나리오이며 특정 GPU의 성능이 아닙니다. 유효 연산량은 선택한 정밀도에서 실제로 활용하는 연산량으로 입력하세요. 제조사의 최대 TOPS를 그대로 대입하지 마세요.</p>
+    <div class="table" tabindex="0" role="region" aria-label="활성 파라미터 속도 비교표">
+      <table class="speed-table">
+        <thead><tr><th>모델 / 활성 / 전체</th><th>프리필 상한 (tok/s)</th><th>디코드 상한 (tok/s)</th><th>입력 처리 하한 (s)</th><th>출력 생성 하한 (s)</th><th>가중치 + 예약 (GiB)</th><th>적재 판단</th></tr></thead>
+        <tbody id="speed-rows"></tbody>
+      </table>
+    </div>
+    <p class="muted">프리필 상한 = 연산량 ÷ (2 × 활성 파라미터). 디코드 상한 = min(연산 상한, 대역폭 ÷ 활성 가중치 바이트). 배치 1·전체 적재·일반 단일 토큰 디코드를 가정합니다. Attention, KV 캐시 읽기, 라우팅, 임베딩 조회, 양자화 부가 비용과 통신은 생략합니다. 시간 하한은 토큰 수 ÷ 속도 상한이며 실제 첫 응답 시간이 아닙니다.</p>
+    <p class="muted">적재 판단은 전체 언어 가중치의 원시 크기와 입력한 예약량만 비교합니다. 비전 인코더와 파일 부가 데이터는 별도이며, MTP 가중치는 크기에 포함하지만 추측 디코딩 가속은 계산하지 않습니다. 메모리가 부족하면 tok/s를 표시하지 않습니다. 동일 GPU·런타임·정밀도·컨텍스트로 측정한 프리필과 디코드를 각각 대조하세요.</p>
+    <p><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next · 공식 모델 카드</a> · <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B · 공식 모델 카드</a></p>
   </section>
   <section id="benchmark">
     <p class="kicker">검증 절차</p>
