@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- Codex 해설 영상을 타임코드와 대표 프레임으로 탐색하는 독립 분석 사이트 -->
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Codex, 프레임 사이의 설계 · dogebi</title>
+  <meta name="description" content="코딩 에이전트의 도구 호출, 실행 루프, 맥락과 권한을 11개 챕터와 대표 프레임으로 분석합니다.">
+  <script>// 저장된 테마를 화면 표시 전에 반영한다.
+  let chosen;try{chosen=localStorage.getItem('codex-atlas-theme')}catch{}
+  document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top shell">
+  <a class="brand" href="./">dogebi <span>/ FIELDNOTES 01</span></a>
+  <nav data-label="nav"><a href="#explore" data-i18n="explore">장면 탐색</a><a href="#loop" data-i18n="loop">실행 루프</a><a href="#frames" data-i18n="frames">프레임 실험실</a><a href="#method" data-i18n="method">분석 방법</a></nav>
+  <div class="prefs">
+    <div class="languages" role="group" data-label="language">
+      <button type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="true">KO</button>
+      <button type="button" data-lang="cn" lang="zh-CN" aria-label="简体中文" aria-pressed="false">CN</button>
+      <button type="button" data-lang="jp" lang="ja" aria-label="日本語" aria-pressed="false">JP</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button class="pill" id="theme" type="button">다크 모드</button>
+    <button class="pill" id="present" type="button" data-i18n="present" aria-pressed="false">발표 모드</button>
+  </div>
+</header>
+<main id="main" class="shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">VIDEO ESSAY / AGENT ARCHITECTURE</p>
+      <h1 id="hero-title"><span data-i18n="headlineA">코드가 바뀌기</span><br><span data-i18n="headlineB">전까지의</span><br><em data-i18n="headlineC">작은 왕복들.</em></h1>
+      <p class="lead" data-i18n="lead">모델의 답장이 실행이 되기까지. 하나의 영상을 11개 관찰 지점으로 나누고, 도구·기록·권한이 연결되는 방식을 직접 따라갑니다.</p>
+      <a class="primary" href="#explore" data-i18n="start">첫 장면부터 읽기 ↘</a>
+      <div class="stats"><div><b>29:06</b><span data-i18n="runtime">원본 영상 길이</span></div><div><b>11</b><span data-i18n="chapters">챕터별 대표 프레임</span></div><div><b>30<span>fps</span></b><span data-i18n="analysisFile">로컬 분석 파일</span></div></div>
+    </div>
+    <div class="hero-map">
+      <p class="eyebrow" data-i18n="mapTitle">서로 다른 책임, 하나의 루프</p>
+      <svg viewBox="0 0 540 330" role="img" data-label="diagram">
+        <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".13"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
+        <rect width="540" height="330" fill="url(#dots)"/>
+        <g fill="var(--card)" stroke="var(--rule)"><rect x="24" y="104" width="148" height="112" rx="3"/><rect x="368" y="104" width="148" height="112" rx="3"/><rect x="202" y="260" width="136" height="44" rx="3"/></g>
+        <g fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow)"><path class="flow-line" d="M172 132C240 66 300 66 368 132"/><path class="flow-line return" d="M368 184C300 250 240 250 172 184"/></g>
+        <g text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif"><text x="98" y="151" font-size="21" data-i18n="model">모델</text><text x="98" y="179" font-size="12" data-i18n="propose">다음 행동 제안</text><text x="442" y="151" font-size="21" data-i18n="runner">실행기</text><text x="442" y="179" font-size="12" data-i18n="execute">도구를 실제 실행</text><text x="270" y="68" font-size="13" data-i18n="request">구조화된 요청</text><text x="270" y="236" font-size="13" data-i18n="evidence">실행 결과와 근거</text><text x="270" y="287" font-size="13" data-i18n="boundary">권한과 기록</text></g>
+      </svg>
+      <p class="caption" data-i18n="mapNote">사이트에서 새로 그린 개념도. 원본 화면과 자체 해석을 구분해 표시합니다.</p>
+    </div>
+  </section>
+
+  <section id="explore" class="explorer" aria-labelledby="explore-title">
+    <div class="section-heading"><div><p class="eyebrow">01 / OBSERVE</p><h2 id="explore-title" data-i18n="exploreTitle">장면을 고르면, 구조가 보입니다.</h2></div><p class="muted" data-i18n="exploreNote">이미지는 원본의 제한된 분석 인용입니다. 한국어 화면 문구는 원본 그대로 유지합니다.</p></div>
+    <div class="explore-grid">
+      <div class="visual-column">
+        <figure class="frame-figure"><div class="frame-top"><span id="frame-label">FRAME 01</span><span id="frame-time">00:25</span></div><img id="scene-image" src="./assets/chapter-01.jpg" width="640" height="360" alt="00:25 원본 대표 프레임"><figcaption><span data-i18n="sourceStill">원본 영상 대표 프레임</span> · <span id="source-time">00:25</span> · 640 × 360</figcaption></figure>
+        <div class="scene-actions"><button type="button" class="pill" id="prev" data-label="previous">←</button><span id="scene-count" aria-live="polite">01 / 11</span><button type="button" class="pill" id="next" data-label="next">→</button><a id="watch" class="source-link" href="https://www.youtube.com/watch?v=AsvlDbocZVE&amp;t=25s" target="_blank" rel="noopener noreferrer" data-i18n="watch">원본에서 보기 ↗</a></div>
+        <article id="scene-copy" aria-labelledby="scene-title">
+          <p id="scene-range" class="eyebrow"></p><h3 id="scene-title" tabindex="-1"></h3>
+          <p id="scene-point" class="scene-point"></p>
+          <div class="analysis-row"><span class="small-label" data-i18n="observation">화면 관찰</span><p id="scene-observed"></p></div>
+          <div class="analysis-row"><span class="small-label" data-i18n="myApplication">내 설계에 적용</span><p id="scene-practice"></p></div>
+        </article>
+      </div>
+      <aside class="chapter-column" data-label="chapterNav">
+        <div class="chapter-tools"><label for="search" data-i18n="search">내용으로 챕터 찾기</label><input type="search" id="search" autocomplete="off" data-placeholder="searchHint"><label class="filter-label" for="filter" data-i18n="filter">주제 필터</label><select id="filter"><option value="all" data-i18n="all">전체 주제</option><option value="tools" data-i18n="tools">도구</option><option value="context" data-i18n="context">맥락</option><option value="guard" data-i18n="guard">권한</option><option value="loop" data-i18n="loop">실행 루프</option><option value="overview" data-i18n="overview">개요</option><option value="architecture" data-i18n="architecture">구조</option></select></div>
+        <p id="result-count" class="small-label" role="status"></p><ol id="chapter-list"></ol><p id="empty" class="muted" data-i18n="empty" hidden>일치하는 챕터가 없습니다. 검색어나 필터를 바꿔보세요.</p>
+      </aside>
+    </div>
+    <div id="deck-controls" class="deck-controls" hidden><button class="pill" id="auto" type="button" aria-pressed="false" data-i18n="auto">자동 재생</button><button class="pill" id="full" type="button" data-i18n="fullscreen">전체 화면</button><button class="pill" id="exit" type="button" data-i18n="exit">문서로 돌아가기</button><span class="small-label" data-i18n="keyboard">← → 장면 · P 재생 · F 전체 화면 · Esc 종료</span></div>
+  </section>
+
+  <section id="loop" aria-labelledby="loop-title">
+    <div class="section-heading"><div><p class="eyebrow">02 / EXPERIMENT</p><h2 id="loop-title" data-i18n="loopTitle">한 번의 답장보다 긴, 실행의 한 바퀴.</h2></div><p class="muted" data-i18n="simNote">아래는 이 사이트가 만든 개념 시뮬레이터입니다. 실제 Codex 실행이나 파일 변경을 하지 않습니다.</p></div>
+    <ol id="loop-steps" class="loop-steps"></ol>
+    <div class="loop-output"><span id="loop-step" class="eyebrow">01 / 05</span><h3 id="loop-name"></h3><p id="loop-detail"></p><div><button class="pill" id="step" type="button" data-i18n="step">다음 단계 →</button><button class="pill" id="reset" type="button" data-i18n="reset">처음으로</button></div></div>
+  </section>
+
+  <section id="frames" aria-labelledby="frames-title">
+    <div class="section-heading"><div><p class="eyebrow">03 / FRAME LAB</p><h2 id="frames-title" data-i18n="framesTitle">프레임 사이를 직접 살펴보세요.</h2></div><p class="muted" data-i18n="localNote">로컬 영상 파일을 선택하면 브라우저 안에서만 처리합니다. 서버에 업로드하지 않습니다.</p></div>
+    <p data-i18n="frameScope">공개 사이트는 11개 대표 스틸을 제공합니다. 전체 프레임의 정밀 탐색은 로컬 파일에서 하세요. FPS가 다른 파일은 값을 수정해야 하며, 브라우저 seek는 코덱에 따라 프레임 정밀도가 달라질 수 있습니다.</p>
+    <div class="lab-inputs"><label><span data-i18n="chooseFile">영상 파일 선택</span><input id="file" type="file" accept="video/*"></label><label><span data-i18n="fps">파일의 FPS</span><input id="fps" type="number" min="1" max="240" step="any" value="30"></label></div>
+    <div class="lab-grid"><div><video id="local-video" controls playsinline preload="metadata" data-label="localVideo"></video><p id="file-status" class="small-label" role="status" data-i18n="noFile">아직 선택한 파일이 없습니다.</p></div><div><canvas id="frame-canvas" width="640" height="360" data-label="canvas"></canvas><p id="capture-info" class="small-label" data-i18n="captureHint">원하는 시점에서 프레임 캡처를 누르세요.</p></div></div>
+    <label for="scrub" data-i18n="position">영상 위치</label><input id="scrub" type="range" min="0" max="1" value="0" step="0.001" disabled>
+    <div class="lab-controls"><button type="button" class="pill" id="frame-prev" disabled data-i18n="framePrev">−1 프레임</button><button type="button" class="pill" id="frame-next" disabled data-i18n="frameNext">+1 프레임</button><button type="button" class="pill" id="capture" disabled data-i18n="capture">프레임 캡처</button><button type="button" class="pill" id="download" disabled data-i18n="download">PNG 저장</button></div>
+    <p id="nearby" class="muted"></p>
+  </section>
+
+  <section id="method" aria-labelledby="method-title">
+    <p class="eyebrow">04 / EVIDENCE</p><h2 id="method-title" data-i18n="methodTitle">확인한 것과, 아직 모르는 것.</h2>
+    <div class="method-rows">
+      <div><h3 data-i18n="basis">내용의 근거</h3><p data-i18n="basisText">영상의 공개 챕터, 한국어 자동 자막, 대표 프레임을 대조했습니다. 자동 자막은 고유명사 오인식이 있어 그대로 전사하지 않고 해설을 새로 작성했습니다.</p></div>
+      <div><h3 data-i18n="visual">화면 제작 분석</h3><p data-i18n="visualText">등각 투영 그래픽과 코드 발췌, 확대·강조·자막을 조합한 설명형 모션 그래픽이 관찰됩니다. 원본 프로젝트 파일이 없어 실제 3D 렌더러·슬라이드·합성 프로그램의 이름과 AI 사용 여부는 확정할 수 없습니다.</p></div>
+      <div><h3 data-i18n="audio">음성·음악</h3><p data-i18n="audioText">한국어 설명은 자막으로 확인했습니다. 음성을 직접 청취해 검증하지 않았으므로 성우/TTS, 음악 출처, BPM과 효과음 카트는 확정하지 않습니다.</p></div>
+      <div><h3 data-i18n="toolReview">도구와 수동 검토</h3><p data-i18n="toolReviewText">rea-video로 장면을 분석하고 agent가 대표 이미지와 장면 접촉 시트를 시각 검토합니다. 외부 VLM은 사용하지 않았습니다. 통계적 분류는 원본 제작 도구의 증명이 아닙니다.</p></div>
+      <div><h3 data-i18n="version">버전의 경계</h3><p data-i18n="versionText">원본 게시일은 2026-12-03입니다. 영상의 모델명·기본 권한·토큰 한도·압축 임계값은 설명 당시의 주장으로 취급합니다. 이 사이트는 해당 수치를 현재 모든 환경의 기본값으로 검증하지 않았습니다.</p></div>
+      <div><h3 data-i18n="replicate">내 방식으로 재현</h3><p data-i18n="replicateText">먼저 대본을 질문→근거→실험 순으로 구성하고, SVG로 역할과 데이터 흐름을 그립니다. 코드 인용은 실제 확인한 버전을 표시하고, CSS로 강조·순차 등장을 구현합니다. 복잡한 입체 움직임이 필요할 때만 3D 도구를 추가합니다.</p></div>
+    </div>
+  </section>
+
+  <section id="sources" class="sources"><p class="eyebrow">SOURCE / CREDIT</p><h2 data-i18n="sourceTitle">분석의 출발점.</h2><p><a href="https://www.youtube.com/watch?v=AsvlDbocZVE" target="_blank" rel="noopener noreferrer">코드깎는노인 · YouTube ↗</a></p><p data-i18n="originalTitle">원본 제목. 코딩 에이전트 작동 원리 완전 해부, Codex AI는 어떻게 코딩을 잘 할 수 있었을까?</p><p class="muted" data-i18n="credit">원본 이미지와 영상은 원저작자의 자료입니다. 이 사이트는 dogebi의 독립 분석이며 원저작자·OpenAI와의 제휴나 공식 문서가 아닙니다. 전체 내용은 타임코드 링크로 원본에서 확인하세요.</p><a href="https://dogebi.github.io/local-ai-hardware-guide/" data-i18n="designRef">스타일 참고 · 로컬 AI 하드웨어 가이드 ↗</a></section>
+</main>
+<footer class="shell"><span>dogebi · 2026</span><a href="#main" data-i18n="top">맨 위로 ↑</a></footer>
+<noscript><p class="shell">이 사이트의 장면 탐색에는 JavaScript가 필요합니다. <a href="https://www.youtube.com/watch?v=AsvlDbocZVE">원본 영상 보기</a>.</p></noscript>
+<script src="./chapters.js?v=1"></script><script src="./app.js?v=1"></script>
+</body>
+</html>
