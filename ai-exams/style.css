@@ -1,0 +1,9 @@
+/* 토론 카드와 단계 탐색의 반응형 스타일입니다. */
+:root{color-scheme:dark;background:#151a21;color:#eef2f8;font:16px/1.65 system-ui,sans-serif;--card:#222a35;--edge:#566374;--accent:#d8ed9a}
+*{box-sizing:border-box}body{margin:0}main{max-width:68rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 3rem;word-break:keep-all}
+header{padding:0 0 1.1rem;border-bottom:1px solid var(--edge)}.brand{letter-spacing:.16em;text-decoration:none;font:600 .88rem ui-monospace,monospace}a{color:#c5d7ff}small,strong,.brand{color:var(--accent)}
+h1,h2{line-height:1.18;letter-spacing:-.045em;margin:.55rem 0 1rem}h1{font-size:clamp(2.45rem,6vw,4.5rem)}h2{font-size:clamp(1.75rem,4vw,2.9rem)}h3{line-height:1.35;margin:.45rem 0}p{margin:.6rem 0}
+nav,.controls{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}nav{padding:1rem 0}nav a,button{border:1px solid var(--edge);border-radius:.4rem;padding:.44rem .78rem;text-decoration:none;color:inherit;background:transparent;font:inherit}nav a[aria-current]{background:var(--accent);color:#172015;border-color:var(--accent)}
+section{margin-top:1.5rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.grid article{background:var(--card);border:1px solid #344252;padding:clamp(1rem,2.5vw,1.6rem);border-radius:.65rem}.grid article+article strong{color:#c5d7ff}aside{margin:1.35rem 0;border-left:3px solid var(--accent);padding:.6rem 1rem;background:#1b222c}
+.controls{justify-content:center;margin-top:1.4rem}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}footer{margin-top:2rem;border-top:1px solid var(--edge);padding-top:1rem;font-size:.9rem}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+@media(max-width:640px){.grid{grid-template-columns:1fr}nav a{font-size:.9rem}}
