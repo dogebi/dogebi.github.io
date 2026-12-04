@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료로 만드는 에이전트 군단 — herdr 사용법 해부 노트</title>
+<meta name="description" content="코난쌤의 herdr 튜토리얼(10분)을 장면 단위로 해부한 노트. 무료 모델로 작업반장-워커 구조를 세우는 방법, 설치에서 막히는 지점, 실제 화면 캡처.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">영상 해부 노트 <span class="num">001</span></p>
+    <h1>무료로 만드는<br>에이전트 군단</h1>
+    <p class="deck">herdr 하나로 코딩 에이전트 여러 개를 띄우고, 무료 모델만으로 작업반장과 워커를 돌리는 10분짜리 실습. 영상을 장면 단위로 잘라 무엇을 왜 그렇게 했는지 정리했습니다.</p>
+    <dl class="meta">
+      <div><dt>원본</dt><dd><a href="https://youtu.be/Xf2RLF6K5LQ">무료로 만드는 에이전트 군단, 허더 사용법, herdr</a></dd></div>
+      <div><dt>채널</dt><dd>코난쌤 conanssam</dd></div>
+      <div><dt>길이</dt><dd>10분 07초</dd></div>
+      <div><dt>공개</dt><dd>2026-11-22 · 조회 6.3천</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <div class="wrap">
+    <ol>
+      <li><a href="#s1"><span>01</span>한 문장 요약</a></li>
+      <li><a href="#s2"><span>02</span>구조</a></li>
+      <li><a href="#s3"><span>03</span>설치</a></li>
+      <li><a href="#s4"><span>04</span>무료 조합</a></li>
+      <li><a href="#s5"><span>05</span>반장과 워커</a></li>
+      <li><a href="#s6"><span>06</span>화면</a></li>
+      <li><a href="#s7"><span>07</span>막힌 지점</a></li>
+      <li><a href="#s8"><span>08</span>따라하기</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+
+<section id="s1" class="sec">
+  <div class="wrap grid">
+    <p class="gutter">01</p>
+    <div class="body">
+      <h2>한 문장 요약</h2>
+      <p class="lede">터미널 멀티플렉서 <strong>herdr</strong>에 무료 계정 두 개(구글 · OpenRouter)를 붙이면, 유료 모델 없이도 “작업반장이 지시하고 워커가 실행하는” 에이전트 팀이 굴러간다.</p>
+      <p>영상이 실제로 증명한 것은 세 가지입니다. 번역·개인정보 마스킹·슬라이드 생성까지 <em>0원</em>으로 끝났고, 에이전트끼리 직접 작업을 넘기는 장면이 나왔고, 그 과정에서 무료 모델의 한계도 숨기지 않고 보여줬습니다.</p>
+      <ul class="figures">
+        <li><b>0원</b><span>유료 API 결제 없음</span></li>
+        <li><b>3개</b><span>동시에 띄운 에이전트 페인</span></li>
+        <li><b>10분</b><span>설치부터 슬라이드까지</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s2" class="sec">
+  <div class="wrap grid">
+    <p class="gutter">02</p>
+    <div class="body">
+      <h2>herdr는 무엇을 대신하나</h2>
+      <p>핵심은 <strong>“서버가 진짜 터미널을 쥐고 있고, 화면은 그걸 그려주기만 한다”</strong>는 점입니다. 그래서 창을 닫아도 작업이 멈추지 않습니다. tmux와 같은 일을 하지만, 마우스로 페인을 다루고, 페인 안에서 돌아가는 에이전트의 상태를 읽어 왼쪽 띠에 띄운다는 점이 다릅니다.</p>
+      <div class="rows">
+        <div class="row"><h3>워크스페이스 → 탭 → 페인</h3><p>작업 공간 안에 탭이 있고, 탭마다 에이전트 세션이 페인으로 들어갑니다. 에이전트를 늘리는 일이 곧 페인을 늘리는 일입니다.</p></div>
+        <div class="row"><h3>왼쪽 상태 띠</h3><p><span class="tag">working</span> <span class="tag">blocked</span> <span class="tag">done</span> 세 상태를 한눈에. 승인 대기(blocked)가 눈에 보인다는 게 실전에서 제일 큰 차이입니다.</p></div>
+        <div class="row"><h3>끝나면 팝업</h3><p>작업이 끝나면 알려줍니다. 여러 개를 띄워두고 다른 일을 해도 되돌아올 시점을 놓치지 않습니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s3" class="sec">
+  <div class="wrap grid">
+    <p class="gutter">03</p>
+    <div class="body">
+      <h2>설치, 그리고 첫 번째 벽</h2>
+      <p>윈도우 기준입니다. 공식 사이트의 Windows 메뉴를 열면 PowerShell 설치 명령이 나오고, 그 명령은 보안 정책을 잠깐 넘기는 형태입니다. 영상에서는 이걸 그대로 실행했다가 <strong>오류</strong>를 만나고, 안내된 대체 명령으로 다시 넘어갑니다.</p>
+      <ol class="steps">
+        <li><b>공식 사이트 → Windows</b> 설치 명령 복사</li>
+        <li>PowerShell에서 실행 — 첫 시도는 오류로 끝날 수 있음</li>
+        <li>가이드에 정리된 명령으로 재시도</li>
+        <li><b>새 PowerShell 창</b>을 열고 <code>herdr</code> 실행</li>
+        <li>설정에서 Claude Code·Codex가 자동 인식되는지 확인</li>
+      </ol>
+      <p class="note">설치 후에도 <em>껐다 켜야</em> 반영되는 구간이 계속 나옵니다. 창만 닫으면 프로세스가 남아 설정이 안 먹는 경우가 있어서, 영상 내내 “완전히 종료 후 재시작”이 반복됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="s4" class="sec">
+  <div class="wrap grid">
+    <p class="gutter">04</p>
+    <div class="body">
+      <h2>무료 조합의 설계도</h2>
+      <p>돈을 안 쓰는 대신 <strong>역할을 성능에 맞춰 배분</strong>합니다. 무료 모델끼리도 점수 차이가 크니, 판단이 필요한 자리에는 그나마 점수가 높은 쪽을, 반복 실행에는 가벼운 쪽을 둡니다.</p>
+      <table class="tbl">
+        <thead><tr><th>역할</th><th>도구</th><th>모델 · 경로</th><th>비용</th></tr></thead>
+        <tbody>
+          <tr><td>작업반장</td><td>AGY (Antigravity CLI)</td><td>Gemini 3.8 Flash · 무료 구글 계정 한도</td><td>0원</td></tr>
+          <tr><td>워커</td><td>Pi coding agent</td><td>opencode 런타임 · moonshotai/kimi-k2 (OpenRouter 경유)</td><td>0원</td></tr>
+          <tr><td>슬라이드 · 이미지</td><td>AGY 페인 추가</td><td>무료 계정 이미지 생성</td><td>0원</td></tr>
+          <tr><td>성능 판단</td><td>Artificial Analysis</td><td>무료 모델 점수 비교표</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p>OpenRouter 쪽은 키를 하나 만들어 <code>1시간 · $50</code> 한도로 두고, 무료 모델만 골라 쓰는 라우터 패키지를 붙입니다. 채팅창에서 <code>/usage</code>를 치면 남은 무료 한도가 바로 보입니다.</p>
+      <p class="note">실제로 시킨 일은 <b>선하증권(Bill of Lading) JSON → 한국어 번역 → 개인정보 마스킹 → TSV 출력 → 슬라이드</b>입니다. 반장 페인이 파일을 읽고 지시를 나누고, 워커 페인이 결과 파일을 떨어뜨리는 구조가 화면에 그대로 남습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="s5" class="sec">
+  <div class="wrap grid">
+    <p class="gutter">05</p>
+    <div class="body">
+      <h2>반장과 워커, 그리고 회고</h2>
+      <p>여기서부터가 이 영상의 실제 요령입니다. 도구를 깔았다는 것보다 <strong>일이 돌아간 흔적을 남기는 구조</strong>가 중요합니다.</p>
+      <div class="rows">
+        <div class="row"><h3>① 지시는 반장이, 실행은 워커가</h3><p>반장이 옆 페인 워커에게 일을 넘기고 결과를 받아 확인합니다. 사람은 반장에게만 말하면 됩니다.</p></div>
+        <div class="row"><h3>② 끝나면 회고를 메모리에 쓴다</h3><p>잘 된 점과 막힌 점을 마크다운 메모리 파일로 남깁니다. 다음에 비슷한 일을 시킬 때 같은 실수를 반복하지 않게 하는 장치입니다.</p></div>
+        <div class="row"><h3>③ 개인정보는 넘기기 전에 가린다</h3><p>외부 무료 모델로 데이터가 나가므로, 이름·이메일 같은 값이 들어오면 마스킹 스킬이 먼저 붙고 가려진 데이터만 다음 단계로 넘어갑니다.</p></div>
+        <div class="row"><h3>④ 페인을 늘려 병렬로</h3><p>한쪽은 정리 파일, 다른 쪽은 슬라이드. 에이전트가 스스로 옆 페인을 열어 작업을 나눠 갖는 장면이 나옵니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s6" class="sec">
+  <div class="wrap grid">
+    <p class="gutter">06</p>
+    <div class="body">
+      <h2>화면으로 보는 7장면</h2>
+      <p class="sub">영상에서 직접 뽑은 프레임입니다. 자막은 영상에 박혀 있던 그대로입니다.</p>
+    </div>
+  </div>
+  <div class="wrap shots">
+    <figure class="shot wide">
+      <img src="img/f000040.jpg" alt="herdr의 3D 설명 장면: 초록색 herdr 상자와 페인, 왼쪽 상태 띠" loading="lazy">
+      <figcaption><span class="t">00:40</span> tmux와 다르게 마우스로 제어하고, 페인 안 에이전트 창을 읽어 왼쪽 띠에 띄운다.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/f000105.jpg" alt="윈도우 설치 안내 문서 화면" loading="lazy">
+      <figcaption><span class="t">01:05</span> 공식 문서의 Windows 설치 안내. 여기 명령을 그대로 쓰면 한 번은 막힌다.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/f000135.jpg" alt="설정 화면에서 Claude Code와 Codex가 인식된 모습" loading="lazy">
+      <figcaption><span class="t">01:35</span> 설정의 agent integrations 목록에 pi·claude·codex·hermes 등이 나오고, 깔린 것만 available로 표시된다.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/f000236.jpg" alt="Artificial Analysis 무료 모델 점수 비교 화면" loading="lazy">
+      <figcaption><span class="t">02:36</span> 무료 모델끼리도 점수 차이가 크다. 높은 쪽에 판단 역할을 준다.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/f000312.jpg" alt="OpenRouter API 키 생성 화면" loading="lazy">
+      <figcaption><span class="t">03:12</span> 키 이름을 적고 1시간 · $50 한도로 생성. 이 키가 무료 라우터의 입구가 된다.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/f000621.jpg" alt="작업반장 AGY와 Pi 워커가 작업을 주고받는 3D 설명 장면" loading="lazy">
+      <figcaption><span class="t">06:21</span> 반장이 워커에게 넘기고, 워커는 결과 파일을 남긴다. 이 핸드오프가 영상의 핵심.</figcaption>
+    </figure>
+    <figure class="shot wide">
+      <img src="img/f000745.jpg" alt="개인정보가 마스킹된 TSV 결과가 만들어진 터미널 화면" loading="lazy">
+      <figcaption><span class="t">07:45</span> 왼쪽은 반장(Gemini 3.8 Flash), 오른쪽은 워커(kimi-k2)가 선하증권 번역·마스킹 결과를 대화형으로 정리한다. 아래에 놓친 영어 개인정보 목록이 그대로 찍힌다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="s7" class="sec">
+  <div class="wrap grid">
+    <p class="gutter">07</p>
+    <div class="body">
+      <h2>영상이 숨기지 않은 막힌 지점</h2>
+      <p>이 목록이 이 영상의 값어치입니다. “무료로 된다”만 말하는 튜토리얼과 다른 부분이죠.</p>
+      <ul class="traps">
+        <li><b>설치 명령이 첫 시도에 실패</b><span>보안 정책을 넘기는 명령이라 환경에 따라 오류. 대체 명령이 필요하다.</span></li>
+        <li><b>설정이 안 먹으면 완전 종료</b><span>창만 닫으면 프로세스가 남는다. 세션 전부 종료 → herdr 종료 → 재실행.</span></li>
+        <li><b>키 붙여넣기 공백</b><span>앞뒤 여백이나 빠진 글자 하나로 조용히 실패한다.</span></li>
+        <li><b>동명의 다른 프로젝트</b><span>에이전트를 검색하면 같은 이름의 코인이 섞여 나온다. 공식 저장소를 확인해야 한다.</span></li>
+        <li><b>무료 모델은 말을 못 알아듣는다</b><span>에이전트끼리 대화시키면 엉뚱한 답이나 헤매는 장면이 실제로 나온다.</span></li>
+        <li><b>영어 개인정보 미탐지</b><span>마스킹이 전부 잡지는 못한다. 자동화를 믿고 원본을 그대로 넣으면 안 된다.</span></li>
+        <li><b>Ghostty 윈도우판 없음</b><span>Ghostty 엔진 기반 윈도우 터미널로 갈아탐. GPU 감지 버그로 화면이 한 번 깨진다.</span></li>
+        <li><b>링크가 깨지는 버그</b><span>이미지는 생성됐는데 터미널에 찍히는 링크가 깨진다. 결과물 경로를 직접 확인해야 한다.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s8" class="sec">
+  <div class="wrap grid">
+    <p class="gutter">08</p>
+    <div class="body">
+      <h2>그대로 따라하기</h2>
+      <p>영상 순서대로 체크만 해도 같은 상태에 도달합니다. 명령 전문은 영상 설명란의 가이드 문서에 있고, 여기에는 <em>무엇을 확인해야 하는지</em>만 적었습니다.</p>
+      <ol class="check">
+        <li><span>herdr 설치 → 새 셸에서 <code>herdr</code> 실행</span></li>
+        <li><span>설정에서 Claude Code / Codex 인식 확인</span></li>
+        <li><span>AGY 설치(무료 구글 계정) → 무료 한도 확인</span></li>
+        <li><span>OpenRouter 키 생성 → 한도 설정 → 환경변수 등록(공백 주의)</span></li>
+        <li><span>무료 라우터 패키지 설치 → herdr 완전 재시작 → 모델 목록 확인</span></li>
+        <li><span>모델을 free auto로 두고 “내 이름 아니?” 같은 저부하 질문으로 응답 모델명 확인</span></li>
+        <li><span>승인 건너뛰기 옵션으로 자동 실행 켜기</span></li>
+        <li><span>반장(AGY) + 워커(Pi) 역할 나누고, 작은 번역 작업으로 핸드오프 테스트</span></li>
+        <li><span>회고를 메모리 파일로 남기게 지시</span></li>
+        <li><span>PII 가드 스킬 설치 → 가짜 개인정보(Memotron PII)로 마스킹 테스트</span></li>
+        <li><span>페인 추가해 파일 정리 + 슬라이드 동시 실행</span></li>
+      </ol>
+      <p class="note">영상은 여기서 한 걸음 더 나아가 <b>멀티플렉서 자체를 깊게 쓰는 법</b>을 별도 과정으로 예고합니다. 이 노트는 영상 범위까지만 다룹니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec howmade">
+  <div class="wrap grid">
+    <p class="gutter">+</p>
+    <div class="body">
+      <h2>이 영상은 어떻게 만들어졌나</h2>
+      <p>화면 녹화가 본체이고, 개념 설명 구간은 <strong>아이소메트릭 3D 장면</strong>(나무 책상 위 초록색 상자와 탭)으로 대체됩니다. 강의 화면에는 하단 자막이 상시로 깔리고, 3D 설명 장면에는 지금 다루는 탭·페인 상태를 흉내 낸 UI 목업이 함께 그려집니다. 즉 “녹화 + 설명 애니메이션 + 상시 자막”의 3층 구조입니다.</p>
+      <p>내레이션은 한국어 구어체 존댓말로, 실습 중 막히는 순간을 그대로 남기는 편집입니다. 실패 → 원인 → 대체 명령의 3박자가 반복되며, 그 반복이 곧 신뢰를 만듭니다.</p>
+      <ul class="stats">
+        <li><b>606.5초</b><span>본편 길이</span></li>
+        <li><b>95</b><span>자동 분해된 샷</span></li>
+        <li><b>390줄</b><span>하단 자막</span></li>
+        <li><b>172 BPM</b><span>배경음(추정)</span></li>
+      </ul>
+      <p class="fine">분해 도구는 화면 UI를 ‘코드 렌더’로 과다 분류하는 경향이 있어(전체 69%로 판정), 프레임을 직접 확인해 <b>화면 녹화 + 3D 설명 애니메이션</b> 두 종류로 정리했습니다. 95샷 중 눈으로 검증한 것은 2샷이며, 나머지 샷 라벨은 자동 판정값입니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap grid">
+    <p class="gutter">※</p>
+    <div class="body">
+      <p>원본 영상: <a href="https://youtu.be/Xf2RLF6K5LQ">무료로 만드는 에이전트 군단, 허더 사용법, herdr</a> — 코난쌤 conanssam (2026-11-22). 장면 캡처는 인용이며, 판단과 오류는 원본 제작자에게 있습니다.</p>
+      <p class="fine">해부 도구: <code>rea-video</code> (샷 분해 · 자막 · 화면 유형 판정) + 수동 프레임 확인. 이 문서는 영상 내용을 요약·해설한 2차 자료입니다.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
