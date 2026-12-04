@@ -9,7 +9,7 @@
   let chosen;try{chosen=localStorage.getItem('codex-atlas-theme')}catch{}
   document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
   </script>
-  <link rel="stylesheet" href="./styles.css?v=1">
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
@@ -51,10 +51,10 @@
   </section>
 
   <section id="explore" class="explorer" aria-labelledby="explore-title">
-    <div class="section-heading"><div><p class="eyebrow">01 / OBSERVE</p><h2 id="explore-title" data-i18n="exploreTitle">장면을 고르면, 구조가 보입니다.</h2></div><p class="muted" data-i18n="exploreNote">이미지는 원본의 제한된 분석 인용입니다. 한국어 화면 문구는 원본 그대로 유지합니다.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">01 / OBSERVE</p><h2 id="explore-title" data-i18n="exploreTitle">장면을 고르면, 구조가 보입니다.</h2></div><p class="muted" data-i18n="exploreNote">11개 챕터를 언어별 실제 SVG로 다시 그렸습니다. 원본 캡처가 아닌 독립 재구성 도식이며, 원본 관찰 시점은 링크로 확인할 수 있습니다.</p></div>
     <div class="explore-grid">
       <div class="visual-column">
-        <figure class="frame-figure"><div class="frame-top"><span id="frame-label">FRAME 01</span><span id="frame-time">00:25</span></div><img id="scene-image" src="./assets/chapter-01.jpg" width="640" height="360" alt="00:25 원본 대표 프레임"><figcaption><span data-i18n="sourceStill">원본 영상 대표 프레임</span> · <span id="source-time">00:25</span> · 640 × 360</figcaption></figure>
+        <figure class="frame-figure"><div class="frame-top"><span id="frame-label">SVG 01</span><span id="frame-time">00:25</span></div><img id="scene-image" src="./assets/chapter-01-ko.svg" width="1440" height="810" alt="00:25 관찰 기반 재구성 SVG"><figcaption><span><span data-i18n="sourceStill">재구성 SVG · 원본 관찰 시점</span> · <span id="source-time">00:25</span></span><a id="vector-open" href="./assets/chapter-01-ko.svg" target="_blank" rel="noopener noreferrer" data-i18n="vectorOpen">SVG 원본 확대 ↗</a></figcaption></figure>
         <div class="scene-actions"><button type="button" class="pill" id="prev" data-label="previous">←</button><span id="scene-count" aria-live="polite">01 / 11</span><button type="button" class="pill" id="next" data-label="next">→</button><a id="watch" class="source-link" href="https://www.youtube.com/watch?v=AsvlDbocZVE&amp;t=25s" target="_blank" rel="noopener noreferrer" data-i18n="watch">원본에서 보기 ↗</a></div>
         <article id="scene-copy" aria-labelledby="scene-title">
           <p id="scene-range" class="eyebrow"></p><h3 id="scene-title" tabindex="-1"></h3>
@@ -79,7 +79,7 @@
 
   <section id="frames" aria-labelledby="frames-title">
     <div class="section-heading"><div><p class="eyebrow">03 / FRAME LAB</p><h2 id="frames-title" data-i18n="framesTitle">프레임 사이를 직접 살펴보세요.</h2></div><p class="muted" data-i18n="localNote">로컬 영상 파일을 선택하면 브라우저 안에서만 처리합니다. 서버에 업로드하지 않습니다.</p></div>
-    <p data-i18n="frameScope">공개 사이트는 11개 대표 스틸을 제공합니다. 전체 프레임의 정밀 탐색은 로컬 파일에서 하세요. FPS가 다른 파일은 값을 수정해야 하며, 브라우저 seek는 코덱에 따라 프레임 정밀도가 달라질 수 있습니다.</p>
+    <p data-i18n="frameScope">공개 사이트는 11개 챕터의 재구성 SVG를 제공합니다. 실제 영상 프레임은 로컬 파일에서 확인하세요. FPS가 다른 파일은 값을 수정해야 하며, 브라우저 seek는 코덱에 따라 프레임 정밀도가 달라질 수 있습니다.</p>
     <div class="lab-inputs"><label><span data-i18n="chooseFile">영상 파일 선택</span><input id="file" type="file" accept="video/*"></label><label><span data-i18n="fps">파일의 FPS</span><input id="fps" type="number" min="1" max="240" step="any" value="30"></label></div>
     <div class="lab-grid"><div><video id="local-video" controls playsinline preload="metadata" data-label="localVideo"></video><p id="file-status" class="small-label" role="status" data-i18n="noFile">아직 선택한 파일이 없습니다.</p></div><div><canvas id="frame-canvas" width="640" height="360" data-label="canvas"></canvas><p id="capture-info" class="small-label" data-i18n="captureHint">원하는 시점에서 프레임 캡처를 누르세요.</p></div></div>
     <label for="scrub" data-i18n="position">영상 위치</label><input id="scrub" type="range" min="0" max="1" value="0" step="0.001" disabled>
@@ -103,6 +103,6 @@
 </main>
 <footer class="shell"><span>dogebi · 2026</span><a href="#main" data-i18n="top">맨 위로 ↑</a></footer>
 <noscript><p class="shell">이 사이트의 장면 탐색에는 JavaScript가 필요합니다. <a href="https://www.youtube.com/watch?v=AsvlDbocZVE">원본 영상 보기</a>.</p></noscript>
-<script src="./chapters.js?v=1"></script><script src="./app.js?v=1"></script>
+<script src="./chapters.js?v=1"></script><script src="./app.js?v=2"></script>
 </body>
 </html>
