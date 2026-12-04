@@ -15,7 +15,7 @@ const source = 'https://huggingface.co/'+D.repo;
 const pinned = source+'/blob/'+D.revision;
 const colors = {linear:'#6f9aff',sparse:'#54d9c2',ngram:'#e9b969',mtp:'#b595f0',vision:'#ed94bc',vocab:'#a7bddc',other:'#8198ac',experts:'#6f9aff',shared:'#7dc6dc',attention:'#54d9c2'};
 const categoryNames={experts:'Routed experts',shared:'Shared expert',attention:'Attention',vocab:'Embedding / output',ngram:'n-gram / PLE',mtp:'Multi-token prediction',vision:'Vision encoder',other:'Norm / routing / residual'};
-const state={mode:'native',layout:'split',selected:null,tensor:null,panel:'inspect',tab:'architecture',playing:!matchMedia('(prefers-reduced-motion: reduce)').matches,progress:0,speed:1,orbit:false,yaw:-.32,pitch:.22,distance:25,pan:[0,0,0],live:null};
+const state={mode:'native',layout:'split',selected:null,tensor:null,panel:'inspect',tab:'architecture',playing:!matchMedia('(prefers-reduced-motion: reduce)').matches,progress:0,speed:1,orbit:false,yaw:-.32,pitch:.22,distance:25,pan:[0,0,0],live:null,activity:'inference',phase:1,phaseTime:0,loopPhase:true,detailLayout:'column',expertView:false,expert:null,showLabels:true,showLinks:true,kvBytes:0};
 const bytes=(t,mode=state.mode)=>t.dtype==='BF16'?t.parameters*({native:2,fp8:1,int4:.5}[mode]):t.bytes;
 const total=(mode=state.mode)=>sum(D.tensors,t=>bytes(t,mode));
 function groupKey(t){
@@ -32,7 +32,7 @@ const groupLabel=key=>key?.startsWith('L')?'Layer '+key.slice(1).padStart(2,'0')
 function colorFor(key){return key.startsWith('L')?colors[cfg.layer_types[Number(key.slice(1))]==='full_attention'?'sparse':'linear']:colors[key]||colors.vocab;}
 function statsRows(rows){return '<dl>'+rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')+'</dl>';}
 function activate(selector,value,attr){$$(selector).forEach(b=>b.classList.toggle('active',b.dataset[attr]===value));}
-function selectGroup(key){state.selected=key==='all'?null:key;state.tensor=null;state.panel='inspect';state.yaw=-.32;state.pitch=.22;state.distance=state.selected?14:25;state.pan=[0,0,0];renderPanel();updateRail();buildScene();}
+function selectGroup(key){state.selected=key==='all'?null:key;state.tensor=null;state.expert=null;state.expertView=false;state.panel='inspect';state.yaw=-.32;state.pitch=.22;state.distance=state.selected?14:25;state.pan=[0,0,0];renderPanel();updateRail();buildScene();}
 function updateRail(){
  const order=['all','output','mtp',...Array.from({length:40},(_,i)=>'L'+(39-i)),'ngram','vision','input','other'];
  $('#rail').innerHTML=tr(order.filter(k=>k==='all'||groups.has(k)).map(k=>`<button data-group="${k}" title="${groupLabel(k)}" class="${(state.selected||'all')===k?'active':''}">${k==='all'?'ALL':k.startsWith('L')?k.slice(1).padStart(2,'0'):({output:'OUT',input:'IN',ngram:'N',vision:'V',mtp:'M',other:'+'}[k])}<i style="background:${colorFor(k)}"></i></button>`).join(''));
@@ -68,57 +68,68 @@ function renderStorage(){
 }
 function renderKV(){
  $('#kv').innerHTML=tr(`<div class="content-view"><small>03 / KV LAB · PARTIAL REFERENCE ONLY</small><h2>문맥이 길어지면.<br><em>KV를 따로 계산합니다.</em></h2><p>10개 full_attention 레이어의 압축하지 않은 dense K/V 분기만 계산하는 기준선입니다. Qwen sparse indexer의 실제 캐시 레이아웃은 서빙 엔진에 따라 달라집니다. 이 결과는 실제 전체 캐시나 VRAM 추정치가 아닙니다.</p><div class="form-row"><label>문맥 길이 · tokens<input id="context-length" type="number" min="1" max="1048576" step="1" value="32768"></label><label>동시 시퀀스 · batch<input id="batch-size" type="number" min="1" max="1024" step="1" value="1"></label><label>KV dtype<select id="kv-dtype"><option value="2">BF16 / FP16 · 2 bytes</option><option value="1">FP8 · 1 byte 가정</option><option value="4">FP32 · 4 bytes</option></select></label><label>계산 범위<select disabled><option>10 sparse-attention layers · dense branch</option></select></label></div><div class="result" aria-live="polite"><small>DENSE K/V BRANCH REFERENCE</small><p><strong id="kv-result"></strong></p><p id="kv-gib"></p></div><div class="formula">tokens × batch × 10 layers × 2 (K,V)<br>× 2 KV heads × 256 head_dim × dtype bytes</div><p id="kv-error" role="alert"></p><div class="callout"><p>선형 레이어 30개의 recurrent state, sparse indexer / 압축 상태, MTP, vision, allocator 및 workspace는 제외합니다. indexer_budget=2048은 모든 캐시가 2048 tokens로 제한된다는 뜻이 아닙니다. FP8 KV의 실제 지원 여부도 엔진별로 확인해야 합니다.</p></div><p class="fineprint">전체 모델을 실행하거나 속도를 측정하지 않습니다. GPU 선택에는 실제 엔진에서 동일한 batch·문맥으로 측정한 결과가 필요합니다.</p></div>`);
- function calc(){const n=Number($('#context-length').value),b=Number($('#batch-size').value),dtype=Number($('#kv-dtype').value);const valid=Number.isInteger(n)&&n>=1&&n<=cfg.max_position_embeddings&&Number.isInteger(b)&&b>=1&&b<=1024;$('#kv-result').textContent=tr(valid?gb(n*b*10*2*cfg.num_key_value_heads*cfg.head_dim*dtype):'—');$('#kv-gib').textContent=tr(valid?(n*b*10*2*cfg.num_key_value_heads*cfg.head_dim*dtype/2**30).toFixed(3)+' GiB · 이 계산 범위에 한정':'');$('#kv-error').textContent=tr(valid?'':'문맥은 1–1,048,576, batch는 1–1,024의 정수로 입력하세요.');}
+ function calc(){const n=Number($('#context-length').value),b=Number($('#batch-size').value),dtype=Number($('#kv-dtype').value);const valid=Number.isInteger(n)&&n>=1&&n<=cfg.max_position_embeddings&&Number.isInteger(b)&&b>=1&&b<=1024;$('#kv-result').textContent=tr(valid?gb(n*b*10*2*cfg.num_key_value_heads*cfg.head_dim*dtype):'—');$('#kv-gib').textContent=tr(valid?(n*b*10*2*cfg.num_key_value_heads*cfg.head_dim*dtype/2**30).toFixed(3)+' GiB · 이 계산 범위에 한정':'');$('#kv-error').textContent=tr(valid?'':'문맥은 1–1,048,576, batch는 1–1,024의 정수로 입력하세요.');state.kvBytes=valid?n*b*10*2*cfg.num_key_value_heads*cfg.head_dim*dtype:0;if(engine)engine.sync(false);}
  ['#context-length','#batch-size','#kv-dtype'].forEach(s=>$(s).oninput=calc);calc();
 }
-function switchTab(tab){state.tab=tab;activate('[data-tab]',tab,'tab');['architecture','storage','kv'].forEach(id=>$('#'+id).hidden=id!==tab);if(tab==='storage')renderStorage();if(tab==='kv')renderKV();if(tab==='architecture')resize();}
+function switchTab(tab){state.tab=tab;activate('[data-tab]',tab,'tab');['architecture','storage','kv'].forEach(id=>$('#'+id).hidden=id!==tab);if(tab==='storage')renderStorage();if(tab==='kv')renderKV();mountStage();buildScene();resize();}
 $$('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 $$('[data-panel]').forEach(b=>b.onclick=()=>{state.panel=b.dataset.panel;renderPanel();});
-$$('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;activate('[data-mode]',state.mode,'mode');buildScene();renderPanel();if(state.tab==='storage')renderStorage();});
+$$('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;activate('[data-mode]',state.mode,'mode');if(state.tab==='storage')renderStorage();buildScene();renderPanel();});
 $('#native-size').textContent=tr(gb(total('native')));$('#fp8-size').textContent=tr(gb(total('fp8')));$('#int4-size').textContent=tr(gb(total('int4')));$('#payload-title').textContent=tr(gb(D.summary.payload_bytes));
 $('#config-open').onclick=()=>$('#config-dialog').showModal();$('#config-close').onclick=()=>$('#config-dialog').close();$('#config-content').textContent=tr(JSON.stringify(D.config,null,2));$('#config-revision').textContent=tr(D.revision);$('#config-link').href=pinned+'/config.json';
-const {GLRenderer,CanvasRenderer,V3,matMul,perspective,lookAt,rgb}=window.TensorRenderer;
-let canvas=$('#atlas'),renderer;
-function initRenderer(forceCanvas=false){try{if(forceCanvas)throw Error('Canvas selected');renderer=new GLRenderer(canvas);$('#render-status').textContent=tr('WebGL2 / instanced');}catch{const replacement=canvas.cloneNode();canvas.replaceWith(replacement);canvas=replacement;renderer=new CanvasRenderer(canvas);$('#render-status').textContent=tr('Canvas / compatibility');}}
-initRenderer(new URLSearchParams(location.search).get('renderer')==='canvas');
-let scene=[],sceneLabels=[],width=1,height=1,vp,eye;
-function box(pos,size,color,key,ts){return{pos,size,color:rgb(color),glow:0,style:0,key,ts};}
-function buildScene(){
- scene=[];sceneLabels=[];
- if(state.selected){
-  const ts=groups.get(state.selected)||[];const edge=Math.max(.25,...ts.map(t=>Math.cbrt(bytes(t)/1e9)));const cols=Math.ceil(Math.sqrt(ts.length)),spacing=edge*1.25+.15;
-  ts.forEach((t,i)=>{const s=Math.cbrt(bytes(t)/1e9);scene.push(box([(i%cols-(cols-1)/2)*spacing,(Math.floor((ts.length-1)/cols)/2-Math.floor(i/cols))*spacing,0],[s,s,s],colors[t.category]||colorFor(state.selected),state.selected,[t]));});
-  state.distance=Math.max(8,cols*spacing*1.8);sceneLabels.push({pos:[0,Math.ceil(ts.length/cols)*spacing/2+.8,0],title:groupLabel(state.selected),sub:gb(sum(ts,bytes))+' · '+ts.length+' tensors'});
- }else{
-  for(const [key,ts] of groups){const mass=sum(ts,bytes)/1e9;let pos,size;
-   if(key.startsWith('L')){const i=Number(key.slice(1)),split=state.layout==='split',x=split?(i<20?-1.9:2.4):0,y=split?(i%20-9.5)*.43:(i-19.5)*.4;pos=[x,y,0];size=[2.4,mass/(2.4*2),2];if(i%4===3||i===0)sceneLabels.push({pos:[x+1.4,y,0],title:'L'+i.toString().padStart(2,'0'),sub:''});}
-   else {const map={ngram:[-6,-.3,0],vision:[-5,-4.8,0],input:[-1.9,-5.3,0],output:[2.4,5.3,0],mtp:[5.5,4.2,0],other:[5.5,-3,0]};pos=map[key]||[5,-1,0];const s=Math.cbrt(mass);size=[s,s,s];sceneLabels.push({pos:[pos[0],pos[1]+s/2+.55,pos[2]],title:groupLabel(key),sub:gb(mass*1e9)});}
-   scene.push(box(pos,size,colorFor(key),key,ts));
-  }
+let engine=null;
+const stage=$('#stage');
+function mountStage(){
+ const tab=state.tab;
+ if(tab==='architecture')$('#architecture').insertBefore(stage,$('.playback'));else $('#'+tab).prepend(stage);
+ stage.classList.toggle('analysis-stage',tab!=='architecture');
+ $('.stage-title').hidden=tab!=='architecture'||!!state.selected;
+ $('#scene-context').textContent=tr(tab==='kv'?'Dense K/V branch only. Dots illustrate the indexer budget, not measured selections.':tab==='storage'?'Stored tensor payload / one cubic unit = 1 GB':state.selected?'Visual slices preserve the original tensor byte total.':'');
+}
+function updateSceneControls(){
+ const selected=state.tab==='architecture'&&state.selected;
+ const ts=groups.get(state.selected)||[],hasExperts=ts.some(t=>t.category==='experts'&&t.shape[0]===cfg.num_experts);
+ $('#scene-controls').innerHTML=tr(`<button id="scene-fit">Fit view</button><button id="scene-labels" aria-pressed="${state.showLabels}">Labels</button><button id="scene-links" aria-pressed="${state.showLinks}">Flow</button>${selected?`<button data-detail="column" aria-pressed="${state.detailLayout==='column'}">Columns</button><button data-detail="floor" aria-pressed="${state.detailLayout==='floor'}">Floor</button>${hasExperts?`<button id="expert-view" aria-pressed="${state.expertView}">${cfg.num_experts} experts</button>${state.expertView?`<label>Expert <select id="expert-index"><option value="">All</option>${Array.from({length:cfg.num_experts},(_,i)=>`<option value="${i}" ${state.expert===i?'selected':''}>${i}</option>`).join('')}</select></label>`:''}`:''}<button id="close-detail">Close</button>`:''}`);
+ $('#scene-fit').onclick=()=>engine.fit();$('#scene-labels').onclick=()=>{state.showLabels=!state.showLabels;updateSceneControls();};$('#scene-links').onclick=()=>{state.showLinks=!state.showLinks;updateSceneControls();};
+ $$('[data-detail]').forEach(b=>b.onclick=()=>{state.detailLayout=b.dataset.detail;buildScene();});
+ if($('#expert-view'))$('#expert-view').onclick=()=>{state.expertView=!state.expertView;state.expert=null;buildScene();};
+ if($('#expert-index'))$('#expert-index').onchange=e=>{state.expert=e.target.value===''?null:Number(e.target.value);state.tensor=null;buildScene();};
+ if($('#close-detail'))$('#close-detail').onclick=()=>selectGroup('all');
+}
+function buildScene(){if(!engine)return;mountStage();updateSceneControls();engine.sync();}
+function resize(){if(engine)engine.resize();}
+function inspectTensor(name){state.tensor=name;state.panel='inspect';renderPanel();}
+const phaseNames=()=>state.activity==='training'?['Forward','Loss','Backward','Update']:['Prefill','Decode','MTP'];
+function renderPhases(){
+ $('#phase-buttons').innerHTML=phaseNames().map((name,i)=>`<button data-phase="${i}" class="${i===state.phase?'active':''}">${name}</button>`).join('');
+ $$('[data-phase]').forEach(b=>b.onclick=()=>{state.phase=Number(b.dataset.phase);state.phaseTime=0;renderPhases();});
+ $('#inference').classList.toggle('active',state.activity==='inference');$('#training').classList.toggle('active',state.activity==='training');
+}
+function advance(dt){
+ if(state.playing){state.phaseTime+=dt*state.speed;if(state.phaseTime>=6){state.phaseTime%=6;if(!state.loopPhase){state.phase=(state.phase+1)%phaseNames().length;renderPhases();}}
+  const t=state.phaseTime/6;state.progress=state.activity==='training'?(state.phase===0?t*39:state.phase===2?(1-t)*39:39):(state.phase===2?39:t*39);
  }
- $('#labels').innerHTML=tr(sceneLabels.map((l,i)=>`<div class="object-label" data-label="${i}">${esc(l.title)}${l.sub?'<span>'+esc(l.sub)+'</span>':''}</div>`).join(''));
+ $('#progress').value=Math.floor(state.progress);
+ $('#phase').textContent=tr(phaseNames()[state.phase]+' · Layer '+String(Math.floor(state.progress)).padStart(2,'0')+' · schematic');
 }
-function resize(){if(state.tab!=='architecture')return;const rect=$('#stage').getBoundingClientRect();width=rect.width;height=rect.height;renderer.resize(width,height);}
-new ResizeObserver(resize).observe($('#stage'));
-function project(p){const w=vp[3]*p[0]+vp[7]*p[1]+vp[11]*p[2]+vp[15];return[(vp[0]*p[0]+vp[4]*p[1]+vp[8]*p[2]+vp[12])/w*width/2+width/2,height/2-(vp[1]*p[0]+vp[5]*p[1]+vp[9]*p[2]+vp[13])/w*height/2,w];}
-let last=0,lastDraw=0,drag=null;
-function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.08);last=now;if(document.hidden||state.tab!=='architecture'||now-lastDraw<30)return;lastDraw=now;
- if(state.playing)state.progress=(state.progress+dt*state.speed*2.5)%40;
- if(state.orbit&&!drag)state.yaw+=dt*.1;
- const layer=Math.floor(state.progress);$('#progress').value=layer;$('#phase').textContent=tr(`Layer ${String(layer).padStart(2,'0')} · ${cfg.layer_types[layer]==='full_attention'?'Sparse attention':'GatedDeltaNet'} → MoE`);
- const c=Math.cos(state.pitch),fitDistance=state.distance*Math.max(1,1.25/(width/height));eye=V3.add(state.pan,[Math.sin(state.yaw)*c*fitDistance,Math.sin(state.pitch)*fitDistance,Math.cos(state.yaw)*c*fitDistance]);vp=matMul(perspective(Math.PI/4,width/height,.1,300),lookAt(eye,state.pan));
- for(const b of scene)b.glow=(b.key==='L'+layer&&!state.selected)||b.ts.some(t=>t.name===state.tensor)?1:0;
- const lines=[];if(!state.selected){const ls=scene.filter(b=>b.key.startsWith('L')).sort((a,b)=>Number(a.key.slice(1))-Number(b.key.slice(1)));for(let i=1;i<ls.length;i++)lines.push(...ls[i-1].pos,.3,.7,.85,.22,...ls[i].pos,.3,.7,.85,.22);}
- renderer.render(scene,lines,[],vp,eye);
- sceneLabels.forEach((l,i)=>{const p=project(l.pos),el=$(`[data-label="${i}"]`);el.style.left=p[0]+'px';el.style.top=p[1]+'px';el.hidden=p[2]<=0||p[0]<0||p[0]>width||p[1]<0||p[1]>height;});
-}
-canvas.oncontextmenu=e=>e.preventDefault();canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,button:e.button};canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(drag.button===2||e.shiftKey){state.pan[0]-=dx*.015;state.pan[1]+=dy*.015;}else{state.yaw-=dx*.006;state.pitch=Math.max(-1.2,Math.min(1.2,state.pitch+dy*.006));}drag.x=e.clientX;drag.y=e.clientY;};canvas.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<5&&e.button===0){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const hit=scene.map(b=>({b,p:project(b.pos)})).filter(({b,p})=>{const projected=project(V3.add(b.pos,[Math.max(...b.size)/2,0,0]));const radius=Math.max(7,Math.abs(projected[0]-p[0]));return p[2]>0&&Math.hypot(x-p[0],y-p[1])<radius;}).sort((a,b)=>a.p[2]-b.p[2])[0];if(hit){if(state.selected){state.tensor=hit.b.ts[0].name;renderPanel();}else selectGroup(hit.b.key);}}drag=null;};canvas.onpointercancel=()=>drag=null;canvas.addEventListener('wheel',e=>{e.preventDefault();state.distance=Math.max(3,Math.min(90,state.distance*Math.exp(e.deltaY*.001)));},{passive:false});
-function resetCamera(){state.yaw=-.32;state.pitch=.22;state.pan=[0,0,0];state.distance=25;if(state.selected)buildScene();}
-$('#reset-camera').onclick=resetCamera;$('#zoom-out').onclick=()=>state.distance=Math.min(90,state.distance*1.15);$('#zoom-in').onclick=()=>state.distance=Math.max(3,state.distance/1.15);
+engine=new window.QwenScene($('#atlas'),{state,data:D,groups,cfg,bytes,colorFor,colors,categoryNames,groupLabel,gb,tr,advance,selectGroup,inspectTensor,
+ selectExpert:(i,tensor)=>{state.expert=i;if(tensor)inspectTensor(tensor);buildScene();},
+ inspectCategory:category=>{state.panel='inspect';renderPanel();$('#tensor-search').value=category==='experts'?'experts':category==='ngram'?'ngram':category==='vision'?'visual':category;$('#tensor-search').dispatchEvent(new Event('input'));}
+});
+$('#render-status').textContent=engine.renderer.software?'Canvas / compatibility':'WebGL2 / instanced';
+$('#reset-camera').onclick=()=>engine.fit();$('#zoom-out').onclick=()=>engine.goal.distance=Math.min(160,engine.goal.distance*1.15);$('#zoom-in').onclick=()=>engine.goal.distance=Math.max(2,engine.goal.distance/1.15);
 $('#split').onclick=()=>{state.layout='split';selectGroup('all');$('#split').classList.add('active');$('#tower').classList.remove('active');};$('#tower').onclick=()=>{state.layout='tower';selectGroup('all');$('#tower').classList.add('active');$('#split').classList.remove('active');};
-function updatePlay(){ $('#play').textContent=tr(state.playing?'Ⅱ':'▶');$('#play').setAttribute('aria-label',tr(state.playing?'애니메이션 일시정지':'애니메이션 재생'));}
-$('#play').onclick=()=>{state.playing=!state.playing;updatePlay();};$('#progress').oninput=e=>{state.progress=Number(e.target.value);state.playing=false;updatePlay();};$('#speed').onchange=e=>state.speed=Number(e.target.value);$('#orbit').onclick=()=>{state.orbit=!state.orbit;$('#orbit').setAttribute('aria-pressed',String(state.orbit));$('#orbit').classList.toggle('active',state.orbit);};
-$('#capture').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='qwen4-atlas.png';a.click();};
+function updatePlay(){$('#play').textContent=state.playing?'Ⅱ':'▶';$('#play').setAttribute('aria-label',tr(state.playing?'애니메이션 일시정지':'애니메이션 재생'));}
+$('#play').onclick=()=>{state.playing=!state.playing;updatePlay();};$('#progress').oninput=e=>{state.progress=Number(e.target.value);state.phaseTime=state.progress/39*6;state.playing=false;updatePlay();};$('#speed').onchange=e=>state.speed=Number(e.target.value);$('#orbit').onclick=()=>{state.orbit=!state.orbit;$('#orbit').setAttribute('aria-pressed',String(state.orbit));$('#orbit').classList.toggle('active',state.orbit);};
+$('#inference').onclick=()=>{state.activity='inference';state.phase=1;state.phaseTime=0;renderPhases();};$('#training').onclick=()=>{state.activity='training';state.phase=0;state.phaseTime=0;renderPhases();};
+$('#phase-loop').onclick=()=>{state.loopPhase=!state.loopPhase;$('#phase-loop').setAttribute('aria-pressed',String(state.loopPhase));$('#phase-loop').textContent=tr(state.loopPhase?'Loop phase':'All phases');};
+$('#capture').onclick=()=>{const a=document.createElement('a');a.href=engine.canvas.toDataURL('image/png');a.download='qwen4-atlas.png';a.click();};
+$('#toggle-inspector').onclick=()=>{const hidden=document.querySelector('main').classList.toggle('inspector-hidden');$('#toggle-inspector').setAttribute('aria-expanded',String(!hidden));};
+$('#toggle-timeline').onclick=()=>{const hidden=$('#timeline-controls').hidden=!$('#timeline-controls').hidden;$('#toggle-timeline').setAttribute('aria-expanded',String(!hidden));};
+let fontScale=1;function changeFont(value){fontScale=Math.max(.85,Math.min(1.4,value));document.documentElement.style.setProperty('--font-scale',fontScale);$('#font-reset').textContent=Math.round(fontScale*100)+'%';}$('#font-smaller').onclick=()=>changeFont(fontScale-.1);$('#font-larger').onclick=()=>changeFont(fontScale+.1);$('#font-reset').onclick=()=>changeFont(1);
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea,button')||$('#config-dialog').open)return;const k=e.key.toLowerCase(),click=id=>{e.preventDefault();$('#'+id)?.click();};if(k===' ')click('play');if(k==='v')click(state.layout==='split'?'tower':'split');if(k==='b')click('toggle-inspector');if(k==='t')click('toggle-timeline');if(k==='r')engine.fit();if(k==='l')click('scene-labels');if(k==='k')click('scene-links');if(k==='f'&&state.selected){state.detailLayout=state.detailLayout==='floor'?'column':'floor';buildScene();}if(k==='x'&&$('#expert-view'))click('expert-view');if(k==='+'||k==='=')changeFont(fontScale+.1);if(k==='-')changeFont(fontScale-.1);if(['1','2','3'].includes(k))switchTab(['architecture','storage','kv'][Number(k)-1]);if(k==='escape')selectGroup('all');if(k==='arrowup'||k==='arrowdown'){e.preventDefault();const i=state.selected?.startsWith('L')?Number(state.selected.slice(1)):0;selectGroup('L'+Math.max(0,Math.min(39,i+(k==='arrowup'?1:-1))));switchTab('architecture');}if(k==='['||k===']'){const ts=groups.get(state.selected)||[];if(ts.length){const i=ts.findIndex(t=>t.name===state.tensor);inspectTensor(ts[(i+(k===']'?1:-1)+ts.length)%ts.length].name);}}});
+renderPhases();
+
 async function fetchJSON(url){const response=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error('HTTP '+response.status);return {data:await response.json(),link:response.headers.get('Link')};}
 let refreshing=false;
 async function refresh(){
@@ -129,8 +140,8 @@ async function refresh(){
  finally{refreshing=false;$('#refresh').disabled=false;$('#endpoint').disabled=false;}
 }
 $('#refresh').onclick=refresh;$('#endpoint').onchange=refresh;
-updateRail();renderPanel();buildScene();resize();updatePlay();requestAnimationFrame(frame);
+updateRail();renderPanel();mountStage();buildScene();resize();updatePlay();
 $('#status').textContent=tr(`● 검증된 헤더 스냅샷 · ${D.revision.slice(0,8)} · ${new Date(D.fetched_at).toISOString().slice(0,10)} · 최신 조회 전`);
 if(location.protocol!=='file:')refresh();
-window.QwenAtlas={data:D,groups,state,total,bytes,selectGroup,refresh};
+window.QwenAtlas={data:D,groups,state,total,bytes,selectGroup,refresh,engine};
 })();
