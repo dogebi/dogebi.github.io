@@ -8,7 +8,7 @@
     <meta name="description" content="Estimate LLM inference memory, decode speed, prefill, and GPU fit with a transparent Roofline model." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='20' cy='20' r='13' fill='%2336bd72'/%3E%3Ccircle cx='44' cy='20' r='13' fill='%232c7048'/%3E%3Ccircle cx='20' cy='44' r='13' fill='%232c7048'/%3E%3Ccircle cx='44' cy='44' r='13' fill='%2336bd72'/%3E%3C/svg%3E" />
     <title>LLM 显存计算器 - 我能运行这个 LLM 吗？</title>
-    <script type="module" crossorigin src="/rea-vram-calculator/assets/index-CSujMQv8.js"></script>
+    <script type="module" crossorigin src="/rea-vram-calculator/assets/index-DMnkTFPc.js"></script>
     <link rel="modulepreload" crossorigin href="/rea-vram-calculator/assets/hardware-iCGVmbQm.js">
     <link rel="stylesheet" crossorigin href="/rea-vram-calculator/assets/hardware-90vFQHJy.css">
   </head>
@@ -53,19 +53,19 @@
             <div class="field-block">
               <label class="field-label" for="model" data-i18n="model">选择模型</label>
               <select id="model" class="control-select">
-                <option value="3" selected>DeepSeek-R1 · 3B</option>
-                <option value="1.5">DeepSeek-R1 · 1.5B</option>
-                <option value="7">DeepSeek-R1 · 7B</option>
-                <option value="14">DeepSeek-R1 · 14B</option>
-                <option value="32">DeepSeek-R1 · 32B</option>
-                <option value="70">DeepSeek-R1 · 70B</option>
-                <option value="671">DeepSeek-R1 · 671B (MoE)</option>
-                <option value="8">Llama 3.1 · 8B</option>
-                <option value="70">Llama 3.1 · 70B</option>
-                <option value="7">Qwen 2.5 · 7B</option>
-                <option value="32">Qwen 2.5 · 32B</option>
+                <option value="deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B" selected>DeepSeek-R1-Distill-Qwen · 1.5B</option>
+                <option value="deepseek-ai/DeepSeek-R1-Distill-Qwen-7B">DeepSeek-R1-Distill-Qwen · 7B</option>
+                <option value="deepseek-ai/DeepSeek-R1-Distill-Qwen-14B">DeepSeek-R1-Distill-Qwen · 14B</option>
+                <option value="deepseek-ai/DeepSeek-R1-Distill-Qwen-32B">DeepSeek-R1-Distill-Qwen · 32B</option>
+                <option value="deepseek-ai/DeepSeek-R1-Distill-Llama-70B">DeepSeek-R1-Distill-Llama · 70B</option>
+                <option value="deepseek-ai/DeepSeek-R1">DeepSeek-R1 · 671B (MoE)</option>
+                <option value="meta-llama/Llama-3.1-8B">Llama 3.1 · 8B</option>
+                <option value="meta-llama/Llama-3.1-70B">Llama 3.1 · 70B</option>
+                <option value="Qwen/Qwen2.5-7B">Qwen 2.5 · 7B</option>
+                <option value="Qwen/Qwen2.5-32B">Qwen 2.5 · 32B</option>
                 <option value="custom" data-i18n="customModel">自定义参数</option>
               </select>
+              <a id="preset-source" hidden>Preset source</a>
               <label class="sr-only" for="custom-params" data-i18n="customModelSize">自定义模型参数量，单位十亿</label>
               <div id="custom-model-wrap" class="inline-input hidden"><input id="custom-params" type="number" min="0.1" max="1000" step="0.1" value="13" inputmode="decimal"><span>B params</span></div>
               <div class="field-block" id="live-sources">
@@ -80,11 +80,11 @@
                 <button id="hub-load" type="button">Load model &amp; recalculate</button>
                 <p id="hub-status" role="status"></p>
                 <details>
-                  <summary>Live benchmarks · Arena Text</summary>
+                  <summary>Published benchmarks · Arena Text</summary>
                   <button id="arena-load" type="button">Refresh Arena</button>
                   <p id="arena-status" role="status">Fetches the latest published overall ranking. Scores are separate from GPU estimates.</p>
                   <ol id="arena-results"></ol>
-                  <p><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">Arena dataset</a></p>
+                  <p><a href="https://arena.ai/leaderboard/chat/text">Current Arena Text leaderboard</a> · <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">Published Arena dataset</a></p>
                   <p><a href="https://artificialanalysis.ai/api-reference/">Artificial Analysis</a> · API key required</p>
                   <p><a href="https://contralabs.com/frontierdesign">Frontier Design</a> · dataset by request</p>
                   <p><a href="https://benchlm.ai/">BenchLM</a> · external reference</p>
@@ -297,7 +297,7 @@
               <article class="metric-card hidden" id="singlepass-output-card"><div class="metric-topline"><span>Single-pass latency</span></div><div class="metric-number"><strong id="singlepass-latency">—</strong><span>ms</span></div><p class="metric-caption" id="singlepass-rate">—</p></article>
             </div>
 
-            <div class="selected-model"><strong id="model-summary-name">DeepSeek-R1 3B</strong><span id="model-summary-details">Weights FP16 · KV cache FP16 · MLA · RoPE</span><span id="profile-summary">Profile: Optimized for Lowest Latency</span></div>
+            <div class="selected-model"><strong id="model-summary-name">DeepSeek-R1-Distill-Qwen · 1.5B</strong><span id="model-summary-details">Weights FP16 · KV cache FP16 · GQA · RoPE</span><span id="profile-summary">Profile: Optimized for Lowest Latency</span></div>
 
             <div class="roofline-panel">
               <div class="chart-heading"><div><p class="panel-kicker" data-i18n="rooflineEyebrow">COMPUTE × BANDWIDTH</p><h3 data-i18n="roofline">Roofline 性能模型</h3></div><span class="chart-state"><i></i><span data-i18n="estimate">估算</span></span></div>
