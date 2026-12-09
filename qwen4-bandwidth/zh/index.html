@@ -59,7 +59,7 @@
   <a href="#real">实测案例</a>
   <a href="#prefill">预填充与解码</a>
   <a href="#buy">购买清单</a>
-  <a href="#refs">参考图片</a>
+  <a href="#refs">参考图形</a>
   <a href="#anatom">视频拆解</a>
   <a href="#script">完整脚本</a>
 </aside>
@@ -86,8 +86,8 @@
   <p>更显眼的是编程。在阿里公开的编程智能体测试 DeepSWE v1.1 上，上一代 Qwen3.8 27B 是 42.2 分，这一代是 61.8 分，<b>一代之内 +19.6 分</b>。</p>
 
   <figure>
-    <img src="../assets/refs/ref04.png" alt="DeepSWE v1.1 对比：Qwen3.8 27B 42.2 对比 Qwen4-35B-A3B 61.8（+19.6）">
-    <figcaption><b>02:20</b> DeepSWE v1.1 —— Qwen3.8 27B 42.2 → Qwen4-35B-A3B 61.8（+19.6）。视频画面截图。</figcaption>
+    <img src="../assets/svg/zh/ref04.svg" alt="DeepSWE v1.1 对比：Qwen3.8 27B 42.2 对比 Qwen4-35B-A3B 61.8（+19.6）">
+    <figcaption><b>02:20</b> DeepSWE v1.1 —— Qwen3.8 27B 42.2 → Qwen4-35B-A3B 61.8（+19.6）。按视频数据重绘为矢量图。</figcaption>
   </figure>
 
   <p class="note">视频特意说明：这些分数是榜单上的原始模型。演示用的是压到能装进个人电脑的 4bit 文件，所以智能分数和体感速度要分开看。</p>
@@ -100,23 +100,23 @@
   <p>这条公式贯穿整条视频，也带来一个疑问：既然是「35B」，为什么文件是 33GB？答案在文件构成里。</p>
 
   <figure>
-    <img src="../assets/refs/ref01.png" alt="Q4_K_M 文件约 33GB：模型本体 350 亿、N-gram 参考表 200 亿、MTP">
-    <figcaption><b>01:38</b> 33GB 的构成 —— 本体 350 亿 + N-gram 参考表 200 亿 + MTP，合计接近 570 亿参数规模。视频画面截图。</figcaption>
+    <img src="../assets/svg/zh/ref01.svg" alt="Q4_K_M 文件约 33GB：模型本体 350 亿、N-gram 参考表 200 亿、MTP">
+    <figcaption><b>01:38</b> 33GB 的构成 —— 本体 350 亿 + N-gram 参考表 200 亿 + MTP，合计接近 570 亿参数规模。按视频数据重绘为矢量图。</figcaption>
   </figure>
 
   <h3>N-gram 参考表是「巨大的小抄」</h3>
   <p>把经常相邻出现的 token 组合在表里查出来，把结果并入计算。表很大，200 亿条，但生成一个 token <b>只读其中 16 行</b>。支持的运行器甚至可以把这张表放到 SSD 上，需要时才读取。所以即便 33GB 全在内存里，4bit 下每个 token 真正碰到的也就 2GB 出头。</p>
 
   <figure>
-    <img src="../assets/refs/ref02.png" alt="装进内存的量与读取的量：Qwen4 在 33GB 中读 2.2GB，Dense 27B 读满 16–19GB">
-    <figcaption><b>02:45</b> 装载量与读取量不是一回事 —— 33GB 中只读 2.2GB，对比 Dense 27B 整份 16–19GB。视频画面截图。</figcaption>
+    <img src="../assets/svg/zh/ref02.svg" alt="装进内存的量与读取的量：Qwen4 在 33GB 中读 2.2GB，Dense 27B 读满 16–19GB">
+    <figcaption><b>02:45</b> 装载量与读取量不是一回事 —— 33GB 中只读 2.2GB，对比 Dense 27B 整份 16–19GB。按视频数据重绘为矢量图。</figcaption>
   </figure>
 
   <p>反过来，名字看起来更小的 Dense 27B，每生成一个 token 都要把 16–19GB 本体整份读一遍。把这组数放进 300GB/s 的机器，结果就分开了。</p>
 
   <figure>
-    <img src="../assets/refs/ref03.png" alt="Qwen4-35B-A3B 136 tok/s 对比 Dense 27B 15.5–18.1 tok/s">
-    <figcaption><b>04:05</b> 同一台机器、同样带宽 —— 136 tok/s 对比 15.5–18.1 tok/s。视频画面截图。</figcaption>
+    <img src="../assets/svg/zh/ref03.svg" alt="Qwen4-35B-A3B 136 tok/s 对比 Dense 27B 15.5–18.1 tok/s">
+    <figcaption><b>04:05</b> 同一台机器、同样带宽 —— 136 tok/s 对比 15.5–18.1 tok/s。按视频数据重绘为矢量图。</figcaption>
   </figure>
 
   <p>实测也顺着这套算术走。StorageReview 在 RTX Spark 迷你主机（MSI Edge Mesa N AI+）上把 27B Dense 跑到 4bit，结果是 <b>每秒 13 个 token</b>，约为理论值 15–18 的 70–80%。只看文件大小或模型名字里的数字去猜速度，会错得很远。</p>
@@ -143,18 +143,18 @@
 
   <div class="figure-row">
     <figure>
-      <img src="../assets/refs/ref06.png" alt="台式机与笔记本内存带宽：DDR5-5600 89.6、DDR5-6400 102.4、LPDDR5X-8533 136.5、骁龙 X2 Elite 152">
-      <figcaption><b>07:10</b> 台式机 · 笔记本区间。视频画面截图。</figcaption>
+      <img src="../assets/svg/zh/ref06.svg" alt="台式机与笔记本内存带宽：DDR5-5600 89.6、DDR5-6400 102.4、LPDDR5X-8533 136.5、骁龙 X2 Elite 152">
+      <figcaption><b>07:10</b> 台式机 · 笔记本区间。按视频数据重绘为矢量图。</figcaption>
     </figure>
     <figure>
-      <img src="../assets/refs/ref07.png" alt="统一内存：DGX Spark 273、RTX Spark 300、M5 Pro MacBook Pro 307">
-      <figcaption><b>07:35</b> 统一内存区间。视频画面截图。</figcaption>
+      <img src="../assets/svg/zh/ref07.svg" alt="统一内存：DGX Spark 273、RTX Spark 300、M5 Pro MacBook Pro 307">
+      <figcaption><b>07:35</b> 统一内存区间。按视频数据重绘为矢量图。</figcaption>
     </figure>
   </div>
 
   <figure>
-    <img src="../assets/refs/ref08.png" alt="独立显卡：RTX 5060 笔记本 384/8GB、RTX 5070 672/12GB、RTX 5090 1792/32GB">
-    <figcaption><b>08:05</b> 独立显卡 —— 带宽压倒性，但容量止步于 8/12/32GB。视频画面截图。</figcaption>
+    <img src="../assets/svg/zh/ref08.svg" alt="独立显卡：RTX 5060 笔记本 384/8GB、RTX 5070 672/12GB、RTX 5090 1792/32GB">
+    <figcaption><b>08:05</b> 独立显卡 —— 带宽压倒性，但容量止步于 8/12/32GB。按视频数据重绘为矢量图。</figcaption>
   </figure>
 
   <p>代进公式，普通 DDR5 台式机约 40 tok/s，Mac 与 Spark 约 120–140 tok/s。到这里还只是「内存越宽越快」这个平淡结论。视频真正的转折在下一节。</p>
@@ -209,8 +209,8 @@
   <p>视频无法自己做受控实验的部分，用社区实测顶上。同一个 Qwen4 在 M4 Max Mac Studio（546GB/s）与 DGX Spark（273GB/s）上跑，带宽正好差两倍，输出速度是 170.7 对比 88.7 tok/s，几乎也是两倍。</p>
 
   <figure>
-    <img src="../assets/refs/ref05.png" alt="Mac Studio 与 DGX Spark 对比：带宽 546 对比 273 GB/s，生成 170.7 对比 88.7 tok/s">
-    <figcaption><b>06:40</b> 带宽两倍 → 生成速度两倍。运行器与量化不同，并非完全受控对比。视频画面截图。</figcaption>
+    <img src="../assets/svg/zh/ref05.svg" alt="Mac Studio 与 DGX Spark 对比：带宽 546 对比 273 GB/s，生成 170.7 对比 88.7 tok/s">
+    <figcaption><b>06:40</b> 带宽两倍 → 生成速度两倍。运行器与量化不同，并非完全受控对比。按视频数据重绘为矢量图。</figcaption>
   </figure>
 
   <table>
@@ -259,17 +259,17 @@
 </section>
 
 <section id="refs">
-  <h2><span class="num">11</span>参考图片 —— 视频核心图形 8 张</h2>
-  <p>这些画面构成了视频的结论。每张也在上面相应章节出现过，这里按原始比例集中摆放。</p>
+  <h2><span class="num">11</span>参考图形 — 按视频数据重绘的 8 张矢量图</h2>
+  <p>沿用视频的数值与版式，全部改用 SVG 重绘。不是截图，放大也不会模糊，标签随页面语言切换。同样的图也出现在上文相关章节。</p>
   <div class="gallery">
-    <figure><img src="../assets/refs/ref01.png" alt="33GB 的构成"><figcaption><span class="t">33GB 是什么</span>本体 350 亿 · N-gram 表 200 亿 · MTP。部分运行器可把表卸载到 SSD。</figcaption></figure>
-    <figure><img src="../assets/refs/ref02.png" alt="装载量与读取量"><figcaption><span class="t">装载 vs 读取</span>33GB 文件里只读 2.2GB；Dense 27B 读满 16–19GB。</figcaption></figure>
-    <figure><img src="../assets/refs/ref03.png" alt="136 tok/s 对比 15.5-18.1 tok/s"><figcaption><span class="t">同样带宽，不同速度</span>Qwen4 136 tok/s 对比 Dense 27B 15.5–18.1 tok/s（全部读取）。</figcaption></figure>
-    <figure><img src="../assets/refs/ref04.png" alt="DeepSWE v1.1 42.2 → 61.8"><figcaption><span class="t">编程智能</span>DeepSWE v1.1 42.2 → 61.8，一代 +19.6 分。</figcaption></figure>
-    <figure><img src="../assets/refs/ref05.png" alt="Mac Studio 与 DGX Spark"><figcaption><span class="t">带宽两倍 = 速度两倍</span>546 对比 273 GB/s，170.7 对比 88.7 tok/s。</figcaption></figure>
-    <figure><img src="../assets/refs/ref06.png" alt="台式机 · 笔记本带宽"><figcaption><span class="t">台式机 · 笔记本</span>DDR5-5600 89.6 → 骁龙 X2 Elite 152 GB/s。</figcaption></figure>
-    <figure><img src="../assets/refs/ref07.png" alt="统一内存带宽"><figcaption><span class="t">统一内存</span>DGX Spark 273 · RTX Spark 300 · M5 Pro 307 GB/s。</figcaption></figure>
-    <figure><img src="../assets/refs/ref08.png" alt="独立显卡带宽"><figcaption><span class="t">独立显卡</span>5060 384 · 5070 672 · 5090 1,792 GB/s，容量 8/12/32GB。</figcaption></figure>
+    <figure><img src="../assets/svg/zh/ref01.svg" alt="33GB 的构成"><figcaption><span class="t">33GB 是什么</span>本体 350 亿 · N-gram 表 200 亿 · MTP。部分运行器可把表卸载到 SSD。</figcaption></figure>
+    <figure><img src="../assets/svg/zh/ref02.svg" alt="装载量与读取量"><figcaption><span class="t">装载 vs 读取</span>33GB 文件里只读 2.2GB；Dense 27B 读满 16–19GB。</figcaption></figure>
+    <figure><img src="../assets/svg/zh/ref03.svg" alt="136 tok/s 对比 15.5-18.1 tok/s"><figcaption><span class="t">同样带宽，不同速度</span>Qwen4 136 tok/s 对比 Dense 27B 15.5–18.1 tok/s（全部读取）。</figcaption></figure>
+    <figure><img src="../assets/svg/zh/ref04.svg" alt="DeepSWE v1.1 42.2 → 61.8"><figcaption><span class="t">编程智能</span>DeepSWE v1.1 42.2 → 61.8，一代 +19.6 分。</figcaption></figure>
+    <figure><img src="../assets/svg/zh/ref05.svg" alt="Mac Studio 与 DGX Spark"><figcaption><span class="t">带宽两倍 = 速度两倍</span>546 对比 273 GB/s，170.7 对比 88.7 tok/s。</figcaption></figure>
+    <figure><img src="../assets/svg/zh/ref06.svg" alt="台式机 · 笔记本带宽"><figcaption><span class="t">台式机 · 笔记本</span>DDR5-5600 89.6 → 骁龙 X2 Elite 152 GB/s。</figcaption></figure>
+    <figure><img src="../assets/svg/zh/ref07.svg" alt="统一内存带宽"><figcaption><span class="t">统一内存</span>DGX Spark 273 · RTX Spark 300 · M5 Pro 307 GB/s。</figcaption></figure>
+    <figure><img src="../assets/svg/zh/ref08.svg" alt="独立显卡带宽"><figcaption><span class="t">独立显卡</span>5060 384 · 5070 672 · 5090 1,792 GB/s，容量 8/12/32GB。</figcaption></figure>
   </div>
 </section>
 

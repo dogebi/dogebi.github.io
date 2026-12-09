@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <rect width="1600" height="900" fill="#0b0f15"/>
+  <g stroke="#243040" stroke-width="1" opacity=".45">
+    <path d="M0 0H1600M0 120H1600M0 812H1600"/>
+  </g>
+  <text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">QWEN4 / LOCAL INFERENCE</text>
+  <text x="88" y="196" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="58" font-weight="700" fill="#eef2f7">Desktop · laptop</text>
+  <text x="88" y="242" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="24" fill="#93a0b1">GB/s</text>
+  <text x="560" y="292" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="22" fill="#93a0b1">GB/s</text>
+  <text x="1280" y="292" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="22" fill="#93a0b1">Memory capacity</text>
+  <text x="88" y="366" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="26" font-weight="600" fill="#eef2f7">DDR5-5600 · 2ch</text>
+  <rect x="560" y="340" width="520" height="38" rx="6" fill="#1a2330"/>
+  <rect x="560" y="340" width="273" height="38" rx="6" fill="#2fd3a8"/>
+  <text x="1110" y="369" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">89.6</text>
+  <text x="1280" y="369" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="23" fill="#93a0b1">up to 256GB</text>
+  <text x="88" y="458" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="26" font-weight="600" fill="#eef2f7">DDR5-6400 · 2ch</text>
+  <rect x="560" y="432" width="520" height="38" rx="6" fill="#1a2330"/>
+  <rect x="560" y="432" width="312" height="38" rx="6" fill="#2fd3a8"/>
+  <text x="1110" y="461" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">102.4</text>
+  <text x="1280" y="461" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="23" fill="#93a0b1">up to 256GB</text>
+  <text x="88" y="550" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="26" font-weight="600" fill="#eef2f7">Windows LPDDR5X-8533</text>
+  <rect x="560" y="524" width="520" height="38" rx="6" fill="#1a2330"/>
+  <rect x="560" y="524" width="416" height="38" rx="6" fill="#2fd3a8"/>
+  <text x="1110" y="553" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">136.5</text>
+  <text x="1280" y="553" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="23" fill="#93a0b1">up to 32GB</text>
+  <text x="88" y="642" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="26" font-weight="600" fill="#eef2f7">Snapdragon X2 Elite</text>
+  <rect x="560" y="616" width="520" height="38" rx="6" fill="#1a2330"/>
+  <rect x="560" y="616" width="464" height="38" rx="6" fill="#2fd3a8"/>
+  <text x="1110" y="645" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">152</text>
+  <text x="1280" y="645" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="23" fill="#93a0b1">—</text>
+  <text x="88" y="858" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="21" fill="#93a0b1">DDR5-6400 baseline 102.4 GB/s · X2 Elite Extreme 228 GB/s</text>
+</svg>

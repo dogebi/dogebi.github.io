@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <rect width="1600" height="900" fill="#0b0f15"/>
+  <g stroke="#243040" stroke-width="1" opacity=".45">
+    <path d="M0 0H1600M0 120H1600M0 812H1600"/>
+  </g>
+  <text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">QWEN4 / LOCAL INFERENCE</text>
+  <text x="88" y="196" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">帯域 2 倍 → 速度 2 倍</text>
+  <text x="88" y="242" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" fill="#93a0b1">同じ Qwen4 · コミュニティ実測</text>
+  <g>
+    <rect x="88" y="316" width="674" height="392" rx="16" fill="#131a24" stroke="#243040"/>
+    <text x="128" y="384" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="28" font-weight="600" fill="#eef2f7">M4 Max Mac Studio</text>
+    <text x="128" y="472" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="76" font-weight="700" fill="#63b3ff">546<tspan font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="400" dx="12" fill="#93a0b1">GB/s</tspan></text>
+    <rect x="128" y="502" width="560" height="16" rx="8" fill="#1a2330"/>
+    <rect x="128" y="502" width="560" height="16" rx="8" fill="#63b3ff"/>
+    <path d="M128 556H688" stroke="#243040"/>
+    <text x="128" y="634" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="60" font-weight="700" fill="#eef2f7">170.7<tspan font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="400" dx="12" fill="#93a0b1">tok/s</tspan></text>
+  </g>
+  <g>
+    <rect x="838" y="316" width="674" height="392" rx="16" fill="#131a24" stroke="#243040"/>
+    <text x="878" y="384" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="28" font-weight="600" fill="#eef2f7">DGX Spark</text>
+    <text x="878" y="472" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="76" font-weight="700" fill="#b9a6ff">273<tspan font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="400" dx="12" fill="#93a0b1">GB/s</tspan></text>
+    <rect x="878" y="502" width="560" height="16" rx="8" fill="#1a2330"/>
+    <rect x="878" y="502" width="280" height="16" rx="8" fill="#b9a6ff"/>
+    <path d="M878 556H1438" stroke="#243040"/>
+    <text x="878" y="634" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="60" font-weight="700" fill="#eef2f7">88.7<tspan font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="400" dx="12" fill="#93a0b1">tok/s</tspan></text>
+  </g>
+  <text x="790" y="500" text-anchor="middle" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="44" font-weight="700" fill="#93a0b1">×2</text>
+  <text x="88" y="858" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="21" fill="#93a0b1">ランタイムと量子化が異なり完全な統制比較ではない</text>
+</svg>

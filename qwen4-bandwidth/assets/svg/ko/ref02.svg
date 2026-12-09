@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <rect width="1600" height="900" fill="#0b0f15"/>
+  <g stroke="#243040" stroke-width="1" opacity=".45">
+    <path d="M0 0H1600M0 120H1600M0 812H1600"/>
+  </g>
+  <text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">QWEN4 / LOCAL INFERENCE</text>
+  <text x="88" y="196" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">담는 양과 읽는 양</text>
+  <text x="88" y="242" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="24" fill="#93a0b1">4비트 기준 · 토큰 1개당</text>
+  <text x="88" y="322" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">Qwen4 Q4_K_M</text>
+  <text x="1368" y="322" text-anchor="end" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="24" fill="#93a0b1">파일 약 33GB</text>
+  <rect x="88" y="340" width="1240" height="56" rx="8" fill="#2a3242"/>
+  <rect x="88" y="340" width="82" height="56" rx="8" fill="#b9a6ff"/>
+  <text x="194" y="377" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="26" font-weight="600" fill="#b9a6ff">약 2.2GB 읽기</text>
+  <text x="88" y="502" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">Dense 27B</text>
+  <rect x="88" y="520" width="1240" height="56" rx="8" fill="#2a3242"/>
+  <rect x="88" y="520" width="676" height="56" rx="8" fill="#f5c66b"/>
+  <text x="1368" y="558" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="26" font-weight="600" fill="#f5c66b">16~19GB 전부 읽기</text>
+  <text x="88" y="858" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="21" fill="#93a0b1">토큰당 활성 가중치 추정 · 4bit · MoE 3B 활성</text>
+</svg>

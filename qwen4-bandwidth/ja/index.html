@@ -59,7 +59,7 @@
   <a href="#real">実測事例</a>
   <a href="#prefill">プリフィルとデコード</a>
   <a href="#buy">購入チェックリスト</a>
-  <a href="#refs">参考画像</a>
+  <a href="#refs">参考グラフィック</a>
   <a href="#anatom">動画分解</a>
   <a href="#script">全文スクリプト</a>
 </aside>
@@ -86,8 +86,8 @@
   <p>もっと目を引くのはコーディングです。Alibaba が公開したコーディングエージェント試験 DeepSWE v1.1 で、前世代の Qwen3.8 27B が 42.2 点、今回は 61.8 点。<b>一世代で +19.6 ポイント</b>です。</p>
 
   <figure>
-    <img src="../assets/refs/ref04.png" alt="DeepSWE v1.1 比較：Qwen3.8 27B 42.2 対 Qwen4-35B-A3B 61.8（+19.6）">
-    <figcaption><b>02:20</b> DeepSWE v1.1 — Qwen3.8 27B 42.2 → Qwen4-35B-A3B 61.8（+19.6）。動画の画面キャプチャ。</figcaption>
+    <img src="../assets/svg/ja/ref04.svg" alt="DeepSWE v1.1 比較：Qwen3.8 27B 42.2 対 Qwen4-35B-A3B 61.8（+19.6）">
+    <figcaption><b>02:20</b> DeepSWE v1.1 — Qwen3.8 27B 42.2 → Qwen4-35B-A3B 61.8（+19.6）。動画の数値をベクターで再作図。</figcaption>
   </figure>
 
   <p class="note">動画は「この点数はベンチマークに載った元モデルのもの」と線を引きます。デモに使ったのは個人 PC に載るよう圧縮した 4bit ファイルなので、知能スコアと体感速度は別物として見るべきだ、という姿勢です。</p>
@@ -100,23 +100,23 @@
   <p>この式が動画全体を貫きます。「35B なのにファイルは 33GB」という疑問もここから出ますが、答えはファイルの構成にあります。</p>
 
   <figure>
-    <img src="../assets/refs/ref01.png" alt="Q4_K_M ファイル約 33GB：本体 350 億、N-gram 参照表 200 億、MTP">
-    <figcaption><b>01:38</b> 33GB の中身 — 本体 350 億 + N-gram 参照表 200 億 + MTP。合計 570 億パラメータ相当。動画の画面キャプチャ。</figcaption>
+    <img src="../assets/svg/ja/ref01.svg" alt="Q4_K_M ファイル約 33GB：本体 350 億、N-gram 参照表 200 億、MTP">
+    <figcaption><b>01:38</b> 33GB の中身 — 本体 350 億 + N-gram 参照表 200 億 + MTP。合計 570 億パラメータ相当。動画の数値をベクターで再作図。</figcaption>
   </figure>
 
   <h3>N-gram 参照表は「巨大なカンニングペーパー」</h3>
   <p>よく隣り合うトークンの組み合わせを表から引き、計算に足す仕組みです。表は 200 億件と巨大ですが、トークン 1 個を作るときに読むのは<b>たった 16 行</b>。対応ランタイムでは表を SSD に置き、必要時だけ読むこともできます。つまり 33GB がメモリに載っていても、4bit でトークンあたり実際に触るのは 2GB 少々です。</p>
 
   <figure>
-    <img src="../assets/refs/ref02.png" alt="載せる量と読む量：Qwen4 は 33GB 中 2.2GB を読み、Dense 27B は 16–19GB を全部読む">
-    <figcaption><b>02:45</b> 載せる量と読む量は違う — 33GB のうち 2.2GB 対、Dense 27B は 16–19GB を全読。動画の画面キャプチャ。</figcaption>
+    <img src="../assets/svg/ja/ref02.svg" alt="載せる量と読む量：Qwen4 は 33GB 中 2.2GB を読み、Dense 27B は 16–19GB を全部読む">
+    <figcaption><b>02:45</b> 載せる量と読む量は違う — 33GB のうち 2.2GB 対、Dense 27B は 16–19GB を全読。動画の数値をベクターで再作図。</figcaption>
   </figure>
 
   <p>逆に、名前だけ見れば小さい Dense 27B は、トークンごとに本体 16–19GB を丸ごと読みます。300GB/s の機体に当てはめると、こう分かれます。</p>
 
   <figure>
-    <img src="../assets/refs/ref03.png" alt="Qwen4-35B-A3B 136 tok/s 対 Dense 27B 15.5–18.1 tok/s">
-    <figcaption><b>04:05</b> 同じ機体、同じ帯域 — 136 tok/s 対 15.5–18.1 tok/s。動画の画面キャプチャ。</figcaption>
+    <img src="../assets/svg/ja/ref03.svg" alt="Qwen4-35B-A3B 136 tok/s 対 Dense 27B 15.5–18.1 tok/s">
+    <figcaption><b>04:05</b> 同じ機体、同じ帯域 — 136 tok/s 対 15.5–18.1 tok/s。動画の数値をベクターで再作図。</figcaption>
   </figure>
 
   <p>実測もこの計算に従います。StorageReview が RTX Spark 搭載ミニ PC（MSI Edge Mesa N AI+）で 27B Dense を 4bit で動かした結果は<b>秒速 13 トークン</b>。理論値 15–18 の 70–80% です。ファイルサイズやモデル名の数字だけで速度を推測すると大きく外れます。</p>
@@ -143,18 +143,18 @@
 
   <div class="figure-row">
     <figure>
-      <img src="../assets/refs/ref06.png" alt="デスクトップ・ノートのメモリ帯域：DDR5-5600 89.6、DDR5-6400 102.4、LPDDR5X-8533 136.5、Snapdragon X2 Elite 152">
-      <figcaption><b>07:10</b> デスクトップ・ノートの帯域。動画の画面キャプチャ。</figcaption>
+      <img src="../assets/svg/ja/ref06.svg" alt="デスクトップ・ノートのメモリ帯域：DDR5-5600 89.6、DDR5-6400 102.4、LPDDR5X-8533 136.5、Snapdragon X2 Elite 152">
+      <figcaption><b>07:10</b> デスクトップ・ノートの帯域。動画の数値をベクターで再作図。</figcaption>
     </figure>
     <figure>
-      <img src="../assets/refs/ref07.png" alt="統合メモリ：DGX Spark 273、RTX Spark 300、M5 Pro MacBook Pro 307">
-      <figcaption><b>07:35</b> 統合メモリの帯域。動画の画面キャプチャ。</figcaption>
+      <img src="../assets/svg/ja/ref07.svg" alt="統合メモリ：DGX Spark 273、RTX Spark 300、M5 Pro MacBook Pro 307">
+      <figcaption><b>07:35</b> 統合メモリの帯域。動画の数値をベクターで再作図。</figcaption>
     </figure>
   </div>
 
   <figure>
-    <img src="../assets/refs/ref08.png" alt="外付け GPU：RTX 5060 ノート 384/8GB、RTX 5070 672/12GB、RTX 5090 1792/32GB">
-    <figcaption><b>08:05</b> 外付け GPU — 帯域は圧倒的だが容量は 8/12/32GB で止まる。動画の画面キャプチャ。</figcaption>
+    <img src="../assets/svg/ja/ref08.svg" alt="外付け GPU：RTX 5060 ノート 384/8GB、RTX 5070 672/12GB、RTX 5090 1792/32GB">
+    <figcaption><b>08:05</b> 外付け GPU — 帯域は圧倒的だが容量は 8/12/32GB で止まる。動画の数値をベクターで再作図。</figcaption>
   </figure>
 
   <p>式に入れると、普通の DDR5 デスクトップは 40 tok/s 台、Mac と Spark は 120–140 tok/s 台の理論上限になります。ここまでは「メモリが広ければ速い」という平凡な結論。動画の本当の転換点は次の節です。</p>
@@ -209,8 +209,8 @@
   <p>動画が自分では統制実験できない部分は、コミュニティの測定で埋めます。同じ Qwen4 を M4 Max Mac Studio（546GB/s）と DGX Spark（273GB/s）で動かした結果、帯域がちょうど 2 倍のとき、出力も 170.7 対 88.7 tok/s とほぼ 2 倍になりました。</p>
 
   <figure>
-    <img src="../assets/refs/ref05.png" alt="Mac Studio と DGX Spark の比較：帯域 546 対 273 GB/s、生成 170.7 対 88.7 tok/s">
-    <figcaption><b>06:40</b> 帯域 2 倍 → 生成速度 2 倍。ランタイムと量子化が異なり完全な統制比較ではない。動画の画面キャプチャ。</figcaption>
+    <img src="../assets/svg/ja/ref05.svg" alt="Mac Studio と DGX Spark の比較：帯域 546 対 273 GB/s、生成 170.7 対 88.7 tok/s">
+    <figcaption><b>06:40</b> 帯域 2 倍 → 生成速度 2 倍。ランタイムと量子化が異なり完全な統制比較ではない。動画の数値をベクターで再作図。</figcaption>
   </figure>
 
   <table>
@@ -259,17 +259,17 @@
 </section>
 
 <section id="refs">
-  <h2><span class="num">11</span>参考画像 — 動画の核となるグラフィック 8 枚</h2>
-  <p>動画の結論を作った画面です。各画像は本文の該当節でも使っており、ここでは元の比率のまま並べました。</p>
+  <h2><span class="num">11</span>参考グラフィック — 動画の数値をベクターで再作図した 8 枚</h2>
+  <p>動画の数値と構成をそのままに SVG で描き直しました。スクリーンショットではなく、拡大しても崩れないベクターで、ラベルはページの言語に合わせて切り替わります。同じ図は本文の該当節にも入っています。</p>
   <div class="gallery">
-    <figure><img src="../assets/refs/ref01.png" alt="33GB の中身"><figcaption><span class="t">33GB とは</span>本体 350 億 · N-gram 表 200 億 · MTP。対応ランタイムは表を SSD に逃がせる。</figcaption></figure>
-    <figure><img src="../assets/refs/ref02.png" alt="載せる量と読む量"><figcaption><span class="t">載せる量 vs 読む量</span>33GB のうち 2.2GB だけ読む。Dense 27B は 16–19GB 全読。</figcaption></figure>
-    <figure><img src="../assets/refs/ref03.png" alt="136 tok/s 対 15.5-18.1 tok/s"><figcaption><span class="t">同じ帯域、違う速度</span>Qwen4 136 tok/s 対 Dense 27B 15.5–18.1 tok/s（全読）。</figcaption></figure>
-    <figure><img src="../assets/refs/ref04.png" alt="DeepSWE v1.1 42.2 → 61.8"><figcaption><span class="t">コーディング知能</span>DeepSWE v1.1 42.2 → 61.8、一世代で +19.6 点。</figcaption></figure>
-    <figure><img src="../assets/refs/ref05.png" alt="Mac Studio と DGX Spark"><figcaption><span class="t">帯域 2 倍 = 速度 2 倍</span>546 対 273 GB/s、170.7 対 88.7 tok/s。</figcaption></figure>
-    <figure><img src="../assets/refs/ref06.png" alt="デスクトップ・ノートの帯域"><figcaption><span class="t">デスクトップ・ノート</span>DDR5-5600 89.6 → Snapdragon X2 Elite 152 GB/s。</figcaption></figure>
-    <figure><img src="../assets/refs/ref07.png" alt="統合メモリの帯域"><figcaption><span class="t">統合メモリ</span>DGX Spark 273 · RTX Spark 300 · M5 Pro 307 GB/s。</figcaption></figure>
-    <figure><img src="../assets/refs/ref08.png" alt="外付け GPU の帯域"><figcaption><span class="t">外付け GPU</span>5060 384 · 5070 672 · 5090 1,792 GB/s、容量は 8/12/32GB。</figcaption></figure>
+    <figure><img src="../assets/svg/ja/ref01.svg" alt="33GB の中身"><figcaption><span class="t">33GB とは</span>本体 350 億 · N-gram 表 200 億 · MTP。対応ランタイムは表を SSD に逃がせる。</figcaption></figure>
+    <figure><img src="../assets/svg/ja/ref02.svg" alt="載せる量と読む量"><figcaption><span class="t">載せる量 vs 読む量</span>33GB のうち 2.2GB だけ読む。Dense 27B は 16–19GB 全読。</figcaption></figure>
+    <figure><img src="../assets/svg/ja/ref03.svg" alt="136 tok/s 対 15.5-18.1 tok/s"><figcaption><span class="t">同じ帯域、違う速度</span>Qwen4 136 tok/s 対 Dense 27B 15.5–18.1 tok/s（全読）。</figcaption></figure>
+    <figure><img src="../assets/svg/ja/ref04.svg" alt="DeepSWE v1.1 42.2 → 61.8"><figcaption><span class="t">コーディング知能</span>DeepSWE v1.1 42.2 → 61.8、一世代で +19.6 点。</figcaption></figure>
+    <figure><img src="../assets/svg/ja/ref05.svg" alt="Mac Studio と DGX Spark"><figcaption><span class="t">帯域 2 倍 = 速度 2 倍</span>546 対 273 GB/s、170.7 対 88.7 tok/s。</figcaption></figure>
+    <figure><img src="../assets/svg/ja/ref06.svg" alt="デスクトップ・ノートの帯域"><figcaption><span class="t">デスクトップ・ノート</span>DDR5-5600 89.6 → Snapdragon X2 Elite 152 GB/s。</figcaption></figure>
+    <figure><img src="../assets/svg/ja/ref07.svg" alt="統合メモリの帯域"><figcaption><span class="t">統合メモリ</span>DGX Spark 273 · RTX Spark 300 · M5 Pro 307 GB/s。</figcaption></figure>
+    <figure><img src="../assets/svg/ja/ref08.svg" alt="外付け GPU の帯域"><figcaption><span class="t">外付け GPU</span>5060 384 · 5070 672 · 5090 1,792 GB/s、容量は 8/12/32GB。</figcaption></figure>
   </div>
 </section>
 

@@ -59,7 +59,7 @@
   <a href="#real">실측 사례</a>
   <a href="#prefill">프리필과 디코드</a>
   <a href="#buy">구매 체크리스트</a>
-  <a href="#refs">참조 이미지</a>
+  <a href="#refs">참조 그래픽</a>
   <a href="#anatom">영상 해부</a>
   <a href="#script">전체 스크립트</a>
 </aside>
@@ -86,8 +86,8 @@
   <p>더 눈에 띄는 건 코딩입니다. Alibaba가 공개한 코딩 에이전트 시험 DeepSWE v1.1에서 직전 세대 Qwen3.8 27B가 42.2점이었는데, 이번 세대는 61.8점. <b>한 세대에 +19.6포인트</b>입니다.</p>
 
   <figure>
-    <img src="assets/refs/ref04.png" alt="DeepSWE v1.1 비교: Qwen3.8 27B 42.2 vs Qwen4-35B-A3B 61.8 (+19.6p)">
-    <figcaption><b>02:20</b> DeepSWE v1.1 — Qwen3.8 27B 42.2 → Qwen4-35B-A3B 61.8 (+19.6p). 영상 화면 캡처.</figcaption>
+    <img src="assets/svg/ko/ref04.svg" alt="DeepSWE v1.1 비교: Qwen3.8 27B 42.2 vs Qwen4-35B-A3B 61.8 (+19.6p)">
+    <figcaption><b>02:20</b> DeepSWE v1.1 — Qwen3.8 27B 42.2 → Qwen4-35B-A3B 61.8 (+19.6p). 영상 수치를 벡터로 재작성.</figcaption>
   </figure>
 
   <p class="note">영상은 “이 점수는 벤치마크에 올라간 원본 모델 기준”이라고 선을 긋습니다. 시연에 쓴 건 개인 PC에 올릴 수 있게 압축한 4비트 파일이라, 지능 점수와 체감 속도는 별개로 봐야 한다는 태도입니다.</p>
@@ -100,23 +100,23 @@
   <p>이 식이 영상 전체를 관통합니다. 여기서 “왜 350억 파라미터인데 파일이 33GB지?”라는 의문이 생기는데, 답은 파일 구성에 있습니다.</p>
 
   <figure>
-    <img src="assets/refs/ref01.png" alt="Q4_K_M 파일 약 33GB: 모델 본체 350억, N-gram 참조표 200억, MTP">
-    <figcaption><b>01:38</b> 33GB의 정체 — 본체 350억 + N-gram 참조표 200억 + MTP. 합치면 570억 파라미터급. 영상 화면 캡처.</figcaption>
+    <img src="assets/svg/ko/ref01.svg" alt="Q4_K_M 파일 약 33GB: 모델 본체 350억, N-gram 참조표 200억, MTP">
+    <figcaption><b>01:38</b> 33GB의 정체 — 본체 350억 + N-gram 참조표 200억 + MTP. 합치면 570억 파라미터급. 영상 수치를 벡터로 재작성.</figcaption>
   </figure>
 
   <h3>N-gram 참조표는 ‘거대한 컨닝 페이퍼’</h3>
   <p>자주 붙어 나오는 토큰 조합을 표에서 찾아 계산에 보태는 방식입니다. 표 덩치는 200억 개로 크지만, 토큰 하나를 만들 때 읽는 건 <b>딱 16줄</b>. 지원 실행기에서는 이 표를 SSD로 빼두고 필요할 때만 읽어올 수도 있습니다. 즉 33GB가 메모리에 올라가 있어도 토큰당 실제로 건드리는 건 4비트 기준 2GB 남짓입니다.</p>
 
   <figure>
-    <img src="assets/refs/ref02.png" alt="메모리에 담는 양 vs 읽는 양: Qwen4 33GB 중 2.2GB 읽기, Dense 27B는 16~19GB 전체 읽기">
-    <figcaption><b>02:45</b> 담는 양과 읽는 양은 다르다 — Qwen4 33GB 중 2.2GB vs Dense 27B 16–19GB 전체. 영상 화면 캡처.</figcaption>
+    <img src="assets/svg/ko/ref02.svg" alt="메모리에 담는 양 vs 읽는 양: Qwen4 33GB 중 2.2GB 읽기, Dense 27B는 16~19GB 전체 읽기">
+    <figcaption><b>02:45</b> 담는 양과 읽는 양은 다르다 — Qwen4 33GB 중 2.2GB vs Dense 27B 16–19GB 전체. 영상 수치를 벡터로 재작성.</figcaption>
   </figure>
 
   <p>반대로 이름이 더 작아 보이는 Dense 27B는 토큰마다 본체 16–19GB를 통째로 읽습니다. 300GB/s 기기에 대입하면 이론 상한이 이렇게 갈립니다.</p>
 
   <figure>
-    <img src="assets/refs/ref03.png" alt="Qwen4-35B-A3B 136 tok/s vs Dense 27B 15.5–18.1 tok/s">
-    <figcaption><b>04:05</b> 같은 기기, 같은 대역폭 — 136 tok/s vs 15.5–18.1 tok/s. 영상 화면 캡처.</figcaption>
+    <img src="assets/svg/ko/ref03.svg" alt="Qwen4-35B-A3B 136 tok/s vs Dense 27B 15.5–18.1 tok/s">
+    <figcaption><b>04:05</b> 같은 기기, 같은 대역폭 — 136 tok/s vs 15.5–18.1 tok/s. 영상 수치를 벡터로 재작성.</figcaption>
   </figure>
 
   <p>실측도 이 계산을 따라옵니다. StorageReview가 RTX 스파크 기반 미니 PC(MSI Edge Mesa N AI+)에서 27B Dense를 4비트로 돌린 결과는 <b>초당 13토큰</b>. 이론 상한 15–18의 70–80% 수준입니다. 파일 크기나 모델 이름의 숫자만 보고 속도를 짐작하면 완전히 어긋난다는 뜻입니다.</p>
@@ -143,18 +143,18 @@
 
   <div class="figure-row">
     <figure>
-      <img src="assets/refs/ref06.png" alt="데스크톱·노트북 메모리 대역폭: DDR5-5600 89.6, DDR5-6400 102.4, LPDDR5X-8533 136.5, Snapdragon X2 Elite 152">
-      <figcaption><b>07:10</b> 데스크톱·노트북 구간. 영상 화면 캡처.</figcaption>
+      <img src="assets/svg/ko/ref06.svg" alt="데스크톱·노트북 메모리 대역폭: DDR5-5600 89.6, DDR5-6400 102.4, LPDDR5X-8533 136.5, Snapdragon X2 Elite 152">
+      <figcaption><b>07:10</b> 데스크톱·노트북 구간. 영상 수치를 벡터로 재작성.</figcaption>
     </figure>
     <figure>
-      <img src="assets/refs/ref07.png" alt="통합 메모리: DGX Spark 273, RTX Spark 300, M5 Pro 맥북프로 307">
-      <figcaption><b>07:35</b> 통합 메모리 구간. 영상 화면 캡처.</figcaption>
+      <img src="assets/svg/ko/ref07.svg" alt="통합 메모리: DGX Spark 273, RTX Spark 300, M5 Pro 맥북프로 307">
+      <figcaption><b>07:35</b> 통합 메모리 구간. 영상 수치를 벡터로 재작성.</figcaption>
     </figure>
   </div>
 
   <figure>
-    <img src="assets/refs/ref08.png" alt="외장 GPU: 노트북 RTX 5060 384/8GB, RTX 5070 672/12GB, RTX 5090 1792/32GB">
-    <figcaption><b>08:05</b> 외장 GPU — 대역폭은 압도적이지만 용량이 8/12/32GB에서 멈춘다. 영상 화면 캡처.</figcaption>
+    <img src="assets/svg/ko/ref08.svg" alt="외장 GPU: 노트북 RTX 5060 384/8GB, RTX 5070 672/12GB, RTX 5090 1792/32GB">
+    <figcaption><b>08:05</b> 외장 GPU — 대역폭은 압도적이지만 용량이 8/12/32GB에서 멈춘다. 영상 수치를 벡터로 재작성.</figcaption>
   </figure>
 
   <p>계산식에 그대로 넣으면 일반 DDR5 데스크톱은 40 tok/s대, 맥·스파크는 120–140 tok/s대의 이론 상한이 나옵니다. 여기까지는 “램이 넓으면 빠르다”는 평범한 결론입니다. 영상의 진짜 반전은 다음 절입니다.</p>
@@ -209,8 +209,8 @@
   <p>영상은 직접 통제 실험을 하지 못한 부분을 커뮤니티 측정으로 메웁니다. 같은 Qwen4를 M4 Max Mac Studio(546GB/s)와 DGX Spark(273GB/s)에서 돌린 결과, 대역폭이 정확히 2배 차이날 때 출력 속도도 170.7 vs 88.7 tok/s로 거의 2배 비율이 나왔습니다.</p>
 
   <figure>
-    <img src="assets/refs/ref05.png" alt="Mac Studio / DGX Spark 비교: 대역폭 546 vs 273 GB/s, 토큰 생성 170.7 vs 88.7 tok/s">
-    <figcaption><b>06:40</b> 대역폭 2배 → 생성 속도 2배. 실행기·양자화가 달라 완전한 통제 비교는 아님. 영상 화면 캡처.</figcaption>
+    <img src="assets/svg/ko/ref05.svg" alt="Mac Studio / DGX Spark 비교: 대역폭 546 vs 273 GB/s, 토큰 생성 170.7 vs 88.7 tok/s">
+    <figcaption><b>06:40</b> 대역폭 2배 → 생성 속도 2배. 실행기·양자화가 달라 완전한 통제 비교는 아님. 영상 수치를 벡터로 재작성.</figcaption>
   </figure>
 
   <table>
@@ -259,17 +259,17 @@
 </section>
 
 <section id="refs">
-  <h2><span class="num">11</span>참조 이미지 — 영상 핵심 그래픽 8장</h2>
-  <p>영상에서 결론을 만들어낸 화면들입니다. 각 장은 본문 해당 절에서도 쓰였고, 여기서는 원본 비율 그대로 모았습니다.</p>
+  <h2><span class="num">11</span>참조 그래픽 — 영상 수치를 벡터로 다시 그린 8장</h2>
+  <p>영상의 수치와 구성을 그대로 옮겨 SVG로 다시 그렸습니다. 스크린샷 대신 확대해도 깨지지 않는 벡터이고, 라벨은 페이지 언어에 맞춰 번역됩니다. 같은 그림이 본문 해당 절에도 들어 있습니다.</p>
   <div class="gallery">
-    <figure><img src="assets/refs/ref01.png" alt="Q4_K_M 33GB 구성"><figcaption><span class="t">33GB의 정체</span>본체 350억 · N-gram 참조표 200억 · MTP. 지원 런타임에서 참조표 SSD 오프로딩 가능.</figcaption></figure>
-    <figure><img src="assets/refs/ref02.png" alt="담는 양과 읽는 양"><figcaption><span class="t">담는 양 vs 읽는 양</span>33GB 파일에서 2.2GB만 읽기. Dense 27B는 16–19GB 전체 읽기.</figcaption></figure>
-    <figure><img src="assets/refs/ref03.png" alt="136 tok/s vs 15.5-18.1 tok/s"><figcaption><span class="t">같은 대역폭, 다른 속도</span>Qwen4 136 tok/s vs Dense 27B 15.5–18.1 tok/s(ALL READ).</figcaption></figure>
-    <figure><img src="assets/refs/ref04.png" alt="DeepSWE v1.1 42.2 → 61.8"><figcaption><span class="t">코딩 지능</span>DeepSWE v1.1 42.2 → 61.8, 한 세대에 +19.6p.</figcaption></figure>
-    <figure><img src="assets/refs/ref05.png" alt="Mac Studio vs DGX Spark"><figcaption><span class="t">대역폭 2배 = 속도 2배</span>546 vs 273 GB/s, 170.7 vs 88.7 tok/s.</figcaption></figure>
-    <figure><img src="assets/refs/ref06.png" alt="데스크톱·노트북 대역폭"><figcaption><span class="t">데스크톱·노트북</span>DDR5-5600 89.6 → Snapdragon X2 Elite 152 GB/s.</figcaption></figure>
-    <figure><img src="assets/refs/ref07.png" alt="통합 메모리 대역폭"><figcaption><span class="t">통합 메모리</span>DGX Spark 273 · RTX Spark 300 · M5 Pro 307 GB/s.</figcaption></figure>
-    <figure><img src="assets/refs/ref08.png" alt="외장 GPU 대역폭"><figcaption><span class="t">외장 GPU</span>5060 384 · 5070 672 · 5090 1,792 GB/s, 용량은 8/12/32GB.</figcaption></figure>
+    <figure><img src="assets/svg/ko/ref01.svg" alt="Q4_K_M 33GB 구성"><figcaption><span class="t">33GB의 정체</span>본체 350억 · N-gram 참조표 200억 · MTP. 지원 런타임에서 참조표 SSD 오프로딩 가능.</figcaption></figure>
+    <figure><img src="assets/svg/ko/ref02.svg" alt="담는 양과 읽는 양"><figcaption><span class="t">담는 양 vs 읽는 양</span>33GB 파일에서 2.2GB만 읽기. Dense 27B는 16–19GB 전체 읽기.</figcaption></figure>
+    <figure><img src="assets/svg/ko/ref03.svg" alt="136 tok/s vs 15.5-18.1 tok/s"><figcaption><span class="t">같은 대역폭, 다른 속도</span>Qwen4 136 tok/s vs Dense 27B 15.5–18.1 tok/s(ALL READ).</figcaption></figure>
+    <figure><img src="assets/svg/ko/ref04.svg" alt="DeepSWE v1.1 42.2 → 61.8"><figcaption><span class="t">코딩 지능</span>DeepSWE v1.1 42.2 → 61.8, 한 세대에 +19.6p.</figcaption></figure>
+    <figure><img src="assets/svg/ko/ref05.svg" alt="Mac Studio vs DGX Spark"><figcaption><span class="t">대역폭 2배 = 속도 2배</span>546 vs 273 GB/s, 170.7 vs 88.7 tok/s.</figcaption></figure>
+    <figure><img src="assets/svg/ko/ref06.svg" alt="데스크톱·노트북 대역폭"><figcaption><span class="t">데스크톱·노트북</span>DDR5-5600 89.6 → Snapdragon X2 Elite 152 GB/s.</figcaption></figure>
+    <figure><img src="assets/svg/ko/ref07.svg" alt="통합 메모리 대역폭"><figcaption><span class="t">통합 메모리</span>DGX Spark 273 · RTX Spark 300 · M5 Pro 307 GB/s.</figcaption></figure>
+    <figure><img src="assets/svg/ko/ref08.svg" alt="외장 GPU 대역폭"><figcaption><span class="t">외장 GPU</span>5060 384 · 5070 672 · 5090 1,792 GB/s, 용량은 8/12/32GB.</figcaption></figure>
   </div>
 </section>
 

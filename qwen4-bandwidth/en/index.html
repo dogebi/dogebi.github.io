@@ -59,7 +59,7 @@
   <a href="#real">Measured runs</a>
   <a href="#prefill">Prefill and decode</a>
   <a href="#buy">Buying checklist</a>
-  <a href="#refs">Reference images</a>
+  <a href="#refs">Reference graphics</a>
   <a href="#anatom">Teardown</a>
   <a href="#script">Transcript</a>
 </aside>
@@ -86,8 +86,8 @@
   <p>What stands out more is coding. On Alibaba's coding-agent benchmark DeepSWE v1.1, the previous generation Qwen3.8 27B scored 42.2; this generation scores 61.8. That is <b>+19.6 points in one generation</b>.</p>
 
   <figure>
-    <img src="../assets/refs/ref04.png" alt="DeepSWE v1.1: Qwen3.8 27B 42.2 vs Qwen4-35B-A3B 61.8 (+19.6p)">
-    <figcaption><b>02:20</b> DeepSWE v1.1 — Qwen3.8 27B 42.2 → Qwen4-35B-A3B 61.8 (+19.6p). Frame from the video.</figcaption>
+    <img src="../assets/svg/en/ref04.svg" alt="DeepSWE v1.1: Qwen3.8 27B 42.2 vs Qwen4-35B-A3B 61.8 (+19.6p)">
+    <figcaption><b>02:20</b> DeepSWE v1.1 — Qwen3.8 27B 42.2 → Qwen4-35B-A3B 61.8 (+19.6p). Redrawn as vector from the video's figures.</figcaption>
   </figure>
 
   <p class="note">The video draws a line: those scores are for the original model on the leaderboard. What it demos is a 4-bit file compressed enough to fit on a personal PC, so intelligence and felt speed should be read separately.</p>
@@ -100,23 +100,23 @@
   <p>That one formula runs through the whole video. It also raises the obvious question: why is a “35B” model a 33GB file? The answer is in how the file is built.</p>
 
   <figure>
-    <img src="../assets/refs/ref01.png" alt="Q4_K_M file about 33GB: model body 35B, N-gram reference table 20B, MTP">
-    <figcaption><b>01:38</b> What the 33GB actually is — body 35B + a 20B N-gram table + MTP. Together close to 57B parameters. Frame from the video.</figcaption>
+    <img src="../assets/svg/en/ref01.svg" alt="Q4_K_M file about 33GB: model body 35B, N-gram reference table 20B, MTP">
+    <figcaption><b>01:38</b> What the 33GB actually is — body 35B + a 20B N-gram table + MTP. Together close to 57B parameters. Redrawn as vector from the video's figures.</figcaption>
   </figure>
 
   <h3>The N-gram table is a giant cheat sheet</h3>
   <p>Commonly adjacent token combinations are looked up in a table and folded into the computation. The table is huge — 20B entries — but generating one token reads <b>only 16 rows</b> of it. Some runtimes can even keep the table on SSD and fetch rows on demand. So even with 33GB resident in memory, the bytes touched per token are about 2GB at 4-bit.</p>
 
   <figure>
-    <img src="../assets/refs/ref02.png" alt="What fits in memory vs what is read: Qwen4 reads 2.2GB of its 33GB, Dense 27B reads all 16–19GB">
-    <figcaption><b>02:45</b> Resident size and read size are different — 2.2GB of 33GB vs all 16–19GB for Dense 27B. Frame from the video.</figcaption>
+    <img src="../assets/svg/en/ref02.svg" alt="What fits in memory vs what is read: Qwen4 reads 2.2GB of its 33GB, Dense 27B reads all 16–19GB">
+    <figcaption><b>02:45</b> Resident size and read size are different — 2.2GB of 33GB vs all 16–19GB for Dense 27B. Redrawn as vector from the video's figures.</figcaption>
   </figure>
 
   <p>Dense 27B is the opposite: a smaller-looking name that reads 16–19GB of body weights on every single token. Put that into the formula at 300GB/s and the two diverge like this.</p>
 
   <figure>
-    <img src="../assets/refs/ref03.png" alt="Qwen4-35B-A3B 136 tok/s vs Dense 27B 15.5–18.1 tok/s">
-    <figcaption><b>04:05</b> Same machine, same bandwidth — 136 tok/s vs 15.5–18.1 tok/s. Frame from the video.</figcaption>
+    <img src="../assets/svg/en/ref03.svg" alt="Qwen4-35B-A3B 136 tok/s vs Dense 27B 15.5–18.1 tok/s">
+    <figcaption><b>04:05</b> Same machine, same bandwidth — 136 tok/s vs 15.5–18.1 tok/s. Redrawn as vector from the video's figures.</figcaption>
   </figure>
 
   <p>Real measurements follow the math. StorageReview ran a 27B Dense model at 4-bit on an RTX Spark mini PC (MSI Edge Mesa N AI+) and got <b>13 tokens/s</b>, i.e. 70–80% of the theoretical 15–18. Guessing speed from file size or the number in a model name goes badly wrong.</p>
@@ -143,18 +143,18 @@
 
   <div class="figure-row">
     <figure>
-      <img src="../assets/refs/ref06.png" alt="Desktop and laptop memory bandwidth: DDR5-5600 89.6, DDR5-6400 102.4, LPDDR5X-8533 136.5, Snapdragon X2 Elite 152">
-      <figcaption><b>07:10</b> The desktop / laptop band. Frame from the video.</figcaption>
+      <img src="../assets/svg/en/ref06.svg" alt="Desktop and laptop memory bandwidth: DDR5-5600 89.6, DDR5-6400 102.4, LPDDR5X-8533 136.5, Snapdragon X2 Elite 152">
+      <figcaption><b>07:10</b> The desktop / laptop band. Redrawn as vector from the video's figures.</figcaption>
     </figure>
     <figure>
-      <img src="../assets/refs/ref07.png" alt="Unified memory: DGX Spark 273, RTX Spark 300, M5 Pro MacBook Pro 307">
-      <figcaption><b>07:35</b> The unified-memory band. Frame from the video.</figcaption>
+      <img src="../assets/svg/en/ref07.svg" alt="Unified memory: DGX Spark 273, RTX Spark 300, M5 Pro MacBook Pro 307">
+      <figcaption><b>07:35</b> The unified-memory band. Redrawn as vector from the video's figures.</figcaption>
     </figure>
   </div>
 
   <figure>
-    <img src="../assets/refs/ref08.png" alt="Discrete GPUs: RTX 5060 laptop 384/8GB, RTX 5070 672/12GB, RTX 5090 1792/32GB">
-    <figcaption><b>08:05</b> Discrete GPUs — enormous bandwidth, capacity stuck at 8/12/32GB. Frame from the video.</figcaption>
+    <img src="../assets/svg/en/ref08.svg" alt="Discrete GPUs: RTX 5060 laptop 384/8GB, RTX 5070 672/12GB, RTX 5090 1792/32GB">
+    <figcaption><b>08:05</b> Discrete GPUs — enormous bandwidth, capacity stuck at 8/12/32GB. Redrawn as vector from the video's figures.</figcaption>
   </figure>
 
   <p>Feed these into the formula and a normal DDR5 desktop lands around 40 tok/s while Macs and Sparks land at 120–140 tok/s. So far this is the ordinary conclusion that wider memory is faster. The video's real turn comes next.</p>
@@ -209,8 +209,8 @@
   <p>Where the video cannot run a controlled test, it borrows community measurements. The same Qwen4 on an M4 Max Mac Studio (546GB/s) and a DGX Spark (273GB/s) — exactly 2× bandwidth — produced 170.7 vs 88.7 tok/s, almost exactly 2×.</p>
 
   <figure>
-    <img src="../assets/refs/ref05.png" alt="Mac Studio vs DGX Spark: 546 vs 273 GB/s, 170.7 vs 88.7 tok/s">
-    <figcaption><b>06:40</b> 2× bandwidth → 2× generation. Runtime and quantization differ, so it is not a fully controlled comparison. Frame from the video.</figcaption>
+    <img src="../assets/svg/en/ref05.svg" alt="Mac Studio vs DGX Spark: 546 vs 273 GB/s, 170.7 vs 88.7 tok/s">
+    <figcaption><b>06:40</b> 2× bandwidth → 2× generation. Runtime and quantization differ, so it is not a fully controlled comparison. Redrawn as vector from the video's figures.</figcaption>
   </figure>
 
   <table>
@@ -259,17 +259,17 @@
 </section>
 
 <section id="refs">
-  <h2><span class="num">11</span>Reference images — 8 key graphics</h2>
-  <p>These are the screens that produced the video's conclusions. Each also appears in the section above; here they are collected at their original ratio.</p>
+  <h2><span class="num">11</span>Reference graphics — 8 charts redrawn as vector</h2>
+  <p>Every figure is rebuilt in SVG from the video's own numbers and layout. They stay sharp at any zoom instead of being screenshots, and the labels follow the page language. The same charts appear in the sections above.</p>
   <div class="gallery">
-    <figure><img src="../assets/refs/ref01.png" alt="What the 33GB consists of"><figcaption><span class="t">What 33GB is</span>Body 35B · N-gram table 20B · MTP. Runtimes can offload the table to SSD.</figcaption></figure>
-    <figure><img src="../assets/refs/ref02.png" alt="Resident vs read size"><figcaption><span class="t">Resident vs read</span>2.2GB read out of a 33GB file. Dense 27B reads all 16–19GB.</figcaption></figure>
-    <figure><img src="../assets/refs/ref03.png" alt="136 tok/s vs 15.5-18.1 tok/s"><figcaption><span class="t">Same bandwidth, different speed</span>Qwen4 136 tok/s vs Dense 27B 15.5–18.1 tok/s (all read).</figcaption></figure>
-    <figure><img src="../assets/refs/ref04.png" alt="DeepSWE v1.1 42.2 → 61.8"><figcaption><span class="t">Coding intelligence</span>DeepSWE v1.1 42.2 → 61.8, +19.6p in one generation.</figcaption></figure>
-    <figure><img src="../assets/refs/ref05.png" alt="Mac Studio vs DGX Spark"><figcaption><span class="t">2× bandwidth = 2× speed</span>546 vs 273 GB/s, 170.7 vs 88.7 tok/s.</figcaption></figure>
-    <figure><img src="../assets/refs/ref06.png" alt="Desktop / laptop bandwidth"><figcaption><span class="t">Desktop / laptop</span>DDR5-5600 89.6 → Snapdragon X2 Elite 152 GB/s.</figcaption></figure>
-    <figure><img src="../assets/refs/ref07.png" alt="Unified memory bandwidth"><figcaption><span class="t">Unified memory</span>DGX Spark 273 · RTX Spark 300 · M5 Pro 307 GB/s.</figcaption></figure>
-    <figure><img src="../assets/refs/ref08.png" alt="Discrete GPU bandwidth"><figcaption><span class="t">Discrete GPU</span>5060 384 · 5070 672 · 5090 1,792 GB/s, capacity 8/12/32GB.</figcaption></figure>
+    <figure><img src="../assets/svg/en/ref01.svg" alt="What the 33GB consists of"><figcaption><span class="t">What 33GB is</span>Body 35B · N-gram table 20B · MTP. Runtimes can offload the table to SSD.</figcaption></figure>
+    <figure><img src="../assets/svg/en/ref02.svg" alt="Resident vs read size"><figcaption><span class="t">Resident vs read</span>2.2GB read out of a 33GB file. Dense 27B reads all 16–19GB.</figcaption></figure>
+    <figure><img src="../assets/svg/en/ref03.svg" alt="136 tok/s vs 15.5-18.1 tok/s"><figcaption><span class="t">Same bandwidth, different speed</span>Qwen4 136 tok/s vs Dense 27B 15.5–18.1 tok/s (all read).</figcaption></figure>
+    <figure><img src="../assets/svg/en/ref04.svg" alt="DeepSWE v1.1 42.2 → 61.8"><figcaption><span class="t">Coding intelligence</span>DeepSWE v1.1 42.2 → 61.8, +19.6p in one generation.</figcaption></figure>
+    <figure><img src="../assets/svg/en/ref05.svg" alt="Mac Studio vs DGX Spark"><figcaption><span class="t">2× bandwidth = 2× speed</span>546 vs 273 GB/s, 170.7 vs 88.7 tok/s.</figcaption></figure>
+    <figure><img src="../assets/svg/en/ref06.svg" alt="Desktop / laptop bandwidth"><figcaption><span class="t">Desktop / laptop</span>DDR5-5600 89.6 → Snapdragon X2 Elite 152 GB/s.</figcaption></figure>
+    <figure><img src="../assets/svg/en/ref07.svg" alt="Unified memory bandwidth"><figcaption><span class="t">Unified memory</span>DGX Spark 273 · RTX Spark 300 · M5 Pro 307 GB/s.</figcaption></figure>
+    <figure><img src="../assets/svg/en/ref08.svg" alt="Discrete GPU bandwidth"><figcaption><span class="t">Discrete GPU</span>5060 384 · 5070 672 · 5090 1,792 GB/s, capacity 8/12/32GB.</figcaption></figure>
   </div>
 </section>
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <rect width="1600" height="900" fill="#0b0f15"/>
+  <g stroke="#243040" stroke-width="1" opacity=".45">
+    <path d="M0 0H1600M0 120H1600M0 812H1600"/>
+  </g>
+  <text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">QWEN4 / LOCAL INFERENCE</text>
+  <text x="88" y="196" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="58" font-weight="700" fill="#eef2f7">Discrete GPUs</text>
+  <text x="88" y="242" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="24" fill="#93a0b1">GB/s</text>
+  <text x="560" y="292" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="22" fill="#93a0b1">GB/s</text>
+  <text x="1280" y="292" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="22" fill="#93a0b1">VRAM</text>
+  <text x="88" y="366" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="26" font-weight="600" fill="#eef2f7">RTX 5060 laptop</text>
+  <rect x="560" y="340" width="520" height="38" rx="6" fill="#1a2330"/>
+  <rect x="560" y="340" width="99" height="38" rx="6" fill="#f5c66b"/>
+  <text x="1110" y="369" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">384</text>
+  <text x="1280" y="369" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="23" fill="#93a0b1">8GB</text>
+  <text x="88" y="474" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="26" font-weight="600" fill="#eef2f7">RTX 5070</text>
+  <rect x="560" y="448" width="520" height="38" rx="6" fill="#1a2330"/>
+  <rect x="560" y="448" width="174" height="38" rx="6" fill="#f5c66b"/>
+  <text x="1110" y="477" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">672</text>
+  <text x="1280" y="477" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="23" fill="#93a0b1">12GB</text>
+  <text x="88" y="582" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="26" font-weight="600" fill="#eef2f7">RTX 5090</text>
+  <rect x="560" y="556" width="520" height="38" rx="6" fill="#1a2330"/>
+  <rect x="560" y="556" width="464" height="38" rx="6" fill="#ff6b5e"/>
+  <text x="1110" y="585" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">1,792</text>
+  <text x="1280" y="585" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="23" fill="#93a0b1">32GB</text>
+  <text x="88" y="858" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="21" fill="#93a0b1">Bandwidth is huge, but a 33GB file does not fit → spills over PCIe</text>
+</svg>
