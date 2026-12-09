@@ -58,13 +58,23 @@ function articleCard(article) {
 function home(articles) {
   main.innerHTML = `
     <section class="hero" aria-labelledby="home-title">
+      <div class="hero-scene">
+        <img class="hero-image" src="${new URL("dalian-xinghai-bay.jpg", homeUrl)}"
+          width="1280" height="960" alt="해 질 무렵의 다롄 싱하이만 대교" fetchpriority="high">
+        <div class="hero-copy">
+          <h1 id="home-title">대련 소식</h1>
+          <p>상회의 공지와 행사 소식을 한곳에서 확인하세요.</p>
+        </div>
+        <div class="hero-credit">
+          <a href="https://commons.wikimedia.org/wiki/File:Xinghai_Bay_Bridge_Dalian_China.jpg">사진 JesseW900</a>
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+        </div>
+      </div>
       <nav class="hero-links" aria-label="소식 분류">
-        <a href="${new URL("?category=notice#updates", homeUrl)}">공지</a>
-        <a href="${new URL("?category=event#updates", homeUrl)}">행사</a>
-        <a href="${new URL("?category=news#updates", homeUrl)}">상회 소식</a>
+        <a data-category="notice" href="${new URL("?category=notice#updates", homeUrl)}">공지</a>
+        <a data-category="event" href="${new URL("?category=event#updates", homeUrl)}">행사</a>
+        <a data-category="news" href="${new URL("?category=news#updates", homeUrl)}">상회 소식</a>
       </nav>
-      <h1 id="home-title">대련 소식</h1>
-      <p>상회의 공지와 행사 소식을 한곳에서 확인하세요.</p>
     </section>
     <div id="featured"></div>
     <section id="updates" class="updates" aria-labelledby="feed-title">
@@ -78,6 +88,7 @@ function home(articles) {
   const filter = main.querySelector(".filters");
   const feed = main.querySelector("#feed");
   const search = main.querySelector("#search");
+  const heroLinks = main.querySelectorAll(".hero-links a");
   const notice = articles.find((article) => article.category === "notice");
   if (notice) {
     const band = node("section", { class: "featured", "aria-labelledby": "featured-title" });
@@ -104,6 +115,10 @@ function home(articles) {
 
   function render() {
     for (const [value, button] of buttons) button.setAttribute("aria-pressed", value === selected);
+    for (const link of heroLinks) {
+      if (link.dataset.category === selected) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
     const phrase = search.value.trim().toLocaleLowerCase();
     const visible = articles.filter((article) => (
       (selected === "all" || article.category === selected) &&
