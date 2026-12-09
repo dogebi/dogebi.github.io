@@ -131,7 +131,7 @@ const fg = document.getElementById('framegallery');
 if (fg) {
   fg.innerHTML = FRAMES.map(f => `
     <figure>
-      <img src="${f.src}" alt="${f.title}" loading="lazy">
+      <img src="${f.src}" alt="${f.title}">
       <figcaption><span class="t">${f.t} · ${f.title}</span>${f.body}</figcaption>
     </figure>`).join('');
 }
