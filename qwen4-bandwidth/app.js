@@ -119,12 +119,12 @@ if (scriptBody && window.TRANSCRIPT) {
 
 /* ---------- 영상 프레임 갤러리 ---------- */
 const FRAMES = [
-  { src: 'assets/frames/f01.jpg', t: '00:08', title: '실사 B-roll — 제품 언박싱', body: 'RTX 스파크(ASUS ProArt GRIX) 박스 클로즈업. 손으로 상자를 여는 실사 촬영, 하단 고정 자막.' },
+  { src: 'assets/frames/f01.jpg', t: '00:08', title: '실사 B-roll — 제품 박스', body: 'ASUS ProArt GRIX(RTX Spark) 박스 클로즈업. 무광 블랙 박스에 ASUS·RTX SPARK 로고, 하단 고정 자막.' },
   { src: 'assets/frames/f02.jpg', t: '00:45', title: '코드 템플릿 차트 — 35B 중 3B 활성', body: '다크 배경에 격자 애니메이션. 35B 셀 중 3개만 하이라이트되는 MoE 시각화. 화면의 글자는 전부 렌더링된 그래픽.' },
   { src: 'assets/frames/f03.jpg', t: '05:00', title: 'AI 생성 개념 일러스트 — MoE 라우팅', body: '회로 기판 위로 발광하는 전문가 노드와 케이블. 정지 일러스트에 슬로우 팬·줌을 얹은 컷. 실사 아님.' },
   { src: 'assets/frames/f04.jpg', t: '07:10', title: '차트 빌드업 — 외장 GPU 대역폭', body: '막대가 좌→우로 자라나는 애니메이션. 수치가 카운트업되고 하단에 강조 캡션이 컷 단위로 붙는다.' },
-  { src: 'assets/frames/f05.jpg', t: '10:00', title: '3D 아바타 진행 — 고정 배경', body: '버추얼 아바타가 서재 배경 앞에서 설명. 입모양 립싱크와 미세한 상체 움직임만 있는 정적 구도.' },
-  { src: 'assets/frames/f06.jpg', t: '14:20', title: '3D 아바타 — 클로징', body: '같은 앵글에서 마무리 멘트. 영상 전체에서 이 앵글이 진행자 컷의 기본값.' }
+  { src: 'assets/frames/f05.jpg', t: '12:50', title: '도표 — MTP 끔/켬 비교 (DGX Spark)', body: 'GPUWerk 측정. MTP 끔 54.6 → 켬 64.4 토큰/s. 같은 기기·같은 모델에서 실행 옵션만 바꾼 대조.' },
+  { src: 'assets/frames/f06.jpg', t: '13:50', title: '실행 화면 — 스트리밍 응답', body: 'Qwen4-35B-A3B를 올린 CLI에서 답이 흘러나오는 화면. 첫 글자까지의 대기(프리필)와 이후 속도(디코드)를 나눠 보는 구간.' }
 ];
 
 const fg = document.getElementById('framegallery');
