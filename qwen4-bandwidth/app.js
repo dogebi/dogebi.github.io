@@ -111,6 +111,12 @@ if (chEl) {
   }).join('');
 }
 
+/* ---------- 전체 스크립트 ---------- */
+const scriptBody = document.getElementById('scriptBody');
+if (scriptBody && window.TRANSCRIPT) {
+  scriptBody.innerHTML = window.TRANSCRIPT.map(p => `<p>${p}</p>`).join('');
+}
+
 /* ---------- 영상 프레임 갤러리 ---------- */
 const FRAMES = [
   { src: 'assets/frames/f01.jpg', t: '00:08', title: '실사 B-roll — 제품 언박싱', body: 'RTX 스파크(ASUS ProArt GRIX) 박스 클로즈업. 손으로 상자를 여는 실사 촬영, 하단 고정 자막.' },

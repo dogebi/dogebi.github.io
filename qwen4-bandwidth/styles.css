@@ -373,6 +373,23 @@ td.num, th.num { font-family: var(--mono); text-align: right; padding-right: 0; 
 
 .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 
+/* ---------- script transcript ---------- */
+details.script {
+  border: 1px solid var(--rule);
+  padding: 16px 20px;
+  background: var(--paper-2);
+  margin-top: 18px;
+}
+details.script summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+}
+details.script[open] summary { margin-bottom: 16px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+#scriptBody p { font-size: 14.5px; line-height: 1.85; color: var(--ink-2); }
+
 footer {
   border-top: 1px solid var(--ink);
   padding: 30px 0 60px;
