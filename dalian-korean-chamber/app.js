@@ -1,0 +1,312 @@
+// 모바일 소식 목록·상세와 위챗 기사 일괄 등록 화면을 제어합니다.
+const main = document.querySelector("#main");
+const labels = { notice: "공지", event: "행사", news: "상회 소식" };
+const pages = document.documentElement.dataset.mode === "pages";
+const homeUrl = new URL("./", document.currentScript.src);
+
+function articleUrl(id) {
+  return pages ? new URL(`?article=${id}`, homeUrl).href : `/articles/${id}`;
+}
+
+function publicAsset(path) {
+  return pages && path.startsWith("/") && !path.startsWith("//")
+    ? new URL(path.slice(1), homeUrl).href
+    : path;
+}
+
+function node(tag, attributes = {}, content = "") {
+  const result = document.createElement(tag);
+  for (const [key, value] of Object.entries(attributes)) result.setAttribute(key, value);
+  result.textContent = content;
+  return result;
+}
+
+async function request(url, options = {}) {
+  const response = await fetch(url, options);
+  const data = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(data?.error ?? "요청을 처리하지 못했습니다. 입력 내용과 연결 상태를 확인해 주세요.");
+  return data;
+}
+
+function label(category) {
+  return node("span", { class: "tag", "data-kind": category }, labels[category]);
+}
+
+function meta(article) {
+  const result = node("div", { class: "article-meta" });
+  result.append(label(article.category));
+  if (article.published) result.append(node("time", { datetime: article.published }, article.published.replaceAll("-", ".")));
+  return result;
+}
+
+function articleCard(article) {
+  const item = node("article", { class: "list-card" });
+  const link = node("a", { href: articleUrl(article.id), class: "article-link" });
+  if (article.cover) {
+    const img = node("img", { class: "thumb", src: publicAsset(article.cover), alt: "", loading: "lazy", referrerpolicy: "no-referrer" });
+    img.addEventListener("error", () => img.remove());
+    link.append(img);
+  }
+  const copy = node("div", { class: "list-copy" });
+  copy.append(meta(article), node("h3", {}, article.title));
+  if (article.summary) copy.append(node("p", {}, article.summary));
+  link.append(copy, node("span", { class: "list-arrow", "aria-hidden": "true" }, "↗"));
+  item.append(link);
+  return item;
+}
+
+function home(articles) {
+  main.innerHTML = `
+    <section class="hero" aria-labelledby="home-title">
+      <nav class="hero-links" aria-label="소식 분류">
+        <a href="${new URL("?category=notice#updates", homeUrl)}">공지</a>
+        <a href="${new URL("?category=event#updates", homeUrl)}">행사</a>
+        <a href="${new URL("?category=news#updates", homeUrl)}">상회 소식</a>
+      </nav>
+      <h1 id="home-title">대련 소식</h1>
+      <p>상회의 공지와 행사 소식을 한곳에서 확인하세요.</p>
+    </section>
+    <div id="featured"></div>
+    <section id="updates" class="updates" aria-labelledby="feed-title">
+      <div class="feed-heading">
+        <h2 id="feed-title">최신 소식</h2>
+        <label class="search"><span class="sr-only">소식 검색</span><input id="search" type="search" placeholder="소식 검색"></label>
+      </div>
+      <div class="filters" role="group" aria-label="소식 분류"></div>
+      <div id="feed" class="feed"></div>
+    </section>`;
+  const filter = main.querySelector(".filters");
+  const feed = main.querySelector("#feed");
+  const search = main.querySelector("#search");
+  const notice = articles.find((article) => article.category === "notice");
+  if (notice) {
+    const band = node("section", { class: "featured", "aria-labelledby": "featured-title" });
+    band.append(node("h2", { id: "featured-title" }, "최근 공지"), articleCard(notice));
+    main.querySelector("#featured").append(band);
+  }
+  const category = new URLSearchParams(location.search).get("category");
+  let selected = Object.hasOwn(labels, category) ? category : "all";
+
+  const categories = Object.entries({ all: "전체", ...labels });
+  const buttons = categories.map(([value, title]) => {
+    const button = node("button", { type: "button", "aria-pressed": value === selected }, title);
+    button.addEventListener("click", () => {
+      selected = value;
+      const url = new URL(location.href);
+      if (value === "all") url.searchParams.delete("category");
+      else url.searchParams.set("category", value);
+      history.replaceState(null, "", url);
+      render();
+    });
+    filter.append(button);
+    return [value, button];
+  });
+
+  function render() {
+    for (const [value, button] of buttons) button.setAttribute("aria-pressed", value === selected);
+    const phrase = search.value.trim().toLocaleLowerCase();
+    const visible = articles.filter((article) => (
+      (selected === "all" || article.category === selected) &&
+      [article.title, article.summary, article.publisher].join(" ").toLocaleLowerCase().includes(phrase)
+    ));
+    if (visible.length) {
+      feed.replaceChildren(...visible.map(articleCard));
+    } else {
+      const state = node("div", { class: "empty" });
+      state.append(node("strong", {}, articles.length ? "조건에 맞는 소식이 없습니다." : "아직 등록된 소식이 없습니다."));
+      if (articles.length) state.append(node("p", {}, "다른 분류를 선택하거나 검색어를 지워 보세요."));
+      feed.replaceChildren(state);
+    }
+  }
+  search.addEventListener("input", render);
+  render();
+}
+
+function hydrateArticle(html, sourceUrl) {
+  const fragment = document.createElement("template");
+  fragment.innerHTML = html;
+  for (const img of fragment.content.querySelectorAll("img")) {
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    if (img.hasAttribute("src")) img.src = publicAsset(img.getAttribute("src"));
+    const source = img.dataset.src;
+    if (source) {
+      try {
+        const url = new URL(source, sourceUrl);
+        if (url.protocol === "https:") img.src = url.href;
+      } catch { /* 잘못된 이미지 주소는 원본 src를 유지합니다. */ }
+    }
+  }
+  for (const media of fragment.content.querySelectorAll("audio, video")) {
+    media.controls = true;
+    media.preload = "none";
+  }
+  for (const link of fragment.content.querySelectorAll("a[href]")) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  return fragment.content;
+}
+
+function showArticle(article) {
+  document.title = `${article.title} | 대련한국인(상)회`;
+  const page = node("article", { class: "detail" });
+  const actions = node("div", { class: "detail-actions" });
+  const homeLink = node("a", { href: homeUrl, class: "back-link" }, "← 소식 목록");
+  const sourceLabel = new URL(article.source_url).hostname === "mp.weixin.qq.com" ? "위챗 원문 ↗" : "출처 기사 ↗";
+  const original = node("a", { href: article.source_url, target: "_blank", rel: "noopener noreferrer", class: "secondary" }, sourceLabel);
+  actions.append(homeLink, original);
+  const title = node("h1", {}, article.title);
+  const articleMeta = meta(article);
+  if (article.publisher) articleMeta.append(node("span", {}, article.publisher));
+  const body = node("div", { class: "article-body" });
+  body.append(hydrateArticle(article.body, article.source_url));
+  page.append(actions, articleMeta, title, body);
+  main.replaceChildren(page);
+}
+
+function admin() {
+  document.title = "기사 등록 | 대련한국인(상)회";
+  main.innerHTML = `
+    <section class="admin-page" aria-labelledby="admin-title">
+      <a href="/" class="back-link">← 소식 홈</a>
+      <h1 id="admin-title">위챗 기사 등록</h1>
+      <div class="admin-settings">
+        <label>게시 분류<select id="category"><option value="notice">공지</option><option value="event">행사</option><option value="news" selected>상회 소식</option></select></label>
+        <label>관리자 키 <span class="subtle">서버에 설정된 경우</span><input id="secret" type="password" autocomplete="off"></label>
+      </div>
+      <section class="panel">
+        <h2>링크로 가져오기</h2>
+        <form id="batch">
+          <label for="links">위챗 기사 링크 · 한 줄에 하나씩, 최대 12개</label>
+          <textarea id="links" rows="6" placeholder="https://mp.weixin.qq.com/s/…" required></textarea>
+          <div class="form-actions"><button type="submit" class="primary">가져오기</button><button type="button" id="examples" class="secondary">제공된 링크 4개 채우기</button></div>
+        </form>
+        <p id="batch-status" role="status"></p>
+        <ul id="results" class="results"></ul>
+      </section>
+      <section class="panel" id="saved-section">
+        <h2>저장한 기사 등록</h2>
+        <p class="subtle">위챗에서 기사를 열어 HTML로 저장해 올리거나, 제목과 본문을 복사해 등록하세요.</p>
+        <form id="saved">
+          <label>원본 링크<input id="source" type="url" placeholder="https://mp.weixin.qq.com/s/…" required></label>
+          <label>기사 HTML 파일<input id="file" type="file" accept=".html,.htm,text/html"></label>
+          <div id="manual">
+            <label>제목<input id="title" maxlength="300"></label>
+            <label>본문<textarea id="text" rows="6"></textarea></label>
+            <label>발행일 <span class="subtle">선택 입력</span><input id="published" type="date"></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="primary">소식에 게시</button></div>
+        </form>
+        <p id="saved-status" role="status"></p>
+      </section>
+    </section>`;
+  const find = (id) => document.getElementById(id);
+  const headers = () => ({ "Content-Type": "application/json", "X-Admin-Key": find("secret").value });
+  const category = () => find("category").value;
+  const batchStatus = find("batch-status");
+  const savedStatus = find("saved-status");
+
+  find("examples").addEventListener("click", async () => {
+    try {
+      const links = await request("/api/admin/examples", { headers: headers() });
+      find("links").value = links.join("\n");
+      batchStatus.textContent = "제공된 링크 4개를 입력했습니다.";
+    } catch (error) {
+      batchStatus.textContent = error.message;
+    }
+  });
+
+  find("batch").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const submit = event.submitter;
+    submit.disabled = true;
+    batchStatus.textContent = "위챗 기사에 연결하는 중입니다…";
+    const results = find("results");
+    results.replaceChildren();
+    try {
+      const links = [...new Set(find("links").value.split(/\s+/u).filter(Boolean))];
+      const imported = await request("/api/admin/import", {
+        method: "POST", headers: headers(), body: JSON.stringify({ links, category: category() }),
+      });
+      const success = imported.filter((item) => item.article_id).length;
+      batchStatus.textContent = `게시 ${success}건 · 확인 필요 ${imported.length - success}건`;
+      for (const item of imported) {
+        const row = node("li");
+        row.append(node("span", { class: "result-url" }, item.url));
+        if (item.article_id) {
+          row.append(node("a", { href: `/articles/${item.article_id}` }, "게시된 소식 보기 →"));
+        } else {
+          row.append(node("p", {}, item.error));
+          const retry = node("button", { type: "button", class: "secondary" }, "이 링크 직접 등록");
+          retry.addEventListener("click", () => { find("source").value = item.url; find("source").focus(); });
+          row.append(retry);
+        }
+        results.append(row);
+      }
+    } catch (error) {
+      batchStatus.textContent = error.message;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  find("file").addEventListener("change", () => {
+    find("manual").hidden = Boolean(find("file").files.length);
+  });
+
+  find("saved").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const submit = event.submitter;
+    submit.disabled = true;
+    savedStatus.textContent = "기사 등록 중입니다…";
+    try {
+      const file = find("file").files[0];
+      if (file && file.size > 8 * 1024 * 1024) throw new Error("HTML 파일은 8MB 이하로 저장해 주세요.");
+      const item = await request("/api/admin/saved", {
+        method: "POST",
+        headers: headers(),
+        body: JSON.stringify({
+          url: find("source").value, category: category(), html: file ? await file.text() : "",
+          title: find("title").value, text: find("text").value, published: find("published").value,
+        }),
+      });
+      event.target.reset();
+      find("manual").hidden = false;
+      savedStatus.replaceChildren("게시했습니다. ", node("a", { href: `/articles/${item.article_id}` }, "소식 보기 →"));
+    } catch (error) {
+      savedStatus.textContent = error.message;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+}
+
+async function openPage() {
+  try {
+    if (pages) {
+      const article = new URLSearchParams(location.search).get("article");
+      if (article === null) {
+        home(await request(new URL("articles.json", homeUrl)));
+        if (location.hash === "#updates") document.querySelector("#updates").scrollIntoView();
+      } else if (/^[1-9][0-9]*$/u.test(article)) {
+        showArticle(await request(new URL(`article-data/${article}.json`, homeUrl)));
+      } else {
+        throw new Error("해당 소식을 찾을 수 없습니다.");
+      }
+    } else if (location.pathname === "/admin") {
+      admin();
+    } else if (location.pathname.startsWith("/articles/")) {
+      showArticle(await request(`/api${location.pathname}`));
+    } else {
+      home(await request("/api/articles"));
+      if (location.hash === "#updates") document.querySelector("#updates").scrollIntoView();
+    }
+  } catch (error) {
+    const state = node("section", { class: "empty page-error" });
+    state.append(node("p", {}, error.message), node("a", { href: homeUrl, class: "back-link" }, "← 소식 홈"));
+    main.replaceChildren(state);
+  }
+}
+
+openPage();
