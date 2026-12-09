@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A town whose faces change every second</title>
+<meta name="description" content="The composition never moves, yet the eyes, mouths and hands of the characters are redrawn every second. One unbroken sho">
+<meta property="og:title" content="A town whose faces change every second">
+<meta property="og:image" content="../assets/frames/f_5.0.jpg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/creature-town/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/creature-town/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/creature-town/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/creature-town/ja/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>X clip teardown · @windwavegreen2</span>
+  <span class="right"><span class="langs">
+    <a href="../">KO</a>
+    <a href="../en/" class="on">EN</a>
+    <a href="../zh/">中文</a>
+    <a href="../ja/">日本語</a>
+  </span></span>
+</div></div>
+
+<header class="wrap hero">
+  <div>
+    <p class="kicker">X clip teardown · @windwavegreen2</p>
+    <h1>15 seconds,<br>one town,<br><em>faces that never settle.</em></h1>
+    <p class="lede">The composition never moves, yet the eyes, mouths and hands of the characters are redrawn every second. One unbroken shot with no camera move — so we measured, frame by frame, what stays fixed and what drifts.</p>
+  </div>
+  <dl class="hero-meta"><dt>Source</dt><dd>@windwavegreen2 (green_2)<br>2026-12-06 · 238 likes</dd><dt>Shared by</dt><dd>@rainxlh<br>2026-12-07</dd><dt>Format</dt><dd>1280×720 · 24fps<br>15.04s · 3.93Mbps</dd></dl>
+</header>
+
+<div class="wrap shell">
+<aside class="toc"><div class="toc-title">Contents</div><a href="#s1">Overview</a><a href="#s2">Scene</a><a href="#s3">Motion</a><a href="#s4">Generation</a><a href="#s5">Colour</a><a href="#s6">Specs</a><a href="#s7">Source</a></aside>
+<main>
+
+<section id="s1"><h2><span class="num">01</span>At a glance</h2>
+  <div class="kpis"><div class="kpi"><span class="v">15.04s</span><span class="k">length</span></div><div class="kpi"><span class="v">361</span><span class="k">frames</span></div><div class="kpi"><span class="v">1 shot</span><span class="k">cuts</span></div><div class="kpi"><span class="v">0.1px</span><span class="k">camera move</span></div></div><p>There is not a single edit. The same picture holds for the whole clip and all motion happens inside it.</p></section>
+
+<section id="s2"><h2><span class="num">02</span>Scene construction</h2>
+  <p>The frame stacks three layers: darker behind, brighter and smaller in front.</p>
+  <div class="layers"><div class="layer"><h3>Backdrop</h3><p>Deep navy hills under a pale dawn sky. White negative space is 28% of the frame.</p></div><div class="layer"><h3>Midground</h3><p>Blue buildings with faces. Windows glow like eyes and the signs carry lettering such as &ldquo;8K&rdquo;.</p></div><div class="layer"><h3>Foreground</h3><p>A dense row of rabbit-like children, black cat-eared silhouettes and fluffy-haired creatures. Their size is the perspective.</p></div></div>
+  <h3>What is on screen</h3><ul class="inv"><li>12–14 small rabbit-eared creatures — each with its own clothes and eyes</li><li>2 black silhouettes with pointed ears (only the yellow eyes glow)</li><li>5–6 buildings with faces — windows laid out in grids</li><li>Many fish swimming through the air — floating above the town</li><li>Street furniture: lamps, antennas, post boxes</li><li>Lettering on the signs (8K and others) — text used as decoration</li></ul>
+  <p class="small">The count changes from frame to frame. Even while you count, another one appears beside it.</p>
+  <div class="gallery"><figure><img src="../assets/frames/f_0.2.jpg" alt="00:00.2"><figcaption><span class="t">00:00.2</span></figcaption></figure><figure><img src="../assets/frames/f_2.5.jpg" alt="00:02.5"><figcaption><span class="t">00:02.5</span></figcaption></figure><figure><img src="../assets/frames/f_5.0.jpg" alt="00:05.0"><figcaption><span class="t">00:05.0</span></figcaption></figure><figure><img src="../assets/frames/f_7.5.jpg" alt="00:07.5"><figcaption><span class="t">00:07.5</span></figcaption></figure><figure><img src="../assets/frames/f_10.0.jpg" alt="00:10.0"><figcaption><span class="t">00:10.0</span></figcaption></figure><figure><img src="../assets/frames/f_14.5.jpg" alt="00:14.5"><figcaption><span class="t">00:14.5</span></figcaption></figure></div></section>
+
+<section id="s3"><h2><span class="num">03</span>Motion</h2>
+  <p>The camera does not move, yet the picture never stops changing. Averaging the frame-to-frame difference per second gives one curve.</p>
+  <figure class="chart"><img src="../assets/svg/curve-en.svg" alt="Frame-to-frame change (mean absolute difference, 0–255 grey)">
+    <figcaption>Frame-to-frame change (mean absolute difference, 0–255 grey)</figcaption></figure>
+  <p>It peaks around six seconds (6.5) and settles again. Start (1.0) and end (1.8) are calm; in the middle the faces and arms shake the most.</p><p class="small">Camera movement is effectively zero (0.1px horizontally). Every change belongs to the subjects themselves.</p></section>
+
+<section id="s4"><h2><span class="num">04</span>Signs of generation</h2>
+  <p>These are observations; the model that produced it is not confirmed.</p><ul class="obs"><li>Fixed composition, mutating detail — keeping the frame while redrawing only the faces is a familiar image-to-video pattern.</li><li>Eyes and mouths disagree — the same character's eye colour changes between frames.</li><li>Crowd density drifts — individuals appear and disappear.</li><li>Text dissolves into shapes — the sign lettering resembles letters without being readable ones.</li></ul>
+  <p class="note">rea-video's automatic verdict was &lsquo;AI-generated 100%&rsquo; at 42% confidence. It reads pixel statistics only, so treat it as a hint to be read alongside the observations above, not as proof.</p></section>
+
+<section id="s5"><h2><span class="num">05</span>Colour</h2>
+  <h3>Seven-colour palette (mid frame)</h3>
+  <figure class="chart"><img src="../assets/svg/palette-en.svg" alt="Seven-colour palette (mid frame)"></figure>
+  <p>23% navy sits on 28% white, and two steps of blue split most of the rest. Warm tones take barely 10% — which is why the whole frame reads cold and quiet.</p><p class="small">Mean luma 168, contrast (standard deviation) 71 — dark silhouettes over a bright backdrop.</p></section>
+
+<section id="s6"><h2><span class="num">06</span>Specs</h2>
+  <table class="spec"><tbody><tr><th>Container</th><td>MP4</td></tr><tr><th>Video</th><td>H.264 · 1280×720 · 24fps</td></tr><tr><th>Bitrate</th><td>3.93 Mbps</td></tr><tr><th>Length</th><td>15.042s · 361 frames</td></tr><tr><th>Audio</th><td>AAC · 48kHz · stereo</td></tr><tr><th>Level</th><td>−39.3 dB mean · −26.3 dB peak</td></tr><tr><th>Size</th><td>7.05 MB</td></tr></tbody></table><p class="small">The audio is almost inaudible. A music bed is there, but at −39 dB average it works as ambience.</p></section>
+
+<section id="s7"><h2><span class="num">07</span>Source and credit</h2>
+  <p>The video file is not hosted here. Watch it at the original post.</p><p><a class="btn" href="https://x.com/windwavegreen2/status/2129492649715568978" target="_blank" rel="noopener">Original post — @windwavegreen2</a>
+  <a class="btn ghost" href="https://x.com/rainxlh/status/2129946778946711661" target="_blank" rel="noopener">Shared post — @rainxlh</a></p><p class="small">Frames are quoted for analysis. Every number, colour and delta was measured on this file.</p></section>
+
+</main></div>
+
+<footer><div class="wrap"><div>Source: @windwavegreen2 → @rainxlh</div><div>Measured with ffmpeg · OpenCV · rea-video · 2026.12.09</div></div></footer>
+</body></html>
