@@ -59,7 +59,7 @@ function home(articles) {
   main.innerHTML = `
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-scene">
-        <img class="hero-image" src="${new URL("dalian-xinghai-bay.jpg", homeUrl)}"
+        <img class="hero-image" src="${new URL("dalian-xinghai-bay.svg", homeUrl)}"
           width="1280" height="960" alt="해 질 무렵의 다롄 싱하이만 대교" fetchpriority="high">
         <div class="hero-copy">
           <h1 id="home-title">대련 소식</h1>
