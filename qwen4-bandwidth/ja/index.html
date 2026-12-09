@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacBook と RTX Spark で Qwen4 を動かす — メモリ帯域の戦い · 動画分解ノート</title>
+<meta name="description" content="韓国テックチャンネルの Qwen4 ローカル推論回をフレーム単位で分解。33GB のファイルがトークンあたり約 2GB しか読まない理由、メモリ帯域マップ、VRAM オフロードの罠、Qualcomm HBC まで数字で整理。">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314120f'/%3E%3Crect x='6' y='18' width='4' height='8' fill='%23b03d1b'/%3E%3Crect x='12' y='12' width='4' height='14' fill='%23f4f2ee'/%3E%3Crect x='18' y='7' width='4' height='19' fill='%23b03d1b'/%3E%3Crect x='24' y='15' width='3' height='11' fill='%23f4f2ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-bandwidth/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-bandwidth/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/qwen4-bandwidth/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-bandwidth/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-bandwidth/">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>動画分解ノート / 2026.12.09</span>
+    <span class="right">
+      <span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a class="on" href="./">日本語</a></span>
+      <a href="https://youtu.be/bcksryORmow" target="_blank" rel="noopener">元動画 · 안될공학</a>
+    </span>
+  </div>
+</div>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">Qwen4 · ローカル推論 · メモリ帯域</p>
+      <h1>33GB のモデルが<br>2GB しか読まないなら、<br><em>速さはどこで分かれるのか</em></h1>
+      <p class="lede">M5 Pro MacBook Pro と RTX Spark に Qwen4 を載せた 14 分 47 秒。この動画が本当に見せているのはモデルの性能表ではなく <b>メモリ帯域の地図</b>です。フレームと発話をすべて分解し、数字だけを残しました。</p>
+    </div>
+    <dl class="hero-meta">
+      <dt>元動画</dt>
+      <dd>안될공학（韓国テックチャンネル）<br>「容量だけで買うと後悔する | MacBook Pro・RTX Spark で Qwen4 を動かして分かれたメモリ帯域の戦い」</dd>
+      <dt>公開</dt>
+      <dd>2026.12.08 · 14:47 · 108,362 回再生</dd>
+      <dt>比較対象</dt>
+      <dd>Qwen4-35B-A3B（Q4_K_M、33GB）対 Dense 27B（16–19GB）</dd>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+
+<aside class="toc">
+  <div class="toc-title">目次</div>
+  <a href="#tldr">一行の結論</a>
+  <a href="#intel">知能はどこまで</a>
+  <a href="#why">33GB でも速い理由</a>
+  <a href="#bw">帯域マップ</a>
+  <a href="#vram">VRAM の罠</a>
+  <a href="#dimm">4 枚挿しが遅い理由</a>
+  <a href="#phone">スマホまで</a>
+  <a href="#real">実測事例</a>
+  <a href="#prefill">プリフィルとデコード</a>
+  <a href="#buy">購入チェックリスト</a>
+  <a href="#refs">参考画像</a>
+  <a href="#anatom">動画分解</a>
+  <a href="#script">全文スクリプト</a>
+</aside>
+
+<main>
+
+<section id="tldr">
+  <h2><span class="num">01</span>一行の結論</h2>
+  <p>モデルファイルが 33GB でも、トークン 1 個につき 33GB 読むわけではありません。Qwen4-35B-A3B は 350 億パラメータのうち約 30 億だけが動く MoE 構造なので、4bit では <b>トークンあたり実際に読む重みは 2GB 少々</b>。生成速度の上限はモデルの大きさではなく、<b>メモリが毎秒何 GB 運べるか</b>で決まります。同じ 33GB のファイルが、DDR5 デスクトップなら約 40 tok/s、300GB/s の統合メモリ機なら 130 tok/s になります。</p>
+
+  <div class="kpis">
+    <div class="kpi"><span class="v">33<small>GB</small></span><span class="k">Q4_K_M のファイルサイズ<br>（本体 35B + N-gram 20B + MTP）</span></div>
+    <div class="kpi"><span class="v">2.2<small>GB</small></span><span class="k">トークンあたり実読量<br>（35B 中 3B が稼働）</span></div>
+    <div class="kpi"><span class="v">130<small>tok/s</small></span><span class="k">300GB/s 機の理論上限<br>Dense 27B は 15–18</span></div>
+    <div class="kpi"><span class="v">61.8</span><span class="k">DeepSWE v1.1<br>前世代 42.2 → +19.6 点</span></div>
+    <div class="kpi"><span class="v">25</span><span class="k">Artificial Analysis 総合<br>（GPT-6 Luna 23–28.4）</span></div>
+  </div>
+  <p class="small">数値はすべて動画内の発話と画面グラフィックによるものです。公式スペックとコミュニティ実測が混在しているため、表ごとに性格を明記しました。</p>
+</section>
+
+<section id="intel">
+  <h2><span class="num">02</span>知能はどこまで来たか</h2>
+  <p>動画は「本体を小さくして、性能はどこまで追いついたか」を最初の問いに置きます。Artificial Analysis の総合スコアで Qwen4 は <b>25</b>。OpenAI が API で提供する GPT-6 Luna が推論設定により 23–28.4 なので、クラウドモデルのちょうど真ん中に入った形です。最上位の Gemini 4 Carbon（60 点台）とは階級が違う、と動画も明言します。</p>
+  <p>もっと目を引くのはコーディングです。Alibaba が公開したコーディングエージェント試験 DeepSWE v1.1 で、前世代の Qwen3.8 27B が 42.2 点、今回は 61.8 点。<b>一世代で +19.6 ポイント</b>です。</p>
+
+  <figure>
+    <img src="../assets/refs/ref04.png" alt="DeepSWE v1.1 比較：Qwen3.8 27B 42.2 対 Qwen4-35B-A3B 61.8（+19.6）">
+    <figcaption><b>02:20</b> DeepSWE v1.1 — Qwen3.8 27B 42.2 → Qwen4-35B-A3B 61.8（+19.6）。動画の画面キャプチャ。</figcaption>
+  </figure>
+
+  <p class="note">動画は「この点数はベンチマークに載った元モデルのもの」と線を引きます。デモに使ったのは個人 PC に載るよう圧縮した 4bit ファイルなので、知能スコアと体感速度は別物として見るべきだ、という姿勢です。</p>
+</section>
+
+<section id="why">
+  <h2><span class="num">03</span>33GB でも速い理由 — 読む量の錯覚</h2>
+  <p>言語モデルは答えを一気に吐き出しません。トークンを 1 個作るたびに、その計算に必要な重みをメモリから<b>毎回読み直します</b>（デコード段階）。演算器ではなくメモリ読み出しがボトルネックになるローカル環境では、</p>
+  <p style="font-family:var(--mono);font-size:15px;border-left:2px solid var(--accent);padding-left:14px">理論上限（tok/s）≈ メモリ帯域（GB/s）÷ トークンあたり読む量（GB）</p>
+  <p>この式が動画全体を貫きます。「35B なのにファイルは 33GB」という疑問もここから出ますが、答えはファイルの構成にあります。</p>
+
+  <figure>
+    <img src="../assets/refs/ref01.png" alt="Q4_K_M ファイル約 33GB：本体 350 億、N-gram 参照表 200 億、MTP">
+    <figcaption><b>01:38</b> 33GB の中身 — 本体 350 億 + N-gram 参照表 200 億 + MTP。合計 570 億パラメータ相当。動画の画面キャプチャ。</figcaption>
+  </figure>
+
+  <h3>N-gram 参照表は「巨大なカンニングペーパー」</h3>
+  <p>よく隣り合うトークンの組み合わせを表から引き、計算に足す仕組みです。表は 200 億件と巨大ですが、トークン 1 個を作るときに読むのは<b>たった 16 行</b>。対応ランタイムでは表を SSD に置き、必要時だけ読むこともできます。つまり 33GB がメモリに載っていても、4bit でトークンあたり実際に触るのは 2GB 少々です。</p>
+
+  <figure>
+    <img src="../assets/refs/ref02.png" alt="載せる量と読む量：Qwen4 は 33GB 中 2.2GB を読み、Dense 27B は 16–19GB を全部読む">
+    <figcaption><b>02:45</b> 載せる量と読む量は違う — 33GB のうち 2.2GB 対、Dense 27B は 16–19GB を全読。動画の画面キャプチャ。</figcaption>
+  </figure>
+
+  <p>逆に、名前だけ見れば小さい Dense 27B は、トークンごとに本体 16–19GB を丸ごと読みます。300GB/s の機体に当てはめると、こう分かれます。</p>
+
+  <figure>
+    <img src="../assets/refs/ref03.png" alt="Qwen4-35B-A3B 136 tok/s 対 Dense 27B 15.5–18.1 tok/s">
+    <figcaption><b>04:05</b> 同じ機体、同じ帯域 — 136 tok/s 対 15.5–18.1 tok/s。動画の画面キャプチャ。</figcaption>
+  </figure>
+
+  <p>実測もこの計算に従います。StorageReview が RTX Spark 搭載ミニ PC（MSI Edge Mesa N AI+）で 27B Dense を 4bit で動かした結果は<b>秒速 13 トークン</b>。理論値 15–18 の 70–80% です。ファイルサイズやモデル名の数字だけで速度を推測すると大きく外れます。</p>
+
+  <h3>おまけ：MTP</h3>
+  <p>次のトークンを数個先に下書きし、本体がまとめて検証する方式（Multi-Token Prediction）。下書きが当たれば、重みを一度読むだけで複数トークンを出せるため、上の式より実速度が伸びる余地があります。</p>
+</section>
+
+<section id="bw">
+  <h2><span class="num">04</span>メモリ帯域マップ 89.6 → 1,792 GB/s</h2>
+  <p>動画が並べる数字を 1 画面にまとめるとこの図になります。デコード速度の上限はこの棒の長さにほぼ比例します。タブで階級ごとに見てください。</p>
+
+  <div class="chartbar">
+    <div class="tabs" id="bwTabs">
+      <button data-group="all" class="on">すべて</button>
+      <button data-group="pc">デスクトップ / ノート</button>
+      <button data-group="unified">統合メモリ</button>
+      <button data-group="gpu">外付け GPU</button>
+      <button data-group="server">サーバー（参考）</button>
+    </div>
+    <div id="bwChart"></div>
+    <p class="small">棒は GB/s の線形スケール、右の小数字はメモリ容量。サーバー HBM は階級比較用の参考値（動画の発話 3.3TB/s）。</p>
+  </div>
+
+  <div class="figure-row">
+    <figure>
+      <img src="../assets/refs/ref06.png" alt="デスクトップ・ノートのメモリ帯域：DDR5-5600 89.6、DDR5-6400 102.4、LPDDR5X-8533 136.5、Snapdragon X2 Elite 152">
+      <figcaption><b>07:10</b> デスクトップ・ノートの帯域。動画の画面キャプチャ。</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/refs/ref07.png" alt="統合メモリ：DGX Spark 273、RTX Spark 300、M5 Pro MacBook Pro 307">
+      <figcaption><b>07:35</b> 統合メモリの帯域。動画の画面キャプチャ。</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="../assets/refs/ref08.png" alt="外付け GPU：RTX 5060 ノート 384/8GB、RTX 5070 672/12GB、RTX 5090 1792/32GB">
+    <figcaption><b>08:05</b> 外付け GPU — 帯域は圧倒的だが容量は 8/12/32GB で止まる。動画の画面キャプチャ。</figcaption>
+  </figure>
+
+  <p>式に入れると、普通の DDR5 デスクトップは 40 tok/s 台、Mac と Spark は 120–140 tok/s 台の理論上限になります。ここまでは「メモリが広ければ速い」という平凡な結論。動画の本当の転換点は次の節です。</p>
+</section>
+
+<section id="vram">
+  <h2><span class="num">05</span>VRAM の罠 — 33GB は 12GB に入らない</h2>
+  <p>RTX 5090 の 1,792GB/s は統合メモリ機の 6 倍。ところが Q4_K_M ファイルは 33GB。RTX 5070（12GB）には最初から入りません。5090（32GB）でも 1GB 足りません。あふれた分はシステムメモリに押し出され、GPU がそれを取りに行くには PCIe を渡る必要があります。</p>
+
+  <table>
+    <thead><tr><th>経路</th><th class="num">帯域</th><th class="num">33GB のうち載せられる量</th></tr></thead>
+    <tbody>
+      <tr><td>RTX 5070 VRAM</td><td class="num">672 GB/s</td><td class="num">12GB（36%）</td></tr>
+      <tr><td>PCIe 5.0 ×16（片方向）</td><td class="num">64 GB/s</td><td class="num">—</td></tr>
+      <tr><td>DDR5-6400 システムメモリ</td><td class="num">102.4 GB/s</td><td class="num">残り 21GB</td></tr>
+    </tbody>
+  </table>
+
+  <p>動画はこれを 80/20 に単純化します。データの 80% は 1,000GB/s の VRAM に、20% だけが 100GB/s のシステムメモリにあるとして —</p>
+
+  <div class="calc">
+    <h4>オフロード比率の計算機</h4>
+    <p class="hint">Qwen4-35B-A3B（33GB、トークンあたり 2.2GB 読み）を RTX 5070 級の機体（VRAM 672GB/s · DDR5-6400 102.4GB/s）に載せた場合。スライダーは VRAM に常駐する割合。</p>
+    <input id="offload" type="range" min="0" max="36" value="36" step="1">
+    <div class="range-labels"><span>0%（すべてシステムメモリ）</span><span>36%（12GB を満杯）</span></div>
+    <div class="calc-out">
+      <div><span class="v" id="cEff">672</span><span class="k">実効帯域 GB/s</span></div>
+      <div><span class="v" id="cTok">305</span><span class="k">理論上限 tok/s</span></div>
+      <div><span class="v" id="cPen">1.00×</span><span class="k">全部 VRAM のとき比</span></div>
+    </div>
+  </div>
+
+  <p>動画の 80/20 仮定をそのまま入れると、読み出し時間は <b>2.8 倍</b>になり、体感速度は 3 分の 1 まで落ちます。「たった 20% が遅い側にあるだけなのに、その 20% を待つ時間が全体の 7 割以上を食う」というのが動画の表現です。</p>
+</section>
+
+<section id="dimm">
+  <h2><span class="num">06</span>なら 4 枚挿せばいい — 物理の壁</h2>
+  <p>デスクトップの DIMM スロットは CPU から数センチ離れたコネクタです。信号は長い配線を通り、モジュールを増やすほど電気的負荷が増えて<b>逆にクロックを下げざるを得ません</b>。Ryzen 9 9900X では 2 枚なら DDR5-5600、4 枚挿すと 3600 まで落ちます。</p>
+  <p>一方、Mac と RTX Spark の LPDDR5X 統合メモリはダイのすぐ隣に半田付けされます。距離が短いぶん、256bit のような広い通路を高速で敷けます。代わりに後からメモリを買って挿す増設は諦めることになります。AI PC 市場が SoC + 統合メモリに集まっている理由です。</p>
+  <p>Apple Silicon は当初から CPU と GPU が 1 つのメモリを共有し、上位チップでバスを広げて M5 Max は 614GB/s に達します。NVIDIA も Windows PC 向け RTX Spark で同じ答え（LPDDR5X 統合、最大 128GB）を出しました。</p>
+</section>
+
+<section id="phone">
+  <h2><span class="num">07</span>手のひらまで来た帯域の戦い — Qualcomm HBC</h2>
+  <p>サーバーは H100 のように HBM を積んで秒速 3.3TB を出します。それをスマホに入れるにはコスト・電力・発熱がすべて無理です。モバイルでは「どれだけ速く運ぶか」と同じくらい<b>どれだけ遠くまで運ばずに済むか</b>が鍵になります。</p>
+  <p>動画が注目したのは Qualcomm の <b>HBC</b>。低電力 DRAM を演算回路の真上に積み、データが長い配線を渡らずメモリの目の前で計算します。クリスティアーノ・アモン CEO がカンファレンスで語った目標は 1bit あたり 0.5 ピコジュール、実シリコンでは <b>0.33 ピコジュール</b>まで下げたといいます。来年 3 月の MWC で、この技術を載せたスマホ・タブレット向け AI 補助チップを公開する予告も出ています。</p>
+  <p class="note">宿題もあります。Notebookcheck が匿名情報を引いて伝えた報道によれば、Qualcomm のスマホ向けチップ候補は 8W の持続負荷シミュレーションで約 1 分 30 秒でサーマルスロットリングに入りました。狭い筐体でこの速度をどれだけ保てるかは、実製品を待つしかありません。</p>
+</section>
+
+<section id="real">
+  <h2><span class="num">08</span>実測事例 — 同じモデルで 2 倍差</h2>
+  <p>動画が自分では統制実験できない部分は、コミュニティの測定で埋めます。同じ Qwen4 を M4 Max Mac Studio（546GB/s）と DGX Spark（273GB/s）で動かした結果、帯域がちょうど 2 倍のとき、出力も 170.7 対 88.7 tok/s とほぼ 2 倍になりました。</p>
+
+  <figure>
+    <img src="../assets/refs/ref05.png" alt="Mac Studio と DGX Spark の比較：帯域 546 対 273 GB/s、生成 170.7 対 88.7 tok/s">
+    <figcaption><b>06:40</b> 帯域 2 倍 → 生成速度 2 倍。ランタイムと量子化が異なり完全な統制比較ではない。動画の画面キャプチャ。</figcaption>
+  </figure>
+
+  <table>
+    <thead><tr><th>機体 / 条件</th><th class="num">帯域</th><th class="num">出力</th><th>備考</th></tr></thead>
+    <tbody>
+      <tr><td>M4 Max Mac Studio（コミュニティ）</td><td class="num">546 GB/s</td><td class="num">170.7 tok/s</td><td>oMLX oQ4e</td></tr>
+      <tr><td>DGX Spark（コミュニティ）</td><td class="num">273 GB/s</td><td class="num">88.7 tok/s</td><td>llama.cpp Q4_K_M</td></tr>
+      <tr><td>RTX Spark デスクトップ</td><td class="num">300 GB/s</td><td class="num">約 63 tok/s</td><td>下書きモデルなし</td></tr>
+      <tr><td>M5 Pro MacBook + DFlash2 下書き</td><td class="num">307 GB/s</td><td class="num">92 / 182 tok/s</td><td>英文散文 / コード</td></tr>
+      <tr><td>MSI Edge Mesa N AI+ · Dense 27B 4bit</td><td class="num">273 GB/s</td><td class="num">13 tok/s</td><td>StorageReview</td></tr>
+    </tbody>
+  </table>
+  <p class="small">測定環境・ランタイム・量子化がばらばらなので「どの機械が 1 位」と読むべきではありません。同じ PC でも作業内容と実行オプションでこれだけ振れる、という感覚をつかむ表です。</p>
+
+  <h3>実行スタックが違えば結果も違う</h3>
+  <p>MacBook Pro は Apple Silicon 専用の MLX 版、RTX Spark は GGUF を llama.cpp で読み CUDA 経由で GPU に渡す構成でした。同じモデルでも、重みをどこまで削ったか、ランタイムが GPU をどう使うかで速度は大きく変わります。</p>
+</section>
+
+<section id="prefill">
+  <h2><span class="num">09</span>体感速度の 2 拍子 — プリフィルとデコード</h2>
+  <div class="twocol">
+    <div>
+      <h3>プリフィル（最初の 1 文字まで）</h3>
+      <p>長い文書やコードを丸ごと投げると、書く前にまず入力全体を読み理解する区間が要ります。ここは <b>GPU 演算</b>の比重が大きい。トークン速度が速くても、入力が長ければ最初の 1 文字まで待たされます。</p>
+    </div>
+    <div>
+      <h3>デコード（読む速度）</h3>
+      <p>答えを 1 文字ずつ作る区間。ここが <b>メモリ帯域</b>の戦いで、本ページの計算はすべてこの区間の話です。</p>
+    </div>
+  </div>
+  <p class="big-quote">ローカル AI の体感速度は、<span>最初の答えがどれだけ早く始まるか（プリフィル）</span>と、<span>始まったあと読み手の速度に途切れず追いつけるか（デコード）</span>、この 2 拍子が揃って初めて出ます。</p>
+</section>
+
+<section id="buy">
+  <h2><span class="num">10</span>購入チェックリスト — スペック表で見る 2 つの数字</h2>
+  <p>Qwen4 のように本体は大きいのにトークンあたりの読み出しを極端に削ったモデルが登場し、個人アシスタントやコーディング補助を自分の PC で動かすことが現実になりました。新しい PC・ノートを選ぶとき、動画が示す順序はこうです。</p>
+  <table>
+    <thead><tr><th class="num">順</th><th>見るもの</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>メモリ<b>容量</b></td><td>使いたいモデルが余裕を持って載る必要がある。33GB のファイルなら最低 36GB、KV キャッシュまで見るなら 48GB 以上が安全。</td></tr>
+      <tr><td class="num">2</td><td>メモリ<b>帯域</b>（GB/s）</td><td>同容量のノート 2 台を分けるのはこの数字。デコード上限がここで決まる。</td></tr>
+      <tr><td class="num">3</td><td>プリフィル演算力</td><td>長い文書やコードをよく投げるなら、初回応答の遅れが体感を左右する。</td></tr>
+    </tbody>
+  </table>
+  <p>「容量だけで買うと後悔する」というタイトルの意味はここにあります。</p>
+</section>
+
+<section id="refs">
+  <h2><span class="num">11</span>参考画像 — 動画の核となるグラフィック 8 枚</h2>
+  <p>動画の結論を作った画面です。各画像は本文の該当節でも使っており、ここでは元の比率のまま並べました。</p>
+  <div class="gallery">
+    <figure><img src="../assets/refs/ref01.png" alt="33GB の中身"><figcaption><span class="t">33GB とは</span>本体 350 億 · N-gram 表 200 億 · MTP。対応ランタイムは表を SSD に逃がせる。</figcaption></figure>
+    <figure><img src="../assets/refs/ref02.png" alt="載せる量と読む量"><figcaption><span class="t">載せる量 vs 読む量</span>33GB のうち 2.2GB だけ読む。Dense 27B は 16–19GB 全読。</figcaption></figure>
+    <figure><img src="../assets/refs/ref03.png" alt="136 tok/s 対 15.5-18.1 tok/s"><figcaption><span class="t">同じ帯域、違う速度</span>Qwen4 136 tok/s 対 Dense 27B 15.5–18.1 tok/s（全読）。</figcaption></figure>
+    <figure><img src="../assets/refs/ref04.png" alt="DeepSWE v1.1 42.2 → 61.8"><figcaption><span class="t">コーディング知能</span>DeepSWE v1.1 42.2 → 61.8、一世代で +19.6 点。</figcaption></figure>
+    <figure><img src="../assets/refs/ref05.png" alt="Mac Studio と DGX Spark"><figcaption><span class="t">帯域 2 倍 = 速度 2 倍</span>546 対 273 GB/s、170.7 対 88.7 tok/s。</figcaption></figure>
+    <figure><img src="../assets/refs/ref06.png" alt="デスクトップ・ノートの帯域"><figcaption><span class="t">デスクトップ・ノート</span>DDR5-5600 89.6 → Snapdragon X2 Elite 152 GB/s。</figcaption></figure>
+    <figure><img src="../assets/refs/ref07.png" alt="統合メモリの帯域"><figcaption><span class="t">統合メモリ</span>DGX Spark 273 · RTX Spark 300 · M5 Pro 307 GB/s。</figcaption></figure>
+    <figure><img src="../assets/refs/ref08.png" alt="外付け GPU の帯域"><figcaption><span class="t">外付け GPU</span>5060 384 · 5070 672 · 5090 1,792 GB/s、容量は 8/12/32GB。</figcaption></figure>
+  </div>
+</section>
+
+<section id="anatom">
+  <h2><span class="num">12</span>動画分解 — どう作られたか</h2>
+  <p>rea-video で 886 秒すべてを分解しました。この動画は <b>3D アバター進行 + 実写 B-roll + AI 生成の概念イラスト + コード描画のチャートスライド</b>を混ぜた構成です。</p>
+
+  <h3>区間タイムライン</h3>
+  <div id="chapterList" class="chapters"></div>
+
+  <h3>画面タイプ</h3>
+  <div id="anatomBody">
+    <table>
+      <thead><tr><th>比率</th><th>タイプ</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td class="num">92%</td><td>コード / テンプレート描画</td><td>チャート、スライド、字幕、強調キャプションまでプログラムで合成。動画の本体。</td></tr>
+        <tr><td class="num">6%</td><td>AI 生成の映像・画像</td><td>基板上で発光するエキスパートノード、メモリダイの積層などの概念イラスト。</td></tr>
+        <tr><td class="num">1%</td><td>3D レンダー</td><td>3D アバター進行役、製品プレビュー。</td></tr>
+        <tr><td class="num">1%</td><td>静止画 + パン/ズーム</td><td>静止画にゆっくりした移動だけを加えたカット。</td></tr>
+      </tbody>
+    </table>
+    <p class="small">1920×1080 · 60fps · 168 カット。平均 5.3 秒（最長 67.8 秒のチャート解説、最短 1.6 秒）。分類はピクセル統計による自動判定で、VLM 未使用時の信頼度は 0.667。</p>
+  </div>
+
+  <div class="twocol">
+    <div>
+      <h3>字幕とオーバーレイ</h3>
+      <p>字幕 227 行。画面下中央、白文字 + 半透明の黒帯。入り方はハードイン 102 回、スケールポップ 14、タイプオン 5、フェード 2、スライド 1 — 大半は即座に貼り、強調のときだけポップやタイプオンを使います。発話に合わせてキーワードの色が変わる区間もあります。</p>
+      <p>ステッカー / GIF 24 個（動くもの 20、静止 4）、テキストラベル 4 個。チャートの上には別枠の強調キャプションが黒帯で乗ります。</p>
+    </div>
+    <div>
+      <h3>音</h3>
+      <p>ボイス + BGM 126.0 BPM。音源ライブラリの曲と推定されますが確定ではありません。効果音の候補が 112 個検出され、うち 43 個が字幕やステッカーの登場に重なります — whoosh、ding、click、hit 系が文字のポップと同時に落ちます。</p>
+      <p class="small">音源・効果音の出所はメタデータがなく<b>未確認</b>。AI 生成かどうかも確認できません。</p>
+    </div>
+  </div>
+
+  <p class="note">制作方法の推定 — スライドはコード（HTML/Canvas か AE）で描画し、データだけ差し替える構造。進行カットは 3D アバター + 固定の書斎背景 1 アングルを繰り返し、リップシンクとわずかな上体の動きだけを載せて 14 分を撮り直しなしで通します。実写は開封や机の B-roll が数カットだけ。同じテンプレートで数字を替えれば、次のモデルレビューがそのまま出来上がります。</p>
+
+  <h3>フレームサンプル</h3>
+  <div class="gallery" id="framegallery"></div>
+</section>
+
+<section id="script">
+  <h2><span class="num">13</span>全文スクリプト</h2>
+  <p>以下は元動画の韓国語ナレーション原文を、YouTube 自動字幕から段落単位で整えたものです。自動認識のため「RTX Spark」を「RTS Spark」、「Qwen4」を「Q 4」、「GGUF」を「G GUF」と書いている箇所があります。本文で校正した数字と照らして読んでください。</p>
+  <details class="script">
+    <summary>スクリプトを開く（約 12,000 字 · 14 分 47 秒）</summary>
+    <div id="scriptBody"></div>
+  </details>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      元動画：<a href="https://youtu.be/bcksryORmow" target="_blank" rel="noopener">안될공학 — 容量だけで買うと後悔する</a><br>
+      分解：rea-video · 整理：dogebi
+    </div>
+    <div>
+      数値は動画の発話・画面グラフィックからの引用で、一部はコミュニティ実測と報道によります。<br>
+      2026.12.09
+    </div>
+  </div>
+</footer>
+
+<script>window.LANG='ja';window.ASSET_BASE='../';</script>
+<script src="../transcript.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

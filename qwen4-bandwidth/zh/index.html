@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在 MacBook 与 RTX Spark 上跑 Qwen4 — 内存带宽之战 · 视频拆解</title>
+<meta name="description" content="逐帧拆解韩国科技频道这期 Qwen4 本地推理：33GB 文件为何每个 token 只读约 2GB、内存带宽地图、VRAM 卸载陷阱、高通 HBC，全部用数字说话。">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314120f'/%3E%3Crect x='6' y='18' width='4' height='8' fill='%23b03d1b'/%3E%3Crect x='12' y='12' width='4' height='14' fill='%23f4f2ee'/%3E%3Crect x='18' y='7' width='4' height='19' fill='%23b03d1b'/%3E%3Crect x='24' y='15' width='3' height='11' fill='%23f4f2ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-bandwidth/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-bandwidth/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/qwen4-bandwidth/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-bandwidth/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-bandwidth/">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>视频拆解笔记 / 2026.12.09</span>
+    <span class="right">
+      <span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a class="on" href="./">中文</a><a href="../ja/">日本語</a></span>
+      <a href="https://youtu.be/bcksryORmow" target="_blank" rel="noopener">原视频 · 안될공학</a>
+    </span>
+  </div>
+</div>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">Qwen4 · 本地推理 · 内存带宽</p>
+      <h1>33GB 的模型<br>却只读 2GB，<br><em>速度到底在哪里分岔</em></h1>
+      <p class="lede">14 分 47 秒，把 Qwen4 分别装进 M5 Pro MacBook Pro 和 RTX Spark。这条视频真正展示的不是模型跑分榜，而是一张 <b>内存带宽地图</b>。我们把每一帧和每句话都拆开，只留数字。</p>
+    </div>
+    <dl class="hero-meta">
+      <dt>原视频</dt>
+      <dd>안될공학（韩国科技频道）<br>「只看容量买会后悔 | MacBook Pro·RTX Spark 上跑 Qwen4，分出胜负的内存带宽之战」</dd>
+      <dt>发布</dt>
+      <dd>2026.12.08 · 14:47 · 108,362 次播放</dd>
+      <dt>对比对象</dt>
+      <dd>Qwen4-35B-A3B（Q4_K_M，33GB）对比 Dense 27B（16–19GB）</dd>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+
+<aside class="toc">
+  <div class="toc-title">目录</div>
+  <a href="#tldr">一句话结论</a>
+  <a href="#intel">智能到什么程度</a>
+  <a href="#why">33GB 为何还快</a>
+  <a href="#bw">带宽地图</a>
+  <a href="#vram">VRAM 陷阱</a>
+  <a href="#dimm">四条内存为何更慢</a>
+  <a href="#phone">一路到手机</a>
+  <a href="#real">实测案例</a>
+  <a href="#prefill">预填充与解码</a>
+  <a href="#buy">购买清单</a>
+  <a href="#refs">参考图片</a>
+  <a href="#anatom">视频拆解</a>
+  <a href="#script">完整脚本</a>
+</aside>
+
+<main>
+
+<section id="tldr">
+  <h2><span class="num">01</span>一句话结论</h2>
+  <p>模型文件 33GB，不等于每生成一个 token 就要读 33GB。Qwen4-35B-A3B 是 MoE 结构，350 亿参数里每次只激活约 30 亿，所以 4bit 下 <b>每个 token 实际读取的权重只有 2GB 出头</b>。于是生成速度的上限不取决于模型大小，而取决于 <b>内存每秒能搬多少 GB</b>。同一个 33GB 文件，在 DDR5 台式机上约 40 tok/s，在 300GB/s 的统一内存机器上是 130 tok/s。</p>
+
+  <div class="kpis">
+    <div class="kpi"><span class="v">33<small>GB</small></span><span class="k">Q4_K_M 文件大小<br>（本体 35B + N-gram 20B + MTP）</span></div>
+    <div class="kpi"><span class="v">2.2<small>GB</small></span><span class="k">每 token 实际读取<br>（35B 中激活 3B）</span></div>
+    <div class="kpi"><span class="v">130<small>tok/s</small></span><span class="k">300GB/s 机器的理论上限<br>Dense 27B 只有 15–18</span></div>
+    <div class="kpi"><span class="v">61.8</span><span class="k">DeepSWE v1.1<br>上一代 42.2 → +19.6 分</span></div>
+    <div class="kpi"><span class="v">25</span><span class="k">Artificial Analysis 综合<br>（GPT-6 Luna 23–28.4）</span></div>
+  </div>
+  <p class="small">所有数字都来自视频的解说与画面图形。官方规格与社区实测混在一起，因此每张表都标注了性质。</p>
+</section>
+
+<section id="intel">
+  <h2><span class="num">02</span>智能到了什么程度</h2>
+  <p>视频的第一个问题是「把体积压小之后，性能追到哪了」。Artificial Analysis 综合智能分上，Qwen4 拿到 <b>25 分</b>。OpenAI 通过 API 提供的 GPT-6 Luna 依推理设置不同在 23–28.4 分之间，也就是说 Qwen4 正好落在云端模型的中间。视频也明确划线：目前的第一梯队 Gemini 4 Carbon 在 60 分档，不是一个量级。</p>
+  <p>更显眼的是编程。在阿里公开的编程智能体测试 DeepSWE v1.1 上，上一代 Qwen3.8 27B 是 42.2 分，这一代是 61.8 分，<b>一代之内 +19.6 分</b>。</p>
+
+  <figure>
+    <img src="../assets/refs/ref04.png" alt="DeepSWE v1.1 对比：Qwen3.8 27B 42.2 对比 Qwen4-35B-A3B 61.8（+19.6）">
+    <figcaption><b>02:20</b> DeepSWE v1.1 —— Qwen3.8 27B 42.2 → Qwen4-35B-A3B 61.8（+19.6）。视频画面截图。</figcaption>
+  </figure>
+
+  <p class="note">视频特意说明：这些分数是榜单上的原始模型。演示用的是压到能装进个人电脑的 4bit 文件，所以智能分数和体感速度要分开看。</p>
+</section>
+
+<section id="why">
+  <h2><span class="num">03</span>33GB 为何还快 —— 读取量的错觉</h2>
+  <p>语言模型不是一口气把答案吐出来。每生成一个 token，都要把这次计算需要的权重<b>重新</b>从内存读一遍（解码阶段）。在算力不是瓶颈、内存读取才是瓶颈的本地环境里：</p>
+  <p style="font-family:var(--mono);font-size:15px;border-left:2px solid var(--accent);padding-left:14px">理论上限（tok/s）≈ 内存带宽（GB/s）÷ 每 token 读取量（GB）</p>
+  <p>这条公式贯穿整条视频，也带来一个疑问：既然是「35B」，为什么文件是 33GB？答案在文件构成里。</p>
+
+  <figure>
+    <img src="../assets/refs/ref01.png" alt="Q4_K_M 文件约 33GB：模型本体 350 亿、N-gram 参考表 200 亿、MTP">
+    <figcaption><b>01:38</b> 33GB 的构成 —— 本体 350 亿 + N-gram 参考表 200 亿 + MTP，合计接近 570 亿参数规模。视频画面截图。</figcaption>
+  </figure>
+
+  <h3>N-gram 参考表是「巨大的小抄」</h3>
+  <p>把经常相邻出现的 token 组合在表里查出来，把结果并入计算。表很大，200 亿条，但生成一个 token <b>只读其中 16 行</b>。支持的运行器甚至可以把这张表放到 SSD 上，需要时才读取。所以即便 33GB 全在内存里，4bit 下每个 token 真正碰到的也就 2GB 出头。</p>
+
+  <figure>
+    <img src="../assets/refs/ref02.png" alt="装进内存的量与读取的量：Qwen4 在 33GB 中读 2.2GB，Dense 27B 读满 16–19GB">
+    <figcaption><b>02:45</b> 装载量与读取量不是一回事 —— 33GB 中只读 2.2GB，对比 Dense 27B 整份 16–19GB。视频画面截图。</figcaption>
+  </figure>
+
+  <p>反过来，名字看起来更小的 Dense 27B，每生成一个 token 都要把 16–19GB 本体整份读一遍。把这组数放进 300GB/s 的机器，结果就分开了。</p>
+
+  <figure>
+    <img src="../assets/refs/ref03.png" alt="Qwen4-35B-A3B 136 tok/s 对比 Dense 27B 15.5–18.1 tok/s">
+    <figcaption><b>04:05</b> 同一台机器、同样带宽 —— 136 tok/s 对比 15.5–18.1 tok/s。视频画面截图。</figcaption>
+  </figure>
+
+  <p>实测也顺着这套算术走。StorageReview 在 RTX Spark 迷你主机（MSI Edge Mesa N AI+）上把 27B Dense 跑到 4bit，结果是 <b>每秒 13 个 token</b>，约为理论值 15–18 的 70–80%。只看文件大小或模型名字里的数字去猜速度，会错得很远。</p>
+
+  <h3>额外一层：MTP</h3>
+  <p>先草拟后面几个 token，再由本体一次性校验（Multi-Token Prediction）。草稿对得上时，读一次权重就能吐出多个 token，实际速度就有机会超过上面的算式。</p>
+</section>
+
+<section id="bw">
+  <h2><span class="num">04</span>内存带宽地图 89.6 → 1,792 GB/s</h2>
+  <p>把视频里列出的数字排到一张画面上，就是这张图。解码速度的上限几乎与这些条形的长度成正比。点标签按量级查看。</p>
+
+  <div class="chartbar">
+    <div class="tabs" id="bwTabs">
+      <button data-group="all" class="on">全部</button>
+      <button data-group="pc">台式机 / 笔记本</button>
+      <button data-group="unified">统一内存</button>
+      <button data-group="gpu">独立显卡</button>
+      <button data-group="server">服务器（参考）</button>
+    </div>
+    <div id="bwChart"></div>
+    <p class="small">条形为 GB/s 线性比例，右侧小字是内存容量。服务器 HBM 仅作量级参考（视频解说 3.3TB/s）。</p>
+  </div>
+
+  <div class="figure-row">
+    <figure>
+      <img src="../assets/refs/ref06.png" alt="台式机与笔记本内存带宽：DDR5-5600 89.6、DDR5-6400 102.4、LPDDR5X-8533 136.5、骁龙 X2 Elite 152">
+      <figcaption><b>07:10</b> 台式机 · 笔记本区间。视频画面截图。</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/refs/ref07.png" alt="统一内存：DGX Spark 273、RTX Spark 300、M5 Pro MacBook Pro 307">
+      <figcaption><b>07:35</b> 统一内存区间。视频画面截图。</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="../assets/refs/ref08.png" alt="独立显卡：RTX 5060 笔记本 384/8GB、RTX 5070 672/12GB、RTX 5090 1792/32GB">
+    <figcaption><b>08:05</b> 独立显卡 —— 带宽压倒性，但容量止步于 8/12/32GB。视频画面截图。</figcaption>
+  </figure>
+
+  <p>代进公式，普通 DDR5 台式机约 40 tok/s，Mac 与 Spark 约 120–140 tok/s。到这里还只是「内存越宽越快」这个平淡结论。视频真正的转折在下一节。</p>
+</section>
+
+<section id="vram">
+  <h2><span class="num">05</span>VRAM 陷阱 —— 33GB 装不进 12GB</h2>
+  <p>RTX 5090 的 1,792GB/s 是统一内存机器的六倍。但 Q4_K_M 文件有 33GB，RTX 5070（12GB）根本装不下，连 5090（32GB）都差 1GB。溢出的部分被挤到系统内存，GPU 要取这部分数据就得过 PCIe。</p>
+
+  <table>
+    <thead><tr><th>路径</th><th class="num">带宽</th><th class="num">能装下 33GB 中的多少</th></tr></thead>
+    <tbody>
+      <tr><td>RTX 5070 显存</td><td class="num">672 GB/s</td><td class="num">12GB（36%）</td></tr>
+      <tr><td>PCIe 5.0 ×16（单向）</td><td class="num">64 GB/s</td><td class="num">—</td></tr>
+      <tr><td>DDR5-6400 系统内存</td><td class="num">102.4 GB/s</td><td class="num">剩余 21GB</td></tr>
+    </tbody>
+  </table>
+
+  <p>视频把它简化成 80/20：80% 的数据在 1,000GB/s 的显存里，20% 在 100GB/s 的系统内存里。</p>
+
+  <div class="calc">
+    <h4>卸载比例计算器</h4>
+    <p class="hint">把 Qwen4-35B-A3B（33GB，每 token 读 2.2GB）放到 RTX 5070 级机器（显存 672GB/s · DDR5-6400 102.4GB/s）。滑块是常驻显存的比例。</p>
+    <input id="offload" type="range" min="0" max="36" value="36" step="1">
+    <div class="range-labels"><span>0%（全在系统内存）</span><span>36%（12GB 填满）</span></div>
+    <div class="calc-out">
+      <div><span class="v" id="cEff">672</span><span class="k">有效带宽 GB/s</span></div>
+      <div><span class="v" id="cTok">305</span><span class="k">理论上限 tok/s</span></div>
+      <div><span class="v" id="cPen">1.00×</span><span class="k">相对全部在显存</span></div>
+    </div>
+  </div>
+
+  <p>把视频的 80/20 假设代进去，读取时间变成 <b>2.8 倍</b>，体感速度掉到三分之一。「只有 20% 放在慢的那一边，可为了等这 20%，七成以上的读取时间都在排队」——这是视频的原话。</p>
+</section>
+
+<section id="dimm">
+  <h2><span class="num">06</span>那多插四条内存不就行了 —— 物理墙</h2>
+  <p>台式机的 DIMM 插槽离 CPU 有几厘米，信号要走长走线；插的模组越多，电气负载越大，<b>反而必须降频</b>。以锐龙 9 9900X 为例，两条内存跑 DDR5-5600，四条插满就掉到 3600。</p>
+  <p>Mac 与 RTX Spark 的 LPDDR5X 统一内存相反：颗粒直接焊在芯片旁边，信号距离短，256bit 这样的宽通路也能跑高速。代价是日后无法自己加内存。这正是 AI PC 市场向 SoC + 统一内存收敛的原因。</p>
+  <p>Apple Silicon 从一开始就让 CPU 和 GPU 共用一份内存，越往高端芯片总线越宽，M5 Max 达到 614GB/s。NVIDIA 面向 Windows PC 推出 RTX Spark 时给出了同样的答案：LPDDR5X 统一内存，最高 128GB。</p>
+</section>
+
+<section id="phone">
+  <h2><span class="num">07</span>带宽之战一路打到掌心 —— 高通 HBC</h2>
+  <p>服务器像 H100 那样堆 HBM，能跑到每秒 3.3TB。放进手机，成本、功耗、发热都无法承受。在移动端，<b>数据少走多远</b>和走得多快同等重要。</p>
+  <p>视频关注的是高通的 <b>HBC</b>：把低功耗 DRAM 直接堆在运算电路上方，数据不必走长线，就在内存跟前算。CEO 克里斯蒂亚诺·阿蒙在发布会上说目标是每比特 0.5 皮焦，实际硅片做到了 <b>0.33 皮焦</b>。明年 3 月 MWC 上会公开搭载该技术的手机、平板用 AI 协处理芯片。</p>
+  <p class="note">功课还在。Notebookcheck 引用匿名消息报道称，高通手机芯片候选在 8W 持续负载模拟中约 1 分 30 秒就触发降频。这个速度在手机狭小空间里能撑多久，要等真机。</p>
+</section>
+
+<section id="real">
+  <h2><span class="num">08</span>实测案例 —— 同一模型，差两倍</h2>
+  <p>视频无法自己做受控实验的部分，用社区实测顶上。同一个 Qwen4 在 M4 Max Mac Studio（546GB/s）与 DGX Spark（273GB/s）上跑，带宽正好差两倍，输出速度是 170.7 对比 88.7 tok/s，几乎也是两倍。</p>
+
+  <figure>
+    <img src="../assets/refs/ref05.png" alt="Mac Studio 与 DGX Spark 对比：带宽 546 对比 273 GB/s，生成 170.7 对比 88.7 tok/s">
+    <figcaption><b>06:40</b> 带宽两倍 → 生成速度两倍。运行器与量化不同，并非完全受控对比。视频画面截图。</figcaption>
+  </figure>
+
+  <table>
+    <thead><tr><th>设备 / 条件</th><th class="num">带宽</th><th class="num">输出</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>M4 Max Mac Studio（社区）</td><td class="num">546 GB/s</td><td class="num">170.7 tok/s</td><td>oMLX oQ4e</td></tr>
+      <tr><td>DGX Spark（社区）</td><td class="num">273 GB/s</td><td class="num">88.7 tok/s</td><td>llama.cpp Q4_K_M</td></tr>
+      <tr><td>RTX Spark 台式机</td><td class="num">300 GB/s</td><td class="num">约 63 tok/s</td><td>不用草稿模型</td></tr>
+      <tr><td>M5 Pro MacBook + DFlash2 草稿</td><td class="num">307 GB/s</td><td class="num">92 / 182 tok/s</td><td>英文散文 / 代码</td></tr>
+      <tr><td>MSI Edge Mesa N AI+ · Dense 27B 4bit</td><td class="num">273 GB/s</td><td class="num">13 tok/s</td><td>StorageReview</td></tr>
+    </tbody>
+  </table>
+  <p class="small">测试环境、运行器、量化各不相同，不能读成「哪台机器第一」。这张表给的是：同一台机器，换任务、换运行参数，速度能差这么多。</p>
+
+  <h3>运行栈不同，结果就不同</h3>
+  <p>MacBook Pro 用的是 Apple Silicon 专用 MLX 版；RTX Spark 用 llama.cpp 读 GGUF，再经 CUDA 交给 GPU。同一个模型，量化压到多少、运行器怎么调度 GPU，速度差得很开。</p>
+</section>
+
+<section id="prefill">
+  <h2><span class="num">09</span>体感速度的两拍 —— 预填充与解码</h2>
+  <div class="twocol">
+    <div>
+      <h3>预填充（到第一个字）</h3>
+      <p>整篇文档或整份代码扔进去，模型要先一次性读完并理解，才动笔。这一段更吃 <b>GPU 算力</b>。token 速度再高，输入一长，第一个字出现也可能要等。</p>
+    </div>
+    <div>
+      <h3>解码（读的速度）</h3>
+      <p>一个字一个字产出答案的阶段。这里是 <b>内存带宽</b> 的战场，本文所有计算都属于这一段。</p>
+    </div>
+  </div>
+  <p class="big-quote">本地 AI 的体感速度 = <span>第一个答案开始得有多快（预填充）</span> + <span>开始之后能不能不断线地跟上你的阅读速度（解码）</span>，两拍都要对上。</p>
+</section>
+
+<section id="buy">
+  <h2><span class="num">10</span>购买清单 —— 规格表上看两个数</h2>
+  <p>像 Qwen4 这样体积大、每 token 读取量却很小 的模型出现后，把私人助理和编程助手放到自己电脑上跑，终于变得现实。选新 PC 或笔记本时，视频给的顺序是这样。</p>
+  <table>
+    <thead><tr><th class="num">顺序</th><th>看什么</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>内存 <b>容量</b></td><td>想跑的模型要宽裕地装进去。33GB 文件至少 36GB，算上 KV 缓存，48GB 以上更稳。</td></tr>
+      <tr><td class="num">2</td><td>内存 <b>带宽</b>（GB/s）</td><td>同容量的两台笔记本，差别就在这个数字。解码上限由它决定。</td></tr>
+      <tr><td class="num">3</td><td>预填充算力</td><td>经常扔长文档、长代码进去的话，首字延迟决定体感。</td></tr>
+    </tbody>
+  </table>
+  <p>「只看容量买会后悔」这句标题，说的就是这里。</p>
+</section>
+
+<section id="refs">
+  <h2><span class="num">11</span>参考图片 —— 视频核心图形 8 张</h2>
+  <p>这些画面构成了视频的结论。每张也在上面相应章节出现过，这里按原始比例集中摆放。</p>
+  <div class="gallery">
+    <figure><img src="../assets/refs/ref01.png" alt="33GB 的构成"><figcaption><span class="t">33GB 是什么</span>本体 350 亿 · N-gram 表 200 亿 · MTP。部分运行器可把表卸载到 SSD。</figcaption></figure>
+    <figure><img src="../assets/refs/ref02.png" alt="装载量与读取量"><figcaption><span class="t">装载 vs 读取</span>33GB 文件里只读 2.2GB；Dense 27B 读满 16–19GB。</figcaption></figure>
+    <figure><img src="../assets/refs/ref03.png" alt="136 tok/s 对比 15.5-18.1 tok/s"><figcaption><span class="t">同样带宽，不同速度</span>Qwen4 136 tok/s 对比 Dense 27B 15.5–18.1 tok/s（全部读取）。</figcaption></figure>
+    <figure><img src="../assets/refs/ref04.png" alt="DeepSWE v1.1 42.2 → 61.8"><figcaption><span class="t">编程智能</span>DeepSWE v1.1 42.2 → 61.8，一代 +19.6 分。</figcaption></figure>
+    <figure><img src="../assets/refs/ref05.png" alt="Mac Studio 与 DGX Spark"><figcaption><span class="t">带宽两倍 = 速度两倍</span>546 对比 273 GB/s，170.7 对比 88.7 tok/s。</figcaption></figure>
+    <figure><img src="../assets/refs/ref06.png" alt="台式机 · 笔记本带宽"><figcaption><span class="t">台式机 · 笔记本</span>DDR5-5600 89.6 → 骁龙 X2 Elite 152 GB/s。</figcaption></figure>
+    <figure><img src="../assets/refs/ref07.png" alt="统一内存带宽"><figcaption><span class="t">统一内存</span>DGX Spark 273 · RTX Spark 300 · M5 Pro 307 GB/s。</figcaption></figure>
+    <figure><img src="../assets/refs/ref08.png" alt="独立显卡带宽"><figcaption><span class="t">独立显卡</span>5060 384 · 5070 672 · 5090 1,792 GB/s，容量 8/12/32GB。</figcaption></figure>
+  </div>
+</section>
+
+<section id="anatom">
+  <h2><span class="num">12</span>视频拆解 —— 它是怎么做出来的</h2>
+  <p>用 rea-video 把 886 秒全部拆开。这条视频是 <b>3D 虚拟形象出镜 + 实拍 B-roll + AI 生成概念图 + 代码渲染的图表幻灯片</b> 混编。</p>
+
+  <h3>分段进度表</h3>
+  <div id="chapterList" class="chapters"></div>
+
+  <h3>画面类型</h3>
+  <div id="anatomBody">
+    <table>
+      <thead><tr><th>占比</th><th>类型</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td class="num">92%</td><td>代码 / 模板渲染</td><td>图表、幻灯片、字幕、强调字幕全部由程序合成，是这条视频的主体。</td></tr>
+        <tr><td class="num">6%</td><td>AI 生成视频 / 图片</td><td>电路板上发光的专家节点、内存堆叠，这类概念插画。</td></tr>
+        <tr><td class="num">1%</td><td>3D 渲染</td><td>3D 虚拟形象、产品预览。</td></tr>
+        <tr><td class="num">1%</td><td>静帧 + 推拉</td><td>静止图片加缓慢位移的镜头。</td></tr>
+      </tbody>
+    </table>
+    <p class="small">1920×1080 · 60fps · 168 个镜头。平均每镜 5.3 秒（最长 67.8 秒的图表讲解，最短 1.6 秒）。分类基于像素统计自动判定，未使用 VLM 时置信度 0.667。</p>
+  </div>
+
+  <div class="twocol">
+    <div>
+      <h3>字幕与叠加层</h3>
+      <p>字幕 227 行，画面下方居中，白字 + 半透明黑底。入场方式：硬切 102 次、缩放弹出 14 次、打字机 5 次、淡入 2 次、滑入 1 次 —— 多数是直接贴上，只在强调时用弹出和打字。也有随解说把关键词变色的段落。</p>
+      <p>贴纸 / GIF 24 个（动态 20、静态 4），文字标签 4 个。图表上另有独立的强调字幕，压在黑色条块上。</p>
+    </div>
+    <div>
+      <h3>声音</h3>
+      <p>人声 + 126.0 BPM 配乐，推测是曲库曲目，但未确认。检测出 112 个可能的音效，其中 43 个落在字幕或贴纸入场处 —— whoosh、ding、click、hit 一类，和文字弹出同时落下。</p>
+      <p class="small">曲目与音效来源缺少元数据，<b>无法确认</b>；是否由 AI 生成同样无法验证。</p>
+    </div>
+  </div>
+
+  <p class="note">制作方式推测 —— 幻灯片用代码（HTML/Canvas 或 AE）渲染，每期只换数据。出镜镜头是 3D 虚拟形象 + 固定书房背景的单机位，只叠上口型和轻微上身动作，14 分钟无需重拍。实拍只有开箱、桌面几组 B-roll。同一个模板换个数字，就是下一期模型评测。</p>
+
+  <h3>画面样本</h3>
+  <div class="gallery" id="framegallery"></div>
+</section>
+
+<section id="script">
+  <h2><span class="num">13</span>完整脚本</h2>
+  <p>下面是原视频的韩语解说原文，按段落整理了 YouTube 自动字幕。自动识别会把「RTX Spark」写成「RTS Spark」、「Qwen4」写成「Q 4」、「GGUF」写成「G GUF」，请与上文已校正的数字对照阅读。</p>
+  <details class="script">
+    <summary>展开脚本（约 12,000 字 · 14 分 47 秒）</summary>
+    <div id="scriptBody"></div>
+  </details>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      原视频：<a href="https://youtu.be/bcksryORmow" target="_blank" rel="noopener">안될공학 —— 只看容量买会后悔</a><br>
+      拆解：rea-video · 整理：dogebi
+    </div>
+    <div>
+      数字引自视频解说与画面图形，部分来自社区实测与媒体报道。<br>
+      2026.12.09
+    </div>
+  </div>
+</footer>
+
+<script>window.LANG='zh';window.ASSET_BASE='../';</script>
+<script src="../transcript.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

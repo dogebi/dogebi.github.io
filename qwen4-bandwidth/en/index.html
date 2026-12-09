@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 on a MacBook and RTX Spark — the memory bandwidth war · Video teardown</title>
+<meta name="description" content="A frame-by-frame teardown of the Korean tech channel's Qwen4 local-inference episode: why a 33GB file reads only ~2GB per token, the memory bandwidth map, the VRAM offload trap, and Qualcomm HBC.">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314120f'/%3E%3Crect x='6' y='18' width='4' height='8' fill='%23b03d1b'/%3E%3Crect x='12' y='12' width='4' height='14' fill='%23f4f2ee'/%3E%3Crect x='18' y='7' width='4' height='19' fill='%23b03d1b'/%3E%3Crect x='24' y='15' width='3' height='11' fill='%23f4f2ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-bandwidth/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-bandwidth/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/qwen4-bandwidth/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-bandwidth/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-bandwidth/">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Video teardown / 2026.12.09</span>
+    <span class="right">
+      <span class="langs"><a href="../">KO</a><a class="on" href="./">EN</a><a href="../zh/">中文</a><a href="../ja/">日本語</a></span>
+      <a href="https://youtu.be/bcksryORmow" target="_blank" rel="noopener">Original video · 안될공학</a>
+    </span>
+  </div>
+</div>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">Qwen4 · Local inference · Memory bandwidth</p>
+      <h1>A 33GB model<br>that reads only 2GB<br><em>— so where does speed split?</em></h1>
+      <p class="lede">14 minutes 47 seconds of putting Qwen4 on an M5 Pro MacBook Pro and an RTX Spark. What the video actually shows is not a model scoreboard but a <b>map of memory bandwidth</b>. Every frame and every spoken line, stripped down to numbers.</p>
+    </div>
+    <dl class="hero-meta">
+      <dt>Source</dt>
+      <dd>안될공학 (IT tech channel, KR)<br>“You'll regret buying by capacity alone | The memory bandwidth war that split when Qwen4 ran on a MacBook Pro and RTX Spark”</dd>
+      <dt>Published</dt>
+      <dd>2026.12.08 · 14:47 · 108,362 views</dd>
+      <dt>Compared</dt>
+      <dd>Qwen4-35B-A3B (Q4_K_M, 33GB) vs Dense 27B (16–19GB)</dd>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+
+<aside class="toc">
+  <div class="toc-title">Contents</div>
+  <a href="#tldr">One-line verdict</a>
+  <a href="#intel">How smart is it</a>
+  <a href="#why">Why 33GB is fast</a>
+  <a href="#bw">Bandwidth map</a>
+  <a href="#vram">The VRAM trap</a>
+  <a href="#dimm">Why four DIMMs slow down</a>
+  <a href="#phone">Down to phones</a>
+  <a href="#real">Measured runs</a>
+  <a href="#prefill">Prefill and decode</a>
+  <a href="#buy">Buying checklist</a>
+  <a href="#refs">Reference images</a>
+  <a href="#anatom">Teardown</a>
+  <a href="#script">Transcript</a>
+</aside>
+
+<main>
+
+<section id="tldr">
+  <h2><span class="num">01</span>One-line verdict</h2>
+  <p>A 33GB model file does not mean 33GB read per token. Qwen4-35B-A3B is an MoE model where only about 3B of its 35B parameters activate, so at 4-bit the <b>weights actually read per token are just over 2GB</b>. Generation speed is therefore capped not by model size but by <b>how many GB per second memory can shovel</b>. The same 33GB file runs at roughly 40 tok/s on a DDR5 desktop and 130 tok/s on a 300GB/s unified-memory machine.</p>
+
+  <div class="kpis">
+    <div class="kpi"><span class="v">33<small>GB</small></span><span class="k">Q4_K_M file size<br>(body 35B + N-gram 20B + MTP)</span></div>
+    <div class="kpi"><span class="v">2.2<small>GB</small></span><span class="k">Actually read per token<br>(3B of 35B active)</span></div>
+    <div class="kpi"><span class="v">130<small>tok/s</small></span><span class="k">Theoretical ceiling at 300GB/s<br>Dense 27B: 15–18</span></div>
+    <div class="kpi"><span class="v">61.8</span><span class="k">DeepSWE v1.1<br>previous gen 42.2 → +19.6p</span></div>
+    <div class="kpi"><span class="v">25</span><span class="k">Artificial Analysis index<br>(GPT-6 Luna 23–28.4)</span></div>
+  </div>
+  <p class="small">All figures come from the video's narration and on-screen graphics. Official specs and community measurements are mixed, so each table states which it is.</p>
+</section>
+
+<section id="intel">
+  <h2><span class="num">02</span>How far intelligence has come</h2>
+  <p>The video opens by asking “we shrank the body — how far did performance follow?”. On the Artificial Analysis composite, Qwen4 lands at <b>25</b>. OpenAI's hosted GPT-6 Luna scores 23–28.4 depending on reasoning settings, so Qwen4 sits squarely in the middle of a cloud model. The video is equally clear that the top tier, Gemini 4 Carbon in the 60s, is a different weight class.</p>
+  <p>What stands out more is coding. On Alibaba's coding-agent benchmark DeepSWE v1.1, the previous generation Qwen3.8 27B scored 42.2; this generation scores 61.8. That is <b>+19.6 points in one generation</b>.</p>
+
+  <figure>
+    <img src="../assets/refs/ref04.png" alt="DeepSWE v1.1: Qwen3.8 27B 42.2 vs Qwen4-35B-A3B 61.8 (+19.6p)">
+    <figcaption><b>02:20</b> DeepSWE v1.1 — Qwen3.8 27B 42.2 → Qwen4-35B-A3B 61.8 (+19.6p). Frame from the video.</figcaption>
+  </figure>
+
+  <p class="note">The video draws a line: those scores are for the original model on the leaderboard. What it demos is a 4-bit file compressed enough to fit on a personal PC, so intelligence and felt speed should be read separately.</p>
+</section>
+
+<section id="why">
+  <h2><span class="num">03</span>Why 33GB can still be fast — the read-size illusion</h2>
+  <p>A language model does not dump an answer in one burst. For every token it generates, it must read the weights that computation needs <b>from memory again</b> (the decode step). On a local machine where memory reads, not math, are the bottleneck:</p>
+  <p style="font-family:var(--mono);font-size:15px;border-left:2px solid var(--accent);padding-left:14px">theoretical ceiling (tok/s) ≈ memory bandwidth (GB/s) ÷ bytes read per token (GB)</p>
+  <p>That one formula runs through the whole video. It also raises the obvious question: why is a “35B” model a 33GB file? The answer is in how the file is built.</p>
+
+  <figure>
+    <img src="../assets/refs/ref01.png" alt="Q4_K_M file about 33GB: model body 35B, N-gram reference table 20B, MTP">
+    <figcaption><b>01:38</b> What the 33GB actually is — body 35B + a 20B N-gram table + MTP. Together close to 57B parameters. Frame from the video.</figcaption>
+  </figure>
+
+  <h3>The N-gram table is a giant cheat sheet</h3>
+  <p>Commonly adjacent token combinations are looked up in a table and folded into the computation. The table is huge — 20B entries — but generating one token reads <b>only 16 rows</b> of it. Some runtimes can even keep the table on SSD and fetch rows on demand. So even with 33GB resident in memory, the bytes touched per token are about 2GB at 4-bit.</p>
+
+  <figure>
+    <img src="../assets/refs/ref02.png" alt="What fits in memory vs what is read: Qwen4 reads 2.2GB of its 33GB, Dense 27B reads all 16–19GB">
+    <figcaption><b>02:45</b> Resident size and read size are different — 2.2GB of 33GB vs all 16–19GB for Dense 27B. Frame from the video.</figcaption>
+  </figure>
+
+  <p>Dense 27B is the opposite: a smaller-looking name that reads 16–19GB of body weights on every single token. Put that into the formula at 300GB/s and the two diverge like this.</p>
+
+  <figure>
+    <img src="../assets/refs/ref03.png" alt="Qwen4-35B-A3B 136 tok/s vs Dense 27B 15.5–18.1 tok/s">
+    <figcaption><b>04:05</b> Same machine, same bandwidth — 136 tok/s vs 15.5–18.1 tok/s. Frame from the video.</figcaption>
+  </figure>
+
+  <p>Real measurements follow the math. StorageReview ran a 27B Dense model at 4-bit on an RTX Spark mini PC (MSI Edge Mesa N AI+) and got <b>13 tokens/s</b>, i.e. 70–80% of the theoretical 15–18. Guessing speed from file size or the number in a model name goes badly wrong.</p>
+
+  <h3>Bonus: MTP</h3>
+  <p>Multi-Token Prediction drafts a few next tokens and lets the main model verify them in one pass. When the draft matches, several tokens come out after reading the weights once, so real speed can exceed the formula above.</p>
+</section>
+
+<section id="bw">
+  <h2><span class="num">04</span>Memory bandwidth map, 89.6 → 1,792 GB/s</h2>
+  <p>Line up the numbers the video lists and you get this picture. Decode speed tracks the length of these bars almost linearly. Use the tabs to see each class.</p>
+
+  <div class="chartbar">
+    <div class="tabs" id="bwTabs">
+      <button data-group="all" class="on">All</button>
+      <button data-group="pc">Desktop / laptop</button>
+      <button data-group="unified">Unified memory</button>
+      <button data-group="gpu">Discrete GPU</button>
+      <button data-group="server">Server (ref.)</button>
+    </div>
+    <div id="bwChart"></div>
+    <p class="small">Bars are linear in GB/s. Parentheses/bracket figures are memory capacity. Server HBM is a class reference (video narration: 3.3TB/s).</p>
+  </div>
+
+  <div class="figure-row">
+    <figure>
+      <img src="../assets/refs/ref06.png" alt="Desktop and laptop memory bandwidth: DDR5-5600 89.6, DDR5-6400 102.4, LPDDR5X-8533 136.5, Snapdragon X2 Elite 152">
+      <figcaption><b>07:10</b> The desktop / laptop band. Frame from the video.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/refs/ref07.png" alt="Unified memory: DGX Spark 273, RTX Spark 300, M5 Pro MacBook Pro 307">
+      <figcaption><b>07:35</b> The unified-memory band. Frame from the video.</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="../assets/refs/ref08.png" alt="Discrete GPUs: RTX 5060 laptop 384/8GB, RTX 5070 672/12GB, RTX 5090 1792/32GB">
+    <figcaption><b>08:05</b> Discrete GPUs — enormous bandwidth, capacity stuck at 8/12/32GB. Frame from the video.</figcaption>
+  </figure>
+
+  <p>Feed these into the formula and a normal DDR5 desktop lands around 40 tok/s while Macs and Sparks land at 120–140 tok/s. So far this is the ordinary conclusion that wider memory is faster. The video's real turn comes next.</p>
+</section>
+
+<section id="vram">
+  <h2><span class="num">05</span>The VRAM trap — 33GB does not fit in 12GB</h2>
+  <p>An RTX 5090's 1,792GB/s is six times a unified-memory machine. But the Q4_K_M file is 33GB. It never fits an RTX 5070 (12GB), and even a 5090 (32GB) is 1GB short. Whatever spills goes to system memory, and the GPU has to cross PCIe to fetch it.</p>
+
+  <table>
+    <thead><tr><th>Path</th><th class="num">Bandwidth</th><th class="num">Share of the 33GB it can hold</th></tr></thead>
+    <tbody>
+      <tr><td>RTX 5070 VRAM</td><td class="num">672 GB/s</td><td class="num">12GB (36%)</td></tr>
+      <tr><td>PCIe 5.0 ×16 (one way)</td><td class="num">64 GB/s</td><td class="num">—</td></tr>
+      <tr><td>DDR5-6400 system memory</td><td class="num">102.4 GB/s</td><td class="num">the other 21GB</td></tr>
+    </tbody>
+  </table>
+
+  <p>The video simplifies this to an 80/20 split: 80% of the data in VRAM at 1,000GB/s, 20% in system memory at 100GB/s.</p>
+
+  <div class="calc">
+    <h4>Offload ratio calculator</h4>
+    <p class="hint">Qwen4-35B-A3B (33GB, 2.2GB read per token) on an RTX 5070-class machine (VRAM 672GB/s · DDR5-6400 102.4GB/s). The slider is the share resident in VRAM.</p>
+    <input id="offload" type="range" min="0" max="36" value="36" step="1">
+    <div class="range-labels"><span>0% (all system memory)</span><span>36% (12GB, full)</span></div>
+    <div class="calc-out">
+      <div><span class="v" id="cEff">672</span><span class="k">effective GB/s</span></div>
+      <div><span class="v" id="cTok">305</span><span class="k">theoretical tok/s</span></div>
+      <div><span class="v" id="cPen">1.00×</span><span class="k">vs all-in-VRAM</span></div>
+    </div>
+  </div>
+
+  <p>Run the video's 80/20 assumption and read time grows <b>2.8×</b>, cutting felt speed to about a third. In the video's words: only 20% sits on the slow side, yet waiting for that 20% eats more than 70% of total read time.</p>
+</section>
+
+<section id="dimm">
+  <h2><span class="num">06</span>So just add four DIMMs? The physical wall</h2>
+  <p>Desktop DIMM slots are connectors a few centimetres from the CPU. Signals cross long traces, and the more modules you populate, the heavier the electrical load — so <b>the clock has to come down</b>. On a Ryzen 9 9900X, two sticks run DDR5-5600; filling all four drops to 3600.</p>
+  <p>Unified LPDDR5X on Macs and RTX Spark works the other way: memory is soldered right next to the die. Shorter distance means a 256-bit-wide path can run fast. The trade-off is that you can never add RAM later. That is why AI PCs are converging on SoC plus unified memory.</p>
+  <p>Apple Silicon shared one memory between CPU and GPU from the start, widening the bus on higher chips until M5 Max reaches 614GB/s. NVIDIA shipped RTX Spark for Windows PCs with the same answer: LPDDR5X unified, up to 128GB.</p>
+</section>
+
+<section id="phone">
+  <h2><span class="num">07</span>The bandwidth war reaches your palm — Qualcomm HBC</h2>
+  <p>Servers stack HBM the way an H100 does and emit 3.3TB/s. Cost, power and heat make that impossible in a phone. On mobile, <b>how much less far data has to move</b> matters as much as how fast it moves.</p>
+  <p>What the video highlights is Qualcomm's <b>HBC</b>: low-power DRAM stacked directly on top of the compute circuits, so data is computed on right at the memory instead of crossing long wires. CEO Cristiano Amon said at a conference the target was 0.5 picojoules per bit; silicon actually reached <b>0.33 pJ/bit</b>. Phones and tablets with an AI companion chip built on it are teased for MWC next March.</p>
+  <p class="note">Work remains. Notebookcheck, citing an anonymous tip, reported that Qualcomm's candidate phone chip throttled after about 90 seconds in an 8W sustained-load simulation. How long that speed survives inside a phone is a question for shipping hardware.</p>
+</section>
+
+<section id="real">
+  <h2><span class="num">08</span>Measured runs — same model, 2× apart</h2>
+  <p>Where the video cannot run a controlled test, it borrows community measurements. The same Qwen4 on an M4 Max Mac Studio (546GB/s) and a DGX Spark (273GB/s) — exactly 2× bandwidth — produced 170.7 vs 88.7 tok/s, almost exactly 2×.</p>
+
+  <figure>
+    <img src="../assets/refs/ref05.png" alt="Mac Studio vs DGX Spark: 546 vs 273 GB/s, 170.7 vs 88.7 tok/s">
+    <figcaption><b>06:40</b> 2× bandwidth → 2× generation. Runtime and quantization differ, so it is not a fully controlled comparison. Frame from the video.</figcaption>
+  </figure>
+
+  <table>
+    <thead><tr><th>Device / setup</th><th class="num">Bandwidth</th><th class="num">Output</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>M4 Max Mac Studio (community)</td><td class="num">546 GB/s</td><td class="num">170.7 tok/s</td><td>oMLX oQ4e</td></tr>
+      <tr><td>DGX Spark (community)</td><td class="num">273 GB/s</td><td class="num">88.7 tok/s</td><td>llama.cpp Q4_K_M</td></tr>
+      <tr><td>RTX Spark desktop</td><td class="num">300 GB/s</td><td class="num">~63 tok/s</td><td>no draft model</td></tr>
+      <tr><td>M5 Pro MacBook + DFlash2 draft</td><td class="num">307 GB/s</td><td class="num">92 / 182 tok/s</td><td>English prose / code</td></tr>
+      <tr><td>MSI Edge Mesa N AI+ · Dense 27B 4bit</td><td class="num">273 GB/s</td><td class="num">13 tok/s</td><td>StorageReview</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Test conditions, runtimes and quantization all differ, so do not read this as “which machine wins”. It is a feel for how far one machine's speed swings with workload and runtime flags.</p>
+
+  <h3>Different stack, different number</h3>
+  <p>The MacBook Pro used Apple Silicon's MLX build; the RTX Spark read GGUF through llama.cpp and dispatched to the GPU over CUDA. Same model, different quantization and different runtime scheduling — large differences in speed.</p>
+</section>
+
+<section id="prefill">
+  <h2><span class="num">09</span>The two beats of perceived speed — prefill and decode</h2>
+  <div class="twocol">
+    <div>
+      <h3>Prefill (time to first token)</h3>
+      <p>Throw a long document or a file of code at the model and it must read and digest the whole input before writing anything. This phase leans on <b>GPU compute</b>. High token rates do not help if the input is long: the first character can take a while.</p>
+    </div>
+    <div>
+      <h3>Decode (reading speed)</h3>
+      <p>Producing the answer character by character. This is the <b>memory bandwidth</b> fight, and every calculation in this page is about this phase.</p>
+    </div>
+  </div>
+  <p class="big-quote">Local AI feels fast only when <span>the first answer starts quickly (prefill)</span> and <span>the stream afterwards keeps pace with your eyes (decode)</span> — both beats, together.</p>
+</section>
+
+<section id="buy">
+  <h2><span class="num">10</span>Buying checklist — two numbers on the spec sheet</h2>
+  <p>Models like Qwen4 — big body, tiny per-token read — make running a personal assistant or coding helper on your own machine realistic. When choosing a PC or laptop, the video's order is this.</p>
+  <table>
+    <thead><tr><th class="num">#</th><th>Look at</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Memory <b>capacity</b></td><td>The model you want must fit with headroom. For a 33GB file, 36GB is the floor; 48GB+ is safe once KV cache is counted.</td></tr>
+      <tr><td class="num">2</td><td>Memory <b>bandwidth</b> (GB/s)</td><td>This is what separates two laptops with the same capacity. It sets the decode ceiling.</td></tr>
+      <tr><td class="num">3</td><td>Prefill compute</td><td>If you paste long documents or code often, first-response latency decides how it feels.</td></tr>
+    </tbody>
+  </table>
+  <p>That is what the title means by “you'll regret buying by capacity alone”.</p>
+</section>
+
+<section id="refs">
+  <h2><span class="num">11</span>Reference images — 8 key graphics</h2>
+  <p>These are the screens that produced the video's conclusions. Each also appears in the section above; here they are collected at their original ratio.</p>
+  <div class="gallery">
+    <figure><img src="../assets/refs/ref01.png" alt="What the 33GB consists of"><figcaption><span class="t">What 33GB is</span>Body 35B · N-gram table 20B · MTP. Runtimes can offload the table to SSD.</figcaption></figure>
+    <figure><img src="../assets/refs/ref02.png" alt="Resident vs read size"><figcaption><span class="t">Resident vs read</span>2.2GB read out of a 33GB file. Dense 27B reads all 16–19GB.</figcaption></figure>
+    <figure><img src="../assets/refs/ref03.png" alt="136 tok/s vs 15.5-18.1 tok/s"><figcaption><span class="t">Same bandwidth, different speed</span>Qwen4 136 tok/s vs Dense 27B 15.5–18.1 tok/s (all read).</figcaption></figure>
+    <figure><img src="../assets/refs/ref04.png" alt="DeepSWE v1.1 42.2 → 61.8"><figcaption><span class="t">Coding intelligence</span>DeepSWE v1.1 42.2 → 61.8, +19.6p in one generation.</figcaption></figure>
+    <figure><img src="../assets/refs/ref05.png" alt="Mac Studio vs DGX Spark"><figcaption><span class="t">2× bandwidth = 2× speed</span>546 vs 273 GB/s, 170.7 vs 88.7 tok/s.</figcaption></figure>
+    <figure><img src="../assets/refs/ref06.png" alt="Desktop / laptop bandwidth"><figcaption><span class="t">Desktop / laptop</span>DDR5-5600 89.6 → Snapdragon X2 Elite 152 GB/s.</figcaption></figure>
+    <figure><img src="../assets/refs/ref07.png" alt="Unified memory bandwidth"><figcaption><span class="t">Unified memory</span>DGX Spark 273 · RTX Spark 300 · M5 Pro 307 GB/s.</figcaption></figure>
+    <figure><img src="../assets/refs/ref08.png" alt="Discrete GPU bandwidth"><figcaption><span class="t">Discrete GPU</span>5060 384 · 5070 672 · 5090 1,792 GB/s, capacity 8/12/32GB.</figcaption></figure>
+  </div>
+</section>
+
+<section id="anatom">
+  <h2><span class="num">12</span>Video teardown — how it was made</h2>
+  <p>rea-video decomposed all 886 seconds. The format mixes <b>a 3D avatar presenter, live-action B-roll, AI-generated concept art and code-rendered chart slides</b>.</p>
+
+  <h3>Chapter timeline</h3>
+  <div id="chapterList" class="chapters"></div>
+
+  <h3>Shot types</h3>
+  <div id="anatomBody">
+    <table>
+      <thead><tr><th>Share</th><th>Type</th><th>Content</th></tr></thead>
+      <tbody>
+        <tr><td class="num">92%</td><td>Code / template render</td><td>Charts, slides, subtitles and emphasis captions all composited in software. The bulk of the video.</td></tr>
+        <tr><td class="num">6%</td><td>AI-generated video / image</td><td>Concept art such as glowing expert nodes on a circuit board, stacked memory dies.</td></tr>
+        <tr><td class="num">1%</td><td>3D render</td><td>3D avatar presenter, product previews.</td></tr>
+        <tr><td class="num">1%</td><td>Still + pan / zoom</td><td>Static images with slow motion only.</td></tr>
+      </tbody>
+    </table>
+    <p class="small">1920×1080 · 60fps · 168 cuts. Average cut 5.3s (longest 67.8s on a chart, shortest 1.6s). Classification is pixel-statistics based; without a VLM the confidence is 0.667.</p>
+  </div>
+
+  <div class="twocol">
+    <div>
+      <h3>Subtitles and overlays</h3>
+      <p>227 subtitle lines, bottom centre, white text on a translucent black box. Entrances: hard in 102, scale pop 14, type-on 5, fade 2, slide 1 — mostly instant, with pop or type-on reserved for emphasis. Some lines recolour keywords as they are spoken.</p>
+      <p>24 stickers/GIFs (20 animated, 4 static) and 4 text labels. Charts also carry their own emphasis caption in a black box.</p>
+    </div>
+    <div>
+      <h3>Audio</h3>
+      <p>Voice plus music at 126.0 BPM, likely a stock library track but unconfirmed. The detector surfaced 112 possible sound effects, 43 of them landing on subtitle or sticker entrances — whoosh, ding, click and hit types — dropped exactly on the text pops.</p>
+      <p class="small">Track and SFX sources are <b>unconfirmed</b>; metadata is absent. Whether any audio is AI-generated cannot be verified.</p>
+    </div>
+  </div>
+
+  <p class="note">Likely production — slides rendered in code (HTML/Canvas or AE) with only the data swapped per episode. The presenter is a 3D avatar on one fixed study background, with lip-sync and tiny upper-body motion, carrying 14 minutes without a reshoot. Live action is a handful of unboxing and desk B-roll shots. Change the numbers in the template and you have the next model review.</p>
+
+  <h3>Frame samples</h3>
+  <div class="gallery" id="framegallery"></div>
+</section>
+
+<section id="script">
+  <h2><span class="num">13</span>Full transcript</h2>
+  <p>The transcript below is the original Korean narration, cleaned from YouTube auto-captions paragraph by paragraph. Auto-recognition writes “RTX Spark” as “RTS Spark”, “Qwen4” as “Q 4” and “GGUF” as “G GUF” in places — compare against the numbers above, which are corrected here.</p>
+  <details class="script">
+    <summary>Show transcript (≈12,000 characters · 14:47)</summary>
+    <div id="scriptBody"></div>
+  </details>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      Original video: <a href="https://youtu.be/bcksryORmow" target="_blank" rel="noopener">안될공학 — You'll regret buying by capacity alone</a><br>
+      Teardown: rea-video · Notes: dogebi
+    </div>
+    <div>
+      Figures are quoted from the video's narration and graphics; some are community measurements or press reports.<br>
+      2026.12.09
+    </div>
+  </div>
+</footer>
+
+<script>window.LANG='en';window.ASSET_BASE='../';</script>
+<script src="../transcript.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

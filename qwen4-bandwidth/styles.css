@@ -51,6 +51,19 @@ a:hover { border-color: var(--accent); color: var(--accent); }
 }
 .topbar a { border: 0; }
 
+/* ---------- language switcher ---------- */
+.topbar .right { display: flex; align-items: center; gap: 18px; }
+.langs { display: flex; gap: 2px; }
+.langs a {
+  border: 0;
+  padding: 2px 7px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  letter-spacing: .04em;
+}
+.langs a:hover { color: var(--ink); }
+.langs a.on { background: var(--ink); color: var(--paper); }
+
 /* ---------- hero ---------- */
 .hero {
   display: grid;
