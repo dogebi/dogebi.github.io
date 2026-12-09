@@ -60,6 +60,8 @@ function home(articles) {
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-scene">
         <img class="hero-image" src="${new URL("dalian-xinghai-bay.svg", homeUrl)}"
+          srcset="${new URL("dalian-xinghai-mobile.svg", homeUrl)} 640w, ${new URL("dalian-xinghai-bay.svg", homeUrl)} 1280w"
+          sizes="(max-width: 699px) calc(100vw - 36px), (max-width: 1184px) calc(100vw - 64px), 1120px"
           width="1280" height="960" alt="해 질 무렵의 다롄 싱하이만 대교" fetchpriority="high">
         <div class="hero-copy">
           <h1 id="home-title">대련 소식</h1>
