@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<rect width="1600" height="900" fill="#0b0f15"/>
+<g stroke="#243040" stroke-width="1" opacity=".45"><path d="M0 120H1600M0 812H1600"/></g>
+<text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">SHORTS / LOCAL AI</text>
+<text x="88" y="196" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">4bit 掉多少分</text>
+<text x="88" y="242" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="24" fill="#93a0b1">Qwen2 平均分 · 对比原始</text>
+<text x="560" y="292" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="22" fill="#93a0b1">原始</text>
+<text x="1280" y="292" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="22" fill="#93a0b1">4bit</text>
+<text x="88" y="386" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">72B</text>
+<rect x="560" y="360" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="360" width="464" height="38" rx="6" fill="#2fd3a8"/>
+<text x="1110" y="389" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">81.3</text>
+<text x="1280" y="389" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" fill="#93a0b1">81.2 (−0.1)</text>
+<text x="88" y="586" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">7B</text>
+<rect x="560" y="560" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="560" width="382" height="38" rx="6" fill="#f5c66b"/>
+<text x="1110" y="589" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">66.9</text>
+<text x="1280" y="589" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" fill="#93a0b1">64.1 (−2.8)</text>
+<text x="88" y="786" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">0.5B</text>
+<rect x="560" y="760" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="760" width="196" height="38" rx="6" fill="#ff6b5e"/>
+<text x="1110" y="789" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">34.4</text>
+<text x="1280" y="789" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" fill="#93a0b1">29.7 (−4.7)</text>
+<text x="88" y="858" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="21" fill="#93a0b1">来源：Qwen 官方量化基准</text>
+</svg>

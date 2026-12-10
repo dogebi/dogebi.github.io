@@ -1,0 +1,163 @@
+{
+ "tag": "SHORTS / LOCAL AI",
+ "charts": [
+  {
+   "id": "quant",
+   "type": "rows",
+   "title": {
+    "ko": "4비트로 줄이면 점수가 얼마나 떨어지나",
+    "en": "How much 4-bit costs",
+    "zh": "4bit 掉多少分",
+    "ja": "4bit でどれだけ落ちるか"
+   },
+   "sub": {
+    "ko": "Qwen2 평균 점수 · 원본 대비",
+    "en": "Qwen2 average, original vs 4-bit",
+    "zh": "Qwen2 平均分 · 对比原始",
+    "ja": "Qwen2 平均 · 元との比較"
+   },
+   "columns": {
+    "value": {
+     "ko": "원본",
+     "en": "original",
+     "zh": "原始",
+     "ja": "元"
+    },
+    "cap": {
+     "ko": "4비트",
+     "en": "4-bit",
+     "zh": "4bit",
+     "ja": "4bit"
+    }
+   },
+   "y0": 360,
+   "step": 200,
+   "rows": [
+    {
+     "label": "72B",
+     "value": 81.3,
+     "cap": "81.2 (−0.1)",
+     "color": "teal"
+    },
+    {
+     "label": "7B",
+     "value": 66.9,
+     "cap": "64.1 (−2.8)",
+     "color": "amber"
+    },
+    {
+     "label": "0.5B",
+     "value": 34.4,
+     "cap": "29.7 (−4.7)",
+     "color": "red"
+    }
+   ],
+   "foot": {
+    "ko": "출처: Qwen 공식 Quantization Benchmark",
+    "en": "Source: Qwen quantization benchmark",
+    "zh": "来源：Qwen 官方量化基准",
+    "ja": "出典：Qwen 公式量子化ベンチ"
+   }
+  },
+  {
+   "id": "mem",
+   "type": "rows",
+   "title": {
+    "ko": "모델별 4비트 메모리와 들어가는 기기",
+    "en": "4-bit memory by model, and what takes it",
+    "zh": "各模型 4bit 内存与能装的机器",
+    "ja": "4bit のメモリと載る機種"
+   },
+   "sub": {
+    "ko": "이론값 · 실제 파일은 조금 더 큼",
+    "en": "calculated; real files run slightly larger",
+    "zh": "理论值，实际文件略大",
+    "ja": "計算値、実ファイルは少し大きい"
+   },
+   "columns": {
+    "value": {
+     "ko": "필요 메모리",
+     "en": "memory",
+     "zh": "需要内存",
+     "ja": "必要メモリ"
+    },
+    "cap": {
+     "ko": "들어가는 기기",
+     "en": "fits on",
+     "zh": "能装",
+     "ja": "載る機種"
+    }
+   },
+   "rows": [
+    {
+     "label": "30B",
+     "value": 15,
+     "cap": "5090 · mini · Spark",
+     "color": "teal"
+    },
+    {
+     "label": "70B",
+     "value": 35,
+     "cap": "mini · Spark",
+     "color": "amber"
+    },
+    {
+     "label": "200B",
+     "value": 100,
+     "cap": "Spark",
+     "color": "red"
+    }
+   ],
+   "foot": {
+    "ko": "4비트 = 파라미터 수 × 0.5바이트",
+    "en": "4-bit = parameters × 0.5 bytes",
+    "zh": "4bit = 参数量 × 0.5 字节",
+    "ja": "4bit = パラメータ数 × 0.5 バイト"
+   }
+  },
+  {
+   "id": "bw",
+   "type": "bars",
+   "title": {
+    "ko": "메모리 대역폭",
+    "en": "Memory bandwidth",
+    "zh": "内存带宽",
+    "ja": "メモリ帯域"
+   },
+   "sub": {
+    "ko": "GB/s · 공식 사양 · 5090이 6.5배",
+    "en": "GB/s · official specs · 5090 is 6.5×",
+    "zh": "GB/s · 官方规格 · 5090 快 6.5 倍",
+    "ja": "GB/s · 公式仕様 · 5090 は 6.5 倍"
+   },
+   "rows": [
+    {
+     "label": "RTX 5090",
+     "value": 1792,
+     "unit": "GB/s",
+     "color": "teal"
+    },
+    {
+     "label": "Mac mini M5 Pro",
+     "value": 307,
+     "unit": "GB/s",
+     "color": "blue"
+    },
+    {
+     "label": "DGX Spark",
+     "value": 273,
+     "unit": "GB/s",
+     "color": "violet"
+    }
+   ],
+   "scale": 2000,
+   "track": 880,
+   "foot": {
+    "ko": "NVIDIA · Apple 공식 사양 · 영상은 6배로 설명",
+    "en": "NVIDIA and Apple spec sheets; the video rounds to 6×",
+    "zh": "NVIDIA、Apple 官方规格；视频说成 6 倍",
+    "ja": "NVIDIA・Apple 公式仕様、動画では 6 倍と説明"
+   }
+  }
+ ]
+}

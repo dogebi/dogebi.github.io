@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ローカル AI はメモリで選ぶ</title>
+<meta name="description" content="2 分で RTX 5090・DGX Spark・Mac mini を一つの数字で整理します。モデルの大きさは名前に入っていて（8B = 80 億個）、4bit にすると 1/4 になり、速度はメモリを読む速さが決めます。">
+<meta property="og:title" content="ローカル AI はメモリで選ぶ">
+<meta property="og:image" content="../assets/frames/f40.jpg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/short-local-ai/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/short-local-ai/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/short-local-ai/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/short-local-ai/ja/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>Shorts 解剖 · ai_study_ever</span>
+  <span class="right"><span class="langs"><a href="../ko/">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a href="../ja/" class="on">日本語</a></span>
+    <a href="https://www.youtube.com/shorts/mgH7oL3wZGo" target="_blank" rel="noopener">YouTube</a></span>
+</div></div>
+
+<header class="wrap hero">
+  <div>
+    <p class="kicker">Shorts 解剖 · ai_study_ever</p>
+    <h1>家で AI を回すなら、<br>何を買う？<br><em>答えはメモリ。</em></h1>
+    <p class="lede">2 分で RTX 5090・DGX Spark・Mac mini を一つの数字で整理します。モデルの大きさは名前に入っていて（8B = 80 億個）、4bit にすると 1/4 になり、速度はメモリを読む速さが決めます。</p>
+  </div>
+  <dl class="hero-meta"><dt>原典</dt><dd>ai_study_ever（YouTube Shorts）<br>2026-10-31 · 2:05 · 9,685 回</dd><dt>主張</dt><dd>モデルのメモリ ≈ パラメータ数 × 1 個あたりのバイト数</dd><dt>比較</dt><dd>RTX 5090 · DGX Spark · Mac mini（M5 Pro）</dd></dl>
+</header>
+
+<div class="wrap shell">
+<aside class="toc"><div class="toc-title">目次</div><a href="#s1">ひと目で</a><a href="#s2">まずメモリ</a><a href="#s3">4bit の代償</a><a href="#s4">三台</a><a href="#s5">6 倍</a><a href="#s6">載るか</a><a href="#s7">計算機</a><a href="#s8">解剖</a><a href="#s9">フレーム</a><a href="#s10">スクリプト</a></aside>
+<main>
+
+<section id="s1"><h2><span class="num">01</span>ひと目で</h2>
+  <div class="kpis"><div class="kpi"><span class="v">2:05</span><span class="k">長さ</span></div><div class="kpi"><span class="v">35GB</span><span class="k">70B 4bit</span></div><div class="kpi"><span class="v">6×</span><span class="k">5090 の帯域</span></div><div class="kpi"><span class="v">−0.1 点</span><span class="k">72B の損失</span></div></div><p>主張は三つ。① まずメモリに載る必要がある ② 4bit でも大きなモデルはほぼ無傷 ③ 生成速度はメモリ帯域で決まる。</p></section>
+
+<section id="s2"><h2><span class="num">02</span>まずメモリ</h2>
+  <p>モデル名の B は 10 億。8B は 80 億個の数字、つまり 80 億パラメータです。1 個を通常 2 バイト（16bit）で保存するので、8B はおよそ 16GB になります。</p>
+  <p class="formula">モデルのメモリ ≈ パラメータ数 × 1 個あたりのバイト数</p>
+  <table class="plain"><tbody><tr><td>Qwen3-Embedding-0.6B</td><td class="mono">1.19GB</td><td class="dim">実ファイル</td></tr><tr><td>Qwen3-8B · MLX 4bit</td><td class="mono">4.35GB</td><td class="dim">実ファイル</td></tr><tr><td>8B · 16bit</td><td class="mono">≈16GB</td><td class="dim">計算値</td></tr><tr><td>70B · 4bit</td><td class="mono">≈35GB</td><td class="dim">計算値</td></tr></tbody></table></section>
+
+<section id="s3"><h2><span class="num">03</span>4bit の代償</h2>
+  <p>数字をより粗く記録するのが量子化です。4bit でサイズは 1/4 になり、スコアはモデルが大きいほどほとんど動きません。</p>
+  <figure class="chart"><img src="../assets/svg/ja/quant.svg" alt="元 vs 4bit（Qwen2 平均）">
+    <figcaption>元 vs 4bit（Qwen2 平均）</figcaption></figure>
+  <p>72B は 0.1 点、7B は 2.8 点、0.5B は 4.7 点落ちます。小さいモデルほど損が大きい構造です。</p><p class="small">同じメモリなら小さいモデルの元精度より、大きいモデルの 4bit が良いという研究もあります（Dettmers &amp; Zettlemoyer、&lsquo;The case for 4-bit precision&rsquo;）。</p></section>
+
+<section id="s4"><h2><span class="num">04</span>三台</h2>
+  <p>RTX 5090 はカード上の VRAM 32GB を使います。DGX Spark と Mac mini は CPU と GPU が共有する統合メモリです。</p>
+  <figure class="chart"><img src="../assets/svg/ja/mem.svg" alt="memory"></figure>
+  <table class="plain spec"><thead><tr><th>機種</th><th>メモリ</th><th>バス</th><th>帯域</th></tr></thead>
+    <tbody><tr><td><b>RTX 5090</b></td><td class="mono">32GB GDDR7</td><td class="mono">512-bit</td><td class="mono">1,792 GB/s</td></tr><tr><td><b>Mac mini (M5 Pro)</b></td><td class="mono">64GB 統合</td><td class="mono">—</td><td class="mono">307 GB/s</td></tr><tr><td><b>DGX Spark</b></td><td class="mono">128GB LPDDR5x</td><td class="mono">256-bit</td><td class="mono">273 GB/s</td></tr></tbody></table>
+  <p>少なく載せて速く回す 5090、大きく載せてゆっくり回す Spark。Mac mini はその間を MLX で走ります。</p></section>
+
+<section id="s5"><h2><span class="num">05</span>なぜ 6 倍</h2>
+  <p>トークン生成はほとんどメモリの読み出しです。メモリからチップへの道が広く速いほど、トークンが速く出ます。</p>
+  <figure class="chart"><img src="../assets/svg/ja/bw.svg" alt="bandwidth"></figure>
+  <p>バス幅は 512 本で Spark（256 本）の 2 倍、さらに 1 本あたり 3 倍以上。2 × 3 = 6 倍。</p></section>
+
+<section id="s6"><h2><span class="num">06</span>何が載るか</h2>
+  <p>4bit では必要なメモリはパラメータ数の半分（GB）。この数字だけで機種が分かれます。</p>
+  <div class="matrix"><div class="mrow"><span class="gb">15GB</span><span class="ml">30B · 4bit</span><span class="dev">三台とも</span></div><div class="mrow"><span class="gb">35GB</span><span class="ml">70B · 4bit</span><span class="dev">Mac mini · Spark</span></div><div class="mrow"><span class="gb">100GB</span><span class="ml">200B · 4bit</span><span class="dev">Spark のみ</span></div></div>
+  <p class="small">実ファイルはブロック境界の都合で計算値より少し大きくなります。35GB は 5090 に載りません。</p></section>
+
+<section id="s7"><h2><span class="num">07</span>計算機</h2>
+  <p>パラメータ数と精度を入れると、必要なメモリと載る機種がすぐ出ます。</p>
+  <div class="calc">
+    <div class="calc-row">
+      <label for="params">パラメータ（B）</label>
+      <input id="params" type="range" min="0.5" max="200" step="0.5" value="70">
+      <output id="pv">70</output>
+    </div>
+    <div class="calc-row">
+      <span>精度</span>
+      <div class="bits" id="bits">
+        <button data-b="16">16bit</button><button data-b="8">8bit</button><button data-b="4" class="on">4bit</button>
+      </div>
+    </div>
+    <div class="calc-out">
+      <div><span class="v" id="gb">35.0</span><span class="k">必要メモリ</span></div>
+      <div><span class="v fit" id="fit">Mac mini · Spark</span><span class="k">載る機種</span></div>
+    </div>
+  </div></section>
+
+<section id="s8"><h2><span class="num">08</span>解剖</h2>
+  <p>2 分強の縦動画。人物は出ず、コードで描いたスライドだけ。下に字幕とマスコットが固定されます。</p>
+  <table class="plain shots"><tbody><tr><td class="mono">41%</td><td><b>導入</b></td><td>三機種の名前と問い。ロボットのマスコット登場。</td></tr><tr><td class="mono">6%</td><td><b>転換</b></td><td>量子化の表が画面を満たす。</td></tr><tr><td class="mono">67%</td><td><b>本編</b></td><td>バス幅・帯域・載るかどうか。</td></tr><tr><td class="mono">5%</td><td><b>締め</b></td><td>フォロー依頼。</td></tr></tbody></table>
+  <p class="small">rea-video 判定：コード/テンプレート描画 100%、4 カット、字幕 43 行、音声＋音楽（184 BPM 推定）。608×1080 縦。</p></section>
+
+<section id="s9"><h2><span class="num">09</span>フレーム</h2>
+  <p>スライドが描き切られた時点だけを抜きました。</p>
+  <div class="phone-gallery"><figure><img src="../assets/frames/f12.jpg" alt="00:12"><figcaption><span class="t">00:12</span></figcaption></figure><figure><img src="../assets/frames/f25.jpg" alt="00:25"><figcaption><span class="t">00:25</span></figcaption></figure><figure><img src="../assets/frames/f40.jpg" alt="00:40"><figcaption><span class="t">00:40</span></figcaption></figure><figure><img src="../assets/frames/f85.jpg" alt="01:25"><figcaption><span class="t">01:25</span></figcaption></figure><figure><img src="../assets/frames/f100.jpg" alt="01:40"><figcaption><span class="t">01:40</span></figcaption></figure><figure><img src="../assets/frames/f112.jpg" alt="01:52"><figcaption><span class="t">01:52</span></figcaption></figure></div></section>
+
+<section id="s10"><h2><span class="num">10</span>スクリプト</h2>
+  <p>自動字幕を段落に整えた原文。数字は上の表と照らして読んでください。</p>
+  <div class="script"><p>로컬에서 AI 모델을 돌릴 때 제일 먼저 볼 건 메모리예요. 모델 이름에 크기가 적혀 있어요: 8B = 숫자(파라미터) 80억 개, 4bit = 숫자 하나를 4비트로 저장.</p><p>모델 메모리 ≈ 파라미터 수 × 숫자 하나의 바이트. bfloat16(2바이트)이면 약 2 × X GB. 확인: Qwen3-Embedding-0.6B 파일 1.19GB, Qwen3-8B-MLX-4bit 파일 4.35GB.</p><p>숫자를 더 거칠게 적으면 줄일 수 있어요. 이걸 양자화라고 하고, 4비트면 크기가 1/4이에요. 직접 재보니 72B는 4비트로 줄여도 점수가 거의 그대로였어요. 작은 모델일수록 조금 더 떨어지고요.</p><p>RTX 5090은 그래픽 카드에 따로 붙은 메모리 VRAM이 32GB예요. DGX 스파크와 맥 미니는 CPU와 GPU가 메모리 하나를 같이 쓰는 통합 메모리예요. 스파크는 128GB, 맥 미니는 64GB까지 고를 수 있고 맥에선 MLX로 돌려요.</p><p>그럼 왜 비싼 5090을 살까요? 글자를 뽑을 땐 메모리를 읽는 속도가 속도를 정하는데 5090이 여섯 배쯤 빨라요. 메모리에서 칩으로 가는 길이 512줄로 스파크의 두 배, 줄마다 세 배 넘게 빨라서 두 배 곱하기 세 배, 여섯 배가 돼요.</p><p>30B를 4비트로 줄인 15GB 모델이면 5090이 제일 빨라요. 70B는 35GB라 5090에 안 들어가고 맥 미니엔 들어가요. 200B는 100GB라서 셋 중엔 스파크에만 들어가요.</p></div></section>
+
+<p class="small note">数値は動画の発話と概要欄の公式仕様の引用です。「実ファイル」は Hugging Face の公開ファイル、それ以外は計算値です。</p>
+</main></div>
+
+<footer><div class="wrap"><div>原典：ai_study_ever · YouTube Shorts（2:05）</div><div>整理 2026.12.10</div></div></footer>
+
+<script>
+(function(){
+  var P=document.getElementById('params'), B=document.getElementById('bits'),
+      pv=document.getElementById('pv'), gb=document.getElementById('gb'), fit=document.getElementById('fit'),
+      bits=4;
+  function up(){
+    var p=parseFloat(P.value), g=p*bits/8;
+    pv.textContent=P.value;
+    gb.textContent=g.toFixed(1);
+    var can=[]; if(g<=32)can.push('RTX 5090'); if(g<=64)can.push('Mac mini'); if(g<=128)can.push('DGX Spark');
+    fit.textContent = can.length? can.join(' · ') : '—';
+    fit.className = 'v fit' + (can.length? '' : ' none');
+  }
+  P.addEventListener('input', up);
+  B.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){
+      B.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on'); bits=parseInt(b.dataset.b,10); up();
+    });
+  });
+  up();
+})();
+</script>
+</body></html>

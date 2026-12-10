@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地跑 AI，用内存来选</title>
+<meta name="description" content="两分钟讲清 RTX 5090、DGX Spark、Mac mini 怎么选。模型大小写在名字里（8B = 80 亿个数字），4bit 能把体积压到四分之一，而出字速度由内存读取速度决定。">
+<meta property="og:title" content="本地跑 AI，用内存来选">
+<meta property="og:image" content="../assets/frames/f40.jpg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/short-local-ai/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/short-local-ai/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/short-local-ai/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/short-local-ai/ja/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>Shorts 拆解 · ai_study_ever</span>
+  <span class="right"><span class="langs"><a href="../ko/">KO</a><a href="../en/">EN</a><a href="../zh/" class="on">中文</a><a href="../ja/">日本語</a></span>
+    <a href="https://www.youtube.com/shorts/mgH7oL3wZGo" target="_blank" rel="noopener">YouTube</a></span>
+</div></div>
+
+<header class="wrap hero">
+  <div>
+    <p class="kicker">Shorts 拆解 · ai_study_ever</p>
+    <h1>在家跑 AI，<br>该买哪台？<br><em>答案看内存。</em></h1>
+    <p class="lede">两分钟讲清 RTX 5090、DGX Spark、Mac mini 怎么选。模型大小写在名字里（8B = 80 亿个数字），4bit 能把体积压到四分之一，而出字速度由内存读取速度决定。</p>
+  </div>
+  <dl class="hero-meta"><dt>原片</dt><dd>ai_study_ever（YouTube Shorts）<br>2026-10-31 · 2:05 · 9,685 次</dd><dt>一句话</dt><dd>模型内存 ≈ 参数量 × 每个数字的字节数</dd><dt>对比</dt><dd>RTX 5090 · DGX Spark · Mac mini（M5 Pro）</dd></dl>
+</header>
+
+<div class="wrap shell">
+<aside class="toc"><div class="toc-title">目录</div><a href="#s1">一眼看</a><a href="#s2">先看内存</a><a href="#s3">4bit 亏多少</a><a href="#s4">三台机器</a><a href="#s5">6 倍</a><a href="#s6">装得下</a><a href="#s7">计算器</a><a href="#s8">拆解</a><a href="#s9">画面</a><a href="#s10">脚本</a></aside>
+<main>
+
+<section id="s1"><h2><span class="num">01</span>一眼看</h2>
+  <div class="kpis"><div class="kpi"><span class="v">2:05</span><span class="k">时长</span></div><div class="kpi"><span class="v">35GB</span><span class="k">70B 4bit</span></div><div class="kpi"><span class="v">6×</span><span class="k">5090 带宽</span></div><div class="kpi"><span class="v">−0.1 分</span><span class="k">72B 损失</span></div></div><p>视频只有三句话：① 先要能装进内存；② 4bit 对大模型几乎无损；③ 出字速度由内存带宽决定。</p></section>
+
+<section id="s2"><h2><span class="num">02</span>先看内存</h2>
+  <p>模型名字里的 B 是十亿。8B 就是 80 亿个数字，也就是 80 亿参数。一个数字通常用 2 字节（16bit）存，所以 8B 大约是 16GB。</p>
+  <p class="formula">模型内存 ≈ 参数量 × 每个数字的字节数</p>
+  <table class="plain"><tbody><tr><td>Qwen3-Embedding-0.6B</td><td class="mono">1.19GB</td><td class="dim">实际文件</td></tr><tr><td>Qwen3-8B · MLX 4bit</td><td class="mono">4.35GB</td><td class="dim">实际文件</td></tr><tr><td>8B · 16bit</td><td class="mono">≈16GB</td><td class="dim">理论值</td></tr><tr><td>70B · 4bit</td><td class="mono">≈35GB</td><td class="dim">理论值</td></tr></tbody></table></section>
+
+<section id="s3"><h2><span class="num">03</span>4bit 亏多少</h2>
+  <p>把数字记得更粗叫量化。4bit 能把体积压到四分之一，而模型越大，分数几乎不动。</p>
+  <figure class="chart"><img src="../assets/svg/zh/quant.svg" alt="原始 vs 4bit（Qwen2 平均分）">
+    <figcaption>原始 vs 4bit（Qwen2 平均分）</figcaption></figure>
+  <p>72B 只掉 0.1 分，7B 掉 2.8 分，0.5B 掉 4.7 分。模型越小，代价越大。</p><p class="small">所以也有研究认为：同样的内存里，大模型跑 4bit 比小模型跑原始精度更好（Dettmers &amp; Zettlemoyer，《The case for 4-bit precision》）。</p></section>
+
+<section id="s4"><h2><span class="num">04</span>三台机器</h2>
+  <p>RTX 5090 用显卡上自己的 32GB VRAM。DGX Spark 和 Mac mini 用 CPU、GPU 共享的统一内存。</p>
+  <figure class="chart"><img src="../assets/svg/zh/mem.svg" alt="memory"></figure>
+  <table class="plain spec"><thead><tr><th>机器</th><th>内存</th><th>总线</th><th>带宽</th></tr></thead>
+    <tbody><tr><td><b>RTX 5090</b></td><td class="mono">32GB GDDR7</td><td class="mono">512-bit</td><td class="mono">1,792 GB/s</td></tr><tr><td><b>Mac mini (M5 Pro)</b></td><td class="mono">64GB 统一</td><td class="mono">—</td><td class="mono">307 GB/s</td></tr><tr><td><b>DGX Spark</b></td><td class="mono">128GB LPDDR5x</td><td class="mono">256-bit</td><td class="mono">273 GB/s</td></tr></tbody></table>
+  <p>5090 装得少、跑得快；Spark 装得多、跑得慢；Mac mini 夹在中间，用 MLX。</p></section>
+
+<section id="s5"><h2><span class="num">05</span>为什么快 6 倍</h2>
+  <p>生成一个字基本都在读内存，所以内存到芯片的通道越宽越快，出字就越快。</p>
+  <figure class="chart"><img src="../assets/svg/zh/bw.svg" alt="bandwidth"></figure>
+  <p>通道 512 条，是 Spark（256 条）的两倍；每条再快三倍以上。2 × 3 = 6。</p></section>
+
+<section id="s6"><h2><span class="num">06</span>装得下什么</h2>
+  <p>4bit 下，需要的内存约等于参数量的二分之一（GB）。只看这个数就能分出机器。</p>
+  <div class="matrix"><div class="mrow"><span class="gb">15GB</span><span class="ml">30B · 4bit</span><span class="dev">三台都行</span></div><div class="mrow"><span class="gb">35GB</span><span class="ml">70B · 4bit</span><span class="dev">Mac mini · Spark</span></div><div class="mrow"><span class="gb">100GB</span><span class="ml">200B · 4bit</span><span class="dev">只有 Spark</span></div></div>
+  <p class="small">实际文件因分块对齐会略大于理论值。35GB 在 5090 上装不下。</p></section>
+
+<section id="s7"><h2><span class="num">07</span>计算器</h2>
+  <p>填入参数量和精度，立刻算出需要的内存和能装的机器。</p>
+  <div class="calc">
+    <div class="calc-row">
+      <label for="params">参数量（B）</label>
+      <input id="params" type="range" min="0.5" max="200" step="0.5" value="70">
+      <output id="pv">70</output>
+    </div>
+    <div class="calc-row">
+      <span>精度</span>
+      <div class="bits" id="bits">
+        <button data-b="16">16bit</button><button data-b="8">8bit</button><button data-b="4" class="on">4bit</button>
+      </div>
+    </div>
+    <div class="calc-out">
+      <div><span class="v" id="gb">35.0</span><span class="k">需要内存</span></div>
+      <div><span class="v fit" id="fit">Mac mini · Spark</span><span class="k">能装</span></div>
+    </div>
+  </div></section>
+
+<section id="s8"><h2><span class="num">08</span>拆解</h2>
+  <p>两分多钟的竖屏视频：没有人出镜，全是代码渲染的幻灯片，底部固定字幕和机器人吉祥物。</p>
+  <table class="plain shots"><tbody><tr><td class="mono">41%</td><td><b>开场</b></td><td>三台机器名字与问题；吉祥物登场。</td></tr><tr><td class="mono">6%</td><td><b>转折</b></td><td>量化表格占满画面。</td></tr><tr><td class="mono">67%</td><td><b>主体</b></td><td>总线宽度、带宽、装得下什么。</td></tr><tr><td class="mono">5%</td><td><b>收尾</b></td><td>求关注。</td></tr></tbody></table>
+  <p class="small">rea-video 判定：代码/模板渲染 100%，4 个镜头，43 行字幕，人声+音乐（约 184 BPM 估计）。608×1080 竖屏。</p></section>
+
+<section id="s9"><h2><span class="num">09</span>画面</h2>
+  <p>只挑幻灯片完全画好的时间点。</p>
+  <div class="phone-gallery"><figure><img src="../assets/frames/f12.jpg" alt="00:12"><figcaption><span class="t">00:12</span></figcaption></figure><figure><img src="../assets/frames/f25.jpg" alt="00:25"><figcaption><span class="t">00:25</span></figcaption></figure><figure><img src="../assets/frames/f40.jpg" alt="00:40"><figcaption><span class="t">00:40</span></figcaption></figure><figure><img src="../assets/frames/f85.jpg" alt="01:25"><figcaption><span class="t">01:25</span></figcaption></figure><figure><img src="../assets/frames/f100.jpg" alt="01:40"><figcaption><span class="t">01:40</span></figcaption></figure><figure><img src="../assets/frames/f112.jpg" alt="01:52"><figcaption><span class="t">01:52</span></figcaption></figure></div></section>
+
+<section id="s10"><h2><span class="num">10</span>脚本</h2>
+  <p>自动字幕按段整理的原话。数字请和上面的表对照。</p>
+  <div class="script"><p>로컬에서 AI 모델을 돌릴 때 제일 먼저 볼 건 메모리예요. 모델 이름에 크기가 적혀 있어요: 8B = 숫자(파라미터) 80억 개, 4bit = 숫자 하나를 4비트로 저장.</p><p>모델 메모리 ≈ 파라미터 수 × 숫자 하나의 바이트. bfloat16(2바이트)이면 약 2 × X GB. 확인: Qwen3-Embedding-0.6B 파일 1.19GB, Qwen3-8B-MLX-4bit 파일 4.35GB.</p><p>숫자를 더 거칠게 적으면 줄일 수 있어요. 이걸 양자화라고 하고, 4비트면 크기가 1/4이에요. 직접 재보니 72B는 4비트로 줄여도 점수가 거의 그대로였어요. 작은 모델일수록 조금 더 떨어지고요.</p><p>RTX 5090은 그래픽 카드에 따로 붙은 메모리 VRAM이 32GB예요. DGX 스파크와 맥 미니는 CPU와 GPU가 메모리 하나를 같이 쓰는 통합 메모리예요. 스파크는 128GB, 맥 미니는 64GB까지 고를 수 있고 맥에선 MLX로 돌려요.</p><p>그럼 왜 비싼 5090을 살까요? 글자를 뽑을 땐 메모리를 읽는 속도가 속도를 정하는데 5090이 여섯 배쯤 빨라요. 메모리에서 칩으로 가는 길이 512줄로 스파크의 두 배, 줄마다 세 배 넘게 빨라서 두 배 곱하기 세 배, 여섯 배가 돼요.</p><p>30B를 4비트로 줄인 15GB 모델이면 5090이 제일 빨라요. 70B는 35GB라 5090에 안 들어가고 맥 미니엔 들어가요. 200B는 100GB라서 셋 중엔 스파크에만 들어가요.</p></div></section>
+
+<p class="small note">数字引自视频讲述与简介里的官方规格。「实际文件」取自 Hugging Face 公开文件，其余为计算值。</p>
+</main></div>
+
+<footer><div class="wrap"><div>来源：ai_study_ever · YouTube Shorts（2:05）</div><div>整理 2026.12.10</div></div></footer>
+
+<script>
+(function(){
+  var P=document.getElementById('params'), B=document.getElementById('bits'),
+      pv=document.getElementById('pv'), gb=document.getElementById('gb'), fit=document.getElementById('fit'),
+      bits=4;
+  function up(){
+    var p=parseFloat(P.value), g=p*bits/8;
+    pv.textContent=P.value;
+    gb.textContent=g.toFixed(1);
+    var can=[]; if(g<=32)can.push('RTX 5090'); if(g<=64)can.push('Mac mini'); if(g<=128)can.push('DGX Spark');
+    fit.textContent = can.length? can.join(' · ') : '—';
+    fit.className = 'v fit' + (can.length? '' : ' none');
+  }
+  P.addEventListener('input', up);
+  B.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){
+      B.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on'); bits=parseInt(b.dataset.b,10); up();
+    });
+  });
+  up();
+})();
+</script>
+</body></html>
