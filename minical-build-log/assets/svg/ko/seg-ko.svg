@@ -11,7 +11,7 @@
 <rect x="560" y="300" width="390" height="38" rx="6" fill="#63b3ff"/>
 <text x="1110" y="329" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">24</text>
 <text x="1280" y="329" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="23" fill="#93a0b1">00:00</text>
-<text x="88" y="404" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">대상 서비스</text>
+<text x="88" y="404" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">대상 서비스 설명</text>
 <rect x="560" y="378" width="520" height="38" rx="6" fill="#1a2330"/>
 <rect x="560" y="378" width="325" height="38" rx="6" fill="#63b3ff"/>
 <text x="1110" y="407" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">20</text>
@@ -26,7 +26,7 @@
 <rect x="560" y="534" width="276" height="38" rx="6" fill="#63b3ff"/>
 <text x="1110" y="563" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">17</text>
 <text x="1280" y="563" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="23" fill="#93a0b1">01:13</text>
-<text x="88" y="638" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">실행·확인</text>
+<text x="88" y="638" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">실행·화면 확인</text>
 <rect x="560" y="612" width="520" height="38" rx="6" fill="#1a2330"/>
 <rect x="560" y="612" width="357" height="38" rx="6" fill="#f5c66b"/>
 <text x="1110" y="641" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">22</text>

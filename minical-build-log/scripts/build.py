@@ -203,9 +203,13 @@ T = {
 }
 
 # 0:00–2:33 구간 (초). 자막 타임스탬프 기준.
-SEG = [("00:00","소개·목표",24),("00:24","대상 서비스 설명",20),("00:44","첫 프롬프트",29),
-       ("01:13","도메인·DNS",17),("01:30","실행·화면 확인",22),("01:52","수정 3회",18),
-       ("02:10","결과·커밋",23)]
+SEG = [("00:00",24),("00:24",20),("00:44",29),("01:13",17),("01:30",22),("01:52",18),("02:10",23)]
+SEGN = {
+ "ko": ["소개·목표","대상 서비스 설명","첫 프롬프트","도메인·DNS","실행·화면 확인","수정 3회","결과·커밋"],
+ "en": ["intro","the service","first prompt","DNS","run & check","three passes","result"],
+ "zh": ["开场","目标服务","第一句提示词","域名·DNS","运行·检查","三次打磨","结果"],
+ "ja": ["導入","対象サービス","最初のプロンプト","DNS","実行·確認","3 回の調整","結果"],
+}
 
 SCRIPT = [
  "여러분들도 여기에 접속을 똑같이 하실 수 있어요. 예약 페이지에서도 이런 식으로. 지금은 열린 시간이 없네요. 저희가 지난 시간에 이렇게 미니 업타임이라는 거 만들어 봤죠? 저도 지금 이렇게 홈페이지 언제 다운됐는지 확인하고 있어요. 이거 원래 유료 서비스인데, 여러분들 필요한 거 직접 바이브 코딩으로 만들면 좋다고 말씀드렸잖아요.",
@@ -256,7 +260,7 @@ def page(t):
                      for f, ts, cap in FRAMES)
     seg = "".join(f'<div class="seg" style="flex:{d}"><span class="st">{ts}</span>'
                   f'<span class="sl">{name}</span><span class="sd">{d}s</span></div>'
-                  for ts, name, d in SEG)
+                  for (ts, d), name in zip(SEG, SEGN[lang]))
     script = "".join(f"<p>{p}</p>" for p in SCRIPT)
 
     return f'''<!doctype html>
@@ -347,11 +351,8 @@ def page(t):
 
 
 def charts_spec():
-    names = {"ko": ["소개·목표","대상 서비스","첫 프롬프트","도메인·DNS","실행·확인","수정 3회","결과·커밋"],
-             "en": ["intro","the service","first prompt","DNS","run & check","three passes","result"],
-             "zh": ["开场","目标服务","第一句","域名·DNS","运行·检查","三次打磨","结果"],
-             "ja": ["導入","対象サービス","最初のプロンプト","DNS","実行·確認","3 回の調整","結果"]}
-    cols = {k: [{"label": n, "value": SEG[i][2], "cap": SEG[i][0], "color": c}
+    names = SEGN
+    cols = {k: [{"label": n, "value": SEG[i][1], "cap": SEG[i][0], "color": c}
                 for i, (n, c) in enumerate(zip(v, ["blue","blue","teal","blue","amber","violet","blue"]))]
             for k, v in names.items()}
     # rows 차트는 언어별로 하나씩: 같은 데이터, 라벨만 번역

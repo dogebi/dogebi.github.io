@@ -18,7 +18,7 @@
      "color": "blue"
     },
     {
-     "label": "대상 서비스",
+     "label": "대상 서비스 설명",
      "value": 20,
      "cap": "00:24",
      "color": "blue"
@@ -36,7 +36,7 @@
      "color": "blue"
     },
     {
-     "label": "실행·확인",
+     "label": "실행·화면 확인",
      "value": 22,
      "cap": "01:30",
      "color": "amber"
@@ -142,7 +142,7 @@
      "color": "blue"
     },
     {
-     "label": "第一句",
+     "label": "第一句提示词",
      "value": 29,
      "cap": "00:44",
      "color": "teal"
