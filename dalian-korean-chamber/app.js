@@ -86,7 +86,7 @@ function home(articles) {
       </div>
       <div class="filters" role="group" aria-label="소식 분류"></div>
       <div id="feed" class="feed"></div>
-      <nav id="pagination" class="pagination" aria-label="소식 페이지"></nav>
+      <nav id="pagination" class="board-pagination" aria-label="게시판 페이지선택"></nav>
     </section>`;
   const filter = main.querySelector(".filters");
   const feed = main.querySelector("#feed");
@@ -156,12 +156,14 @@ function home(articles) {
         });
         pagination.append(button);
       };
-      addPage("이전", currentPage - 1, currentPage === 1);
+      addPage("[처음]", 1, currentPage === 1, "page-edge", false, "처음으로");
+      addPage("◁ 이전", currentPage - 1, currentPage === 1, "page-step");
       const start = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
       for (let page = start; page <= Math.min(totalPages, start + 4); page++) {
         addPage(String(page), page, false, currentPage === page ? "page-number is-current" : "page-number", currentPage === page);
       }
-      addPage("다음", currentPage + 1, currentPage === totalPages);
+      addPage("다음 ▷", currentPage + 1, currentPage === totalPages, "page-step");
+      addPage("[마지막]", totalPages, currentPage === totalPages, "page-edge", false, "마지막으로");
     }
   }
   search.addEventListener("input", () => { currentPage = 1; render(); });
