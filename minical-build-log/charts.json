@@ -1,0 +1,241 @@
+{
+ "tag": "SHORTS / MINICAL",
+ "charts": [
+  {
+   "id": "seg-ko",
+   "type": "rows",
+   "title": "2분 33초는 어디에 쓰였나",
+   "sub": "구간 길이(초) · 자막 타임스탬프 기준",
+   "columns": {
+    "value": "초",
+    "cap": "시작"
+   },
+   "rows": [
+    {
+     "label": "소개·목표",
+     "value": 24,
+     "cap": "00:00",
+     "color": "blue"
+    },
+    {
+     "label": "대상 서비스",
+     "value": 20,
+     "cap": "00:24",
+     "color": "blue"
+    },
+    {
+     "label": "첫 프롬프트",
+     "value": 29,
+     "cap": "00:44",
+     "color": "teal"
+    },
+    {
+     "label": "도메인·DNS",
+     "value": 17,
+     "cap": "01:13",
+     "color": "blue"
+    },
+    {
+     "label": "실행·확인",
+     "value": 22,
+     "cap": "01:30",
+     "color": "amber"
+    },
+    {
+     "label": "수정 3회",
+     "value": 18,
+     "cap": "01:52",
+     "color": "violet"
+    },
+    {
+     "label": "결과·커밋",
+     "value": 23,
+     "cap": "02:10",
+     "color": "blue"
+    }
+   ],
+   "scale": 32,
+   "track": 820,
+   "y0": 300,
+   "step": 78,
+   "foot": "합계 153초"
+  },
+  {
+   "id": "seg-en",
+   "type": "rows",
+   "title": "Where the 2:33 goes",
+   "sub": "segment length in seconds · from caption timestamps",
+   "columns": {
+    "value": "sec",
+    "cap": "starts"
+   },
+   "rows": [
+    {
+     "label": "intro",
+     "value": 24,
+     "cap": "00:00",
+     "color": "blue"
+    },
+    {
+     "label": "the service",
+     "value": 20,
+     "cap": "00:24",
+     "color": "blue"
+    },
+    {
+     "label": "first prompt",
+     "value": 29,
+     "cap": "00:44",
+     "color": "teal"
+    },
+    {
+     "label": "DNS",
+     "value": 17,
+     "cap": "01:13",
+     "color": "blue"
+    },
+    {
+     "label": "run & check",
+     "value": 22,
+     "cap": "01:30",
+     "color": "amber"
+    },
+    {
+     "label": "three passes",
+     "value": 18,
+     "cap": "01:52",
+     "color": "violet"
+    },
+    {
+     "label": "result",
+     "value": 23,
+     "cap": "02:10",
+     "color": "blue"
+    }
+   ],
+   "scale": 32,
+   "track": 820,
+   "y0": 300,
+   "step": 78,
+   "foot": "total 153s"
+  },
+  {
+   "id": "seg-zh",
+   "type": "rows",
+   "title": "2 分 33 秒花在哪",
+   "sub": "各段秒数 · 依据字幕时间轴",
+   "columns": {
+    "value": "秒",
+    "cap": "起点"
+   },
+   "rows": [
+    {
+     "label": "开场",
+     "value": 24,
+     "cap": "00:00",
+     "color": "blue"
+    },
+    {
+     "label": "目标服务",
+     "value": 20,
+     "cap": "00:24",
+     "color": "blue"
+    },
+    {
+     "label": "第一句",
+     "value": 29,
+     "cap": "00:44",
+     "color": "teal"
+    },
+    {
+     "label": "域名·DNS",
+     "value": 17,
+     "cap": "01:13",
+     "color": "blue"
+    },
+    {
+     "label": "运行·检查",
+     "value": 22,
+     "cap": "01:30",
+     "color": "amber"
+    },
+    {
+     "label": "三次打磨",
+     "value": 18,
+     "cap": "01:52",
+     "color": "violet"
+    },
+    {
+     "label": "结果",
+     "value": 23,
+     "cap": "02:10",
+     "color": "blue"
+    }
+   ],
+   "scale": 32,
+   "track": 820,
+   "y0": 300,
+   "step": 78,
+   "foot": "合计 153 秒"
+  },
+  {
+   "id": "seg-ja",
+   "type": "rows",
+   "title": "2 分 33 秒の内訳",
+   "sub": "区間の長さ（秒）· 字幕タイムスタンプ基準",
+   "columns": {
+    "value": "秒",
+    "cap": "開始"
+   },
+   "rows": [
+    {
+     "label": "導入",
+     "value": 24,
+     "cap": "00:00",
+     "color": "blue"
+    },
+    {
+     "label": "対象サービス",
+     "value": 20,
+     "cap": "00:24",
+     "color": "blue"
+    },
+    {
+     "label": "最初のプロンプト",
+     "value": 29,
+     "cap": "00:44",
+     "color": "teal"
+    },
+    {
+     "label": "DNS",
+     "value": 17,
+     "cap": "01:13",
+     "color": "blue"
+    },
+    {
+     "label": "実行·確認",
+     "value": 22,
+     "cap": "01:30",
+     "color": "amber"
+    },
+    {
+     "label": "3 回の調整",
+     "value": 18,
+     "cap": "01:52",
+     "color": "violet"
+    },
+    {
+     "label": "結果",
+     "value": 23,
+     "cap": "02:10",
+     "color": "blue"
+    }
+   ],
+   "scale": 32,
+   "track": 820,
+   "y0": 300,
+   "step": 78,
+   "foot": "合計 153 秒"
+  }
+ ]
+}

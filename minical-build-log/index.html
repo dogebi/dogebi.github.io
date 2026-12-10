@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2분 33초, 프롬프트 하나로 예약 서비스</title>
+<meta name="description" content="캘린들리 같은 예약 서비스를 Codex에게 시켜 만드는 과정을 2분 33초에 압축한 영상입니다. 직접 쓴 문장은 &lsquo;VPS에 배포할 수 있게&rsquo; 한 줄뿐이고, 나머지 스펙은 AI가 되물어 가며 채웁니다.">
+<meta property="og:title" content="2분 33초, 프롬프트 하나로 예약 서비스">
+<meta property="og:image" content="assets/frames/f45.jpg">
+<link rel="stylesheet" href="styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/minical-build-log/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/minical-build-log/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/minical-build-log/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/minical-build-log/ja/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>Shorts 해부 · ZeroCho TV</span>
+  <span class="right"><span class="langs"><a href="./" class="on">KO</a><a href="en/">EN</a><a href="zh/">中文</a><a href="ja/">日本語</a></span></span>
+</div></div>
+
+<header class="wrap hero">
+  <div>
+    <p class="kicker">Shorts 해부 · ZeroCho TV</p>
+    <h1>2분 33초,<br>예약 서비스를<br><em>프롬프트 하나로.</em></h1>
+    <p class="lede">캘린들리 같은 예약 서비스를 Codex에게 시켜 만드는 과정을 2분 33초에 압축한 영상입니다. 직접 쓴 문장은 &lsquo;VPS에 배포할 수 있게&rsquo; 한 줄뿐이고, 나머지 스펙은 AI가 되물어 가며 채웁니다.</p>
+  </div>
+  <dl class="hero-meta"><dt>원본</dt><dd>ZeroCho TV (YouTube Shorts)<br>2026-06-27 · 2:33 · 10,709회</dd><dt>시리즈</dt><dd>바이브코딩 2탄 — 1탄은 MiniUptime(사이트 다운 감지)</dd><dt>도구</dt><dd>Codex + Superpowers 플러그인</dd></dl>
+</header>
+
+<div class="wrap shell">
+<aside class="toc"><div class="toc-title">목차</div><a href="#s1">한눈에</a><a href="#s2">무엇을 만드나</a><a href="#s3">도구</a><a href="#s4">첫 프롬프트</a><a href="#s5">실행</a><a href="#s6">다듬기</a><a href="#s7">배포</a><a href="#s8">결과</a><a href="#s9">배운 것</a><a href="#s10">영상 해부</a><a href="#s11">프레임</a><a href="#s12">스크립트</a></aside>
+<main>
+
+<section id="s1"><h2><span class="num">01</span>한눈에</h2>
+  <div class="kpis"><div class="kpi"><span class="v">2:33</span><span class="k">길이</span></div><div class="kpi"><span class="v">2개</span><span class="k">화면(예약·관리자)</span></div><div class="kpi"><span class="v">1줄</span><span class="k">직접 쓴 프롬프트</span></div><div class="kpi"><span class="v">30분</span><span class="k">예약 슬롯</span></div></div><p>1탄에서 &lsquo;나만 쓰는 도구&rsquo;를 만들었다면, 2탄은 남이 쓰는 서비스입니다. 사용자 예약 화면과 관리자 화면, 도메인과 배포까지 한 번에 지나갑니다.</p>
+  <div class="timeline"><div class="seg" style="flex:24"><span class="st">00:00</span><span class="sl">소개·목표</span><span class="sd">24s</span></div><div class="seg" style="flex:20"><span class="st">00:24</span><span class="sl">대상 서비스 설명</span><span class="sd">20s</span></div><div class="seg" style="flex:29"><span class="st">00:44</span><span class="sl">첫 프롬프트</span><span class="sd">29s</span></div><div class="seg" style="flex:17"><span class="st">01:13</span><span class="sl">도메인·DNS</span><span class="sd">17s</span></div><div class="seg" style="flex:22"><span class="st">01:30</span><span class="sl">실행·화면 확인</span><span class="sd">22s</span></div><div class="seg" style="flex:18"><span class="st">01:52</span><span class="sl">수정 3회</span><span class="sd">18s</span></div><div class="seg" style="flex:23"><span class="st">02:10</span><span class="sl">결과·커밋</span><span class="sd">23s</span></div></div></section>
+
+<section id="s2"><h2><span class="num">02</span>무엇을 만드나</h2>
+  <p>캘린들리·캘닷컴처럼 다른 사람이 내 일정을 예약하는 서비스입니다. 화면이 두 개 필요합니다.</p><div class="rows"><div class="row"><span class="n">01</span><div><b>사용자 화면</b><p>예약 페이지 — 빈 시간을 골라 신청</p></div></div><div class="row"><span class="n">02</span><div><b>관리자 화면</b><p>/admin — 비밀번호를 넣어야 열리고, 가능한 시간대를 관리</p></div></div></div><p class="small">AI가 만든 첫 화면은 &lsquo;AI 느낌&rsquo;이 났고, 폰트·비밀번호·달력 형태를 세 번 고쳐 잡습니다.</p></section>
+
+<section id="s3"><h2><span class="num">03</span>도구</h2>
+  <p>새 프로젝트를 <code>minical</code>로 만들고 Codex에서 작업합니다. 프롬프트는 Superpowers 플러그인으로 구성해 스펙을 구체화합니다.</p>
+  <table class="plain"><tbody><tr><td><b>Codex</b></td><td>프로젝트 단위로 코드 생성·실행</td></tr><tr><td><b>Superpowers</b></td><td>brainstorming · test-driven-development 워크플로</td></tr><tr><td><b>스택</b></td><td>NestJS + SQLite(better-sqlite3) + HTML/CSS 목업</td></tr></tbody></table></section>
+
+<section id="s4"><h2><span class="num">04</span>첫 프롬프트가 절반</h2>
+  <p>영상에서 직접 타이핑한 문장은 하나입니다. 나머지는 AI가 쓴 스펙입니다.</p>
+  <blockquote class="quote">로컬뿐만 아니라 VPS에 배포할 수 있게 구성해 주세요.</blockquote>
+  <p>스펙이 비어 있으면 Superpowers가 다시 물어봅니다. &lsquo;이대로 생성하면 되겠냐&rsquo;고 물을 때 개발이 아니면 읽어도 모르니, 그냥 &lsquo;진행&rsquo;이라고 답하면 됩니다.</p></section>
+
+<section id="s5"><h2><span class="num">05</span>실행</h2>
+  <p>코드가 나온 뒤 바로 확인하지 않으면 의미가 없습니다. 실행도 AI에게 시킵니다.</p>
+  <blockquote class="quote">내가 확인할 수 있게 로컬 호스트에서 실행해 줘.</blockquote>
+  <p>그러면 브라우저로 접속해 예약 페이지와 관리자 페이지를 바로 볼 수 있습니다. 화면을 보고 고칠 점을 말하면 그 자리에서 반영됩니다.</p></section>
+
+<section id="s6"><h2><span class="num">06</span>세 번 다듬기</h2>
+  <p>첫 결과물은 기능은 되지만 인상이 AI 같습니다. 세 가지를 순서대로 고칩니다.</p><div class="rows"><div class="row"><span class="n">01</span><div><b>달력 기반으로</b><p>월 단위 달력에서 날짜를 고르는 형태로 바꿉니다.</p></div></div><div class="row"><span class="n">02</span><div><b>Pretendard 폰트</b><p>폰트만 바꿔도 화면이 정돈됩니다.</p></div></div><div class="row"><span class="n">03</span><div><b>관리자 비밀번호</b><p>/admin에 암호를 걸어 아무나 못 들어오게 합니다.</p></div></div></div></section>
+
+<section id="s7"><h2><span class="num">07</span>배포</h2>
+  <p>도메인 관리 서비스에서 A 레코드를 VPS IP로 연결하면 끝입니다. 클론해서 도메인에서 열리게 세팅해 달라고 하면 AI가 나눠서 처리합니다.</p><p class="small">영상에서는 DNS 관리 화면에서 A 레코드 값만 바꾸는 장면이 그대로 나옵니다.</p></section>
+
+<section id="s8"><h2><span class="num">08</span>결과</h2>
+  <p>오전 9시부터 오후 9시까지 30분 간격 슬롯. 예약이 잡힌 시간은 막히고, 남은 시간만 신청할 수 있습니다.</p>
+  <table class="plain"><tbody><tr><td class="mono">09:00–21:00</td><td>30분 간격으로 슬롯 생성</td></tr><tr><td class="mono">예약됨</td><td>이미 잡힌 시간은 비활성 표시</td></tr><tr><td class="mono">/admin</td><td>비밀번호를 넣어야 열림</td></tr><tr><td class="mono">GitHub</td><td>zerocho/minical 로 커밋</td></tr></tbody></table></section>
+
+<section id="s9"><h2><span class="num">09</span>배운 것 세 가지</h2>
+  <p>도구 사용법보다 순서가 중요합니다.</p><div class="rows"><div class="row"><span class="n">01</span><div><b>첫 프롬프트에 스펙을 몰아넣기</b><p>배포 방식 한 줄이 결과를 바꿉니다.</p></div></div><div class="row"><span class="n">02</span><div><b>실행은 AI에게 로컬에서 시키기</b><p>내 눈으로 확인한 화면만 고칠 수 있습니다.</p></div></div><div class="row"><span class="n">03</span><div><b>수정은 목록으로 한 번에</b><p>한 번에 하나씩 말하면 왕복이 줄어듭니다.</p></div></div></div></section>
+
+<section id="s10"><h2><span class="num">10</span>영상 해부</h2>
+  <p>세로 608×1080, 위쪽은 화면 녹화·아래쪽은 진행자. 컷 31개, 자막 93줄.</p>
+  <figure class="chart"><img src="assets/svg/ko/seg-ko.svg" alt="segment lengths"></figure>
+  <p class="small">rea-video 판정: 코드·템플릿 렌더 위주, 컷 31개. 인물은 하단 고정 프레임에 계속 등장합니다.</p></section>
+
+<section id="s11"><h2><span class="num">11</span>프레임</h2>
+  <p>화면 영역만 잘라 뽑았습니다(인물 제외).</p><div class="shot-gallery"><figure><img src="assets/frames/f30.jpg" alt="00:30" loading="lazy"><figcaption><span class="t">00:30</span>참고 대상 — 캘린들리</figcaption></figure><figure><img src="assets/frames/f45.jpg" alt="00:45" loading="lazy"><figcaption><span class="t">00:45</span>Codex 프롬프트</figcaption></figure><figure><img src="assets/frames/f60.jpg" alt="01:00" loading="lazy"><figcaption><span class="t">01:00</span>스펙·계획 확인</figcaption></figure><figure><img src="assets/frames/f75.jpg" alt="01:15" loading="lazy"><figcaption><span class="t">01:15</span>DNS A 레코드</figcaption></figure><figure><img src="assets/frames/f105.jpg" alt="01:45" loading="lazy"><figcaption><span class="t">01:45</span>VERIFY.md 작업 기록</figcaption></figure><figure><img src="assets/frames/f135.jpg" alt="02:15" loading="lazy"><figcaption><span class="t">02:15</span>GitHub 커밋</figcaption></figure></div></section>
+
+<section id="s12"><h2><span class="num">12</span>스크립트</h2>
+  <p>자동 자막을 그대로 정리했습니다. 숫자·화면 문구는 위 표와 대조해 읽으세요.</p><div class="script"><p>여러분들도 여기에 접속을 똑같이 하실 수 있어요. 예약 페이지에서도 이런 식으로. 지금은 열린 시간이 없네요. 저희가 지난 시간에 이렇게 미니 업타임이라는 거 만들어 봤죠? 저도 지금 이렇게 홈페이지 언제 다운됐는지 확인하고 있어요. 이거 원래 유료 서비스인데, 여러분들 필요한 거 직접 바이브 코딩으로 만들면 좋다고 말씀드렸잖아요.</p><p>오늘 이번 시간에는 이거보다 좀 더 복잡한 거 해보면서, 나만 쓰는 게 아니라 남들도 쓸 수 있게 진짜 사스 서비스처럼 만드는 발전 과정을 보여 드리겠습니다. 주제는 캘린들리나 캘닷컴 같은 거를 만들어서 다른 사람들이 제 일정을 예약할 수 있도록 하는 거예요. 사용자 화면과 어드민 화면, 두 개가 필요한 조금 더 복잡한 서비스입니다.</p><p>오늘도 코덱스를 사용해 볼게요. 새 프로젝트 추가해서 미니 캘린더, 이런 식으로 저장을 해 줄 거고요. 역시나 첫 번째 프롬프트가 제일 중요한데, 제가 지금 쓰고 있는 플러그인은 슈퍼파워스입니다. 프롬프트 구성에서 제가 적은 거는 '로컬뿐만 아니라 VPS에 배포할 수 있게 구성해 주세요' 이 부분만 적용했고, 나머지 애들은 전부 다 AI가 짜 준 거예요.</p><p>실행하면 슈퍼파워스가 스펙을 좀 더 구체화하고, 부족한 부분은 다시 물어봐요. '이런 식으로 생성하면 되겠냐'고 물어보는데, 개발자 아니신 분들은 읽어 봐도 뭔 소린지 모르기 때문에 그냥 '진행'이라고 하시면 됩니다.</p><p>도메인 관리 서비스에서 DNS A 레코드에 IP를 연결해 주면 됩니다. 단계별로 알아서 쪼개서 하고 있네요. 만들어진 걸 보면 뭔가 AI 느낌 나죠? 폰트가 좀 문제인 것 같아요. 폰트는 프리텐다드 쓰죠. 관리자 페이지는 비밀번호 입력해야 들어갈 수 있게 해죠. 이 정도 수정 사항을 조금 더 추가하겠습니다.</p><p>코딩이 끝났으면 프로덕트를 실행해 봐야 되잖아요. '내가 확인할 수 있게 로컬 호스트에서 실행해 줘' 이렇게 명령해 주시면, AI가 실행해서 브라우저로 접근할 수 있게 됩니다. 예약 관리 페이지랑 관리자 페이지가 뜨죠. 근데 제가 원한 건 이게 아니라 달력 기반이었거든요. 이런 수정 사항은 다시 말씀해 주시면 됩니다.</p><p>폰트만 바꿔도 일단 깔끔하게는 되는 것 같아요. 오전 9시부터 오후 9시까지 30분 간격으로 추가한다고 하면 편해요. 그다음에 깃헙 제로초 미니컬에 푸시하죠. 캘린더 만족스럽게 된 것 같아요. 일정 안 비워 놓은 것들은 이렇게 막혀 있고요. 도메인은 여러분들 도메인으로 바꾸시면 됩니다. 클론 받아서 여기에서 접속 가능하게 세팅해 달라, 지난번 영상 꼭 참고하세요.</p></div></section>
+
+<p class="small note">화면 문구와 수치는 영상에 실제로 나온 것만 적었습니다. 영상에 없는 성능·비용 수치는 넣지 않았습니다.</p>
+</main></div>
+
+<footer><div class="wrap"><div>원본: ZeroCho TV · YouTube Shorts (2:33)</div><div>정리: 2026.12.10</div></div></footer>
+</body></html>
