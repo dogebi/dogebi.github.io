@@ -277,3 +277,7 @@ html { scroll-behavior: smooth; }
 .feed-heading { flex-wrap: wrap; }
 .feed-heading .secondary[aria-pressed="true"] { background: var(--navy); color: white; }
 #managed-articles input[type="checkbox"] { width: 22px; height: 22px; min-height: 22px; }
+
+.skip-link { position: fixed; top: 8px; left: 8px; transform: translateY(-160%); z-index: 200; padding: 12px 18px; background: white; color: var(--navy); border: 2px solid var(--blue); border-radius: 8px; }
+.skip-link:focus { transform: none; }
+.event-note { padding: 14px 18px; border-left: 3px solid var(--blue); background: #edf4fd; color: var(--navy); line-height: 1.7; }

@@ -12,7 +12,7 @@
   document.body.append(topButton);
   window.addEventListener("scroll", () => { topButton.hidden = window.scrollY < 300; }, { passive: true });
   const savedKey = "chamber-saved";
-  const readSaved = () => { try { return JSON.parse(localStorage.getItem(savedKey) || "[]"); } catch { return []; } };
+  const readSaved = () => { try { const value = JSON.parse(localStorage.getItem(savedKey) || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } };
   function animate(element, frames, options = {}) {
     if (!reduced.matches) return element.animate(frames, { duration: 400, easing: "cubic-bezier(.22,1.25,.36,1)", ...options });
   }

@@ -2,7 +2,7 @@
 (() => {
   const base = new URL("./", document.currentScript.src);
   const pages = document.documentElement.dataset.mode === "pages";
-  const read = key => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; } };
+  const read = key => { try { const value = JSON.parse(localStorage.getItem(key) || "{}"); return value && typeof value === "object" && !Array.isArray(value) ? value : {}; } catch { return {}; } };
   const store = (key,value) => { try { localStorage.setItem(key,JSON.stringify(value)); return true; } catch { return false; } };
   const element = (tag,text,className) => {
     const el=document.createElement(tag); if(text)el.textContent=text;if(className)el.className=className;return el;

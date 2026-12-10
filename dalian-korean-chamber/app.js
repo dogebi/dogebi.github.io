@@ -86,6 +86,7 @@ function home(articles) {
         <label class="search"><span class="sr-only">소식 검색</span><input id="search" type="search" placeholder="소식 검색"></label>
       </div>
       <div class="filters" role="group" aria-label="소식 분류"></div>
+      <p id="feed-status" class="subtle" role="status"></p>
       <div id="feed" class="feed"></div>
       <nav id="pagination" class="board-pagination" aria-label="게시판 페이지선택"></nav>
     </section>`;
@@ -130,7 +131,7 @@ function home(articles) {
   function render() {
     savedButton.setAttribute("aria-pressed", savedOnly);
     let saved = [];
-    try { saved = JSON.parse(localStorage.getItem("chamber-saved") || "[]"); } catch { /* 저장 불가 환경에서는 빈 목록을 표시합니다. */ }
+    try { const value = JSON.parse(localStorage.getItem("chamber-saved") || "[]"); saved = Array.isArray(value) ? value : []; } catch { /* 저장 불가 환경에서는 빈 목록을 표시합니다. */ }
     for (const [value, button] of buttons) button.setAttribute("aria-pressed", value === selected);
     for (const link of heroLinks) {
       if (link.dataset.category === selected) link.setAttribute("aria-current", "true");
@@ -149,9 +150,22 @@ function home(articles) {
     } else {
       const state = node("div", { class: "empty" });
       state.append(node("strong", {}, articles.length ? "조건에 맞는 소식이 없습니다." : "아직 등록된 소식이 없습니다."));
-      if (articles.length) state.append(node("p", {}, "다른 분류를 선택하거나 검색어를 지워 보세요."));
+      if (articles.length) {
+        state.append(node("p", {}, savedOnly ? "이 브라우저에 저장한 소식이 없거나 검색 조건에 맞지 않습니다." : "다른 분류를 선택하거나 검색어를 지워 보세요."));
+        const reset = node("button", { type: "button", class: "secondary" }, "전체 소식 보기");
+        reset.onclick = () => {
+          search.value = ""; selected = "all"; savedOnly = false; currentPage = 1;
+          const url = new URL(location.href); url.searchParams.delete("category");
+          history.replaceState(null, "", url); render(); search.focus();
+        };
+        state.append(reset);
+      }
       feed.replaceChildren(state);
     }
+    if (!visible.length) currentPage = 1;
+    main.querySelector("#feed-status").textContent = visible.length
+      ? `${savedOnly ? "저장한 소식 · " : ""}${visible.length}건 · ${currentPage} / ${Math.ceil(visible.length / pageSize)}페이지`
+      : "검색 결과 0건";
     const stateUrl = new URL(location.href);
     for (const [key, value] of Object.entries({ q: search.value.trim(), page: currentPage > 1 ? String(currentPage) : "", saved: savedOnly ? "1" : "" })) {
       if (value) stateUrl.searchParams.set(key, value); else stateUrl.searchParams.delete(key);
@@ -240,7 +254,9 @@ function showArticle(article) {
   if (article.publisher) articleMeta.append(node("span", {}, article.publisher));
   const body = node("div", { class: "article-body" });
   body.append(hydrateArticle(article.body, article.source_url));
-  page.append(actions, articleMeta, title, body);
+  page.append(actions, articleMeta, title);
+  if (article.category === "event") page.append(node("p", { class: "event-note" }, "행사 기록과 안내를 함께 제공합니다. 게시일은 행사일과 다를 수 있으니, 참가 전 원문에서 일정과 신청 가능 여부를 확인해 주세요."));
+  page.append(body);
   main.replaceChildren(page);
   window.chamberEffects.detail(article);
 }
