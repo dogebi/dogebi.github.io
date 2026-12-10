@@ -86,7 +86,9 @@
         const card=element("div","","chat-result");
         const link=element("a");link.href=pages?new URL("?article="+a.id,base):new URL("articles/"+a.id,base);
         let start=0;for(const word of words){const i=a.text.toLowerCase().indexOf(word);if(i>=0){start=Math.max(0,i-45);break}}
-        link.append(element("strong",a.title),element("span",(start?"…":"")+a.text.slice(start,start+190)+(a.text.length>start+190?"…":"")),element("small",(a.published||"발행일 미상")+" · 글 보기 ↗"));
+        link.append(element("strong",a.title),element("span",(start?"…":"")+a.text.slice(start,start+190)+(a.text.length>start+190?"…":"")),element("small",(a.published?"게시 "+a.published:"게시일 미상")+" · 글 보기 ↗"));
+        const event=window.chamberEventInfo(a);
+        if(event)link.append(element("small",event.label+(event.date?" · 행사일 "+event.date:"")+(a.event_location?" · "+a.event_location:"")));
         const original=element("a","위챗 원문 ↗");original.href=a.source_url;original.target="_blank";original.rel="noopener noreferrer";
         if(new URL(a.source_url).hostname!=="mp.weixin.qq.com")original.textContent="출처 원문 ↗";
         const like=element("button","도움됐어요");like.type="button";

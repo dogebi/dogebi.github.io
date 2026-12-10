@@ -33,10 +33,30 @@ function label(category) {
   return node("span", { class: "tag", "data-kind": category }, labels[category]);
 }
 
+function chamberEventInfo(article) {
+  if (article.category !== "event") return null;
+  const date = article.event_date || "";
+  const parsed = /^\d{4}-\d{2}-\d{2}$/u.test(date) ? new Date(`${date}T00:00:00Z`) : null;
+  if (!parsed || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    return { key: "unknown", label: "일정 미확인", date: "" };
+  }
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  return { key: date < today ? "past" : "upcoming", label: date < today ? "지난 행사" : date === today ? "오늘 행사" : "예정 행사", date };
+}
+
+function eventMeta(article) {
+  const event = chamberEventInfo(article);
+  const result = node("div", { class: "event-info" });
+  result.append(node("span", { class: "event-state", "data-state": event.key }, event.label));
+  if (event.date) result.append(node("time", { datetime: event.date }, `행사일 ${event.date.replaceAll("-", ".")}`));
+  if (article.event_location) result.append(node("span", {}, `장소 ${article.event_location}`));
+  return result;
+}
+
 function meta(article) {
   const result = node("div", { class: "article-meta" });
   result.append(label(article.category));
-  if (article.published) result.append(node("time", { datetime: article.published }, article.published.replaceAll("-", ".")));
+  if (article.published) result.append(node("time", { datetime: article.published }, `게시 ${article.published.replaceAll("-", ".")}`));
   return result;
 }
 
@@ -50,6 +70,7 @@ function articleCard(article) {
   }
   const copy = node("div", { class: "list-copy" });
   copy.append(meta(article), node("h3", {}, article.title));
+  if (article.category === "event") copy.append(eventMeta(article));
   if (article.summary) copy.append(node("p", {}, article.summary));
   link.append(copy, node("span", { class: "list-arrow", "aria-hidden": "true" }, "↗"));
   item.append(link);
@@ -79,13 +100,24 @@ function home(articles) {
         <a data-category="news" href="${new URL("?category=news#updates", homeUrl)}">상회 소식</a>
       </nav>
     </section>
-    <div id="featured"></div>
+    <details class="chamber-guide">
+      <summary>상회 소개와 이용 안내</summary>
+      <div class="guide-content">
+        <h2>함께하는 교민 활동과 문화교류</h2>
+        <p>대련한국인(상)회는 김치 나눔 축제 등 교민과 지역사회가 함께하는 문화교류 활동을 이어가고 있습니다.</p>
+        <h3>가입·문의·방문 안내</h3>
+        <p>가입 절차와 현재 사무국 연락처·주소는 상회 사무국에 확인해 주세요. 방문 전에는 주소와 운영 시간을 확인하는 것이 좋습니다.</p>
+        <p class="subtle">이 페이지에서는 확인된 소식과 발행 원문을 안내합니다. 가입 신청이나 문의 접수 기능은 제공하지 않습니다.</p>
+        <div id="guide-sources" class="guide-sources"></div>
+      </div>
+    </details>
     <section id="updates" class="updates" aria-labelledby="feed-title">
       <div class="feed-heading">
         <h2 id="feed-title">최신 소식</h2>
         <label class="search"><span class="sr-only">소식 검색</span><input id="search" type="search" placeholder="소식 검색"></label>
       </div>
       <div class="filters" role="group" aria-label="소식 분류"></div>
+      <div id="event-filters" class="filters event-filters" role="group" aria-label="행사 일정 구분" hidden></div>
       <p id="feed-status" class="subtle" role="status"></p>
       <div id="feed" class="feed"></div>
       <nav id="pagination" class="board-pagination" aria-label="게시판 페이지선택"></nav>
@@ -96,6 +128,7 @@ function home(articles) {
   const pagination = main.querySelector("#pagination");
   const pageSize = 6;
   const initial = new URLSearchParams(location.search);
+  let eventFilter = ["upcoming", "past", "unknown"].includes(initial.get("event")) ? initial.get("event") : "all";
   let currentPage = Math.max(1, Number.parseInt(initial.get("page"), 10) || 1);
   search.value = initial.get("q") || "";
   const savedButton = node("button", { type: "button", class: "secondary", "aria-pressed": initial.get("saved") === "1" }, "저장한 소식");
@@ -103,11 +136,9 @@ function home(articles) {
   main.querySelector(".feed-heading").append(savedButton);
   savedButton.onclick = () => { savedOnly = !savedOnly; currentPage = 1; render(); };
   const heroLinks = main.querySelectorAll(".hero-links a");
-  const notice = articles.find((article) => article.category === "notice");
-  if (notice) {
-    const band = node("section", { class: "featured", "aria-labelledby": "featured-title" });
-    band.append(node("h2", { id: "featured-title" }, "최근 공지"), articleCard(notice));
-    main.querySelector("#featured").append(band);
+  for (const article of articles.filter(article => article.category === "notice" || article.source_url === "https://mp.weixin.qq.com/s/D0ltU8pifoYMQeEDfYB-1A").slice(0, 2)) {
+    const title = article.category === "notice" ? "상회 발행 공지 원문 ↗" : "문화교류 활동 원문 ↗";
+    main.querySelector("#guide-sources").append(node("a", { href: article.source_url, target: "_blank", rel: "noopener noreferrer" }, title));
   }
   const category = new URLSearchParams(location.search).get("category");
   let selected = Object.hasOwn(labels, category) ? category : "all";
@@ -117,6 +148,7 @@ function home(articles) {
     const button = node("button", { type: "button", "aria-pressed": value === selected }, title);
     button.addEventListener("click", () => {
       selected = value;
+      eventFilter = "all";
       currentPage = 1;
       const url = new URL(location.href);
       if (value === "all") url.searchParams.delete("category");
@@ -127,8 +159,17 @@ function home(articles) {
     filter.append(button);
     return [value, button];
   });
+  const eventFilters = main.querySelector("#event-filters");
+  const eventButtons = Object.entries({ all: "모든 행사", upcoming: "예정·오늘", past: "지난 행사", unknown: "일정 미확인" }).map(([value, title]) => {
+    const button = node("button", { type: "button", "aria-pressed": value === eventFilter }, title);
+    button.onclick = () => { eventFilter = value; currentPage = 1; render(); };
+    eventFilters.append(button);
+    return [value, button];
+  });
 
   function render() {
+    eventFilters.hidden = selected !== "event";
+    for (const [value, button] of eventButtons) button.setAttribute("aria-pressed", value === eventFilter);
     savedButton.setAttribute("aria-pressed", savedOnly);
     let saved = [];
     try { const value = JSON.parse(localStorage.getItem("chamber-saved") || "[]"); saved = Array.isArray(value) ? value : []; } catch { /* 저장 불가 환경에서는 빈 목록을 표시합니다. */ }
@@ -140,6 +181,7 @@ function home(articles) {
     const phrase = search.value.trim().toLocaleLowerCase();
     const visible = articles.filter((article) => (
       (selected === "all" || article.category === selected) &&
+      (selected !== "event" || eventFilter === "all" || chamberEventInfo(article).key === eventFilter) &&
       (!savedOnly || saved.includes(article.source_url)) &&
       [article.title, article.summary, article.publisher].join(" ").toLocaleLowerCase().includes(phrase)
     ));
@@ -149,12 +191,13 @@ function home(articles) {
       feed.replaceChildren(...visible.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(articleCard));
     } else {
       const state = node("div", { class: "empty" });
-      state.append(node("strong", {}, articles.length ? "조건에 맞는 소식이 없습니다." : "아직 등록된 소식이 없습니다."));
+      const noUpcoming = selected === "event" && eventFilter === "upcoming" && !savedOnly && !phrase;
+      state.append(node("strong", {}, noUpcoming ? "등록된 예정 행사가 없습니다." : articles.length ? "조건에 맞는 소식이 없습니다." : "아직 등록된 소식이 없습니다."));
       if (articles.length) {
         state.append(node("p", {}, savedOnly ? "이 브라우저에 저장한 소식이 없거나 검색 조건에 맞지 않습니다." : "다른 분류를 선택하거나 검색어를 지워 보세요."));
         const reset = node("button", { type: "button", class: "secondary" }, "전체 소식 보기");
         reset.onclick = () => {
-          search.value = ""; selected = "all"; savedOnly = false; currentPage = 1;
+          search.value = ""; selected = "all"; eventFilter = "all"; savedOnly = false; currentPage = 1;
           const url = new URL(location.href); url.searchParams.delete("category");
           history.replaceState(null, "", url); render(); search.focus();
         };
@@ -167,7 +210,7 @@ function home(articles) {
       ? `${savedOnly ? "저장한 소식 · " : ""}${visible.length}건 · ${currentPage} / ${Math.ceil(visible.length / pageSize)}페이지`
       : "검색 결과 0건";
     const stateUrl = new URL(location.href);
-    for (const [key, value] of Object.entries({ q: search.value.trim(), page: currentPage > 1 ? String(currentPage) : "", saved: savedOnly ? "1" : "" })) {
+    for (const [key, value] of Object.entries({ q: search.value.trim(), page: currentPage > 1 ? String(currentPage) : "", saved: savedOnly ? "1" : "", event: selected === "event" && eventFilter !== "all" ? eventFilter : "" })) {
       if (value) stateUrl.searchParams.set(key, value); else stateUrl.searchParams.delete(key);
     }
     history.replaceState(null, "", stateUrl);
@@ -199,7 +242,7 @@ function home(articles) {
   }
   search.addEventListener("input", () => { currentPage = 1; render(); });
   render();
-  window.chamberEffects.home(articles);
+  window.chamberEffects.home();
 }
 
 function hydrateArticle(html, sourceUrl) {
@@ -255,7 +298,10 @@ function showArticle(article) {
   const body = node("div", { class: "article-body" });
   body.append(hydrateArticle(article.body, article.source_url));
   page.append(actions, articleMeta, title);
-  if (article.category === "event") page.append(node("p", { class: "event-note" }, "행사 기록과 안내를 함께 제공합니다. 게시일은 행사일과 다를 수 있으니, 참가 전 원문에서 일정과 신청 가능 여부를 확인해 주세요."));
+  if (article.category === "event") {
+    page.append(eventMeta(article));
+    page.append(node("p", { class: "event-note" }, "행사일과 장소는 원문을 기준으로 안내합니다. 일정 변경과 신청 가능 여부는 참가 전 원문에서 확인해 주세요."));
+  }
   page.append(body);
   main.replaceChildren(page);
   window.chamberEffects.detail(article);
@@ -297,7 +343,7 @@ function admin() {
         <p id="saved-status" role="status"></p>
       </section>
       <section class="panel"><h2>등록한 소식 관리</h2>
-        <p class="subtle">제목·요약·분류·발행일을 수정하거나 공개에서 숨깁니다. 공개 사이트에는 Publish 실행 후 반영됩니다.</p>
+        <p class="subtle">제목·요약·분류·발행일·행사일·장소를 수정하거나 공개에서 숨깁니다. 행사일은 원문에서 확인하고, 모르면 비워 두세요. 공개 사이트에는 Publish 실행 후 반영됩니다.</p>
         <button type="button" class="secondary" id="load-articles">소식 관리 목록 열기</button>
         <p id="manage-status" role="status"></p><div id="managed-articles"></div>
       </section>
@@ -314,9 +360,10 @@ function admin() {
       find("managed-articles").replaceChildren(...articles.map(article => {
         const form = node("form", { class: "panel" });
         const fields = {};
-        for (const [key, text, type] of [["title","제목","text"],["summary","요약","text"],["published","발행일","date"]]) {
+        for (const [key, text, type] of [["title","제목","text"],["summary","요약","text"],["published","발행일","date"],["event_date","행사일 · 행사 글만 해당","date"],["event_location","행사 장소 · 행사 글만 해당","text"]]) {
           const label = node("label", {}, text);
-          const input = node("input", { type, value: article[key] });
+          const input = node("input", { type, value: article[key] || "" });
+          if (key === "event_location") input.maxLength = 200;
           fields[key] = input; label.append(input); form.append(label);
         }
         const selectLabel = node("label", {}, "분류");
@@ -334,7 +381,7 @@ function admin() {
           event.preventDefault(); button.disabled = true;
           try {
             await request("/api/admin/articles/" + article.id, { method: "POST", headers: headers(),
-              body: JSON.stringify({ title:fields.title.value,summary:fields.summary.value,published:fields.published.value,category:select.value,hidden:hidden.checked }) });
+              body: JSON.stringify({ title:fields.title.value,summary:fields.summary.value,published:fields.published.value,category:select.value,hidden:hidden.checked,event_date:fields.event_date.value,event_location:fields.event_location.value }) });
             feedback.textContent = "저장했습니다. 공개 사이트에 반영하려면 Publish를 실행하세요.";
           } catch (error) { feedback.textContent = error.message; } finally { button.disabled = false; }
         };
