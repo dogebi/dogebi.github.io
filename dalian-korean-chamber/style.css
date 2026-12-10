@@ -202,3 +202,37 @@ textarea { resize: vertical; }
   .feed .list-card:only-child .article-link:has(.thumb) { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .feed .list-card:only-child .thumb { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 16 / 9; object-position: center 20%; }
 }
+
+/* 참조 archive의 진입·마그네틱·이미지 확대·카드 효과를 소식 화면에 적용합니다. */
+html { scroll-behavior: smooth; }
+.hero h1 span { display: inline-block; }
+.hero-copy p { animation: news-fade-up .4s ease-out .2s both; }
+.hero-links a, .list-card, .list-card .thumb { transition: transform .25s, box-shadow .25s, border-color .25s; }
+.list-card { position: relative; }
+@media (hover: hover) and (pointer: fine) {
+  .list-card:hover { box-shadow: 0 18px 36px #162b4e21; border-color: #aebfda; }
+  .list-card:hover .thumb { transform: scale(1.035); }
+  .hero-image { animation: news-float 5s ease-in-out infinite; }
+}
+.news-marquee { margin-top: 18px; border-block: 1px solid var(--border); padding: 12px 0; overflow: hidden; color: var(--muted); font-size: 13px; }
+.news-marquee-track { display: flex; width: max-content; animation: news-scroll 50s linear infinite; }
+.news-marquee-track > div { display: flex; gap: 36px; padding-right: 36px; }
+.news-marquee:hover .news-marquee-track { animation-play-state: paused; }
+.effect-cursor { position: fixed; top: -5px; left: -5px; width: 10px; height: 10px; border: 1.5px solid var(--blue); border-radius: 50%; pointer-events: none; z-index: 150; opacity: 0; transition: transform .12s ease-out, opacity .2s; }
+.effect-cursor.visible { opacity: 1; }
+.effect-curtain { position: fixed; inset: 0; background: var(--navy); z-index: 120; pointer-events: none; }
+.effect-toast { position: fixed; top: 18px; left: 18px; right: 18px; margin: auto; width: max-content; max-width: calc(100% - 36px); padding: 12px 18px; background: var(--navy); color: white; border-radius: 12px; z-index: 140; box-shadow: 0 12px 36px #09274330; }
+.effect-confetti { position: fixed; top: 35%; left: 50%; width: 7px; height: 11px; pointer-events: none; z-index: 130; }
+.article-body img[role="button"] { cursor: zoom-in; }
+.image-dialog { padding: 18px; border: 0; border-radius: 18px; max-width: min(100% - 24px, 1100px); max-height: 90svh; background: white; }
+.image-dialog::backdrop { background: #092743bb; }
+.image-dialog img { display: block; max-width: 100%; max-height: 75svh; object-fit: contain; margin: auto; }
+.image-dialog button { display: block; margin: 0 0 12px auto; min-height: 44px; border: 0; border-radius: 8px; padding: 8px 14px; background: var(--navy); color: white; cursor: pointer; }
+@keyframes news-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes news-scroll { to { transform: translateX(-50%); } }
+@keyframes news-float { 50% { transform: translateY(-5px) scale(1.02); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .list-card, .hero-links a { transform: none !important; }
+  .effect-cursor { display: none; }
+}

@@ -137,6 +137,7 @@ function home(articles) {
   }
   search.addEventListener("input", render);
   render();
+  window.chamberEffects.home(articles);
 }
 
 function hydrateArticle(html, sourceUrl) {
@@ -180,6 +181,7 @@ function showArticle(article) {
   body.append(hydrateArticle(article.body, article.source_url));
   page.append(actions, articleMeta, title, body);
   main.replaceChildren(page);
+  window.chamberEffects.detail(article);
 }
 
 function admin() {
