@@ -2,6 +2,15 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  const topButton = document.createElement("button");
+  topButton.type = "button";
+  topButton.className = "back-to-top";
+  topButton.textContent = "↑";
+  topButton.setAttribute("aria-label", "위로 가기");
+  topButton.hidden = true;
+  topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduced.matches ? "instant" : "smooth" }));
+  document.body.append(topButton);
+  window.addEventListener("scroll", () => { topButton.hidden = window.scrollY < 300; }, { passive: true });
   const savedKey = "chamber-saved";
   const readSaved = () => { try { return JSON.parse(localStorage.getItem(savedKey) || "[]"); } catch { return []; } };
   function animate(element, frames, options = {}) {

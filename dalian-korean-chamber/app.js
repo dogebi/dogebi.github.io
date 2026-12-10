@@ -86,10 +86,14 @@ function home(articles) {
       </div>
       <div class="filters" role="group" aria-label="소식 분류"></div>
       <div id="feed" class="feed"></div>
+      <nav id="pagination" class="pagination" aria-label="소식 페이지"></nav>
     </section>`;
   const filter = main.querySelector(".filters");
   const feed = main.querySelector("#feed");
   const search = main.querySelector("#search");
+  const pagination = main.querySelector("#pagination");
+  const pageSize = 6;
+  let currentPage = 1;
   const heroLinks = main.querySelectorAll(".hero-links a");
   const notice = articles.find((article) => article.category === "notice");
   if (notice) {
@@ -105,6 +109,7 @@ function home(articles) {
     const button = node("button", { type: "button", "aria-pressed": value === selected }, title);
     button.addEventListener("click", () => {
       selected = value;
+      currentPage = 1;
       const url = new URL(location.href);
       if (value === "all") url.searchParams.delete("category");
       else url.searchParams.set("category", value);
@@ -127,15 +132,39 @@ function home(articles) {
       [article.title, article.summary, article.publisher].join(" ").toLocaleLowerCase().includes(phrase)
     ));
     if (visible.length) {
-      feed.replaceChildren(...visible.map(articleCard));
+      const totalPages = Math.ceil(visible.length / pageSize);
+      currentPage = Math.min(currentPage, totalPages);
+      feed.replaceChildren(...visible.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(articleCard));
     } else {
       const state = node("div", { class: "empty" });
       state.append(node("strong", {}, articles.length ? "조건에 맞는 소식이 없습니다." : "아직 등록된 소식이 없습니다."));
       if (articles.length) state.append(node("p", {}, "다른 분류를 선택하거나 검색어를 지워 보세요."));
       feed.replaceChildren(state);
     }
+    pagination.replaceChildren();
+    if (visible.length) {
+      const totalPages = Math.ceil(visible.length / pageSize);
+      const addPage = (text, target, disabled, current = false) => {
+        const button = node("button", { type: "button", "aria-label": text }, text);
+        button.disabled = disabled;
+        if (current) button.setAttribute("aria-current", "page");
+        button.addEventListener("click", () => {
+          currentPage = target;
+          render();
+          main.querySelector("#updates").scrollIntoView();
+          pagination.querySelector('[aria-current="page"]').focus({ preventScroll: true });
+        });
+        pagination.append(button);
+      };
+      addPage("이전", currentPage - 1, currentPage === 1);
+      const start = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+      for (let page = start; page <= Math.min(totalPages, start + 4); page++) {
+        addPage(String(page), page, false, currentPage === page);
+      }
+      addPage("다음", currentPage + 1, currentPage === totalPages);
+    }
   }
-  search.addEventListener("input", render);
+  search.addEventListener("input", () => { currentPage = 1; render(); });
   render();
   window.chamberEffects.home(articles);
 }
