@@ -144,8 +144,8 @@ function home(articles) {
     pagination.replaceChildren();
     if (visible.length) {
       const totalPages = Math.ceil(visible.length / pageSize);
-      const addPage = (text, target, disabled, current = false) => {
-        const button = node("button", { type: "button", "aria-label": text }, text);
+      const addPage = (text, target, disabled, className, current = false, name = text) => {
+        const button = node("button", { type: "button", class: className, "aria-label": name }, text);
         button.disabled = disabled;
         if (current) button.setAttribute("aria-current", "page");
         button.addEventListener("click", () => {
@@ -159,7 +159,7 @@ function home(articles) {
       addPage("이전", currentPage - 1, currentPage === 1);
       const start = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
       for (let page = start; page <= Math.min(totalPages, start + 4); page++) {
-        addPage(String(page), page, false, currentPage === page);
+        addPage(String(page), page, false, currentPage === page ? "page-number is-current" : "page-number", currentPage === page);
       }
       addPage("다음", currentPage + 1, currentPage === totalPages);
     }

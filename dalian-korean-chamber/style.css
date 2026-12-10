@@ -242,8 +242,9 @@ html { scroll-behavior: smooth; }
 .news-counts strong { display: block; margin-top: 4px; color: var(--blue); font-size: 23px; font-variant-numeric: tabular-nums; }
 .news-counts svg { display: block; width: 100%; margin-top: 8px; }
 .news-counts path { fill: none; stroke: var(--blue); stroke-width: 4px; stroke-linecap: round; stroke-dasharray: 100; }
-.pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
-.pagination button { min-width: 40px; min-height: 44px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: white; color: var(--navy); }
-.pagination button[aria-current] { background: var(--navy); color: white; }
-.pagination button:disabled { opacity: .4; cursor: default; }
+.board-pagination { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 24px; }
+.board-pagination button { min-width: 32px; min-height: 44px; padding: 6px; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.board-pagination .page-number.is-current { color: var(--navy); font-weight: 800; text-decoration: underline; text-underline-offset: 5px; }
+.board-pagination button:hover:not(:disabled) { color: var(--blue); background: #edf4fd; }
+.board-pagination button:disabled { opacity: .4; cursor: default; }
 .back-to-top { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); right: 18px; width: 46px; height: 46px; border: 1px solid #ffffff80; border-radius: 50%; background: var(--navy); color: white; font-size: 25px; box-shadow: 0 4px 18px #09274333; z-index: 40; }
