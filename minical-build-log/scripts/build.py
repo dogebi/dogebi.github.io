@@ -221,12 +221,14 @@ SCRIPT = [
  "폰트만 바꿔도 일단 깔끔하게는 되는 것 같아요. 오전 9시부터 오후 9시까지 30분 간격으로 추가한다고 하면 편해요. 그다음에 깃헙 제로초 미니컬에 푸시하죠. 캘린더 만족스럽게 된 것 같아요. 일정 안 비워 놓은 것들은 이렇게 막혀 있고요. 도메인은 여러분들 도메인으로 바꾸시면 됩니다. 클론 받아서 여기에서 접속 가능하게 세팅해 달라, 지난번 영상 꼭 참고하세요.",
 ]
 
-FRAMES = [("f30.jpg","00:30","참고 대상 — 캘린들리"),
-          ("f45.jpg","00:45","Codex 프롬프트"),
-          ("f60.jpg","01:00","스펙·계획 확인"),
-          ("f75.jpg","01:15","DNS A 레코드"),
-          ("f105.jpg","01:45","VERIFY.md 작업 기록"),
-          ("f135.jpg","02:15","GitHub 커밋")]
+FRAMES = ["f30.jpg","f45.jpg","f60.jpg","f75.jpg","f105.jpg","f135.jpg"]
+FRAME_TS = ["00:30","00:45","01:00","01:15","01:45","02:15"]
+FRAME_CAP = {
+ "ko": ["참고 대상 — 캘린들리","Codex 프롬프트","스펙·계획 확인","DNS A 레코드","VERIFY.md 작업 기록","GitHub 커밋"],
+ "en": ["Reference — Calendly","Codex prompt","Spec and plan","DNS A record","VERIFY.md work log","GitHub commit"],
+ "zh": ["参考对象 — Calendly","Codex 提示框","规格与计划","DNS A 记录","VERIFY.md 记录","GitHub 提交"],
+ "ja": ["参考 — Calendly","Codex プロンプト","仕様と計画","DNS A レコード","VERIFY.md 記録","GitHub コミット"],
+}
 
 
 def rows_block(items, cls="rows"):
@@ -257,7 +259,7 @@ def page(t):
     s9rows = rows_block(t["s9r"])
     frames = "".join(f'<figure><img src="{pre}assets/frames/{f}" alt="{ts}" loading="lazy">'
                      f'<figcaption><span class="t">{ts}</span>{cap}</figcaption></figure>'
-                     for f, ts, cap in FRAMES)
+                     for f, ts, cap in zip(FRAMES, FRAME_TS, FRAME_CAP[lang]))
     seg = "".join(f'<div class="seg" style="flex:{d}"><span class="st">{ts}</span>'
                   f'<span class="sl">{name}</span><span class="sd">{d}s</span></div>'
                   for (ts, d), name in zip(SEG, SEGN[lang]))
