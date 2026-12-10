@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 台の PC、1 画面 — Orca・Paseo・Herdr</title>
+<meta name="description" content="Orca・Paseo・Herdr を実際に使って比べた 12 分 30 秒。既存セッションの検索、画面分割、スマホ接続、メモリ使用量を並べ、繰り返し作業を任せる基準と、別の PC へ作業を渡すハンドオフまでまとめます。">
+<meta property="og:title" content="3 台の PC、1 画面 — Orca・Paseo・Herdr">
+<meta property="og:image" content="../assets/frames/f380.jpg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/multi-agent-3pc/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/multi-agent-3pc/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/multi-agent-3pc/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/multi-agent-3pc/ja/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>解剖 · 코난쌤 conanssam</span>
+  <span class="right"><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a href="../ja/" class="on">日本語</a></span></span>
+</div></div>
+
+<header class="wrap hero">
+  <div>
+    <p class="kicker">解剖 · 코난쌤 conanssam</p>
+    <h1>3 台に散らばった<br>エージェントを<br><em>1 画面に。</em></h1>
+    <p class="lede">Orca・Paseo・Herdr を実際に使って比べた 12 分 30 秒。既存セッションの検索、画面分割、スマホ接続、メモリ使用量を並べ、繰り返し作業を任せる基準と、別の PC へ作業を渡すハンドオフまでまとめます。</p>
+  </div>
+  <dl class="hero-meta"><dt>原典</dt><dd>코난쌤 conanssam（YouTube）<br>2026-11-13 · 12:30 · 9,354 回</dd><dt>比較</dt><dd>Orca · Paseo · Herdr</dd><dt>構成</dt><dd>M5 Air 32GB（メイン）+ M2 Max + A4000 サーバー</dd></dl>
+</header>
+
+<div class="wrap shell">
+<aside class="toc"><div class="toc-title">目次</div><a href="#s1">ひと目で</a><a href="#s2">なぜ 3 台</a><a href="#s3">用語</a><a href="#s4">Orca</a><a href="#s5">Paseo</a><a href="#s6">Herdr</a><a href="#s7">メモリ</a><a href="#s8">1 枚の表</a><a href="#s9">ハンドオフ</a><a href="#s10">観測</a><a href="#s11">運用基準</a><a href="#s12">訂正</a><a href="#s13">解剖</a><a href="#s14">フレーム</a><a href="#s15">出典</a></aside>
+<main>
+
+<section id="s1"><h2><span class="num">01</span>ひと目で</h2>
+  <div class="kpis"><div class="kpi"><span class="v">12:30</span><span class="k">長さ</span></div><div class="kpi"><span class="v">3 台</span><span class="k">PC</span></div><div class="kpi"><span class="v">3 種</span><span class="k">ツール</span></div><div class="kpi"><span class="v">70MB</span><span class="k">Herdr TUI</span></div></div><p>3 台に散ったセッションを 1 画面で扱う問題を、3 つの道具の性格の違いで説明します。結論は「1 つ選ぶ」より「役割を分ける」です。</p></section>
+
+<section id="s2"><h2><span class="num">02</span>なぜ 3 台か</h2>
+  <p>エージェントを長く回すとセッションが溜まります。動画では 200 セッション・約 250GB の例が出てきて、開いたままにするだけでコストになります。</p><p class="small">セッション数と容量は作中で示された例の画面値で、ツール間のベンチマークではありません。</p></section>
+
+<section id="s3"><h2><span class="num">03</span>用語</h2>
+  <p>呼び方は違っても構造は同じ。仕事を割る役、実行する役、その実行単位であるセッション。</p><div class="rows"><div class="row"><span class="n">リード</span><div><b>計画を立て作業を割る — 既定は Claude Code 内で Opus/Fable に任せる形</b></div></div><div class="row"><span class="n">ワーカー</span><div><b>割り当てられた作業を実行するエージェント</b></div></div><div class="row"><span class="n">セッション</span><div><b>ワーカーの実行単位。開けば文脈とファイルが残り、閉じれば消える</b></div></div></div></section>
+
+<section id="s4"><h2><span class="num">04</span>Orca</h2>
+  <p>最初に知られることが多い道具。すでに溜まったセッションを検索して呼び戻すのが得意です。</p><ul class="obs"><li>既存セッションの検索・復元が最も強い</li><li>デスクトップアプリがあり端末不要</li><li>遠隔操作・スマホ接続も対応</li></ul>
+  <p class="note">メモリ約 540MB — 「重い」と言われる所以です。</p></section>
+
+<section id="s5"><h2><span class="num">05</span>Paseo</h2>
+  <p>スマホから使う体験が中心。権限確認なしで繋がる auto-yolo モードで端末のように扱えます。</p><ul class="obs"><li>スマホから直接指示・確認</li><li>再起動後の復元は設定をオンにする必要あり</li><li>既存セッションの一括取り込みは苦手</li></ul>
+  <p class="note">メモリ約 875MB（作中は約 870MB と表記）。</p></section>
+
+<section id="s6"><h2><span class="num">06</span>Herdr</h2>
+  <p>TUI なので軽量。レーンで画面を割れば端末を何枚も開かずに済みます。</p><ul class="obs"><li>TUI のメモリ約 70MB — 3 つで最軽量</li><li>レーン分割で複数エージェントを同画面に</li><li>スマホは herdr-core に SSH 接続 — TUI セッションは非対応</li></ul>
+  <p class="note">スマホは「同じセッションを引き継ぐ」方式ではありません。この違いを知らないと繋がらないように見えます。</p></section>
+
+<section id="s7"><h2><span class="num">07</span>メモリ比較</h2>
+  <figure class="chart"><img src="../assets/svg/ja/mem.svg" alt="memory"></figure>
+  <p class="small">メモリ値は作中の注記（アクティビティモニタのメモリ列）基準で、同一条件のベンチではありません。仕様・価格は公式案内を確認してください。</p></section>
+
+<section id="s8"><h2><span class="num">08</span>1 枚の表</h2>
+  <p>強みがほとんど重ならないので、動画も「1 つ選ぶ」ではなく用途別の併用で締めます。</p>
+  <table class="plain spec"><thead><tr><th></th><th>Orca</th><th>Paseo</th><th>Herdr</th></tr></thead><tbody><tr><td>性格</td><td>デスクトップアプリ</td><td>スマホ優先</td><td>TUI・レーン</td></tr><tr><td>既存セッション</td><td>検索・復元が強い</td><td>一括取り込みは苦手</td><td>TUI セッション単位</td></tr><tr><td>スマホ</td><td>対応</td><td>中核機能</td><td>core へ SSH</td></tr><tr><td>メモリ</td><td>約 540MB</td><td>約 875MB</td><td>約 70MB</td></tr></tbody></table></section>
+
+<section id="s9"><h2><span class="num">09</span>ハンドオフ</h2>
+  <p>別の PC に作業を渡す方法は 3 つ。どれもセッション記録とファイルは別物です。</p><div class="rows"><div class="row"><span class="n">01</span><div><b>成果物として渡す</b><p>共有ドキュメントにして送る</p></div></div><div class="row"><span class="n">02</span><div><b>別のエージェントへ渡す</b><p>セッション履歴を読ませて続行させる</p></div></div><div class="row"><span class="n">03</span><div><b>引き継ぎ書（ide-mod）</b><p>Claude Code の関数フックで渡す</p></div></div></div>
+  <p class="note">ide-mod はローカルファイルや未コミット変更を移しません。受け側でコードを用意し、文書を読んでから実行します。early access のフックを使うため、バージョン互換は README を確認。</p></section>
+
+<section id="s10"><h2><span class="num">10</span>観測</h2>
+  <p>複数エージェントを回すと「何をしたか」が見えません。2 つ紹介されます。</p><div class="rows"><div class="row"><span class="n">Phoenix</span><div><b>OpenTelemetry ベースで実行段階を追跡</b></div></div><div class="row"><span class="n">Trackio</span><div><b>Hugging Face の実験追跡 — W&B 風 API、ベータ</b></div></div></div></section>
+
+<section id="s11"><h2><span class="num">11</span>運用基準</h2>
+  <p>最後の画面の 4 行を要約したもので、逐語引用ではありません。</p><div class="rows"><div class="row"><span class="n">01</span><div><b>リード 1 人 + ワーカー複数</b></div></div><div class="row"><span class="n">02</span><div><b>繰り返し作業は openclaw/Claude へ</b></div></div><div class="row"><span class="n">03</span><div><b>メイン機のセッション枠は空けておく</b></div></div><div class="row"><span class="n">04</span><div><b>状態はボード・モニタで監視</b></div></div></div></section>
+
+<section id="s12"><h2><span class="num">12</span>訂正</h2>
+  <p>動画の概要欄で本人が明記している点。引用時は一緒に運ぶ必要があります。</p><div class="rows"><div class="row"><span class="n">01</span><div><b>フェルマーの最終定理</b><p>アンドリュー・ワイルズが証明済み。作中の事例は既存証明の形式的再現で、新しい証明ではありません。</p></div></div><div class="row"><span class="n">02</span><div><b>W&amp;B は有料</b><p>作中では有料と言及されていますが無料プランもあります。</p></div></div><div class="row"><span class="n">03</span><div><b>Trackio</b><p>W&amp;B 製ではなく Hugging Face 製です。</p></div></div></div></section>
+
+<section id="s13"><h2><span class="num">13</span>解剖</h2>
+  <p>12:30 · 1920×1080 · 30fps。イラストスライド中心に画面収録を重ね、右下にキャラクターが固定。</p>
+  <div class="timeline"><div class="seg"><span class="st">00:00</span><span class="sl">3 台のエージェントを 1 画面に</span></div><div class="seg"><span class="st">00:31</span><span class="sl">エージェント観測と作業環境</span></div><div class="seg"><span class="st">00:56</span><span class="sl">リード・ワーカー・セッション</span></div><div class="seg"><span class="st">01:22</span><span class="sl">3 台に仕事を割る構成</span></div><div class="seg"><span class="st">02:35</span><span class="sl">フェルマー証明の再現実験</span></div><div class="seg"><span class="st">03:25</span><span class="sl">Orca — セッション呼び出し・検索</span></div><div class="seg"><span class="st">05:08</span><span class="sl">Paseo — スマホ接続・復元</span></div><div class="seg"><span class="st">06:13</span><span class="sl">Herdr — メモリとレーン</span></div><div class="seg"><span class="st">06:35</span><span class="sl">Herdr モバイルと TUI の違い</span></div><div class="seg"><span class="st">07:13</span><span class="sl">クルーオフィス — 状況ボード</span></div><div class="seg"><span class="st">07:37</span><span class="sl">セッションを開き続けると</span></div><div class="seg"><span class="st">08:06</span><span class="sl">完成した反復作業を渡す</span></div><div class="seg"><span class="st">08:57</span><span class="sl">Phoenix — 実行の追跡</span></div><div class="seg"><span class="st">09:11</span><span class="sl">Trackio — 学習指標</span></div><div class="seg"><span class="st">09:31</span><span class="sl">別の PC へのハンドオフ</span></div><div class="seg"><span class="st">10:58</span><span class="sl">メイン機を空ける</span></div><div class="seg"><span class="st">11:56</span><span class="sl">運用基準 1 枚</span></div></div>
+  <p class="small">17 チャプター · 字幕 495 行（自動字幕の整理後）</p></section>
+
+<section id="s14"><h2><span class="num">14</span>フレーム</h2>
+  <p>チャプターの切り替わりで抜きました。</p><div class="shot-gallery"><figure><img src="../assets/frames/f5.jpg" alt="00:05" loading="lazy"><figcaption><span class="t">00:05</span>Orca のセッション一覧</figcaption></figure><figure><img src="../assets/frames/f100.jpg" alt="01:40" loading="lazy"><figcaption><span class="t">01:40</span>3 台構成の説明</figcaption></figure><figure><img src="../assets/frames/f380.jpg" alt="06:15" loading="lazy"><figcaption><span class="t">06:15</span>Orca のメモリ実測 — 約 540MB</figcaption></figure><figure><img src="../assets/frames/f470.jpg" alt="07:50" loading="lazy"><figcaption><span class="t">07:50</span>200 セッション・約 250GB の例</figcaption></figure><figure><img src="../assets/frames/f660.jpg" alt="11:00" loading="lazy"><figcaption><span class="t">11:00</span>メイン機は空けておく</figcaption></figure><figure><img src="../assets/frames/f720.jpg" alt="12:00" loading="lazy"><figcaption><span class="t">12:00</span>運用基準の 4 行</figcaption></figure></div></section>
+
+<section id="s15"><h2><span class="num">15</span>出典</h2>
+  <p>概要欄にまとめられたリンク。</p><table class="plain"><tbody><tr><td><b>Orca</b></td><td class="mono">onorca.dev（→ orca.dev）</td></tr><tr><td><b>Paseo</b></td><td class="mono">paseo.sh · 復元設定は changelog</td></tr><tr><td><b>Herdr</b></td><td class="mono">herdr.dev · mobile · core</td></tr><tr><td><b>Phoenix</b></td><td class="mono">github.com/Arize-ai/phoenix</td></tr><tr><td><b>Trackio</b></td><td class="mono">github.com/gradio-app/trackio</td></tr><tr><td><b>ハンドオフ実習</b></td><td class="mono">github.com/jkf87/ide-mod</td></tr></tbody></table></section>
+
+<p class="small note">メモリ値は作中の注記（アクティビティモニタのメモリ列）基準で、同一条件のベンチではありません。仕様・価格は公式案内を確認してください。</p>
+</main></div>
+
+<footer><div class="wrap"><div>原典：코난쌤 conanssam（12:30）</div><div>整理 2026.12.10</div></div></footer>
+</body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세 대의 컴퓨터, 한 화면 — 오르카·파세오·허더</title>
+<meta name="description" content="오르카·파세오·허더를 직접 써 보고 비교한 12분 30초. 기존 세션 검색, 화면 분할, 모바일 연결, 메모리 사용량을 같은 조건에서 재고, 반복 작업을 넘기는 기준과 다른 컴퓨터로 작업을 넘기는 핸드오프까지 정리합니다.">
+<meta property="og:title" content="세 대의 컴퓨터, 한 화면 — 오르카·파세오·허더">
+<meta property="og:image" content="assets/frames/f380.jpg">
+<link rel="stylesheet" href="styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/multi-agent-3pc/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/multi-agent-3pc/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/multi-agent-3pc/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/multi-agent-3pc/ja/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>영상 해부 · 코난쌤 conanssam</span>
+  <span class="right"><span class="langs"><a href="./" class="on">KO</a><a href="en/">EN</a><a href="zh/">中文</a><a href="ja/">日本語</a></span></span>
+</div></div>
+
+<header class="wrap hero">
+  <div>
+    <p class="kicker">영상 해부 · 코난쌤 conanssam</p>
+    <h1>세 대에 흩어진<br>에이전트를<br><em>한 화면에서.</em></h1>
+    <p class="lede">오르카·파세오·허더를 직접 써 보고 비교한 12분 30초. 기존 세션 검색, 화면 분할, 모바일 연결, 메모리 사용량을 같은 조건에서 재고, 반복 작업을 넘기는 기준과 다른 컴퓨터로 작업을 넘기는 핸드오프까지 정리합니다.</p>
+  </div>
+  <dl class="hero-meta"><dt>원본</dt><dd>코난쌤 conanssam (YouTube)<br>2026-11-13 · 12:30 · 9,354회</dd><dt>비교</dt><dd>오르카(Orca) · 파세오(Paseo) · 허더(Herdr)</dd><dt>구성</dt><dd>M5 Air 32GB(주) + M2 Max + A4000 서버</dd></dl>
+</header>
+
+<div class="wrap shell">
+<aside class="toc"><div class="toc-title">목차</div><a href="#s1">한눈에</a><a href="#s2">왜 세 대인가</a><a href="#s3">개념</a><a href="#s4">오르카</a><a href="#s5">파세오</a><a href="#s6">허더</a><a href="#s7">메모리</a><a href="#s8">한 표로</a><a href="#s9">핸드오프</a><a href="#s10">관측</a><a href="#s11">운영 기준</a><a href="#s12">정정</a><a href="#s13">영상 해부</a><a href="#s14">프레임</a><a href="#s15">출처</a></aside>
+<main>
+
+<section id="s1"><h2><span class="num">01</span>한눈에</h2>
+  <div class="kpis"><div class="kpi"><span class="v">12:30</span><span class="k">길이</span></div><div class="kpi"><span class="v">3대</span><span class="k">컴퓨터</span></div><div class="kpi"><span class="v">3종</span><span class="k">도구 비교</span></div><div class="kpi"><span class="v">70MB</span><span class="k">허더 TUI</span></div></div><p>세 대에 올라간 세션을 한 화면에서 다루는 문제를, 세 도구의 성격 차이로 설명합니다. 결론은 &lsquo;도구 하나를 고르는 게 아니라 역할을 나눈다&rsquo;에 가깝습니다.</p></section>
+
+<section id="s2"><h2><span class="num">02</span>왜 세 대인가</h2>
+  <p>에이전트를 오래 돌리면 세션이 쌓입니다. 화면에는 세션 200개·약 250GB 규모의 예시가 나오고, 세션을 계속 열어 두면 그 자체가 비용이 됩니다.</p><p class="small">세션 수·용량은 영상이 예시로 보여 준 화면 값입니다. 도구별 벤치마크가 아니라 사용 중 누적된 상태입니다.</p></section>
+
+<section id="s3"><h2><span class="num">03</span>개념 정리</h2>
+  <p>용어가 도구마다 다르지만 구조는 같습니다. 작업을 나눠 주는 역할과 실행하는 역할, 그리고 그 실행 단위인 세션.</p><div class="rows"><div class="row"><span class="n">작업반장</span><div><b>계획을 세우고 하위 작업을 나눠 배분 — Claude Code 안에서 Opus/Fable에게 맡기는 방식이 기본형</b></div></div><div class="row"><span class="n">워커</span><div><b>배분받은 작업을 실제로 수행하는 에이전트</b></div></div><div class="row"><span class="n">세션</span><div><b>워커의 실행 단위. 열어 두면 컨텍스트와 파일이 남고, 닫으면 정리</b></div></div></div></section>
+
+<section id="s4"><h2><span class="num">04</span>오르카 (Orca)</h2>
+  <p>가장 먼저 알려진 도구입니다. 이미 쌓인 세션을 검색해 다시 불러오는 데 강합니다.</p><ul class="obs"><li>기존 세션 검색·복원이 가장 앞섬</li><li>데스크탑 앱이 있어 터미널 없이 확인 가능</li><li>원격 제어·폰 연결도 지원</li></ul>
+  <p class="note">메모리 약 540MB — &lsquo;무겁다&rsquo;는 평이 나오는 지점입니다.</p></section>
+
+<section id="s5"><h2><span class="num">05</span>파세오 (Paseo)</h2>
+  <p>모바일에서 붙여 쓰는 경험이 핵심입니다. 권한 확인 없이 바로 붙는 오토 욜로 모드로 터미널처럼 쓸 수 있습니다.</p><ul class="obs"><li>폰에서 접속해 바로 지시·확인</li><li>재시작 후 에이전트 복원은 설정을 켜야 동작</li><li>기존 세션을 대량으로 불러오기는 어려움</li></ul>
+  <p class="note">메모리 약 875MB (영상 표기 약 870MB).</p></section>
+
+<section id="s6"><h2><span class="num">06</span>허더 (Herdr)</h2>
+  <p>TUI 기반이라 가볍습니다. 화면을 레인으로 나눠 터미널을 여러 개 열지 않아도 됩니다.</p><ul class="obs"><li>TUI 메모리 약 70MB — 세 도구 중 가장 가벼움</li><li>레인 분할로 여러 에이전트를 한 화면에</li><li>모바일 앱은 herdr-core에 SSH로 연결 — TUI 세션은 지원하지 않음</li></ul>
+  <p class="note">모바일은 &lsquo;같은 세션을 이어받는&rsquo; 방식이 아닙니다. 이 차이를 모르면 연결이 안 된 것처럼 보입니다.</p></section>
+
+<section id="s7"><h2><span class="num">07</span>메모리 비교</h2>
+  <figure class="chart"><img src="assets/svg/ko/mem.svg" alt="memory"></figure>
+  <p class="small">메모리 수치는 영상 설명란 기준(액티비티 모니터 메모리 열)이며 동일 조건 벤치마크가 아닙니다. 제품 사양·가격은 공식 안내를 확인하세요.</p></section>
+
+<section id="s8"><h2><span class="num">08</span>한 표로</h2>
+  <p>세 도구의 강점이 겹치지 않습니다. 그래서 영상도 &lsquo;하나 선택&rsquo;이 아니라 용도별 병행으로 정리합니다.</p>
+  <table class="plain spec"><thead><tr><th></th><th>오르카</th><th>파세오</th><th>허더</th></tr></thead><tbody><tr><td>성격</td><td>데스크탑 앱 중심</td><td>모바일 우선</td><td>TUI·레인</td></tr><tr><td>기존 세션</td><td>검색·복원 강함</td><td>대량 불러오기 어려움</td><td>TUI 세션 단위</td></tr><tr><td>폰 연결</td><td>지원</td><td>핵심 기능(오토 욜로)</td><td>herdr-core SSH</td></tr><tr><td>메모리</td><td>약 540MB</td><td>약 875MB</td><td>약 70MB</td></tr></tbody></table></section>
+
+<section id="s9"><h2><span class="num">09</span>핸드오프</h2>
+  <p>작업을 다른 컴퓨터로 넘기는 방법은 세 가지로 정리됩니다. 어느 쪽이든 &lsquo;세션 기록&rsquo;과 &lsquo;파일&rsquo;은 별개입니다.</p><div class="rows"><div class="row"><span class="n">01</span><div><b>아티팩트로 넘기기</b><p>공유 문서 형태로 만들어 전달</p></div></div><div class="row"><span class="n">02</span><div><b>다른 에이전트에게 넘기기</b><p>세션 히스토리를 그대로 읽혀 이어서 처리</p></div></div><div class="row"><span class="n">03</span><div><b>인수인계서(ide-mod)</b><p>Claude Code 함수 훅으로 인수인계서 전달</p></div></div></div>
+  <p class="note">ide-mod 방식은 로컬 파일·미커밋 변경을 자동으로 옮기지 않습니다. 받는 쪽에서 코드를 따로 준비하고, 글을 읽은 뒤 실행해야 합니다. early access 훅을 쓰므로 버전 호환은 README 확인.</p></section>
+
+<section id="s10"><h2><span class="num">10</span>관측</h2>
+  <p>여러 에이전트를 돌리면 &lsquo;무엇을 했는지&rsquo;가 안 보입니다. 두 도구를 소개합니다.</p><div class="rows"><div class="row"><span class="n">Phoenix</span><div><b>OpenTelemetry 기반으로 에이전트 실행 단계를 추적</b></div></div><div class="row"><span class="n">Trackio</span><div><b>Hugging Face의 실험 추적 도구 — W&B와 비슷한 API, 베타</b></div></div></div></section>
+
+<section id="s11"><h2><span class="num">11</span>운영 기준</h2>
+  <p>영상 마지막 화면의 네 줄을 요약한 것입니다(원문 그대로 옮긴 것이 아닙니다).</p><div class="rows"><div class="row"><span class="n">01</span><div><b>작업반장 하나에 워커 여럿</b></div></div><div class="row"><span class="n">02</span><div><b>반복 작업은 오픈클로·클로드로 넘긴다</b></div></div><div class="row"><span class="n">03</span><div><b>메인 컴퓨터의 세션 슬롯은 비워 둔다</b></div></div><div class="row"><span class="n">04</span><div><b>현황은 보드·모니터로 지켜본다</b></div></div></div></section>
+
+<section id="s12"><h2><span class="num">12</span>정정 사항</h2>
+  <p>영상 설명란에 직접 밝힌 내용입니다. 인용할 때 같이 옮겨야 합니다.</p><div class="rows"><div class="row"><span class="n">01</span><div><b>페르마의 마지막 정리</b><p>앤드루 와일스가 이미 증명했습니다. 영상의 사례는 기존 증명의 형식적 재현 실험이지 새로운 증명이 아닙니다.</p></div></div><div class="row"><span class="n">02</span><div><b>W&amp;B 유료</b><p>영상에서 유료라고 했지만 무료 플랜도 있습니다.</p></div></div><div class="row"><span class="n">03</span><div><b>Trackio</b><p>W&amp;B가 만든 도구가 아니라 Hugging Face 제작입니다.</p></div></div></div></section>
+
+<section id="s13"><h2><span class="num">13</span>영상 해부</h2>
+  <p>12분 30초 · 1920×1080 · 30fps. 일러스트 슬라이드 중심에 화면 녹화를 얹고, 오른쪽 아래에 캐릭터가 고정됩니다.</p>
+  <div class="timeline"><div class="seg"><span class="st">00:00</span><span class="sl">세 대의 에이전트를 한 화면에서</span></div><div class="seg"><span class="st">00:31</span><span class="sl">에이전트 관측과 작업 환경</span></div><div class="seg"><span class="st">00:56</span><span class="sl">작업반장·워커·세션의 차이</span></div><div class="seg"><span class="st">01:22</span><span class="sl">세 대에 일을 나누는 구성</span></div><div class="seg"><span class="st">02:35</span><span class="sl">페르마 증명 재현 실험</span></div><div class="seg"><span class="st">03:25</span><span class="sl">오르카 — 세션 불러오기·검색</span></div><div class="seg"><span class="st">05:08</span><span class="sl">파세오 — 모바일 연결·세션 복원</span></div><div class="seg"><span class="st">06:13</span><span class="sl">허더 — 메모리와 레인 분할</span></div><div class="seg"><span class="st">06:35</span><span class="sl">허더 모바일과 TUI의 차이</span></div><div class="seg"><span class="st">07:13</span><span class="sl">크루오피스 — 작업 현황판</span></div><div class="seg"><span class="st">07:37</span><span class="sl">세션을 계속 열어 두면</span></div><div class="seg"><span class="st">08:06</span><span class="sl">완성된 반복 작업을 넘기기</span></div><div class="seg"><span class="st">08:57</span><span class="sl">Phoenix — 실행 과정 관측</span></div><div class="seg"><span class="st">09:11</span><span class="sl">Trackio — 학습 지표</span></div><div class="seg"><span class="st">09:31</span><span class="sl">다른 컴퓨터로 핸드오프</span></div><div class="seg"><span class="st">10:58</span><span class="sl">메인 컴퓨터 비우기</span></div><div class="seg"><span class="st">11:56</span><span class="sl">운영 기준 한 장</span></div></div>
+  <p class="small">17개 챕터 · 자막 495줄(자동 자막 정리 후)</p></section>
+
+<section id="s14"><h2><span class="num">14</span>프레임</h2>
+  <p>챕터가 바뀌는 지점에서 뽑았습니다.</p><div class="shot-gallery"><figure><img src="assets/frames/f5.jpg" alt="00:05" loading="lazy"><figcaption><span class="t">00:05</span>오르카의 세션 목록</figcaption></figure><figure><img src="assets/frames/f100.jpg" alt="01:40" loading="lazy"><figcaption><span class="t">01:40</span>세 대 구성 설명</figcaption></figure><figure><img src="assets/frames/f380.jpg" alt="06:15" loading="lazy"><figcaption><span class="t">06:15</span>오르카 메모리 측정 — 약 540MB</figcaption></figure><figure><img src="assets/frames/f470.jpg" alt="07:50" loading="lazy"><figcaption><span class="t">07:50</span>세션 200개·약 250GB 예시</figcaption></figure><figure><img src="assets/frames/f660.jpg" alt="11:00" loading="lazy"><figcaption><span class="t">11:00</span>메인 컴퓨터는 비워 두기</figcaption></figure><figure><img src="assets/frames/f720.jpg" alt="12:00" loading="lazy"><figcaption><span class="t">12:00</span>운영 기준 네 줄</figcaption></figure></div></section>
+
+<section id="s15"><h2><span class="num">15</span>출처</h2>
+  <p>영상 설명란에 정리된 링크입니다.</p><table class="plain"><tbody><tr><td><b>오르카</b></td><td class="mono">onorca.dev (→ orca.dev)</td></tr><tr><td><b>파세오</b></td><td class="mono">paseo.sh · 복원 설정은 changelog</td></tr><tr><td><b>허더</b></td><td class="mono">herdr.dev · mobile · core</td></tr><tr><td><b>Phoenix</b></td><td class="mono">github.com/Arize-ai/phoenix</td></tr><tr><td><b>Trackio</b></td><td class="mono">github.com/gradio-app/trackio</td></tr><tr><td><b>핸드오프 실습</b></td><td class="mono">github.com/jkf87/ide-mod</td></tr></tbody></table></section>
+
+<p class="small note">메모리 수치는 영상 설명란 기준(액티비티 모니터 메모리 열)이며 동일 조건 벤치마크가 아닙니다. 제품 사양·가격은 공식 안내를 확인하세요.</p>
+</main></div>
+
+<footer><div class="wrap"><div>원본: 코난쌤 conanssam (12:30)</div><div>정리: 2026.12.10</div></div></footer>
+</body></html>

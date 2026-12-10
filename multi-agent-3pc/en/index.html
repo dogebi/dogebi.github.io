@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three machines, one screen — Orca · Paseo · Herdr</title>
+<meta name="description" content="A 12:30 hands-on comparison of Orca, Paseo and Herdr — session recall, pane splitting, mobile access and memory use — plus the rul">
+<meta property="og:title" content="Three machines, one screen — Orca · Paseo · Herdr">
+<meta property="og:image" content="../assets/frames/f380.jpg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/multi-agent-3pc/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/multi-agent-3pc/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/multi-agent-3pc/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/multi-agent-3pc/ja/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>Teardown · 코난쌤 conanssam</span>
+  <span class="right"><span class="langs"><a href="../">KO</a><a href="../en/" class="on">EN</a><a href="../zh/">中文</a><a href="../ja/">日本語</a></span></span>
+</div></div>
+
+<header class="wrap hero">
+  <div>
+    <p class="kicker">Teardown · 코난쌤 conanssam</p>
+    <h1>Agents spread<br>across three machines,<br><em>on one screen.</em></h1>
+    <p class="lede">A 12:30 hands-on comparison of Orca, Paseo and Herdr — session recall, pane splitting, mobile access and memory use — plus the rule for handing repetitive work off and for moving a session to another machine.</p>
+  </div>
+  <dl class="hero-meta"><dt>Source</dt><dd>코난쌤 conanssam (YouTube)<br>2026-11-13 · 12:30 · 9,354 views</dd><dt>Compared</dt><dd>Orca · Paseo · Herdr</dd><dt>Setup</dt><dd>M5 Air 32GB (main) + M2 Max + A4000 server</dd></dl>
+</header>
+
+<div class="wrap shell">
+<aside class="toc"><div class="toc-title">Contents</div><a href="#s1">Overview</a><a href="#s2">Why three</a><a href="#s3">Vocabulary</a><a href="#s4">Orca</a><a href="#s5">Paseo</a><a href="#s6">Herdr</a><a href="#s7">Memory</a><a href="#s8">One table</a><a href="#s9">Handoff</a><a href="#s10">Observability</a><a href="#s11">Operating rule</a><a href="#s12">Corrections</a><a href="#s13">Teardown</a><a href="#s14">Frames</a><a href="#s15">Sources</a></aside>
+<main>
+
+<section id="s1"><h2><span class="num">01</span>At a glance</h2>
+  <div class="kpis"><div class="kpi"><span class="v">12:30</span><span class="k">length</span></div><div class="kpi"><span class="v">3</span><span class="k">machines</span></div><div class="kpi"><span class="v">3</span><span class="k">tools</span></div><div class="kpi"><span class="v">70MB</span><span class="k">Herdr TUI</span></div></div><p>The problem is handling sessions scattered over three machines; the answer is not picking one tool but splitting roles between them.</p></section>
+
+<section id="s2"><h2><span class="num">02</span>Why three machines</h2>
+  <p>Long-running agents pile up sessions. The video shows an example at 200 sessions and roughly 250GB, and keeping sessions open is itself a cost.</p><p class="small">Session count and size are the on-screen example, not a benchmark across tools — they reflect accumulated state during use.</p></section>
+
+<section id="s3"><h2><span class="num">03</span>Vocabulary</h2>
+  <p>Each tool names things differently, but the shape is the same: a role that splits work, a role that executes, and the session that carries one execution.</p><div class="rows"><div class="row"><span class="n">Lead</span><div><b>Plans and splits work — the default being Opus/Fable inside Claude Code</b></div></div><div class="row"><span class="n">Worker</span><div><b>The agent that actually performs the assigned task</b></div></div><div class="row"><span class="n">Session</span><div><b>One worker's execution unit. Left open, context and files stay; closed, they go</b></div></div></div></section>
+
+<section id="s4"><h2><span class="num">04</span>Orca</h2>
+  <p>The one people usually meet first. Strong at searching and reloading sessions you already have.</p><ul class="obs"><li>Best-in-class session search and restore</li><li>Desktop app, no terminal needed</li><li>Remote control and phone access included</li></ul>
+  <p class="note">About 540MB of memory — the point where &lsquo;it feels heavy&rsquo; comes up.</p></section>
+
+<section id="s5"><h2><span class="num">05</span>Paseo</h2>
+  <p>Built around using it from a phone. Auto-yolo mode attaches without permission prompts, so it behaves like a terminal.</p><ul class="obs"><li>Attach from the phone and give orders directly</li><li>Agent restore after restart needs a setting turned on</li><li>Bulk-importing existing sessions is hard</li></ul>
+  <p class="note">About 875MB (the video rounds to 870MB).</p></section>
+
+<section id="s6"><h2><span class="num">06</span>Herdr</h2>
+  <p>A TUI, so it stays light, and lanes split the screen so you stop opening extra terminals.</p><ul class="obs"><li>About 70MB in the TUI — the lightest of the three</li><li>Lane split puts several agents on one screen</li><li>Mobile connects over SSH to herdr-core — TUI sessions are not supported</li></ul>
+  <p class="note">Mobile is not &lsquo;continue the same session&rsquo;. Missing that difference makes a working connection look broken.</p></section>
+
+<section id="s7"><h2><span class="num">07</span>Memory</h2>
+  <figure class="chart"><img src="../assets/svg/en/mem.svg" alt="memory"></figure>
+  <p class="small">Memory figures follow the video's own note (Activity Monitor, memory column) and are not a controlled benchmark. Check official pages for specs and pricing.</p></section>
+
+<section id="s8"><h2><span class="num">08</span>One table</h2>
+  <p>The strengths barely overlap, which is why the video ends on running them side by side rather than picking one.</p>
+  <table class="plain spec"><thead><tr><th></th><th>Orca</th><th>Paseo</th><th>Herdr</th></tr></thead><tbody><tr><td>Shape</td><td>desktop app</td><td>mobile first</td><td>TUI + lanes</td></tr><tr><td>Existing sessions</td><td>strong search/restore</td><td>bulk import is hard</td><td>per TUI session</td></tr><tr><td>Phone</td><td>supported</td><td>core feature (auto-yolo)</td><td>SSH to herdr-core</td></tr><tr><td>Memory</td><td>~540MB</td><td>~875MB</td><td>~70MB</td></tr></tbody></table></section>
+
+<section id="s9"><h2><span class="num">09</span>Handoff</h2>
+  <p>Moving work to another machine comes down to three routes. In all of them the transcript and the files are separate things.</p><div class="rows"><div class="row"><span class="n">01</span><div><b>As an artifact</b><p>Bundle it into a shared document and send that</p></div></div><div class="row"><span class="n">02</span><div><b>To another agent</b><p>Let the receiving agent read the session history and continue</p></div></div><div class="row"><span class="n">03</span><div><b>A handoff brief (ide-mod)</b><p>Delivered through Claude Code function hooks</p></div></div></div>
+  <p class="note">The ide-mod route does not move local files or uncommitted changes. Prepare the code on the receiving side, read the brief, then run. It relies on early-access hooks, so check the README for version compatibility.</p></section>
+
+<section id="s10"><h2><span class="num">10</span>Observability</h2>
+  <p>With several agents running you cannot see what happened. Two tools are recommended.</p><div class="rows"><div class="row"><span class="n">Phoenix</span><div><b>OpenTelemetry-based tracing of agent execution steps</b></div></div><div class="row"><span class="n">Trackio</span><div><b>Hugging Face experiment tracker — W&B-like API, in beta</b></div></div></div></section>
+
+<section id="s11"><h2><span class="num">11</span>Operating rule</h2>
+  <p>A summary of the four lines on the closing slide, not a verbatim quote.</p><div class="rows"><div class="row"><span class="n">01</span><div><b>One lead, several workers</b></div></div><div class="row"><span class="n">02</span><div><b>Push repetitive work to openclaw/Claude</b></div></div><div class="row"><span class="n">03</span><div><b>Keep session slots on the main machine free</b></div></div><div class="row"><span class="n">04</span><div><b>Watch state on a board or monitor</b></div></div></div></section>
+
+<section id="s12"><h2><span class="num">12</span>Corrections</h2>
+  <p>Stated in the video's own description; quote them along with the claims.</p><div class="rows"><div class="row"><span class="n">01</span><div><b>Fermat's Last Theorem</b><p>Already proven by Andrew Wiles. The segment is a formal reproduction, not a new proof.</p></div></div><div class="row"><span class="n">02</span><div><b>W&amp;B is paid</b><p>The video calls it paid; there is a free plan too.</p></div></div><div class="row"><span class="n">03</span><div><b>Trackio</b><p>Not a W&amp;B product — it is made by Hugging Face.</p></div></div></div></section>
+
+<section id="s13"><h2><span class="num">13</span>Teardown</h2>
+  <p>12:30 · 1920×1080 · 30fps. Illustration slides with screen recordings on top, and a character pinned bottom-right.</p>
+  <div class="timeline"><div class="seg"><span class="st">00:00</span><span class="sl">Agents of three machines on one screen</span></div><div class="seg"><span class="st">00:31</span><span class="sl">Observing agents and the work environment</span></div><div class="seg"><span class="st">00:56</span><span class="sl">Lead, worker, session</span></div><div class="seg"><span class="st">01:22</span><span class="sl">Splitting work across three</span></div><div class="seg"><span class="st">02:35</span><span class="sl">Fermat reproduction experiment</span></div><div class="seg"><span class="st">03:25</span><span class="sl">Orca — recall and search</span></div><div class="seg"><span class="st">05:08</span><span class="sl">Paseo — mobile and restore</span></div><div class="seg"><span class="st">06:13</span><span class="sl">Herdr — memory and lanes</span></div><div class="seg"><span class="st">06:35</span><span class="sl">Herdr mobile vs the TUI</span></div><div class="seg"><span class="st">07:13</span><span class="sl">Crew Office — status board</span></div><div class="seg"><span class="st">07:37</span><span class="sl">What open sessions cost</span></div><div class="seg"><span class="st">08:06</span><span class="sl">Handing off finished loops</span></div><div class="seg"><span class="st">08:57</span><span class="sl">Phoenix — tracing runs</span></div><div class="seg"><span class="st">09:11</span><span class="sl">Trackio — training metrics</span></div><div class="seg"><span class="st">09:31</span><span class="sl">Handoff to another machine</span></div><div class="seg"><span class="st">10:58</span><span class="sl">Clearing the main machine</span></div><div class="seg"><span class="st">11:56</span><span class="sl">The operating rule</span></div></div>
+  <p class="small">17 chapters · 495 caption lines after cleaning the auto-captions</p></section>
+
+<section id="s14"><h2><span class="num">14</span>Frames</h2>
+  <p>Pulled where the chapter changes.</p><div class="shot-gallery"><figure><img src="../assets/frames/f5.jpg" alt="00:05" loading="lazy"><figcaption><span class="t">00:05</span>Orca's session list</figcaption></figure><figure><img src="../assets/frames/f100.jpg" alt="01:40" loading="lazy"><figcaption><span class="t">01:40</span>The three-machine setup</figcaption></figure><figure><img src="../assets/frames/f380.jpg" alt="06:15" loading="lazy"><figcaption><span class="t">06:15</span>Orca memory reading — about 540MB</figcaption></figure><figure><img src="../assets/frames/f470.jpg" alt="07:50" loading="lazy"><figcaption><span class="t">07:50</span>The 200-session, ~250GB example</figcaption></figure><figure><img src="../assets/frames/f660.jpg" alt="11:00" loading="lazy"><figcaption><span class="t">11:00</span>Keeping the main machine clear</figcaption></figure><figure><img src="../assets/frames/f720.jpg" alt="12:00" loading="lazy"><figcaption><span class="t">12:00</span>The four-line operating rule</figcaption></figure></div></section>
+
+<section id="s15"><h2><span class="num">15</span>Sources</h2>
+  <p>Links collected in the video description.</p><table class="plain"><tbody><tr><td><b>Orca</b></td><td class="mono">onorca.dev (→ orca.dev)</td></tr><tr><td><b>Paseo</b></td><td class="mono">paseo.sh · restore setting in the changelog</td></tr><tr><td><b>Herdr</b></td><td class="mono">herdr.dev · mobile · core</td></tr><tr><td><b>Phoenix</b></td><td class="mono">github.com/Arize-ai/phoenix</td></tr><tr><td><b>Trackio</b></td><td class="mono">github.com/gradio-app/trackio</td></tr><tr><td><b>Handoff demo</b></td><td class="mono">github.com/jkf87/ide-mod</td></tr></tbody></table></section>
+
+<p class="small note">Memory figures follow the video's own note (Activity Monitor, memory column) and are not a controlled benchmark. Check official pages for specs and pricing.</p>
+</main></div>
+
+<footer><div class="wrap"><div>Source: 코난쌤 conanssam (12:30)</div><div>Compiled 2026.12.10</div></div></footer>
+</body></html>

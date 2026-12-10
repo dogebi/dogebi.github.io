@@ -1,0 +1,64 @@
+{
+ "tag": "YOUTUBE / 3-PC AGENTS",
+ "charts": [
+  {
+   "id": "mem",
+   "type": "bars",
+   "title": {
+    "ko": "메모리 사용량",
+    "en": "Memory use",
+    "zh": "内存占用",
+    "ja": "メモリ使用量"
+   },
+   "sub": {
+    "ko": "MB · 액티비티 모니터 메모리 열 · 동일 조건 아님",
+    "en": "MB · Activity Monitor memory column · not a controlled test",
+    "zh": "MB · 活动监视器内存列 · 非同等条件",
+    "ja": "MB · アクティビティモニタのメモリ列 · 同一条件ではない"
+   },
+   "rows": [
+    {
+     "label": {
+      "ko": "오르카 (Orca)",
+      "en": "Orca",
+      "zh": "Orca",
+      "ja": "Orca"
+     },
+     "value": 540,
+     "unit": "MB",
+     "color": "red"
+    },
+    {
+     "label": {
+      "ko": "파세오 (Paseo)",
+      "en": "Paseo",
+      "zh": "Paseo",
+      "ja": "Paseo"
+     },
+     "value": 875,
+     "unit": "MB",
+     "color": "amber"
+    },
+    {
+     "label": {
+      "ko": "허더 (Herdr) TUI",
+      "en": "Herdr TUI",
+      "zh": "Herdr TUI",
+      "ja": "Herdr TUI"
+     },
+     "value": 70,
+     "unit": "MB",
+     "color": "teal"
+    }
+   ],
+   "scale": 900,
+   "track": 820,
+   "foot": {
+    "ko": "영상 표기: 540 / 870 / 70 MB",
+    "en": "video labels: 540 / 870 / 70 MB",
+    "zh": "片中标注：540 / 870 / 70 MB",
+    "ja": "作中の表記：540 / 870 / 70 MB"
+   }
+  }
+ ]
+}

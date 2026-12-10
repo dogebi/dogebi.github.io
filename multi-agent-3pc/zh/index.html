@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三台电脑，一个画面 — Orca·Paseo·Herdr</title>
+<meta name="description" content="12 分 30 秒的实测对比：Orca、Paseo、Herdr 的会话检索、分屏、手机连接和内存占用，最后给出「把重复工作交出去」和「把工作移到另一台电脑」的交接方法。">
+<meta property="og:title" content="三台电脑，一个画面 — Orca·Paseo·Herdr">
+<meta property="og:image" content="../assets/frames/f380.jpg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/multi-agent-3pc/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/multi-agent-3pc/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/multi-agent-3pc/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/multi-agent-3pc/ja/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>拆解 · 코난쌤 conanssam</span>
+  <span class="right"><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/" class="on">中文</a><a href="../ja/">日本語</a></span></span>
+</div></div>
+
+<header class="wrap hero">
+  <div>
+    <p class="kicker">拆解 · 코난쌤 conanssam</p>
+    <h1>散在三台电脑上的<br>智能体，<br><em>放进一个画面。</em></h1>
+    <p class="lede">12 分 30 秒的实测对比：Orca、Paseo、Herdr 的会话检索、分屏、手机连接和内存占用，最后给出「把重复工作交出去」和「把工作移到另一台电脑」的交接方法。</p>
+  </div>
+  <dl class="hero-meta"><dt>原片</dt><dd>코난쌤 conanssam（YouTube）<br>2026-11-13 · 12:30 · 9,354 次</dd><dt>对比</dt><dd>Orca · Paseo · Herdr</dd><dt>环境</dt><dd>M5 Air 32GB（主力）+ M2 Max + A4000 服务器</dd></dl>
+</header>
+
+<div class="wrap shell">
+<aside class="toc"><div class="toc-title">目录</div><a href="#s1">一眼看</a><a href="#s2">为什么三台</a><a href="#s3">概念</a><a href="#s4">Orca</a><a href="#s5">Paseo</a><a href="#s6">Herdr</a><a href="#s7">内存</a><a href="#s8">一张表</a><a href="#s9">交接</a><a href="#s10">观测</a><a href="#s11">运营原则</a><a href="#s12">勘误</a><a href="#s13">拆解</a><a href="#s14">画面</a><a href="#s15">来源</a></aside>
+<main>
+
+<section id="s1"><h2><span class="num">01</span>一眼看</h2>
+  <div class="kpis"><div class="kpi"><span class="v">12:30</span><span class="k">时长</span></div><div class="kpi"><span class="v">3 台</span><span class="k">电脑</span></div><div class="kpi"><span class="v">3 款</span><span class="k">工具</span></div><div class="kpi"><span class="v">70MB</span><span class="k">Herdr TUI</span></div></div><p>问题是怎么管住散在三台电脑上的会话；答案不是选一个工具，而是把角色分开。</p></section>
+
+<section id="s2"><h2><span class="num">02</span>为什么三台</h2>
+  <p>智能体跑久了会话会堆积。片中举例约 200 个会话、约 250GB，而一直开着会话本身就是成本。</p><p class="small">会话数量与容量是片中举例的画面数值，不是跨工具基准，代表使用中累积的状态。</p></section>
+
+<section id="s3"><h2><span class="num">03</span>概念</h2>
+  <p>各工具叫法不同，结构一样：分派工作的角色、执行的角色，以及承载一次执行的会话。</p><div class="rows"><div class="row"><span class="n">组长</span><div><b>做计划、拆分任务 — 默认是在 Claude Code 里交给 Opus/Fable</b></div></div><div class="row"><span class="n">工人</span><div><b>实际执行被分配任务的智能体</b></div></div><div class="row"><span class="n">会话</span><div><b>一个执行单元。开着上下文和文件都在，关掉就清理</b></div></div></div></section>
+
+<section id="s4"><h2><span class="num">04</span>Orca</h2>
+  <p>最早被大家知道的工具。强项是把已有的会话搜出来重新加载。</p><ul class="obs"><li>已有会话的检索与恢复最强</li><li>有桌面应用，不用终端也能看</li><li>支持远程控制、手机连接</li></ul>
+  <p class="note">内存约 540MB — 也是「有点重」的来源。</p></section>
+
+<section id="s5"><h2><span class="num">05</span>Paseo</h2>
+  <p>以手机操作为核心。auto-yolo 模式不弹权限确认，可以直接当终端用。</p><ul class="obs"><li>手机直接接入下单</li><li>重启后恢复智能体需要打开设置</li><li>大量导入已有会话比较困难</li></ul>
+  <p class="note">内存约 875MB（片中约 870MB）。</p></section>
+
+<section id="s6"><h2><span class="num">06</span>Herdr</h2>
+  <p>TUI，所以轻。用 lane 分屏，不必再开一堆终端。</p><ul class="obs"><li>TUI 内存约 70MB — 三者最轻</li><li>lane 分屏，多个智能体同屏</li><li>手机通过 SSH 连 herdr-core — 不支持 TUI 会话</li></ul>
+  <p class="note">手机不是「接着同一个会话」，不知道这个差别会以为连不上。</p></section>
+
+<section id="s7"><h2><span class="num">07</span>内存对比</h2>
+  <figure class="chart"><img src="../assets/svg/zh/mem.svg" alt="memory"></figure>
+  <p class="small">内存数值按片中说明（活动监视器内存列），不是同等条件基准。规格与价格请查官方页面。</p></section>
+
+<section id="s8"><h2><span class="num">08</span>一张表</h2>
+  <p>三者的强项几乎不重叠，所以片尾的结论是分工并用，而不是三选一。</p>
+  <table class="plain spec"><thead><tr><th></th><th>Orca</th><th>Paseo</th><th>Herdr</th></tr></thead><tbody><tr><td>形态</td><td>桌面应用</td><td>手机优先</td><td>TUI + 分屏</td></tr><tr><td>已有会话</td><td>检索恢复强</td><td>批量导入难</td><td>按 TUI 会话</td></tr><tr><td>手机</td><td>支持</td><td>核心功能</td><td>SSH 到 core</td></tr><tr><td>内存</td><td>约 540MB</td><td>约 875MB</td><td>约 70MB</td></tr></tbody></table></section>
+
+<section id="s9"><h2><span class="num">09</span>交接</h2>
+  <p>把工作交给另一台电脑有三种方式。无论哪种，会话记录和文件都是两件事。</p><div class="rows"><div class="row"><span class="n">01</span><div><b>做成产物</b><p>整理成共享文档发过去</p></div></div><div class="row"><span class="n">02</span><div><b>交给另一个智能体</b><p>让对方读取会话历史接着做</p></div></div><div class="row"><span class="n">03</span><div><b>交接说明（ide-mod）</b><p>通过 Claude Code 函数钩子传递</p></div></div></div>
+  <p class="note">ide-mod 不会自动搬本地文件和未提交改动。接收端要另备代码，读完说明再执行。它用 early access 钩子，版本兼容看 README。</p></section>
+
+<section id="s10"><h2><span class="num">10</span>观测</h2>
+  <p>多个智能体同时跑，看不清做过什么。片中介绍了两个工具。</p><div class="rows"><div class="row"><span class="n">Phoenix</span><div><b>基于 OpenTelemetry，追踪智能体执行步骤</b></div></div><div class="row"><span class="n">Trackio</span><div><b>Hugging Face 的实验追踪工具 — 类 W&B API，beta</b></div></div></div></section>
+
+<section id="s11"><h2><span class="num">11</span>运营原则</h2>
+  <p>片尾画面四条的小结，不是逐字引用。</p><div class="rows"><div class="row"><span class="n">01</span><div><b>一个组长 + 多个工人</b></div></div><div class="row"><span class="n">02</span><div><b>重复工作交给 openclaw/Claude</b></div></div><div class="row"><span class="n">03</span><div><b>主机的会话槽尽量空着</b></div></div><div class="row"><span class="n">04</span><div><b>状态用看板、监视器盯</b></div></div></div></section>
+
+<section id="s12"><h2><span class="num">12</span>勘误</h2>
+  <p>片方在简介里自己说明的内容，引用时要一起带上。</p><div class="rows"><div class="row"><span class="n">01</span><div><b>费马大定理</b><p>安德鲁·怀尔斯已经证明。片中案例是形式化复现实验，不是新的证明。</p></div></div><div class="row"><span class="n">02</span><div><b>W&amp;B 收费</b><p>片中说是付费，其实也有免费方案。</p></div></div><div class="row"><span class="n">03</span><div><b>Trackio</b><p>不是 W&amp;B 做的，是 Hugging Face 的工具。</p></div></div></div></section>
+
+<section id="s13"><h2><span class="num">13</span>拆解</h2>
+  <p>12:30 · 1920×1080 · 30fps。插画幻灯片为主，叠屏录，右下角固定一个角色。</p>
+  <div class="timeline"><div class="seg"><span class="st">00:00</span><span class="sl">三台电脑的智能体同屏</span></div><div class="seg"><span class="st">00:31</span><span class="sl">智能体观测与工作环境</span></div><div class="seg"><span class="st">00:56</span><span class="sl">组长、工人、会话</span></div><div class="seg"><span class="st">01:22</span><span class="sl">把工作分到三台</span></div><div class="seg"><span class="st">02:35</span><span class="sl">费马证明的复现实验</span></div><div class="seg"><span class="st">03:25</span><span class="sl">Orca — 会话调取与搜索</span></div><div class="seg"><span class="st">05:08</span><span class="sl">Paseo — 手机连接与恢复</span></div><div class="seg"><span class="st">06:13</span><span class="sl">Herdr — 内存与分屏</span></div><div class="seg"><span class="st">06:35</span><span class="sl">Herdr 手机与 TUI 的差别</span></div><div class="seg"><span class="st">07:13</span><span class="sl">Crew Office — 状态看板</span></div><div class="seg"><span class="st">07:37</span><span class="sl">会话一直开着的代价</span></div><div class="seg"><span class="st">08:06</span><span class="sl">把成熟的重复工作交出去</span></div><div class="seg"><span class="st">08:57</span><span class="sl">Phoenix — 追踪执行过程</span></div><div class="seg"><span class="st">09:11</span><span class="sl">Trackio — 训练指标</span></div><div class="seg"><span class="st">09:31</span><span class="sl">转交给另一台电脑</span></div><div class="seg"><span class="st">10:58</span><span class="sl">清空主机</span></div><div class="seg"><span class="st">11:56</span><span class="sl">运营原则一张</span></div></div>
+  <p class="small">17 个章节 · 清洗后字幕 495 行</p></section>
+
+<section id="s14"><h2><span class="num">14</span>画面</h2>
+  <p>在章节切换处抽取。</p><div class="shot-gallery"><figure><img src="../assets/frames/f5.jpg" alt="00:05" loading="lazy"><figcaption><span class="t">00:05</span>Orca 的会话列表</figcaption></figure><figure><img src="../assets/frames/f100.jpg" alt="01:40" loading="lazy"><figcaption><span class="t">01:40</span>三台电脑的构成</figcaption></figure><figure><img src="../assets/frames/f380.jpg" alt="06:15" loading="lazy"><figcaption><span class="t">06:15</span>Orca 内存实测 — 约 540MB</figcaption></figure><figure><img src="../assets/frames/f470.jpg" alt="07:50" loading="lazy"><figcaption><span class="t">07:50</span>200 会话、约 250GB 示例</figcaption></figure><figure><img src="../assets/frames/f660.jpg" alt="11:00" loading="lazy"><figcaption><span class="t">11:00</span>主机尽量空着</figcaption></figure><figure><img src="../assets/frames/f720.jpg" alt="12:00" loading="lazy"><figcaption><span class="t">12:00</span>运营原则四条</figcaption></figure></div></section>
+
+<section id="s15"><h2><span class="num">15</span>来源</h2>
+  <p>片中简介整理的链接。</p><table class="plain"><tbody><tr><td><b>Orca</b></td><td class="mono">onorca.dev（→ orca.dev）</td></tr><tr><td><b>Paseo</b></td><td class="mono">paseo.sh · 恢复设置在 changelog</td></tr><tr><td><b>Herdr</b></td><td class="mono">herdr.dev · mobile · core</td></tr><tr><td><b>Phoenix</b></td><td class="mono">github.com/Arize-ai/phoenix</td></tr><tr><td><b>Trackio</b></td><td class="mono">github.com/gradio-app/trackio</td></tr><tr><td><b>交接示例</b></td><td class="mono">github.com/jkf87/ide-mod</td></tr></tbody></table></section>
+
+<p class="small note">内存数值按片中说明（活动监视器内存列），不是同等条件基准。规格与价格请查官方页面。</p>
+</main></div>
+
+<footer><div class="wrap"><div>来源：코난쌤 conanssam（12:30）</div><div>整理 2026.12.10</div></div></footer>
+</body></html>
