@@ -50,13 +50,15 @@
   async function articles(){
     if(cache)return cache;
     const feed=await json(new URL(pages?"articles.json":"api/articles",base));
-    const full=await Promise.all(feed.map(a=>json(new URL(pages?"article-data/"+a.id+".json":"api/articles/"+a.id,base))));
-    cache=full.map(a=>{
+    const fetched=await Promise.allSettled(feed.map(a=>json(new URL(pages?"article-data/"+a.id+".json":"api/articles/"+a.id,base))));
+    const full=fetched.map((result,index)=>result.status==="fulfilled"?result.value:{...feed[index],body:feed[index].summary});
+    const indexed=full.map(a=>{
       const doc=new DOMParser().parseFromString(a.body||"","text/html");
       const text=doc.body.textContent.replace(/\s+/gu," ").trim();
       return {...a,text, searchable:(a.title+" "+text).toLocaleLowerCase()};
     });
-    return cache;
+    if (fetched.every(result => result.status === "fulfilled")) cache=indexed;
+    return indexed;
   }
   const normalize=text=>text.trim().replace(/\s+/gu," ").toLocaleLowerCase();
   function terms(question){

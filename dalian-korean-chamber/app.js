@@ -23,6 +23,7 @@ function node(tag, attributes = {}, content = "") {
 
 async function request(url, options = {}) {
   const response = await fetch(url, options);
+  if (response.status === 204) return null;
   const data = await response.json().catch(() => null);
   if (!response.ok) throw new Error(data?.error ?? "요청을 처리하지 못했습니다. 입력 내용과 연결 상태를 확인해 주세요.");
   return data;
@@ -93,7 +94,13 @@ function home(articles) {
   const search = main.querySelector("#search");
   const pagination = main.querySelector("#pagination");
   const pageSize = 6;
-  let currentPage = 1;
+  const initial = new URLSearchParams(location.search);
+  let currentPage = Math.max(1, Number.parseInt(initial.get("page"), 10) || 1);
+  search.value = initial.get("q") || "";
+  const savedButton = node("button", { type: "button", class: "secondary", "aria-pressed": initial.get("saved") === "1" }, "저장한 소식");
+  let savedOnly = initial.get("saved") === "1";
+  main.querySelector(".feed-heading").append(savedButton);
+  savedButton.onclick = () => { savedOnly = !savedOnly; currentPage = 1; render(); };
   const heroLinks = main.querySelectorAll(".hero-links a");
   const notice = articles.find((article) => article.category === "notice");
   if (notice) {
@@ -121,6 +128,9 @@ function home(articles) {
   });
 
   function render() {
+    savedButton.setAttribute("aria-pressed", savedOnly);
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem("chamber-saved") || "[]"); } catch { /* 저장 불가 환경에서는 빈 목록을 표시합니다. */ }
     for (const [value, button] of buttons) button.setAttribute("aria-pressed", value === selected);
     for (const link of heroLinks) {
       if (link.dataset.category === selected) link.setAttribute("aria-current", "true");
@@ -129,6 +139,7 @@ function home(articles) {
     const phrase = search.value.trim().toLocaleLowerCase();
     const visible = articles.filter((article) => (
       (selected === "all" || article.category === selected) &&
+      (!savedOnly || saved.includes(article.source_url)) &&
       [article.title, article.summary, article.publisher].join(" ").toLocaleLowerCase().includes(phrase)
     ));
     if (visible.length) {
@@ -141,6 +152,12 @@ function home(articles) {
       if (articles.length) state.append(node("p", {}, "다른 분류를 선택하거나 검색어를 지워 보세요."));
       feed.replaceChildren(state);
     }
+    const stateUrl = new URL(location.href);
+    for (const [key, value] of Object.entries({ q: search.value.trim(), page: currentPage > 1 ? String(currentPage) : "", saved: savedOnly ? "1" : "" })) {
+      if (value) stateUrl.searchParams.set(key, value); else stateUrl.searchParams.delete(key);
+    }
+    history.replaceState(null, "", stateUrl);
+    try { sessionStorage.setItem("chamber-list-url", stateUrl.href); } catch { /* 목록 링크는 기본 홈으로 복원됩니다. */ }
     pagination.replaceChildren();
     if (visible.length) {
       const totalPages = Math.ceil(visible.length / pageSize);
@@ -201,10 +218,23 @@ function showArticle(article) {
   document.title = `${article.title} | 대련한국인(상)회`;
   const page = node("article", { class: "detail" });
   const actions = node("div", { class: "detail-actions" });
-  const homeLink = node("a", { href: homeUrl, class: "back-link" }, "← 소식 목록");
+  let listUrl = homeUrl.href;
+  try {
+    const previous = new URL(sessionStorage.getItem("chamber-list-url"));
+    if (previous.origin === homeUrl.origin && previous.pathname === homeUrl.pathname) listUrl = previous.href;
+  } catch { /* 첫 방문에서는 기본 목록으로 이동합니다. */ }
+  const homeLink = node("a", { href: listUrl, class: "back-link" }, "← 소식 목록");
   const sourceLabel = new URL(article.source_url).hostname === "mp.weixin.qq.com" ? "위챗 원문 ↗" : "출처 기사 ↗";
   const original = node("a", { href: article.source_url, target: "_blank", rel: "noopener noreferrer", class: "secondary" }, sourceLabel);
   actions.append(homeLink, original);
+  const share = node("button", { type: "button", class: "secondary" }, "공유");
+  share.onclick = async () => {
+    try {
+      if (navigator.share) await navigator.share({ title: article.title, url: location.href });
+      else { await navigator.clipboard.writeText(location.href); share.textContent = "링크 복사됨 ✓"; }
+    } catch (error) { if (error.name !== "AbortError") share.textContent = "주소창의 링크를 복사해 주세요."; }
+  };
+  actions.append(share);
   const title = node("h1", {}, article.title);
   const articleMeta = meta(article);
   if (article.publisher) articleMeta.append(node("span", {}, article.publisher));
@@ -250,12 +280,53 @@ function admin() {
         </form>
         <p id="saved-status" role="status"></p>
       </section>
+      <section class="panel"><h2>등록한 소식 관리</h2>
+        <p class="subtle">제목·요약·분류·발행일을 수정하거나 공개에서 숨깁니다. 공개 사이트에는 Publish 실행 후 반영됩니다.</p>
+        <button type="button" class="secondary" id="load-articles">소식 관리 목록 열기</button>
+        <p id="manage-status" role="status"></p><div id="managed-articles"></div>
+      </section>
     </section>`;
   const find = (id) => document.getElementById(id);
   const headers = () => ({ "Content-Type": "application/json", "X-Admin-Key": find("secret").value });
   const category = () => find("category").value;
   const batchStatus = find("batch-status");
   const savedStatus = find("saved-status");
+  find("load-articles").onclick = async () => {
+    const status = find("manage-status");
+    try {
+      const articles = await request("/api/admin/articles", { headers: headers() });
+      find("managed-articles").replaceChildren(...articles.map(article => {
+        const form = node("form", { class: "panel" });
+        const fields = {};
+        for (const [key, text, type] of [["title","제목","text"],["summary","요약","text"],["published","발행일","date"]]) {
+          const label = node("label", {}, text);
+          const input = node("input", { type, value: article[key] });
+          fields[key] = input; label.append(input); form.append(label);
+        }
+        const selectLabel = node("label", {}, "분류");
+        const select = node("select");
+        for (const [value, text] of Object.entries(labels)) {
+          const option = node("option", { value }, text); option.selected = article.category === value; select.append(option);
+        }
+        selectLabel.append(select);form.append(selectLabel);
+        const hiddenLabel = node("label", {}, "공개에서 숨김");
+        const hidden = node("input", { type: "checkbox" });hidden.checked = article.hidden;
+        hiddenLabel.append(hidden);form.append(hiddenLabel);
+        const button = node("button", { type: "submit", class: "primary" }, "변경 저장");
+        const feedback = node("p", { role: "status" });form.append(button,feedback);
+        form.onsubmit = async event => {
+          event.preventDefault(); button.disabled = true;
+          try {
+            await request("/api/admin/articles/" + article.id, { method: "POST", headers: headers(),
+              body: JSON.stringify({ title:fields.title.value,summary:fields.summary.value,published:fields.published.value,category:select.value,hidden:hidden.checked }) });
+            feedback.textContent = "저장했습니다. 공개 사이트에 반영하려면 Publish를 실행하세요.";
+          } catch (error) { feedback.textContent = error.message; } finally { button.disabled = false; }
+        };
+        return form;
+      }));
+      status.textContent = articles.length + "건";
+    } catch (error) { status.textContent = error.message; }
+  };
 
   find("examples").addEventListener("click", async () => {
     try {
