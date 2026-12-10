@@ -130,6 +130,41 @@
       }
       strip.append(track);
       document.querySelector(".hero").after(strip);
+      const counts = document.createElement("div");
+      counts.className = "news-counts";
+      counts.setAttribute("aria-label", "분류별 등록 소식 수");
+      for (const [key, name] of Object.entries({notice:"공지", event:"행사", news:"상회 소식"})) {
+        const amount = articles.filter(article => article.category === key).length;
+        const item = document.createElement("div");
+        const text = document.createElement("span");
+        text.textContent = name;
+        const number = document.createElement("strong");
+        number.textContent = amount + "건";
+        item.append(text, number);
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 100 6");
+        svg.setAttribute("aria-hidden", "true");
+        const line = document.createElementNS(svg.namespaceURI, "path");
+        line.setAttribute("d", "M 2 3 H " + (2 + 96 * amount / Math.max(1, articles.length)));
+        line.setAttribute("pathLength", "100");
+        svg.append(line); item.append(svg); counts.append(item);
+        const observer = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          observer.disconnect();
+          animate(line, [{strokeDashoffset:100},{strokeDashoffset:0}], {duration:1100,easing:"ease-out"});
+          if (!reduced.matches) {
+            const start = performance.now();
+            const tick = now => {
+              const fraction = Math.min(1, (now-start)/700);
+              number.textContent = Math.round(amount*(1-(1-fraction)**3))+"건";
+              if (fraction<1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }
+        });
+        observer.observe(item);
+      }
+      strip.after(counts);
       cards();
     },
     detail(article) {
