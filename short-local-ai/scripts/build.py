@@ -217,10 +217,13 @@ def page(t):
     frames = "".join(f'<figure><img src="{pre}assets/frames/{f}" alt="{ts}"><figcaption><span class="t">{ts}</span></figcaption></figure>'
                      for f, ts, _ in FRAMES)
     script = "".join(f"<p>{p}</p>" for p in TR)
+    def href_to(l):
+        if l == "ko":
+            return "./" if lang == "ko" else "../"
+        return f"{l}/" if lang == "ko" else f"../{l}/"
     langlinks = "".join(
-        f'<a href="{pre}{l}/"{" class=\"on\"" if l==lang else ""}>{n}</a>'
-        for l, n in (("ko","KO"),("en","EN"),("zh","中文"),("ja","日本語")))
-    langlinks = langlinks.replace(f'href="{pre}"', f'href="{pre}"')
+        f'<a href="{href_to(l)}"{" class=\"on\"" if l == lang else ""}>{n}</a>'
+        for l, n in (("ko", "KO"), ("en", "EN"), ("zh", "中文"), ("ja", "日本語")))
 
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -240,8 +243,7 @@ def page(t):
 <body>
 <div class="topbar"><div class="wrap">
   <span>{t["kicker"]}</span>
-  <span class="right"><span class="langs">{langlinks}</span>
-    <a href="https://www.youtube.com/shorts/{VID}" target="_blank" rel="noopener">YouTube</a></span>
+  <span class="right"><span class="langs">{langlinks}</span></span>
 </div></div>
 
 <header class="wrap hero">
