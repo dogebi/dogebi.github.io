@@ -55,11 +55,27 @@
 <figure><img src="assets/svg/ko/speed.svg" alt="장당 걸린 시간"><figcaption><b>1:05 · 속도</b> 장당 걸린 시간</figcaption></figure>
 <p>표 한 장을 사람이 옮겨 적는 시간과 비교하면 이 차이가 실사용을 가른다. 다만 이 수치는 같은 사진 묶음에서 잰 것이고, 사진마다 글자량이 다르면 시간도 달라진다.</p></section>
 <section id="s5"><h2><span class="num">05</span>정확도 — 열 장 모두 숫자는 맞았다</h2>
-<p>열 장 전부에서 금액과 전화번호가 맞았다. 화자가 특히 짚은 건 표 복원이다. 사진 속 표가 줄과 칸을 유지한 표로 나오기 때문에, 사람이 다시 그리지 않고 그대로 옮겨 쓸 수 있다.</p><p>이건 글자만 읽는 OCR과 다른 지점이다. 글자만 뽑으면 표는 한 줄로 뭉개지고, 사람이 다시 칸을 나눠야 한다.</p></section>
+<p>열 장 전부에서 금액과 전화번호가 맞았다. 화자가 특히 짚은 건 표 복원이다. 사진 속 표가 줄과 칸을 유지한 표로 나오기 때문에, 사람이 다시 그리지 않고 그대로 옮겨 쓸 수 있다.</p><p>이건 글자만 읽는 OCR과 다른 지점이다. 글자만 뽑으면 표는 한 줄로 뭉개지고, 사람이 다시 칸을 나눠야 한다.</p>
+<div class="pair">
+<figure class="src"><img src="assets/img/testset-notice.jpg" alt="시험용 영수증. 영상 1:20 화면에서 잘랐습니다." width="392" height="476"><figcaption><b>원본</b> 시험용 영수증. 영상 1:20 화면에서 잘랐습니다.</figcaption></figure>
+<div class="out"><p class="out-h">출력 — 같은 사진을 두 모델에 넣은 결과</p>
+<div class="out-card"><p class="out-k">PaddleOCR-VL 1.8</p><pre>무능력 시금치 300g · 5,960
+과세물품가액 · 9,191</pre><p class="out-n">낱말 하나를 틀렸다 — 원문 '무농약'을 '무능력'으로 읽었다. 금액은 맞혔다.</p></div>
+<div class="out-card bad"><p class="out-k">Claude Haiku 5.5</p><pre>무농약 시금치 300g · 5,960
+과세물품가액 · 9,991</pre><p class="out-n">낱말은 맞혔고 금액을 틀렸다 — 9,191을 9,991로 적었다.</p></div>
+</div></div>
+<h3>실행 로그</h3>
+<pre class="runlog">$ python src/run.py mlx_off --backend mlx-vlm-server …
+ko_notice_crumple.jpg     3.3 s
+ko_notice_dark_blur.jpg   2.7 s
+ko_notice_screen.jpg      2.7 s
+ko_receipt_dark_blur.jpg  2.4 s
+web_mart.jpg              4.3 s</pre>
+<p class="small">MLX 백엔드로 돌린 장당 시간(영상 1:10). 마지막 줄 web_mart.jpg 가 위 02절에 실은 실제 사진이다.</p></section>
 <section id="s6"><h2><span class="num">06</span>Haiku 5.5 와 비교 — 네 장</h2>
 <p>열 장 가운데 네 장을 Claude Haiku 5.5에게도 한 장씩 보여 줬다. 실제 사진 두 장은 둘 다 거의 다 맞혔다. 갈린 건 어둡고 흔들린 두 장이었다.</p>
-<table><thead><tr><th>사진</th><th>PaddleOCR-VL 1.8</th><th>Claude Haiku 5.5</th></tr></thead><tbody><tr><td>실제 사진 2장</td><td>거의 다 맞힘</td><td>거의 다 맞힘</td></tr><tr><td>어둡고 흔들린 사진</td><td>숫자 맞음 · 낱말 틀림(무농약→무능력)</td><td>낱말 맞음 · 금액 틀림(9,192→9,991)</td></tr><tr><td>주차장 안내판 작은 글씨</td><td>없는 문장을 만들어냄</td><td>판독 불가로 표시</td></tr></tbody></table>
-<p>패들 OCR은 숫자는 맞히고 낱말을 틀렸다 — '무농약'을 '무능력'으로 읽었다. 하이쿠는 반대로 낱말은 대부분 맞히고 금액을 틀렸다 — 9,192를 9,991로 적었다. 주차장 안내판의 깨알 같은 글씨에서는 패들이 원문에 없는 문장을 만들어냈고, 하이쿠는 '판독 불가'로 표시했다.</p></section>
+<table><thead><tr><th>사진</th><th>PaddleOCR-VL 1.8</th><th>Claude Haiku 5.5</th></tr></thead><tbody><tr><td>실제 사진 2장</td><td>거의 다 맞힘</td><td>거의 다 맞힘</td></tr><tr><td>어둡고 흔들린 사진</td><td>숫자 맞음 · 낱말 틀림(무농약→무능력)</td><td>낱말 맞음 · 금액 틀림(9,191→9,991)</td></tr><tr><td>주차장 안내판 작은 글씨</td><td>없는 문장을 만들어냄</td><td>판독 불가로 표시</td></tr></tbody></table>
+<p>패들 OCR은 숫자는 맞히고 낱말을 틀렸다 — '무농약'을 '무능력'으로 읽었다. 하이쿠는 반대로 낱말은 대부분 맞히고 금액을 틀렸다 — 9,191를 9,991로 적었다. 주차장 안내판의 깨알 같은 글씨에서는 패들이 원문에 없는 문장을 만들어냈고, 하이쿠는 '판독 불가'로 표시했다.</p></section>
 <section id="s7"><h2><span class="num">07</span>두 모델의 함정</h2>
 <p>방향은 다르지만 결론은 같다. 두 모델 모두 흐린 곳을 비워 두지 않고 그럴듯한 값으로 채운다. 패들은 읽지 못한 자리에 문장을 지어냈고, 하이쿠는 숫자를 그럴듯하게 바꿔 적었다.</p><p>그래서 화자의 권고는 원본 대조다. 엑셀이나 장부에 넣기 전에 금액과 흐린 글씨를 원본과 맞춰 보라는 것. 자동화의 이득은 '입력 시간'에서 오고, 검증 책임은 사람에게 남는다.</p></section>
 <section id="s8"><h2><span class="num">08</span>설치와 출처</h2>

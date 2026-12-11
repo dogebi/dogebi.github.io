@@ -55,11 +55,27 @@
 <figure><img src="../assets/svg/ja/speed.svg" alt="1 枚あたりの時間"><figcaption><b>0:22 · 試験セット</b> 1 枚あたりの時間</figcaption></figure>
 <p>人が表 1 枚を打ち直す時間と比べれば、この差が実用を分ける。数値は同じ写真群での測定で、文字量が増えれば遅くなる。</p></section>
 <section id="s5"><h2><span class="num">05</span>精度 — 数字はすべて正解</h2>
-<p>10 枚すべてで金額と電話番号が合った。話者が特に挙げるのは表の復元だ。写真の中の表が、行と列を保った表として出てくるので、人が描き直さずに移せる。</p><p>文字だけの OCR との違いはここにある。文字だけ抜くと表は 1 行に潰れ、人がセルを切り直すことになる。</p></section>
+<p>10 枚すべてで金額と電話番号が合った。話者が特に挙げるのは表の復元だ。写真の中の表が、行と列を保った表として出てくるので、人が描き直さずに移せる。</p><p>文字だけの OCR との違いはここにある。文字だけ抜くと表は 1 行に潰れ、人がセルを切り直すことになる。</p>
+<div class="pair">
+<figure class="src"><img src="../assets/img/testset-notice.jpg" alt="試験用レシート。動画 1:20 の画面から切り出し。" width="392" height="476"><figcaption><b>原図</b> 試験用レシート。動画 1:20 の画面から切り出し。</figcaption></figure>
+<div class="out"><p class="out-h">出力 — 同じ写真を 2 つのモデルに通した結果</p>
+<div class="out-card"><p class="out-k">PaddleOCR-VL 1.8</p><pre>무능력 시금치 300g · 5,960
+과세물품가액 · 9,191</pre><p class="out-n">語を 1 つ誤読。原文「무농약」が「무능력」になった。金額は正解。</p></div>
+<div class="out-card bad"><p class="out-k">Claude Haiku 5.5</p><pre>무농약 시금치 300g · 5,960
+과세물품가액 · 9,991</pre><p class="out-n">語は正解、金額を誤り。9,191 を 9,991 と書いた。</p></div>
+</div></div>
+<h3>実行ログ</h3>
+<pre class="runlog">$ python src/run.py mlx_off --backend mlx-vlm-server …
+ko_notice_crumple.jpg     3.3 s
+ko_notice_dark_blur.jpg   2.7 s
+ko_notice_screen.jpg      2.7 s
+ko_receipt_dark_blur.jpg  2.4 s
+web_mart.jpg              4.3 s</pre>
+<p class="small">MLX バックエンドでの 1 枚あたりの時間（動画 1:10）。最後の web_mart.jpg が 02 節に載せた実写真。</p></section>
 <section id="s6"><h2><span class="num">06</span>Claude Haiku 5.5 との比較 — 4 枚</h2>
 <p>10 枚のうち 4 枚は Claude Haiku 5.5 にも 1 枚ずつ見せた。実写真 2 枚はどちらもほぼ全問正解。差が出たのは暗くぶれた 2 枚だった。</p>
-<table><thead><tr><th>写真</th><th>PaddleOCR-VL 1.8</th><th>Claude Haiku 5.5</th></tr></thead><tbody><tr><td>実写真 2 枚</td><td>ほぼ全問正解</td><td>ほぼ全問正解</td></tr><tr><td>暗くぶれた写真</td><td>数字は正解・語を誤り（무농약→무능력）</td><td>語は正解・金額を誤り（9,192→9,991）</td></tr><tr><td>駐車場案内の小さい文字</td><td>存在しない文を生成</td><td>判読不能と表示</td></tr></tbody></table>
-<p>PaddleOCR は数字を当てて語を外した — 「무농약（無農薬）」を「무능력（無能）」と読んだ。Haiku は逆で、語はほぼ正しく読み、金額を外した — 9,192 を 9,991 と書いた。駐車場案内の小さな文字では、PaddleOCR が原文にない文を作り、Haiku は判読不能と表示した。</p></section>
+<table><thead><tr><th>写真</th><th>PaddleOCR-VL 1.8</th><th>Claude Haiku 5.5</th></tr></thead><tbody><tr><td>実写真 2 枚</td><td>ほぼ全問正解</td><td>ほぼ全問正解</td></tr><tr><td>暗くぶれた写真</td><td>数字は正解・語を誤り（무농약→무능력）</td><td>語は正解・金額を誤り（9,191→9,991）</td></tr><tr><td>駐車場案内の小さい文字</td><td>存在しない文を生成</td><td>判読不能と表示</td></tr></tbody></table>
+<p>PaddleOCR は数字を当てて語を外した — 「무농약（無農薬）」を「무능력（無能）」と読んだ。Haiku は逆で、語はほぼ正しく読み、金額を外した — 9,191 を 9,991 と書いた。駐車場案内の小さな文字では、PaddleOCR が原文にない文を作り、Haiku は判読不能と表示した。</p></section>
 <section id="s7"><h2><span class="num">07</span>両者の罠</h2>
 <p>方向は違えど結論は同じ。どちらもぼやけた箇所を空欄にせず、それらしい値で埋める。PaddleOCR は読めない箇所に文を作り、Haiku は数字をそれらしく変えた。</p><p>だから助言は原本との照合になる。Excel や帳簿に入れる前に、金額とぼやけた文字を原本と突き合わせる。自動化の利得は入力時間で、検証の責任は人に残る。</p></section>
 <section id="s8"><h2><span class="num">08</span>導入と出典</h2>

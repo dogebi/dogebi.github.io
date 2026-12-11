@@ -55,11 +55,27 @@
 <figure><img src="../assets/svg/zh/speed.svg" alt="每张耗时"><figcaption><b>0:22 · 测试集</b> 每张耗时</figcaption></figure>
 <p>与人工把一张表敲进电脑相比，这个差距决定能否实用。数据来自同一组照片，文字量更大的照片会更慢。</p></section>
 <section id="s5"><h2><span class="num">05</span>准确率 — 号码全对</h2>
-<p>10 张照片的金额与电话全部正确。作者特别强调的是表格还原：照片里的表会以保留行列的表输出，不必人手重画。</p><p>这是与纯字符 OCR 的分界。只抽字符，表格会被压成一行，还得人重新分格。</p></section>
+<p>10 张照片的金额与电话全部正确。作者特别强调的是表格还原：照片里的表会以保留行列的表输出，不必人手重画。</p><p>这是与纯字符 OCR 的分界。只抽字符，表格会被压成一行，还得人重新分格。</p>
+<div class="pair">
+<figure class="src"><img src="../assets/img/testset-notice.jpg" alt="试验用收据，取自视频 1:20 画面。" width="392" height="476"><figcaption><b>原图</b> 试验用收据，取自视频 1:20 画面。</figcaption></figure>
+<div class="out"><p class="out-h">输出 — 同一张照片交给两个模型</p>
+<div class="out-card"><p class="out-k">PaddleOCR-VL 1.8</p><pre>무능력 시금치 300g · 5,960
+과세물품가액 · 9,191</pre><p class="out-n">读错一个词：原文「무농약」变成「무능력」。金额正确。</p></div>
+<div class="out-card bad"><p class="out-k">Claude Haiku 5.5</p><pre>무농약 시금치 300g · 5,960
+과세물품가액 · 9,991</pre><p class="out-n">词读对了，金额读错：9,191 写成 9,991。</p></div>
+</div></div>
+<h3>运行日志</h3>
+<pre class="runlog">$ python src/run.py mlx_off --backend mlx-vlm-server …
+ko_notice_crumple.jpg     3.3 s
+ko_notice_dark_blur.jpg   2.7 s
+ko_notice_screen.jpg      2.7 s
+ko_receipt_dark_blur.jpg  2.4 s
+web_mart.jpg              4.3 s</pre>
+<p class="small">MLX 后端下每张耗时（视频 1:10）。最后一行的 web_mart.jpg 就是 02 节所放的真实照片。</p></section>
 <section id="s6"><h2><span class="num">06</span>与 Claude Haiku 5.5 对比 — 4 张</h2>
 <p>10 张中的 4 张也逐张给 Claude Haiku 5.5 看过。2 张真实照片两者几乎全对，分歧出现在 2 张昏暗且晃动的照片上。</p>
-<table><thead><tr><th>照片</th><th>PaddleOCR-VL 1.8</th><th>Claude Haiku 5.5</th></tr></thead><tbody><tr><td>真实照片 2 张</td><td>几乎全对</td><td>几乎全对</td></tr><tr><td>昏暗晃动照片</td><td>数字对・词错（무농약→무능력）</td><td>词对・金额错（9,192→9,991）</td></tr><tr><td>停车场告示小字</td><td>生成了不存在的句子</td><td>标注无法辨认</td></tr></tbody></table>
-<p>PaddleOCR 数字读对、词读错 —— 把「무농약（无农药）」读成「무능력（无能）」。Haiku 相反，词大多读对、金额读错 —— 把 9,192 写成 9,991。停车场告示的小字，PaddleOCR 生成了原文没有的句子，Haiku 标注为无法辨认。</p></section>
+<table><thead><tr><th>照片</th><th>PaddleOCR-VL 1.8</th><th>Claude Haiku 5.5</th></tr></thead><tbody><tr><td>真实照片 2 张</td><td>几乎全对</td><td>几乎全对</td></tr><tr><td>昏暗晃动照片</td><td>数字对・词错（무농약→무능력）</td><td>词对・金额错（9,191→9,991）</td></tr><tr><td>停车场告示小字</td><td>生成了不存在的句子</td><td>标注无法辨认</td></tr></tbody></table>
+<p>PaddleOCR 数字读对、词读错 —— 把「무농약（无农药）」读成「무능력（无能）」。Haiku 相反，词大多读对、金额读错 —— 把 9,191 写成 9,991。停车场告示的小字，PaddleOCR 生成了原文没有的句子，Haiku 标注为无法辨认。</p></section>
 <section id="s7"><h2><span class="num">07</span>两者的陷阱</h2>
 <p>方向不同，结论相同：两个模型都不留空白，而是用看似合理的值填满。PaddleOCR 为读不出的地方编了一句，Haiku 把数字改成了像样的数。</p><p>所以建议是与原件核对。进 Excel 或账簿之前，把金额和模糊字迹对照原件。自动化的收益是录入时间，核对的責任仍留给人。</p></section>
 <section id="s8"><h2><span class="num">08</span>安装与出处</h2>

@@ -33,6 +33,33 @@ PHOTO = {
            "src": "写真: Wikimedia Commons · Woodarelaisku（CC BY-SA 3.0）。代表者・レジ担当の氏名は伏せています。"},
 }
 
+OUT = {
+    "ko": {"src_cap": "원본", "src_t": "시험용 영수증. 영상 1:20 화면에서 잘랐습니다.",
+           "out_h": "출력 — 같은 사진을 두 모델에 넣은 결과",
+           "p1": "낱말 하나를 틀렸다 — 원문 '무농약'을 '무능력'으로 읽었다. 금액은 맞혔다.",
+           "p2": "낱말은 맞혔고 금액을 틀렸다 — 9,191을 9,991로 적었다.",
+           "log_h": "실행 로그",
+           "log_n": "MLX 백엔드로 돌린 장당 시간(영상 1:10). 마지막 줄 web_mart.jpg 가 위 02절에 실은 실제 사진이다."},
+    "en": {"src_cap": "Original", "src_t": "The test receipt, cropped from the frame at 1:20.",
+           "out_h": "Output — the same photo through both models",
+           "p1": "One word wrong: the original 무농약 became 무능력. The amount is right.",
+           "p2": "Words right, amount wrong: 9,191 written as 9,991.",
+           "log_h": "Run log",
+           "log_n": "Seconds per photo on the MLX backend (frame at 1:10). The last line, web_mart.jpg, is the real photo shown in section 02."},
+    "zh": {"src_cap": "原图", "src_t": "试验用收据，取自视频 1:20 画面。",
+           "out_h": "输出 — 同一张照片交给两个模型",
+           "p1": "读错一个词：原文「무농약」变成「무능력」。金额正确。",
+           "p2": "词读对了，金额读错：9,191 写成 9,991。",
+           "log_h": "运行日志",
+           "log_n": "MLX 后端下每张耗时（视频 1:10）。最后一行的 web_mart.jpg 就是 02 节所放的真实照片。"},
+    "ja": {"src_cap": "原図", "src_t": "試験用レシート。動画 1:20 の画面から切り出し。",
+           "out_h": "出力 — 同じ写真を 2 つのモデルに通した結果",
+           "p1": "語を 1 つ誤読。原文「무농약」が「무능력」になった。金額は正解。",
+           "p2": "語は正解、金額を誤り。9,191 を 9,991 と書いた。",
+           "log_h": "実行ログ",
+           "log_n": "MLX バックエンドでの 1 枚あたりの時間（動画 1:10）。最後の web_mart.jpg が 02 節に載せた実写真。"},
+}
+
 T = {
 "ko": {
  "title": "PaddleOCR-VL 1.8 · 구겨진 영수증을 맥 안에서",
@@ -63,9 +90,9 @@ T = {
    "p2":"이건 글자만 읽는 OCR과 다른 지점이다. 글자만 뽑으면 표는 한 줄로 뭉개지고, 사람이 다시 칸을 나눠야 한다."},
  "s6": {"h":"Haiku 5.5 와 비교 — 네 장",
    "p":"열 장 가운데 네 장을 Claude Haiku 5.5에게도 한 장씩 보여 줬다. 실제 사진 두 장은 둘 다 거의 다 맞혔다. 갈린 건 어둡고 흔들린 두 장이었다.",
-   "p2":"패들 OCR은 숫자는 맞히고 낱말을 틀렸다 — '무농약'을 '무능력'으로 읽었다. 하이쿠는 반대로 낱말은 대부분 맞히고 금액을 틀렸다 — 9,192를 9,991로 적었다. 주차장 안내판의 깨알 같은 글씨에서는 패들이 원문에 없는 문장을 만들어냈고, 하이쿠는 '판독 불가'로 표시했다.",
+   "p2":"패들 OCR은 숫자는 맞히고 낱말을 틀렸다 — '무농약'을 '무능력'으로 읽었다. 하이쿠는 반대로 낱말은 대부분 맞히고 금액을 틀렸다 — 9,191를 9,991로 적었다. 주차장 안내판의 깨알 같은 글씨에서는 패들이 원문에 없는 문장을 만들어냈고, 하이쿠는 '판독 불가'로 표시했다.",
    "th":["사진","PaddleOCR-VL 1.8","Claude Haiku 5.5"],
-   "tr":[["실제 사진 2장","거의 다 맞힘","거의 다 맞힘"],["어둡고 흔들린 사진","숫자 맞음 · 낱말 틀림(무농약→무능력)","낱말 맞음 · 금액 틀림(9,192→9,991)"],["주차장 안내판 작은 글씨","없는 문장을 만들어냄","판독 불가로 표시"]]},
+   "tr":[["실제 사진 2장","거의 다 맞힘","거의 다 맞힘"],["어둡고 흔들린 사진","숫자 맞음 · 낱말 틀림(무농약→무능력)","낱말 맞음 · 금액 틀림(9,191→9,991)"],["주차장 안내판 작은 글씨","없는 문장을 만들어냄","판독 불가로 표시"]]},
  "s7": {"h":"두 모델의 함정",
    "p":"방향은 다르지만 결론은 같다. 두 모델 모두 흐린 곳을 비워 두지 않고 그럴듯한 값으로 채운다. 패들은 읽지 못한 자리에 문장을 지어냈고, 하이쿠는 숫자를 그럴듯하게 바꿔 적었다.",
    "p2":"그래서 화자의 권고는 원본 대조다. 엑셀이나 장부에 넣기 전에 금액과 흐린 글씨를 원본과 맞춰 보라는 것. 자동화의 이득은 '입력 시간'에서 오고, 검증 책임은 사람에게 남는다."},
@@ -113,9 +140,9 @@ T = {
    "p2":"That is the difference from character-level OCR. Strip the characters and the table collapses into one line, leaving a person to rebuild the cells."},
  "s6": {"h":"Against Claude Haiku 5.5 — four photos",
    "p":"Four of the ten were also shown, one at a time, to Claude Haiku 5.5. Both models got the two real photos almost entirely right. The split came on the two dark, shaken shots.",
-   "p2":"PaddleOCR-VL read the numbers but missed a word, turning “무농약” (pesticide-free) into “무능력” (incompetent). Haiku read the words but missed an amount, writing 9,991 for 9,192. On the small print of the parking sign, PaddleOCR produced a sentence that is not in the original; Haiku marked it unreadable.",
+   "p2":"PaddleOCR-VL read the numbers but missed a word, turning “무농약” (pesticide-free) into “무능력” (incompetent). Haiku read the words but missed an amount, writing 9,991 for 9,191. On the small print of the parking sign, PaddleOCR produced a sentence that is not in the original; Haiku marked it unreadable.",
    "th":["Photo","PaddleOCR-VL 1.8","Claude Haiku 5.5"],
-   "tr":[["Two real photos","almost all correct","almost all correct"],["Dark, shaken photos","numbers right, word wrong (무농약→무능력)","words right, amount wrong (9,192→9,991)"],["Parking sign small print","invented a sentence","marked unreadable"]]},
+   "tr":[["Two real photos","almost all correct","almost all correct"],["Dark, shaken photos","numbers right, word wrong (무농약→무능력)","words right, amount wrong (9,191→9,991)"],["Parking sign small print","invented a sentence","marked unreadable"]]},
  "s7": {"h":"Both models' trap",
    "p":"Different directions, same conclusion. Neither leaves a blurry gap blank — both fill it with something plausible. PaddleOCR wrote a sentence for a spot it could not read; Haiku changed a number to a plausible one.",
    "p2":"Hence the advice: check against the original. Verify amounts and blurry text before the spreadsheet or the ledger. The gain from automation is entry time; the duty to verify stays with the person."},
@@ -163,9 +190,9 @@ T = {
    "p2":"这是与纯字符 OCR 的分界。只抽字符，表格会被压成一行，还得人重新分格。"},
  "s6": {"h":"与 Claude Haiku 5.5 对比 — 4 张",
    "p":"10 张中的 4 张也逐张给 Claude Haiku 5.5 看过。2 张真实照片两者几乎全对，分歧出现在 2 张昏暗且晃动的照片上。",
-   "p2":"PaddleOCR 数字读对、词读错 —— 把「무농약（无农药）」读成「무능력（无能）」。Haiku 相反，词大多读对、金额读错 —— 把 9,192 写成 9,991。停车场告示的小字，PaddleOCR 生成了原文没有的句子，Haiku 标注为无法辨认。",
+   "p2":"PaddleOCR 数字读对、词读错 —— 把「무농약（无农药）」读成「무능력（无能）」。Haiku 相反，词大多读对、金额读错 —— 把 9,191 写成 9,991。停车场告示的小字，PaddleOCR 生成了原文没有的句子，Haiku 标注为无法辨认。",
    "th":["照片","PaddleOCR-VL 1.8","Claude Haiku 5.5"],
-   "tr":[["真实照片 2 张","几乎全对","几乎全对"],["昏暗晃动照片","数字对・词错（무농약→무능력）","词对・金额错（9,192→9,991）"],["停车场告示小字","生成了不存在的句子","标注无法辨认"]]},
+   "tr":[["真实照片 2 张","几乎全对","几乎全对"],["昏暗晃动照片","数字对・词错（무농약→무능력）","词对・金额错（9,191→9,991）"],["停车场告示小字","生成了不存在的句子","标注无法辨认"]]},
  "s7": {"h":"两者的陷阱",
    "p":"方向不同，结论相同：两个模型都不留空白，而是用看似合理的值填满。PaddleOCR 为读不出的地方编了一句，Haiku 把数字改成了像样的数。",
    "p2":"所以建议是与原件核对。进 Excel 或账簿之前，把金额和模糊字迹对照原件。自动化的收益是录入时间，核对的責任仍留给人。"},
@@ -213,9 +240,9 @@ T = {
    "p2":"文字だけの OCR との違いはここにある。文字だけ抜くと表は 1 行に潰れ、人がセルを切り直すことになる。"},
  "s6": {"h":"Claude Haiku 5.5 との比較 — 4 枚",
    "p":"10 枚のうち 4 枚は Claude Haiku 5.5 にも 1 枚ずつ見せた。実写真 2 枚はどちらもほぼ全問正解。差が出たのは暗くぶれた 2 枚だった。",
-   "p2":"PaddleOCR は数字を当てて語を外した — 「무농약（無農薬）」を「무능력（無能）」と読んだ。Haiku は逆で、語はほぼ正しく読み、金額を外した — 9,192 を 9,991 と書いた。駐車場案内の小さな文字では、PaddleOCR が原文にない文を作り、Haiku は判読不能と表示した。",
+   "p2":"PaddleOCR は数字を当てて語を外した — 「무농약（無農薬）」を「무능력（無能）」と読んだ。Haiku は逆で、語はほぼ正しく読み、金額を外した — 9,191 を 9,991 と書いた。駐車場案内の小さな文字では、PaddleOCR が原文にない文を作り、Haiku は判読不能と表示した。",
    "th":["写真","PaddleOCR-VL 1.8","Claude Haiku 5.5"],
-   "tr":[["実写真 2 枚","ほぼ全問正解","ほぼ全問正解"],["暗くぶれた写真","数字は正解・語を誤り（무농약→무능력）","語は正解・金額を誤り（9,192→9,991）"],["駐車場案内の小さい文字","存在しない文を生成","判読不能と表示"]]},
+   "tr":[["実写真 2 枚","ほぼ全問正解","ほぼ全問正解"],["暗くぶれた写真","数字は正解・語を誤り（무농약→무능력）","語は正解・金額を誤り（9,191→9,991）"],["駐車場案内の小さい文字","存在しない文を生成","判読不能と表示"]]},
  "s7": {"h":"両者の罠",
    "p":"方向は違えど結論は同じ。どちらもぼやけた箇所を空欄にせず、それらしい値で埋める。PaddleOCR は読めない箇所に文を作り、Haiku は数字をそれらしく変えた。",
    "p2":"だから助言は原本との照合になる。Excel や帳簿に入れる前に、金額とぼやけた文字を原本と突き合わせる。自動化の利得は入力時間で、検証の責任は人に残る。"},
@@ -324,8 +351,29 @@ def page(lang, t):
     w.append(f'<p>{esc(s["p2"])}</p></section>')
 
     s = t["s5"]
+    o = OUT[L]
     w.append(f'<section id="s5"><h2><span class="num">{NUM["s5"]}</span>{esc(s["h"])}</h2>')
-    w.append(f'<p>{esc(s["p"])}</p><p>{esc(s["p2"])}</p></section>')
+    w.append(f'<p>{esc(s["p"])}</p><p>{esc(s["p2"])}</p>')
+    w.append('<div class="pair">')
+    w.append(f'<figure class="src"><img src="{pre}assets/img/testset-notice.jpg" alt="{esc(o["src_t"])}" '
+             f'width="392" height="476">'
+             f'<figcaption><b>{esc(o["src_cap"])}</b> {esc(o["src_t"])}</figcaption></figure>')
+    w.append(f'<div class="out"><p class="out-h">{esc(o["out_h"])}</p>')
+    w.append('<div class="out-card"><p class="out-k">PaddleOCR-VL 1.8</p>'
+             '<pre>무능력 시금치 300g · 5,960\n과세물품가액 · 9,191</pre>'
+             f'<p class="out-n">{esc(o["p1"])}</p></div>')
+    w.append('<div class="out-card bad"><p class="out-k">Claude Haiku 5.5</p>'
+             '<pre>무농약 시금치 300g · 5,960\n과세물품가액 · 9,991</pre>'
+             f'<p class="out-n">{esc(o["p2"])}</p></div>')
+    w.append('</div></div>')
+    w.append(f'<h3>{esc(o["log_h"])}</h3>')
+    w.append('<pre class="runlog">$ python src/run.py mlx_off --backend mlx-vlm-server …\n'
+             'ko_notice_crumple.jpg     3.3 s\n'
+             'ko_notice_dark_blur.jpg   2.7 s\n'
+             'ko_notice_screen.jpg      2.7 s\n'
+             'ko_receipt_dark_blur.jpg  2.4 s\n'
+             'web_mart.jpg              4.3 s</pre>')
+    w.append(f'<p class="small">{esc(o["log_n"])}</p></section>')
 
     s = t["s6"]
     w.append(f'<section id="s6"><h2><span class="num">{NUM["s6"]}</span>{esc(s["h"])}</h2>')
