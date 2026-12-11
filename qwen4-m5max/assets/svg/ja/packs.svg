@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<rect width="1600" height="900" fill="#0b0f15"/>
+<g stroke="#243040" stroke-width="1" opacity=".45"><path d="M0 120H1600M0 812H1600"/></g>
+<text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">DRIVE TECH ODYSSEY · QWEN4 35B-A3B</text>
+<text x="88" y="196" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">量子化パック 3 種</text>
+<text x="88" y="242" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" fill="#93a0b1">メモリ（GB）と速度（tok/s、入力 512）</text>
+<rect x="88" y="316" width="469" height="392" rx="16" fill="#131a24" stroke="#243040"/>
+<text x="128" y="384" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="28" font-weight="600" fill="#eef2f7">균일 4bit</text>
+<text x="128" y="472" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="76" font-weight="700" fill="#2fd3a8">21<tspan font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="400" dx="12" fill="#93a0b1">GB メモリ</tspan></text>
+<rect x="128" y="502" width="355" height="16" rx="8" fill="#1a2330"/>
+<rect x="128" y="502" width="324" height="16" rx="8" fill="#2fd3a8"/>
+<path d="M128 556H483" stroke="#243040"/>
+<text x="128" y="634" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="60" font-weight="700" fill="#eef2f7">151<tspan font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="400" dx="12" fill="#93a0b1">tok/s</tspan></text>
+<rect x="565" y="316" width="469" height="392" rx="16" fill="#131a24" stroke="#243040"/>
+<text x="605" y="384" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="28" font-weight="600" fill="#eef2f7">Unsloth 4bit</text>
+<text x="605" y="472" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="76" font-weight="700" fill="#b9a6ff">23<tspan font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="400" dx="12" fill="#93a0b1">GB メモリ</tspan></text>
+<rect x="605" y="502" width="355" height="16" rx="8" fill="#1a2330"/>
+<rect x="605" y="502" width="355" height="16" rx="8" fill="#b9a6ff"/>
+<path d="M605 556H960" stroke="#243040"/>
+<text x="605" y="634" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="60" font-weight="700" fill="#eef2f7">83<tspan font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="400" dx="12" fill="#93a0b1">tok/s</tspan></text>
+<rect x="1042" y="316" width="469" height="392" rx="16" fill="#131a24" stroke="#243040"/>
+<text x="1082" y="384" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="28" font-weight="600" fill="#eef2f7">oQ4e-mtp</text>
+<text x="1082" y="472" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="76" font-weight="700" fill="#f5c66b">23<tspan font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="400" dx="12" fill="#93a0b1">GB メモリ</tspan></text>
+<rect x="1082" y="502" width="355" height="16" rx="8" fill="#1a2330"/>
+<rect x="1082" y="502" width="355" height="16" rx="8" fill="#f5c66b"/>
+<path d="M1082 556H1437" stroke="#243040"/>
+<text x="1082" y="634" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="60" font-weight="700" fill="#eef2f7">161<tspan font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="400" dx="12" fill="#93a0b1">tok/s</tspan></text>
+<text x="88" y="858" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="21" fill="#93a0b1">PPL は 6.04 対 4.17。oQ は品質未測定で画像で誤答</text>
+</svg>

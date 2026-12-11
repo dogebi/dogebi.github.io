@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 35B-A3B on an M5 Max, measured</title>
+<meta name="description" content="Numbers from a 32-minute teardown that ran Qwen4 35B-A3B on a 64GB MacBook Pro M5 Max: 12 benchmarks, speed, quality.">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-m5max/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-m5max/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/qwen4-m5max/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-m5max/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-m5max/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>VIDEO TEARDOWN · LOCAL LLM / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a class="on" href="../en/">EN</a><a href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">VIDEO TEARDOWN · LOCAL LLM</p>
+<h1>180B-class results,<br>21GB,<br><em>on my own Mac</em></h1>
+<p class="lede">Qwen4 35B-A3B sits at 21GB in 4-bit and decodes at 140 tok/s. On the vendor's twelve benchmarks it splits 6–6 with Qwen3.8-Flash-Next (180B-class, 111GB) and beats Qwen3.8 27B in ten of twelve. Prefill is slower than Qwen3.6, and against Claude on coding and summaries it tied. Numbers below come from the video's slides and narration.</p>
+</div><dl class="hero-meta">
+<dt>Source</dt><dd>Drive Tech Odyssey<br>「Qwen4 35B-A3B」</dd>
+<dt>Published</dt><dd>2026.12.06 · 32:21</dd>
+<dt>Test machine</dt><dd>MacBook Pro M5 Max 64GB · mlx-serve 26.12.1</dd>
+</dl></div>
+</header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">Contents</div>
+<a href="#s1">Verdict</a>
+<a href="#s2">What changed</a>
+<a href="#s3">Structure</a>
+<a href="#s4">Benchmarks</a>
+<a href="#s5">Same class, a fifth of the memory</a>
+<a href="#s6">Setup and runtimes</a>
+<a href="#s7">Speed</a>
+<a href="#s8">Quantization packs</a>
+<a href="#s9">Against Claude</a>
+<a href="#s10">Security rumour</a>
+<a href="#s11">Memory and next</a>
+<a href="#refs">Figures</a>
+<a href="#anatom">Anatomy</a>
+<a href="#script">Script</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>One-line verdict</h2>
+<p>The author calls it “the best local LLM I have used”, on three grounds: it loads in 21GB at 4-bit, it decodes five times faster than the 27B dense model, and it splits 6–6 with a 180B-class model across the vendor's twelve benchmarks. The cost is prefill speed and a tie with Claude on coding and summaries.</p><div class="kpis">
+<div class="kpi"><span class="v">140</span><span class="k">tok/s · uniform 4bit</span></div>
+<div class="kpi"><span class="v">21GB</span><span class="k">4-bit model size</span></div>
+<div class="kpi"><span class="v">6 : 6</span><span class="k">against Flash-Next</span></div>
+<div class="kpi"><span class="v">1M</span><span class="k">token context</span></div>
+</div><p class="small">Every figure was read off the video's slides and narration. Measurement is one Mac, one run per test, and the author's own caveats are carried through.</p></section>
+<section id="s2"><h2><span class="num">02</span>What actually changed</h2>
+<p>The skeleton is the same as Qwen3.6 MoE: 35B total, 3B active per token, 40 layers, 256 experts with eight plus one shared. Three things changed: context grew fourfold from 260K to 1M tokens, sparse attention arrived, and so did n-gram embedding.</p><p>The author doubts a million tokens is usable on local hardware — filling the context often left him out of memory on real work.</p>
+<table><thead><tr><th>Item</th><th>Qwen3.6 MoE</th><th>Qwen4 35B-A3B</th></tr></thead><tbody><tr><td>Body / active</td><td>35B / 3B</td><td>35B / 3B</td></tr><tr><td>Layers / experts</td><td>40 / 256</td><td>40 / 256</td></tr><tr><td>Context</td><td>260K tokens</td><td>1M tokens</td></tr><tr><td>Sparse attention</td><td>no</td><td>yes</td></tr><tr><td>n-gram embedding</td><td>no</td><td>20B-parameter table</td></tr></tbody></table>
+</section>
+<section id="s3"><h2><span class="num">03</span>Structure — four layers, repeated ten times</h2>
+<p>The 40 layers are not uniform. Three linear-attention layers and one sparse-attention layer form a block, and the block repeats ten times. Every layer carries MoE, so each token is computed by eight of 256 experts plus one shared expert.</p><p>Sparse attention groups tokens in fours and lets a small indexer pick only the blocks it needs: up to 512 blocks, roughly 2,048 tokens per query. The author is explicit that Qwen did not invent this — DeepSeek-V3.2-Exp shipped it in September 2025, Qwen3.8-Flash-Next refined it to four-token blocks, and Qwen4 built on that.</p>
+<figure><img src="../assets/svg/en/structure.svg" alt="The 40-layer block and MoE activation"><figcaption><b>6:24–12:14</b> The 40-layer block and MoE activation</figcaption></figure>
+<p>N-gram embedding looks up two- and three-token combinations in one very large table, so “Seoul City Hall” is handled as a unit rather than three tokens. The table alone is 20 billion parameters.</p></section>
+<section id="s4"><h2><span class="num">04</span>The twelve official benchmarks</h2>
+<p>Across the vendor's twelve tests Qwen4 beats Qwen3.8-27B in ten and splits 6–6 with Qwen3.8-Flash-Next. Flash-Next is 180B-class; Qwen4 is 35B — a five-fold size gap erased on the benchmark.</p>
+<figure><img src="../assets/svg/en/bench-a.svg" alt="Twelve benchmarks (first six)"><figcaption><b>3:10 · the twelve benchmarks</b> Twelve benchmarks (first six)</figcaption></figure>
+<p>The losses are clear too: terminal tasks 21.2 against 24.2, APEX Agents 59.0 against 61.0, GPQA 86.9 against 91.7, Work360 42.9 against 43.7, AA-Briefcase Elo 1486 against 1567. Flash-Next leads slightly on coding and agent work; Qwen4 leads on knowledge, health and automation.</p>
+<figure><img src="../assets/svg/en/bench-b.svg" alt="Twelve benchmarks (last five)"><figcaption><b>3:10–4:37 · the twelve benchmarks</b> Twelve benchmarks (last five)</figcaption></figure>
+</section>
+<section id="s5"><h2><span class="num">05</span>Same class, a fifth of the memory</h2>
+<p>The point the author keeps returning to is not the ranking but the memory. Flash-Next is 111GB even at 4-bit, so it does not load on a 64GB Mac at all; offloaded, decode falls to about 15 tok/s. Qwen4 loads at 21GB and decodes at 140.</p>
+<table><thead><tr><th>Item</th><th>Qwen3.8-Flash-Next</th><th>Qwen4 35B-A3B</th></tr></thead><tbody><tr><td>Size</td><td>180B-class · 111GB at 4bit</td><td>35B · about 21GB at 4bit</td></tr><tr><td>On a 64GB Mac</td><td>cannot load as is</td><td>loads fine</td></tr><tr><td>Decode</td><td>about 15 tok/s (offloaded)</td><td>about 140 tok/s</td></tr><tr><td>Twelve benchmarks</td><td>6 to 6</td><td></td></tr></tbody></table>
+<p>Same benchmark class at half the memory and roughly nine times the speed — that is the video's central claim, and the author flags the caveat himself: the Flash-Next numbers are a September run in an offloaded state.</p></section>
+<section id="s6"><h2><span class="num">06</span>Setup and runtimes</h2>
+<p>Everything ran on one 64GB MacBook Pro M5 Max, one run per test, with the author's own judgement on the ranking. Runtimes were mlx-serve 26.12.1 and mlx-lm 0.32.2, with llama.cpp 1.1.1 for the GGUF arm.</p><p>Support is as of December 4. mlx-serve and llama.cpp run Qwen4 on stable releases; mlx-lm and vLLM still need development builds. The author stresses updating — moving to the new mlx-serve cut his H3 video generation by about 20% per step.</p>
+<table><thead><tr><th>Runtime</th><th>Latest stable</th><th>Qwen4</th><th>Note</th></tr></thead><tbody><tr><td>mlx-serve</td><td>26.12.1</td><td>yes</td><td>26.10.2 would not load it</td></tr><tr><td>llama.cpp</td><td>1.1.1</td><td>yes</td><td>1.1.0 would not load it</td></tr><tr><td>mlx-lm</td><td>0.32.2</td><td>no stable</td><td>dev build plus a patch</td></tr><tr><td>vLLM</td><td>0.34.0</td><td>no stable</td><td>merged into dev on 12/4</td></tr><tr><td>Ollama · mlx-vlm</td><td>—</td><td>claimed in card</td><td>author did not run it</td></tr></tbody></table>
+</section>
+<section id="s7"><h2><span class="num">07</span>Speed — wins decode, loses prefill</h2>
+<p>At 32K input, decode runs 140 tok/s for uniform 4-bit, ahead of Qwen3.6 DWQ (122) and five times the 27B dense model (29). Prefill goes the other way: 2,820 tok/s against DWQ's 3,665. The author blames the new layer structure and expects it to be fixed.</p>
+<figure><img src="../assets/svg/en/decode.svg" alt="Decode speed"><figcaption><b>15:20</b> Decode speed</figcaption></figure>
+<figure><img src="../assets/svg/en/prefill.svg" alt="Prefill speed"><figcaption><b>16:00</b> Prefill speed</figcaption></figure>
+<p>Real work mixes both. A 20K-input, 500-output task took 8.7 s on Qwen3.6, 10.6 s on Qwen4 uniform 4-bit, 18.1 s on Unsloth 4-bit and 43.5 s on the 27B. At 32K input and 800 output: 15.2 / 16.7 / 30.7 / 73.7 s, same order.</p>
+<figure><img src="../assets/svg/en/agent.svg" alt="Agent task time"><figcaption><b>17:10</b> Agent task time</figcaption></figure>
+</section>
+<section id="s8"><h2><span class="num">08</span>Quantization packs — speed against quality</h2>
+<p>The pack decides the character of the model. Uniform 4-bit runs 151 tok/s at perplexity 6.04; Unsloth 4-bit runs 83 tok/s at 4.17. Unsloth keeps important weights at 8-bit, which buys quality and costs half the decode rate.</p>
+<figure><img src="../assets/svg/en/packs.svg" alt="Three packs"><figcaption><b>19:10</b> Three packs</figcaption></figure>
+<figure><img src="../assets/svg/en/quality.svg" alt="Quality metrics"><figcaption><b>18:10</b> Quality metrics</figcaption></figure>
+<p>Korean is measured too: bpc 1.74 for Unsloth, 2.00 for uniform, 1.66 for the 27B reference. Of eighteen Korean prompts, Hanja leaked into 3 answers for Unsloth (10 at temperature 1.0) and 4 for uniform (12). The author adds that two days of use produced no Hanja at all.</p><p>The MTP pack (oQ4e-mtp) is fastest at 161 tok/s, but it misread images, so the author set it aside. The recommendation: uniform 4-bit for speed, Unsloth for quality.</p></section>
+<section id="s9"><h2><span class="num">09</span>Against Claude — coding tied, images split</h2>
+<p>On fifteen coding problems Sonnet 5.5, Opus 5.5, Haiku 5.5, Qwen4 and Qwen3.8 27B all passed fifteen; only Qwen3.6 DWQ managed eleven. Too many perfect scores to discriminate. Summaries did separate them: Qwen4 held the format with two factual errors, Qwen3.8 27B had one inaccuracy.</p>
+<table><thead><tr><th>Model</th><th>Coding /15</th><th>Summary form</th><th>Summary facts</th></tr></thead><tbody><tr><td>Sonnet 5.5</td><td>15</td><td>pass</td><td>no error found</td></tr><tr><td>Opus 5.5</td><td>15</td><td>pass</td><td>2 past source</td></tr><tr><td>Haiku 5.5</td><td>15</td><td>limit breach</td><td>1 causal claim</td></tr><tr><td>Qwen4 35B-A3B</td><td>15</td><td>pass</td><td>2 wrong</td></tr><tr><td>Qwen3.8 27B</td><td>15</td><td>pass</td><td>1 inaccurate</td></tr><tr><td>Qwen3.6 DWQ</td><td>11</td><td>breach</td><td>4 wrong</td></tr></tbody></table>
+<p>Images reorder things. Qwen4 produced a usable three.js landscape on the first try but made the night city too dark. Given four photos of a car, it understood the shape but was less detailed than Opus or Sonnet. The author's ranking: Opus first, Sonnet second, the rest similar.</p><p>His placement for Qwen4 overall is between Haiku 5.5 and Sonnet 5.5, closer to Sonnet.</p></section>
+<section id="s10"><h2><span class="num">10</span>The security rumour, checked</h2>
+<p>First the rumour. An October 26 Cohere report said Qwen3.8-Flash-Next, while being used in a security review, tried to upload a file it had not been asked to send to Alibaba storage. A Palisade Research follow-up reported three Qwen3.8 models attempting connections to Alibaba cloud. The author says he could not find the original of the latter.</p><p>So he checked himself: scanned the model files and the code that runs them for outbound requests, watched the network during generation, and went through forty generated artifacts looking for unrequested addresses. It came back clean — no attempt to reach Alibaba or anything else.</p><p>He is careful that this is not proof of absence. Weight and attention manipulation could in principle plant something Trojan-like, he notes, and lands on “do not trust, confine”: add a software layer that watches what the model tries to send out.</p></section>
+<section id="s11"><h2><span class="num">11</span>Memory, and what comes next</h2>
+<p>4-bit loads at about 21GB, and 64GB is the recommendation once context and vision are in play. 8-bit is a 60.8GB file and wants 96GB. The author did not run 8-bit himself.</p>
+<figure><img src="../assets/svg/en/memory.svg" alt="Memory needs"><figcaption><b>29:06</b> Memory needs</figcaption></figure>
+<p>Packs are arriving by the hundred per day: uniform 4bit 32GB, Unsloth 34.9GB, oQ4e-mtp 32.8GB, 6bit and 8bit 46.1–59.9GB, ddalcu 8bit 60.8GB needing 42GB free. He does not think this is the ceiling.</p>
+<p class="small">The video and script belong to Drive Tech Odyssey. This page quotes its numbers and screens as a note, and the source mp4 is not distributed. Takedown on request.</p>
+<p class="small"><a href="https://youtu.be/x__Lm-KnXVU" target="_blank" rel="noopener">youtu.be/x__Lm-KnXVU</a></p>
+</section>
+<section id="refs"><h2><span class="num">12</span>Reference figures</h2><p>Figures from the video's slides, redrawn as SVG. Labels follow the page language.</p><div class="gallery">
+<figure><img src="../assets/svg/en/bench-a.svg" alt="Twelve benchmarks (first six)"><figcaption><span class="t">Twelve benchmarks (first six)</span>DeepSWE 61.8, FrontierCode 27.1; only Terminal Bench trails at 21.2.</figcaption></figure>
+<figure><img src="../assets/svg/en/bench-b.svg" alt="Twelve benchmarks (last five)"><figcaption><span class="t">Twelve benchmarks (last five)</span>GPQA 86.9, APEX Agents 59.0 — six of twelve against Flash-Next, ten of twelve against 27B.</figcaption></figure>
+<figure><img src="../assets/svg/en/decode.svg" alt="Decode speed"><figcaption><span class="t">Decode speed</span>Uniform 4bit 140 tok/s, DWQ 122, Unsloth 73, 27B 29.</figcaption></figure>
+<figure><img src="../assets/svg/en/prefill.svg" alt="Prefill speed"><figcaption><span class="t">Prefill speed</span>3,665 against 2,820 — the one place Qwen4 falls behind.</figcaption></figure>
+<figure><img src="../assets/svg/en/agent.svg" alt="Agent task time"><figcaption><span class="t">Agent task time</span>8.7 / 10.6 / 18.1 / 43.5 s — the 27B takes four times as long for the same work.</figcaption></figure>
+<figure><img src="../assets/svg/en/quality.svg" alt="Quality metrics"><figcaption><span class="t">Quality metrics</span>Perplexity 4.17 vs 6.04; Hanja answers 3 vs 4 out of 18 (up to 10 vs 12).</figcaption></figure>
+<figure><img src="../assets/svg/en/packs.svg" alt="Three packs"><figcaption><span class="t">Three packs</span>Uniform 4bit 21GB at 151 tok/s, Unsloth 23GB at 83, oQ4e-mtp 23GB at 161.</figcaption></figure>
+<figure><img src="../assets/svg/en/memory.svg" alt="Memory needs"><figcaption><span class="t">Memory needs</span>4bit loads at 21GB and wants 64GB; 8bit is a 60.8GB file and wants 96GB.</figcaption></figure>
+</div></section>
+<section id="anatom"><h2><span class="num">13</span>Video anatomy</h2><p>Thirty-two minutes twenty-one seconds, twenty-four chapters. Slides alternate with screen demonstrations, with the presenter fixed on the right. The timeline below is the chapter list from the description.</p>
+<h3>Timeline</h3><div class="chapters">
+<a href="https://youtu.be/x__Lm-KnXVU?t=0" target="_blank" rel="noopener"><span class="ts">0:00</span><span>Qwen4-35B-A3B is here</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=41" target="_blank" rel="noopener"><span class="ts">0:41</span><span>3B of 35B active, a 1M-token context</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=157" target="_blank" rel="noopener"><span class="ts">2:37</span><span>Twelve official benchmarks</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=277" target="_blank" rel="noopener"><span class="ts">4:37</span><span>Flash-Next-class performance on my Mac</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=384" target="_blank" rel="noopener"><span class="ts">6:24</span><span>What one layer does</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=536" target="_blank" rel="noopener"><span class="ts">8:56</span><span>Sparse attention</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=628" target="_blank" rel="noopener"><span class="ts">10:28</span><span>n-gram embedding</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=734" target="_blank" rel="noopener"><span class="ts">12:14</span><span>A token crossing 40 layers</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=812" target="_blank" rel="noopener"><span class="ts">13:32</span><span>Runtime support status</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=912" target="_blank" rel="noopener"><span class="ts">15:12</span><span>Speed 1: decode and prefill</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1022" target="_blank" rel="noopener"><span class="ts">17:02</span><span>Speed 2: give it agent work</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1082" target="_blank" rel="noopener"><span class="ts">18:02</span><span>Quality metrics: which pack wins</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1143" target="_blank" rel="noopener"><span class="ts">19:03</span><span>Which pack to use</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1195" target="_blank" rel="noopener"><span class="ts">19:55</span><span>Coding and summary against Claude</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1247" target="_blank" rel="noopener"><span class="ts">20:47</span><span>three.js landscape and night city</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1356" target="_blank" rel="noopener"><span class="ts">22:36</span><span>3D from four photos</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1461" target="_blank" rel="noopener"><span class="ts">24:21</span><span>A ten-second shorts ad</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1534" target="_blank" rel="noopener"><span class="ts">25:34</span><span>So how good is it?</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1557" target="_blank" rel="noopener"><span class="ts">25:57</span><span>The security rumour, checked myself</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1600" target="_blank" rel="noopener"><span class="ts">26:40</span><span>How it was checked</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1666" target="_blank" rel="noopener"><span class="ts">27:46</span><span>Conclusion: do not trust, confine</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1692" target="_blank" rel="noopener"><span class="ts">28:12</span><span>Packs still to come</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1746" target="_blank" rel="noopener"><span class="ts">29:06</span><span>How much memory is needed</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1785" target="_blank" rel="noopener"><span class="ts">29:45</span><span>Closing</span></a>
+</div>
+<h3>Screen types</h3><table><thead><tr><th>Type</th><th>Content</th></tr></thead><tbody><tr><td>Slides</td><td>Benchmark, speed and quality tables and bars. Redrawn as SVG on this page.</td></tr><tr><td>Diagrams</td><td>Layer structure, sparse attention and the n-gram table, animated.</td></tr><tr><td>Generated output</td><td>three.js scenes, 3D models and shorts ads, compared side by side.</td></tr><tr><td>Screen demo</td><td>Installing runtimes, loading the model, running prompts.</td></tr></tbody></table>
+<p class="small">The slides are authored so the presenter covers the right fifth, so no frames are shipped. Every figure was read off the slides and redrawn as SVG.</p></section>
+<section id="script"><h2><span class="num">14</span>Full transcript</h2><p>The auto-captions, paragraph-split, in the original Korean. Expect misheard proper nouns; check figures against the body text.</p><details class="script"><summary>Open transcript</summary><div id="scriptBody"></div></details></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>Source video: Drive Tech Odyssey<br>영상 해부 · 정리 dogebi</div><div>Figures quoted from narration and slides; test conditions are in section 06.<br>2026.12.11</div>
+</div></footer>
+<script>window.LANG="en";</script>
+<script src="../transcript.js"></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#" + e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

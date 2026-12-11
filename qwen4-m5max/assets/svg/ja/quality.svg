@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<rect width="1600" height="900" fill="#0b0f15"/>
+<g stroke="#243040" stroke-width="1" opacity=".45"><path d="M0 120H1600M0 812H1600"/></g>
+<text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">DRIVE TECH ODYSSEY · QWEN4 35B-A3B</text>
+<text x="88" y="196" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">品質指標（低いほど良い）</text>
+<text x="88" y="242" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" fill="#93a0b1">Perplexity と韓国語の混入</text>
+<text x="560" y="292" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="22" fill="#93a0b1">Perplexity</text>
+<text x="1280" y="292" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="22" fill="#93a0b1">漢字の回答 / 18</text>
+<text x="88" y="326" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">Unsloth 4bit</text>
+<rect x="560" y="300" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="300" width="309" height="38" rx="6" fill="#2fd3a8"/>
+<text x="1110" y="329" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">4.17</text>
+<text x="1280" y="329" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="23" fill="#93a0b1">3 · 10</text>
+<text x="88" y="466" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">균일 4bit</text>
+<rect x="560" y="440" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="440" width="448" height="38" rx="6" fill="#ff6b5e"/>
+<text x="1110" y="469" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">6.04</text>
+<text x="1280" y="469" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="23" fill="#93a0b1">4 · 12</text>
+<text x="88" y="858" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="21" fill="#93a0b1">韓国語 bpc は 1.74 対 2.00（Qwen3.8 27B は 1.66）。漢字の回答は temp 0.6 / 1.0 の 2 回</text>
+</svg>

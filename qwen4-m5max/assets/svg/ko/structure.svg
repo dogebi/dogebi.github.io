@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect width="1600" height="900" fill="#0b0f15"/>
+<g stroke="#243040" stroke-width="1" opacity=".45"><path d="M0 120H1600M0 812H1600"/></g>
+<text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">DRIVE TECH ODYSSEY · QWEN4 35B-A3B</text>
+<text x="88" y="196" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">40층은 같은 모양이 아니다</text>
+<text x="88" y="242" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="24" fill="#93a0b1">선형 어텐션 3층 + Sparse Attention 1층 = 한 묶음, 그 묶음이 열 번</text>
+<rect x="88" y="300" width="470" height="92" rx="12" fill="#131a24" stroke="#63b3ff" stroke-opacity=".6"/>
+<rect x="88" y="300" width="8" height="92" rx="4" fill="#63b3ff"/>
+<text x="116" y="342.0" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">Linear Attention</text>
+<text x="116" y="374.0" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="21" fill="#93a0b1">가볍게 훑는다</text>
+<rect x="88" y="408" width="470" height="92" rx="12" fill="#131a24" stroke="#63b3ff" stroke-opacity=".6"/>
+<rect x="88" y="408" width="8" height="92" rx="4" fill="#63b3ff"/>
+<text x="116" y="450.0" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">Linear Attention</text>
+<text x="116" y="482.0" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="21" fill="#93a0b1">가볍게 훑는다</text>
+<rect x="88" y="516" width="470" height="92" rx="12" fill="#131a24" stroke="#63b3ff" stroke-opacity=".6"/>
+<rect x="88" y="516" width="8" height="92" rx="4" fill="#63b3ff"/>
+<text x="116" y="558.0" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">Linear Attention</text>
+<text x="116" y="590.0" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="21" fill="#93a0b1">가볍게 훑는다</text>
+<rect x="88" y="624" width="470" height="92" rx="12" fill="#131a24" stroke="#2fd3a8" stroke-opacity=".6"/>
+<rect x="88" y="624" width="8" height="92" rx="4" fill="#2fd3a8"/>
+<text x="116" y="666.0" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">Sparse Attention</text>
+<text x="116" y="698.0" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="21" fill="#93a0b1">필요한 묶음만 골라 읽는다</text>
+<text x="614" y="472" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="72" font-weight="700" fill="#f5c66b">× 10</text>
+<text x="614" y="510" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="21" fill="#93a0b1">열 번 반복 = 40층</text>
+<path d="M600 300V716" stroke="#243040" stroke-width="2"/>
+<path d="M594 300h12M594 716h12" stroke="#243040" stroke-width="2"/>
+<rect x="900" y="300" width="612" height="220" rx="16" fill="#131a24" stroke="#243040"/>
+<text x="940" y="352" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">MoE</text>
+<text x="1090" y="352" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" fill="#93a0b1">모든 층에 붙는다</text>
+<text x="940" y="448" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="62" font-weight="700" fill="#2fd3a8">8 + 1</text>
+<text x="940" y="492" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="21" fill="#93a0b1">전문가 256명 중 8명 + 공용 1명</text>
+<rect x="900" y="540" width="612" height="176" rx="16" fill="#131a24" stroke="#243040"/>
+<text x="940" y="614" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="62" font-weight="700" fill="#b9a6ff">3B</text>
+<text x="1046" y="612" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="21" fill="#93a0b1">활성 파라미터 / 전체 35B</text>
+<rect x="940" y="646" width="532" height="14" rx="7" fill="#1a2330"/>
+<rect x="940" y="646" width="46" height="14" rx="7" fill="#b9a6ff"/>
+<text x="940" y="692" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="18" fill="#93a0b1">3B / 35B</text>
+<text x="88" y="770" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="22" fill="#2fd3a8">토큰 4개를 1묶음으로 묶고, 작은 indexer 가 필요한 묶음만 고른다 — 최대 512묶음, 질의당 2,048토큰</text>
+<text x="88" y="858" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="21" fill="#93a0b1">토큰 하나가 이 40층을 차례로 지나며 다음 글자를 정한다</text>
+</svg>

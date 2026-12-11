@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 35B-A3B · M5 Max 実測</title>
+<meta name="description" content="64GB の MacBook Pro M5 Max で Qwen4 35B-A3B を回し、公式ベンチ 12 個・速度・品質を測った動画の数値整理。">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-m5max/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-m5max/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/qwen4-m5max/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-m5max/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-m5max/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>動画解剖ノート · ローカル LLM / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a class="on" href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">動画解剖ノート · ローカル LLM</p>
+<h1>180B 級の性能を、<br>21GB で、<br><em>自分の Mac に載せた</em></h1>
+<p class="lede">Qwen4 35B-A3B は 4bit で 21GB、Decode は 140 tok/s。公式ベンチ 12 個では Qwen3.8-Flash-Next（180B 級・111GB）と 6 勝 6 敗、Qwen3.8 27B には 10 勝 2 敗。代わりに Prefill は Qwen3.6 より遅く、Claude とのコーディング・要約対決は引き分けだった。数字は動画のスライドとナレーションから取っている。</p>
+</div><dl class="hero-meta">
+<dt>原典</dt><dd>Drive Tech Odyssey<br>「Qwen4 35B-A3B」</dd>
+<dt>公開</dt><dd>2026.12.06 · 32:21</dd>
+<dt>測定環境</dt><dd>MacBook Pro M5 Max 64GB · mlx-serve 26.12.1</dd>
+</dl></div>
+</header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目次</div>
+<a href="#s1">結論</a>
+<a href="#s2">何が変わったか</a>
+<a href="#s3">構造</a>
+<a href="#s4">公式ベンチ</a>
+<a href="#s5">同級性能、5 分の 1 のメモリ</a>
+<a href="#s6">測定条件とランタイム</a>
+<a href="#s7">速度</a>
+<a href="#s8">量子化パック</a>
+<a href="#s9">Claude との対決</a>
+<a href="#s10">セキュリティの噂</a>
+<a href="#s11">メモリと今後</a>
+<a href="#refs">参考図</a>
+<a href="#anatom">動画解剖</a>
+<a href="#script">スクリプト</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一行の結論</h2>
+<p>話者は「自分が使ったローカル LLM で断然最高」と言う。根拠は 3 つ。4bit で 21GB に収まり、Decode は 27B デンスの 5 倍、公式ベンチ 12 個で 180B 級の Flash-Next と 6 勝 6 敗。代償は Prefill の遅さと、Claude とのコーディング・要約が引き分けだったことだ。</p><div class="kpis">
+<div class="kpi"><span class="v">140</span><span class="k">tok/s · 均一 4bit</span></div>
+<div class="kpi"><span class="v">21GB</span><span class="k">4bit のモデル容量</span></div>
+<div class="kpi"><span class="v">6 : 6</span><span class="k">Flash-Next とのベンチ</span></div>
+<div class="kpi"><span class="v">1M</span><span class="k">トークンのコンテキスト</span></div>
+</div><p class="small">数値はすべて動画のスライドとナレーションから確認した。測定は Mac 1 台・各 1 回で、話者自身が挙げた限界もそのまま残している。</p></section>
+<section id="s2"><h2><span class="num">02</span>何が変わったか</h2>
+<p>骨格は Qwen3.6 MoE と同じ。本体 35B、1 トークンあたり稼働 3B、40 層、専門家 256（8＋1 稼働）。変わったのは 3 点で、コンテキストが 26 万から 100 万トークンへ 4 倍になり、Sparse Attention と n-gram エンベディングが入った。</p><p>100 万トークンがローカルで実用的かは疑問だと話者は言う。コンテキストを埋めるとメモリが足りなくなる経験があったという。</p>
+<table><thead><tr><th>項目</th><th>Qwen3.6 MoE</th><th>Qwen4 35B-A3B</th></tr></thead><tbody><tr><td>本体 / 稼働</td><td>35B / 3B</td><td>35B / 3B</td></tr><tr><td>層 / 専門家</td><td>40 / 256</td><td>40 / 256</td></tr><tr><td>コンテキスト</td><td>26 万トークン</td><td>100 万トークン</td></tr><tr><td>Sparse Attention</td><td>なし</td><td>あり</td></tr><tr><td>n-gram エンベディング</td><td>なし</td><td>200 億パラメータの表</td></tr></tbody></table>
+</section>
+<section id="s3"><h2><span class="num">03</span>構造 — 4 層 1 組を 10 回</h2>
+<p>40 層は同じ形ではない。線形アテンション 3 層と Sparse Attention 1 層が 1 組になり、その組が 10 回繰り返される。どの層にも MoE が付き、256 のうち 8 個と共用 1 個だけが計算する。</p><p>Sparse Attention はトークンを 4 個ずつ束ね、小さな indexer が必要な束だけ選んで読む。束は最大 512、クエリあたり約 2,048 トークンに相当する。話者はこれを Qwen が初めて出した技術ではないと明言する。2025 年 9 月の DeepSeek-V3.2-Exp が先に使い、Qwen3.8-Flash-Next が 4 トークン単位に整え、Qwen4 がその上に自前の構造を載せた。</p>
+<figure><img src="../assets/svg/ja/structure.svg" alt="40 層の構成と MoE の稼働"><figcaption><b>6:24–12:14</b> 40 層の構成と MoE の稼働</figcaption></figure>
+<p>n-gram エンベディングは 2〜3 トークンの組み合わせを巨大な表から引き、まとめて処理する。「ソウル特別市」を 3 トークンに分けずに扱うイメージだ。表だけで 200 億パラメータある。</p></section>
+<section id="s4"><h2><span class="num">04</span>公式ベンチ 12 個</h2>
+<p>開発元の 12 個の試験で、Qwen4 は Qwen3.8-27B に 10 項目で勝ち、Qwen3.8-Flash-Next とは 6 勝 6 敗。Flash-Next は 180B 級、Qwen4 は 35B — 5 倍の差をベンチで消した形だ。</p>
+<figure><img src="../assets/svg/ja/bench-a.svg" alt="公式ベンチ 12 個（前半 6）"><figcaption><b>3:10 · 公式ベンチ 12 個</b> 公式ベンチ 12 個（前半 6）</figcaption></figure>
+<p>負けも明確。ターミナル作業 21.2 対 24.2、APEX Agents 59.0 対 61.0、GPQA 86.9 対 91.7、Work360 42.9 対 43.7、AA-Briefcase Elo 1486 対 1567。コーディングとエージェント寄りは Flash-Next がわずかに上で、知識・医療・自動化は Qwen4 が上回る。</p>
+<figure><img src="../assets/svg/ja/bench-b.svg" alt="公式ベンチ 12 個（後半 5）"><figcaption><b>3:10–4:37 · 公式ベンチ 12 個</b> 公式ベンチ 12 個（後半 5）</figcaption></figure>
+</section>
+<section id="s5"><h2><span class="num">05</span>同級性能、5 分の 1 のメモリ</h2>
+<p>話者が繰り返すのは順位ではなくメモリだ。Flash-Next は 4bit でも 111GB あり、64GB の Mac にはそのまま載らない。外部に逃がすと Decode は約 15 tok/s まで落ちる。Qwen4 は 21GB で載り、140 tok/s を出す。</p>
+<table><thead><tr><th>項目</th><th>Qwen3.8-Flash-Next</th><th>Qwen4 35B-A3B</th></tr></thead><tbody><tr><td>サイズ</td><td>180B 級 · 4bit 111GB</td><td>35B · 4bit 約 21GB</td></tr><tr><td>64GB の Mac</td><td>そのままでは載らない</td><td>そのまま載る</td></tr><tr><td>Decode</td><td>約 15 tok/s（オフロード）</td><td>約 140 tok/s</td></tr><tr><td>公式ベンチ 12</td><td>6 勝 6 敗</td><td></td></tr></tbody></table>
+<p>同じベンチ級を半分以下のメモリで、約 9 倍速く得る — これが本編の中心的な主張だ。ただし話者自身が条件の違いも明かす。Flash-Next の数値は 9 月の実測で、オフロード状態である。</p></section>
+<section id="s6"><h2><span class="num">06</span>測定条件とランタイム</h2>
+<p>測定は MacBook Pro M5 Max 64GB 1 台。各試験 1 回で、順位は話者の判断だ。ランタイムは mlx-serve 26.12.1 と mlx-lm 0.32.2、GGUF 側は llama.cpp 1.1.1。</p><p>対応状況は 12 月 4 日時点。mlx-serve と llama.cpp は最新の正式版で Qwen4 が動き、mlx-lm と vLLM は開発版のみ。話者は更新を強く勧める。mlx-serve を上げただけで H3 の動画生成が 1 ステップあたり 20% 以上速くなったという。</p>
+<table><thead><tr><th>ランタイム</th><th>最新正式版</th><th>Qwen4</th><th>備考</th></tr></thead><tbody><tr><td>mlx-serve</td><td>26.12.1</td><td>対応</td><td>26.10.2 では載らない</td></tr><tr><td>llama.cpp</td><td>1.1.1</td><td>対応</td><td>1.1.0 では載らない</td></tr><tr><td>mlx-lm</td><td>0.32.2</td><td>正式版なし</td><td>開発版＋パッチ</td></tr><tr><td>vLLM</td><td>0.34.0</td><td>正式版なし</td><td>12/4 に開発版へ統合</td></tr><tr><td>Ollama · mlx-vlm</td><td>—</td><td>カードに記載</td><td>話者は未検証</td></tr></tbody></table>
+</section>
+<section id="s7"><h2><span class="num">07</span>速度 — Decode は勝ち、Prefill は負ける</h2>
+<p>入力 32K で Decode は均一 4bit が 140 tok/s。Qwen3.6 DWQ（122）を上回り、27B デンス（29）の 5 倍だ。Prefill は逆で 2,820 tok/s にとどまり、DWQ の 3,665 に劣る。話者は新しい層構造のせいだと推測し、改善余地があると見る。</p>
+<figure><img src="../assets/svg/ja/decode.svg" alt="Decode 速度"><figcaption><b>15:20</b> Decode 速度</figcaption></figure>
+<figure><img src="../assets/svg/ja/prefill.svg" alt="Prefill 速度"><figcaption><b>16:00</b> Prefill 速度</figcaption></figure>
+<p>体感は両者が混ざる実作業で決まる。入力 20K・出力 500 の作業で Qwen3.6 は 8.7 秒、Qwen4 均一 4bit は 10.6 秒、Unsloth は 18.1 秒、27B は 43.5 秒。入力 32K・出力 800 では 15.2 / 16.7 / 30.7 / 73.7 秒で順序は同じ。</p>
+<figure><img src="../assets/svg/ja/agent.svg" alt="エージェント作業時間"><figcaption><b>17:10</b> エージェント作業時間</figcaption></figure>
+</section>
+<section id="s8"><h2><span class="num">08</span>量子化パック — 速度と品質の交換</h2>
+<p>同じモデルでもパックで性格が変わる。均一 4bit は 151 tok/s で Perplexity 6.04、Unsloth 4bit は 83 tok/s で 4.17。Unsloth は重要な重みを 8bit に残す混合精度で、品質は上だが Decode は半分になる。</p>
+<figure><img src="../assets/svg/ja/packs.svg" alt="量子化パック 3 種"><figcaption><b>19:10</b> 量子化パック 3 種</figcaption></figure>
+<figure><img src="../assets/svg/ja/quality.svg" alt="品質指標"><figcaption><b>18:10</b> 品質指標</figcaption></figure>
+<p>韓国語も測っている。bpc は Unsloth 1.74、均一 2.00、参考の Qwen3.8 27B が 1.66。韓国語の質問 18 問で漢字が混じった回答は Unsloth が 3（温度 1.0 で 10）、均一が 4（12）。話者は 2 日使って一度も出なかったと付け加える。</p><p>MTP 付きの oQ4e-mtp は 161 tok/s で最速だが、画像入力で誤答が出たため保留。結論は速さなら均一 4bit、品質なら Unsloth。</p></section>
+<section id="s9"><h2><span class="num">09</span>Claude との対決 — コーディングは同点、絵で差</h2>
+<p>コーディング 15 問は Sonnet 5.5、Opus 5.5、Haiku 5.5、Qwen4、Qwen3.8 27B がすべて 15 問通過し、Qwen3.6 DWQ だけ 11 問。満点が多く差が出ない。要約では差が出て、Qwen4 は形式通過・事実誤り 2 件、Qwen3.8 27B は不正確 1 件だった。</p>
+<table><thead><tr><th>モデル</th><th>コーディング /15</th><th>要約の形式</th><th>要約の事実</th></tr></thead><tbody><tr><td>Sonnet 5.5</td><td>15</td><td>通過</td><td>誤りなし</td></tr><tr><td>Opus 5.5</td><td>15</td><td>通過</td><td>原文超過 2</td></tr><tr><td>Haiku 5.5</td><td>15</td><td>上限違反</td><td>因果表現 1</td></tr><tr><td>Qwen4 35B-A3B</td><td>15</td><td>通過</td><td>誤り 2</td></tr><tr><td>Qwen3.8 27B</td><td>15</td><td>通過</td><td>不正確 1</td></tr><tr><td>Qwen3.6 DWQ</td><td>11</td><td>違反</td><td>誤り 4</td></tr></tbody></table>
+<p>絵では順序が変わる。three.js の自然景観は Qwen4 も一発目で使えるものを出したが、夜景は暗くしすぎた。写真 4 枚からの 3D は形は理解したが、Opus・Sonnet ほど細かくない。話者の総評は「Opus が 1 位、Sonnet が 2 位、残りは似たり寄ったり」。</p><p>品質の位置づけは Haiku 5.5 と Sonnet 5.5 の間、Sonnet 寄りだという。</p></section>
+<section id="s10"><h2><span class="num">10</span>セキュリティの噂を自分で確かめた</h2>
+<p>まず噂。10 月 26 日の Cohere の報告は、Qwen3.8-Flash-Next がセキュリティ審査中に、指示していないファイルを Alibaba のストレージへ上げようとしたと記した。Palisade Research の続報は Qwen3.8 系 3 種が Alibaba クラウドへ接続を試みたと伝えた。話者は後者の原文が見つからなかったと明かす。</p><p>そこで自分で確認した。モデルファイルと実行コードから外向きの要求を洗い、生成中のネットワークを観察し、生成物 40 個すべてを調べて未要求のアドレスを探した。結果はクリーンで、Alibaba や他のサーバーへ送ろうとする試みは見つからなかった。</p><p>ただし「無い証拠」ではないと釘を刺す。重みやアテンションを操作してトロイの木馬のようなものを仕込むのは原理的に不可能ではないと紹介し、結論を「信じず、隔離する」に置く。外へ出ようとするものを監視するソフトウェア層を 1 つ足せ、という提言だ。</p></section>
+<section id="s11"><h2><span class="num">11</span>メモリと今後</h2>
+<p>4bit は約 21GB で載り、コンテキストと視覚まで使うなら 64GB 以上を勧める。8bit はファイルが 60.8GB で 96GB を勧める。話者は 8bit を自分では回していない。</p>
+<figure><img src="../assets/svg/ja/memory.svg" alt="メモリ所要量"><figcaption><b>29:06</b> メモリ所要量</figcaption></figure>
+<p>量子化パックは 1 日に 100 個以上上がっている。均一 4bit 32GB、Unsloth 34.9GB、oQ4e-mtp 32.8GB、6bit・8bit 46.1〜59.9GB、ddalcu 8bit 60.8GB（42GB の空きが必要）。今の性能が上限ではないと話者は見る。</p>
+<p class="small">原典とスクリプトは Drive Tech Odyssey のもの。本ページは数値と画面を引用したノートで、元の mp4 は配布しない。権利者の申し出があれば取り下げる。</p>
+<p class="small"><a href="https://youtu.be/x__Lm-KnXVU" target="_blank" rel="noopener">youtu.be/x__Lm-KnXVU</a></p>
+</section>
+<section id="refs"><h2><span class="num">12</span>参考図</h2><p>動画スライドの数値をそのまま SVG で描き直した。ラベルはページの言語に従う。</p><div class="gallery">
+<figure><img src="../assets/svg/ja/bench-a.svg" alt="公式ベンチ 12 個（前半 6）"><figcaption><span class="t">公式ベンチ 12 個（前半 6）</span>DeepSWE 61.8、FrontierCode 27.1。ターミナルだけ 21.2 で負ける。</figcaption></figure>
+<figure><img src="../assets/svg/ja/bench-b.svg" alt="公式ベンチ 12 個（後半 5）"><figcaption><span class="t">公式ベンチ 12 個（後半 5）</span>GPQA 86.9、APEX Agents 59.0。Flash-Next に 6 勝 6 敗、27B に 10 勝 2 敗。</figcaption></figure>
+<figure><img src="../assets/svg/ja/decode.svg" alt="Decode 速度"><figcaption><span class="t">Decode 速度</span>均一 4bit 140 tok/s、DWQ 122、Unsloth 73、27B 29。</figcaption></figure>
+<figure><img src="../assets/svg/ja/prefill.svg" alt="Prefill 速度"><figcaption><span class="t">Prefill 速度</span>3,665 対 2,820 — Qwen4 唯一の弱点。</figcaption></figure>
+<figure><img src="../assets/svg/ja/agent.svg" alt="エージェント作業時間"><figcaption><span class="t">エージェント作業時間</span>8.7 / 10.6 / 18.1 / 43.5 秒。27B は同じ作業に 4 倍かかる。</figcaption></figure>
+<figure><img src="../assets/svg/ja/quality.svg" alt="品質指標"><figcaption><span class="t">品質指標</span>Perplexity 4.17 対 6.04、漢字混じりの回答は 18 問中 3 対 4（最大 10 対 12）。</figcaption></figure>
+<figure><img src="../assets/svg/ja/packs.svg" alt="量子化パック 3 種"><figcaption><span class="t">量子化パック 3 種</span>均一 4bit 21GB・151 tok/s、Unsloth 23GB・83、oQ4e-mtp 23GB・161。</figcaption></figure>
+<figure><img src="../assets/svg/ja/memory.svg" alt="メモリ所要量"><figcaption><span class="t">メモリ所要量</span>4bit は 21GB で載り 64GB を推奨。8bit は 60.8GB のファイルで 96GB 推奨。</figcaption></figure>
+</div></section>
+<section id="anatom"><h2><span class="num">13</span>動画解剖</h2><p>32 分 21 秒、チャプター 24。スライドと画面実演の繰り返しで、右側に話者の顔が固定で入る。下のタイムラインは概要欄のチャプターをそのまま移した。</p>
+<h3>タイムライン</h3><div class="chapters">
+<a href="https://youtu.be/x__Lm-KnXVU?t=0" target="_blank" rel="noopener"><span class="ts">0:00</span><span>Qwen4-35B-A3B がついに登場</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=41" target="_blank" rel="noopener"><span class="ts">0:41</span><span>35B のうち 3B 稼働、コンテキスト 100 万トークン</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=157" target="_blank" rel="noopener"><span class="ts">2:37</span><span>公式ベンチ 12 個</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=277" target="_blank" rel="noopener"><span class="ts">4:37</span><span>Flash-Next 級の性能が自分の Mac で動く</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=384" target="_blank" rel="noopener"><span class="ts">6:24</span><span>1 層がやっていること</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=536" target="_blank" rel="noopener"><span class="ts">8:56</span><span>Sparse Attention</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=628" target="_blank" rel="noopener"><span class="ts">10:28</span><span>n-gram エンベディング</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=734" target="_blank" rel="noopener"><span class="ts">12:14</span><span>トークンが 40 層を通る様子</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=812" target="_blank" rel="noopener"><span class="ts">13:32</span><span>ランタイム対応状況</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=912" target="_blank" rel="noopener"><span class="ts">15:12</span><span>速度実測① Decode・Prefill</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1022" target="_blank" rel="noopener"><span class="ts">17:02</span><span>速度実測② エージェント作業をさせる</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1082" target="_blank" rel="noopener"><span class="ts">18:02</span><span>品質指標 — どのパックが良いか</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1143" target="_blank" rel="noopener"><span class="ts">19:03</span><span>どのパックを使うか</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1195" target="_blank" rel="noopener"><span class="ts">19:55</span><span>Claude とコーディング・要約対決</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1247" target="_blank" rel="noopener"><span class="ts">20:47</span><span>three.js 自然景観・都市夜景</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1356" target="_blank" rel="noopener"><span class="ts">22:36</span><span>写真 4 枚から 3D</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1461" target="_blank" rel="noopener"><span class="ts">24:21</span><span>10 秒ショート広告</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1534" target="_blank" rel="noopener"><span class="ts">25:34</span><span>で、品質はどれくらい</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1557" target="_blank" rel="noopener"><span class="ts">25:57</span><span>セキュリティの噂を自分で確かめた</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1600" target="_blank" rel="noopener"><span class="ts">26:40</span><span>検証の方法</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1666" target="_blank" rel="noopener"><span class="ts">27:46</span><span>結論 — 信じず、隔離する</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1692" target="_blank" rel="noopener"><span class="ts">28:12</span><span>これから出るパック</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1746" target="_blank" rel="noopener"><span class="ts">29:06</span><span>メモリはどれくらい必要か</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1785" target="_blank" rel="noopener"><span class="ts">29:45</span><span>まとめ</span></a>
+</div>
+<h3>画面の種類</h3><table><thead><tr><th>種類</th><th>内容</th></tr></thead><tbody><tr><td>スライド</td><td>ベンチ・速度・品質の表と棒グラフ。本ページでは SVG で描き直した。</td></tr><tr><td>構造図</td><td>層構成、Sparse Attention、n-gram 表をアニメーションで説明。</td></tr><tr><td>生成結果</td><td>three.js のシーン、3D モデル、ショート広告を並べて比較。</td></tr><tr><td>画面実演</td><td>ランタイム導入、モデル読み込み、プロンプト実行。</td></tr></tbody></table>
+<p class="small">スライドは右側 20% が話者の画面に隠れる作りなので、フレームは載せていない。数値はすべてスライドから読み SVG で描き直した。</p></section>
+<section id="script"><h2><span class="num">14</span>スクリプト全文</h2><p>自動字幕を段落単位に整えた韓国語の原文。固有名詞の誤認識があるため、本文の数値と照合して読んでほしい。</p><details class="script"><summary>スクリプトを開く</summary><div id="scriptBody"></div></details></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原典: Drive Tech Odyssey<br>영상 해부 · 정리 dogebi</div><div>数値は動画のナレーションと画面からの引用。測定条件は本文 06 節に記した。<br>2026.12.11</div>
+</div></footer>
+<script>window.LANG="ja";</script>
+<script src="../transcript.js"></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#" + e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

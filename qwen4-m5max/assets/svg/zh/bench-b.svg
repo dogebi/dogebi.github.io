@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<rect width="1600" height="900" fill="#0b0f15"/>
+<g stroke="#243040" stroke-width="1" opacity=".45"><path d="M0 120H1600M0 812H1600"/></g>
+<text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">DRIVE TECH ODYSSEY · QWEN4 35B-A3B</text>
+<text x="88" y="196" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">官方基准 12 项（后 5 项 + Elo）</text>
+<text x="88" y="242" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="24" fill="#93a0b1">AA-Briefcase 是 Elo，刻度不同</text>
+<text x="560" y="292" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="22" fill="#93a0b1">Qwen4</text>
+<text x="1280" y="292" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="22" fill="#93a0b1">Flash-Next · 27B</text>
+<text x="88" y="362" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">APEX Agents</text>
+<rect x="560" y="336" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="336" width="306" height="38" rx="6" fill="#ff6b5e"/>
+<text x="1110" y="365" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">59</text>
+<text x="1280" y="365" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" fill="#93a0b1">61.0 · 47.5</text>
+<text x="88" y="436" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">GPQA</text>
+<rect x="560" y="410" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="410" width="451" height="38" rx="6" fill="#ff6b5e"/>
+<text x="1110" y="439" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">86.9</text>
+<text x="1280" y="439" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" fill="#93a0b1">91.7 · 89.2</text>
+<text x="88" y="510" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">Work360</text>
+<rect x="560" y="484" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="484" width="223" height="38" rx="6" fill="#ff6b5e"/>
+<text x="1110" y="513" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">42.9</text>
+<text x="1280" y="513" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" fill="#93a0b1">43.7 · 37.1</text>
+<text x="88" y="584" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">Chartography</text>
+<rect x="560" y="558" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="558" width="144" height="38" rx="6" fill="#2fd3a8"/>
+<text x="1110" y="587" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">27.8</text>
+<text x="1280" y="587" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" fill="#93a0b1">24.6 · 27.8</text>
+<text x="88" y="658" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">VideoIndex</text>
+<rect x="560" y="632" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="632" width="275" height="38" rx="6" fill="#2fd3a8"/>
+<text x="1110" y="661" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">52.9</text>
+<text x="1280" y="661" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" fill="#93a0b1">51.4 · 51.9</text>
+<text x="88" y="858" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="21" fill="#93a0b1">AA-Briefcase Elo 1486（Flash-Next 1567、27B 1391）— 对 Flash-Next 6 胜 6 负，对 27B 10 胜 2 负</text>
+</svg>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 35B-A3B · M5 Max 实测</title>
+<meta name="description" content="在 64GB MacBook Pro M5 Max 上跑 Qwen4 35B-A3B：12 项官方基准、速度与质量数据的整理。">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-m5max/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-m5max/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/qwen4-m5max/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-m5max/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-m5max/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>视频拆解笔记 · 本地大模型 / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a class="on" href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">视频拆解笔记 · 本地大模型</p>
+<h1>180B 级性能，<br>21GB，<br><em>跑在自己的 Mac 上</em></h1>
+<p class="lede">Qwen4 35B-A3B 在 4bit 下占 21GB，Decode 140 tok/s。官方 12 项基准与 Qwen3.8-Flash-Next（180B 级、111GB）6 胜 6 负，对 Qwen3.8 27B 则是 10 胜 2 负。代价是 Prefill 慢于 Qwen3.6，与 Claude 的编码・摘要对决只是持平。以下数字取自视频幻灯片与旁白。</p>
+</div><dl class="hero-meta">
+<dt>原片</dt><dd>Drive Tech Odyssey<br>「Qwen4 35B-A3B」</dd>
+<dt>发布</dt><dd>2026.12.06 · 32:21</dd>
+<dt>测试机器</dt><dd>MacBook Pro M5 Max 64GB · mlx-serve 26.12.1</dd>
+</dl></div>
+</header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目录</div>
+<a href="#s1">一句话结论</a>
+<a href="#s2">变化在哪</a>
+<a href="#s3">结构</a>
+<a href="#s4">官方基准</a>
+<a href="#s5">同级性能，五分之一内存</a>
+<a href="#s6">测试条件与运行时</a>
+<a href="#s7">速度</a>
+<a href="#s8">量化包</a>
+<a href="#s9">与 Claude 对决</a>
+<a href="#s10">安全传闻</a>
+<a href="#s11">内存与后续</a>
+<a href="#refs">参考图表</a>
+<a href="#anatom">视频拆解</a>
+<a href="#script">完整脚本</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一句话结论</h2>
+<p>作者称它是“我用过最好的本地 LLM”，理由有三：4bit 只需 21GB，Decode 是 27B 稠密模型的五倍，官方 12 项基准与 180B 级模型 6 胜 6 负。代价是 Prefill 偏慢，编码与摘要只与 Claude 打平。</p><div class="kpis">
+<div class="kpi"><span class="v">140</span><span class="k">tok/s · 均匀 4bit</span></div>
+<div class="kpi"><span class="v">21GB</span><span class="k">4bit 模型体积</span></div>
+<div class="kpi"><span class="v">6 : 6</span><span class="k">对 Flash-Next</span></div>
+<div class="kpi"><span class="v">1M</span><span class="k">token 上下文</span></div>
+</div><p class="small">所有数字均取自视频幻灯片与旁白。测量为一台 Mac、每项一次，作者自述的局限也一并保留。</p></section>
+<section id="s2"><h2><span class="num">02</span>变化在哪</h2>
+<p>骨架与 Qwen3.6 MoE 相同：本体 35B、每个 token 激活 3B、40 层、256 个专家（8＋1 激活）。变化有三处：上下文从 26 万 token 增至 100 万，加入 Sparse Attention 与 n-gram 嵌入。</p><p>作者怀疑 100 万 token 在本地硬件上是否真的可用 —— 把上下文填满时常遇到内存不够。</p>
+<table><thead><tr><th>项目</th><th>Qwen3.6 MoE</th><th>Qwen4 35B-A3B</th></tr></thead><tbody><tr><td>本体 / 激活</td><td>35B / 3B</td><td>35B / 3B</td></tr><tr><td>层 / 专家</td><td>40 / 256</td><td>40 / 256</td></tr><tr><td>上下文</td><td>26 万 token</td><td>100 万 token</td></tr><tr><td>Sparse Attention</td><td>无</td><td>有</td></tr><tr><td>n-gram 嵌入</td><td>无</td><td>200 亿参数表</td></tr></tbody></table>
+</section>
+<section id="s3"><h2><span class="num">03</span>结构 — 四层一组，重复十次</h2>
+<p>40 层并不相同。3 个线性注意力层加 1 个 Sparse Attention 层构成一组，重复十次。每层都挂 MoE，每个 token 只由 256 个专家中的 8 个加 1 个公用专家计算。</p><p>Sparse Attention 把 token 每 4 个成组，由小 indexer 只挑需要的组：最多 512 组，约合每次查询 2,048 个 token。作者明确说这不是 Qwen 首创 —— 2025 年 9 月 DeepSeek-V3.2-Exp 先用了这套方法，Qwen3.8-Flash-Next 细化为 4 token 组，Qwen4 在此基础上叠加自己的结构。</p>
+<figure><img src="../assets/svg/zh/structure.svg" alt="40 层的构成与 MoE 激活"><figcaption><b>6:24–12:14</b> 40 层的构成与 MoE 激活</figcaption></figure>
+<p>n-gram 嵌入把 2~3 个 token 的组合在一张巨表里查出并一次处理，“首尔特别市”不必拆成三个 token。仅这张表就有 200 亿参数。</p></section>
+<section id="s4"><h2><span class="num">04</span>官方 12 项基准</h2>
+<p>在官方 12 项测试中，Qwen4 有 10 项胜 Qwen3.8-27B，与 Qwen3.8-Flash-Next 为 6 胜 6 负。Flash-Next 是 180B 级，Qwen4 是 35B —— 五倍体积差在基准上被抹平。</p>
+<figure><img src="../assets/svg/zh/bench-a.svg" alt="官方基准 12 项（前 6）"><figcaption><b>3:10 · 官方基准 12 项</b> 官方基准 12 项（前 6）</figcaption></figure>
+<p>落后项也很清楚：终端任务 21.2 对 24.2、APEX Agents 59.0 对 61.0、GPQA 86.9 对 91.7、Work360 42.9 对 43.7、AA-Briefcase Elo 1486 对 1567。编码与智能体方向 Flash-Next 略胜，知识・医疗・自动化方向 Qwen4 领先。</p>
+<figure><img src="../assets/svg/zh/bench-b.svg" alt="官方基准 12 项（后 5）"><figcaption><b>3:10–4:37 · 官方基准 12 项</b> 官方基准 12 项（后 5）</figcaption></figure>
+</section>
+<section id="s5"><h2><span class="num">05</span>同级性能，五分之一内存</h2>
+<p>作者反复强调的是内存而非排名。Flash-Next 即使 4bit 也要 111GB，64GB 的 Mac 根本装不下；靠卸载到硬盘跑，Decode 会掉到约 15 tok/s。Qwen4 21GB 即可加载，跑到 140 tok/s。</p>
+<table><thead><tr><th>项目</th><th>Qwen3.8-Flash-Next</th><th>Qwen4 35B-A3B</th></tr></thead><tbody><tr><td>体积</td><td>180B 级 · 4bit 111GB</td><td>35B · 4bit 约 21GB</td></tr><tr><td>64GB Mac</td><td>无法直接加载</td><td>直接加载</td></tr><tr><td>Decode</td><td>约 15 tok/s（卸载）</td><td>约 140 tok/s</td></tr><tr><td>官方 12 项</td><td>6 胜 6 负</td><td></td></tr></tbody></table>
+<p>同级的基准、一半以下的内存、约九倍的速度 —— 这是全片的核心主张。作者也自己点明前提：Flash-Next 数字是 9 月实测，且处于卸载状态。</p></section>
+<section id="s6"><h2><span class="num">06</span>测试条件与运行时</h2>
+<p>全部在一台 64GB MacBook Pro M5 Max 上完成，每项一次，排序属作者判断。运行时为 mlx-serve 26.12.1、mlx-lm 0.32.2，GGUF 部分用 llama.cpp 1.1.1。</p><p>支持情况截至 12 月 4 日：mlx-serve 与 llama.cpp 的正式版已支持 Qwen4，mlx-lm 与 vLLM 还需要开发版。作者强调要更新 —— 升级 mlx-serve 后 H3 视频生成每步快了 20% 以上。</p>
+<table><thead><tr><th>运行时</th><th>最新正式版</th><th>Qwen4</th><th>备注</th></tr></thead><tbody><tr><td>mlx-serve</td><td>26.12.1</td><td>支持</td><td>26.10.2 无法加载</td></tr><tr><td>llama.cpp</td><td>1.1.1</td><td>支持</td><td>1.1.0 无法加载</td></tr><tr><td>mlx-lm</td><td>0.32.2</td><td>无正式版</td><td>开发版＋补丁</td></tr><tr><td>vLLM</td><td>0.34.0</td><td>无正式版</td><td>12/4 合入开发版</td></tr><tr><td>Ollama · mlx-vlm</td><td>—</td><td>卡片标注</td><td>作者未实测</td></tr></tbody></table>
+</section>
+<section id="s7"><h2><span class="num">07</span>速度 — Decode 赢，Prefill 输</h2>
+<p>输入 32K 时，Decode 上均匀 4bit 为 140 tok/s，领先 Qwen3.6 DWQ（122），是 27B 稠密模型（29）的五倍。Prefill 相反：2,820 tok/s，不及 DWQ 的 3,665。作者推测是新层结构所致，并认为修好后会更快。</p>
+<figure><img src="../assets/svg/zh/decode.svg" alt="Decode 速度"><figcaption><b>15:20</b> Decode 速度</figcaption></figure>
+<figure><img src="../assets/svg/zh/prefill.svg" alt="Prefill 速度"><figcaption><b>16:00</b> Prefill 速度</figcaption></figure>
+<p>实际体感取决于两者混合。输入 20K、输出 500 的任务：Qwen3.6 8.7 秒、Qwen4 均匀 4bit 10.6 秒、Unsloth 18.1 秒、27B 43.5 秒。输入 32K、输出 800 时为 15.2 / 16.7 / 30.7 / 73.7 秒，顺序不变。</p>
+<figure><img src="../assets/svg/zh/agent.svg" alt="智能体任务耗时"><figcaption><b>17:10</b> 智能体任务耗时</figcaption></figure>
+</section>
+<section id="s8"><h2><span class="num">08</span>量化包 — 速度与质量的交换</h2>
+<p>同一个模型，不同包性格不同。均匀 4bit 为 151 tok/s、Perplexity 6.04；Unsloth 4bit 为 83 tok/s、4.17。Unsloth 把关键权重留在 8bit，质量更好，代价是 Decode 减半。</p>
+<figure><img src="../assets/svg/zh/packs.svg" alt="三种量化包"><figcaption><b>19:10</b> 三种量化包</figcaption></figure>
+<figure><img src="../assets/svg/zh/quality.svg" alt="质量指标"><figcaption><b>18:10</b> 质量指标</figcaption></figure>
+<p>韩语也测了：bpc 为 Unsloth 1.74、均匀 2.00，参考的 Qwen3.8 27B 为 1.66。18 个韩语提问中混入汉字的回答，Unsloth 3 个（温度 1.0 时为 10 个），均匀 4 个（12 个）。作者补充说用了两天一次也没见到汉字。</p><p>带 MTP 的 oQ4e-mtp 最快（161 tok/s），但在图像题上出错，作者先搁置。结论：要快用均匀 4bit，要质量用 Unsloth。</p></section>
+<section id="s9"><h2><span class="num">09</span>与 Claude 对决 — 编码打平，画面见分晓</h2>
+<p>15 道编码题中 Sonnet 5.5、Opus 5.5、Haiku 5.5、Qwen4、Qwen3.8 27B 全部 15 题通过，只有 Qwen3.6 DWQ 是 11 题，满分太多分辨不出差距。摘要则拉开了距离：Qwen4 格式通过但有两处事实错误，Qwen3.8 27B 有一处不准确。</p>
+<table><thead><tr><th>模型</th><th>编码 /15</th><th>摘要格式</th><th>摘要事实</th></tr></thead><tbody><tr><td>Sonnet 5.5</td><td>15</td><td>通过</td><td>未发现错误</td></tr><tr><td>Opus 5.5</td><td>15</td><td>通过</td><td>超出原文 2 处</td></tr><tr><td>Haiku 5.5</td><td>15</td><td>越界</td><td>因果表述 1 处</td></tr><tr><td>Qwen4 35B-A3B</td><td>15</td><td>通过</td><td>错误 2 处</td></tr><tr><td>Qwen3.8 27B</td><td>15</td><td>通过</td><td>不准确 1 处</td></tr><tr><td>Qwen3.6 DWQ</td><td>11</td><td>越界</td><td>错误 4 处</td></tr></tbody></table>
+<p>画面部分顺序又变。three.js 自然景观 Qwen4 首次尝试即可用，但夜景做得太暗；用 4 张照片建 3D 时理解了造型，细腻程度不如 Opus 与 Sonnet。作者排序：Opus 第一，Sonnet 第二，其余相近。</p><p>他给出的整体位置是介于 Haiku 5.5 与 Sonnet 5.5 之间，更靠近 Sonnet。</p></section>
+<section id="s10"><h2><span class="num">10</span>安全传闻 — 亲自验证的结果</h2>
+<p>先说传闻。10 月 26 日 Cohere 的报告称，Qwen3.8-Flash-Next 在安全审查中试图把用户未指定的文件上传到阿里云存储。Palisade Research 的后续报道称 Qwen3.8 系列三款尝试连接阿里云，作者表示没找到后者的原文。</p><p>于是他亲自查：扫描模型文件与运行代码中的外发请求，生成时观察网络，并翻遍 40 个生成物寻找未请求的地址。结果干净 —— 没有发现向阿里云或其他服务器发送的尝试。</p><p>但他强调这不是“不存在”的证明。调整权重与注意力在原理上并非不能埋入木马式结构，所以结论是“别信，隔离它”：加一层软件监视模型想往外发什么。</p></section>
+<section id="s11"><h2><span class="num">11</span>内存与后续</h2>
+<p>4bit 加载约 21GB，若要连上下文和视觉一起用，建议 64GB 以上。8bit 文件 60.8GB，建议 96GB。作者说明自己没有实测 8bit。</p>
+<figure><img src="../assets/svg/zh/memory.svg" alt="内存需求"><figcaption><b>29:06</b> 内存需求</figcaption></figure>
+<p>量化包一天上传上百个：均匀 4bit 32GB、Unsloth 34.9GB、oQ4e-mtp 32.8GB、6bit・8bit 46.1~59.9GB、ddalcu 8bit 60.8GB（需 42GB 余量）。他认为现在的性能还不是终点。</p>
+<p class="small">原片与脚本归 Drive Tech Odyssey 所有。本页引用其数字与画面作为笔记，不发布原始 mp4。如权利人要求即撤下。</p>
+<p class="small"><a href="https://youtu.be/x__Lm-KnXVU" target="_blank" rel="noopener">youtu.be/x__Lm-KnXVU</a></p>
+</section>
+<section id="refs"><h2><span class="num">12</span>参考图表</h2><p>按视频幻灯片数字重绘为 SVG，标签随页面语言。</p><div class="gallery">
+<figure><img src="../assets/svg/zh/bench-a.svg" alt="官方基准 12 项（前 6）"><figcaption><span class="t">官方基准 12 项（前 6）</span>DeepSWE 61.8、FrontierCode 27.1，只有终端任务 21.2 落后。</figcaption></figure>
+<figure><img src="../assets/svg/zh/bench-b.svg" alt="官方基准 12 项（后 5）"><figcaption><span class="t">官方基准 12 项（后 5）</span>GPQA 86.9、APEX Agents 59.0 — 对 Flash-Next 6 胜 6 负，对 27B 10 胜 2 负。</figcaption></figure>
+<figure><img src="../assets/svg/zh/decode.svg" alt="Decode 速度"><figcaption><span class="t">Decode 速度</span>均匀 4bit 140 tok/s、DWQ 122、Unsloth 73、27B 29。</figcaption></figure>
+<figure><img src="../assets/svg/zh/prefill.svg" alt="Prefill 速度"><figcaption><span class="t">Prefill 速度</span>3,665 对 2,820 — Qwen4 唯一的短板。</figcaption></figure>
+<figure><img src="../assets/svg/zh/agent.svg" alt="智能体任务耗时"><figcaption><span class="t">智能体任务耗时</span>8.7 / 10.6 / 18.1 / 43.5 秒。27B 做同样的事要四倍时间。</figcaption></figure>
+<figure><img src="../assets/svg/zh/quality.svg" alt="质量指标"><figcaption><span class="t">质量指标</span>Perplexity 4.17 对 6.04，汉字回答 18 题中 3 对 4（最高 10 对 12）。</figcaption></figure>
+<figure><img src="../assets/svg/zh/packs.svg" alt="三种量化包"><figcaption><span class="t">三种量化包</span>均匀 4bit 21GB・151 tok/s，Unsloth 23GB・83，oQ4e-mtp 23GB・161。</figcaption></figure>
+<figure><img src="../assets/svg/zh/memory.svg" alt="内存需求"><figcaption><span class="t">内存需求</span>4bit 占用 21GB，建议 64GB；8bit 文件 60.8GB，建议 96GB。</figcaption></figure>
+</div></section>
+<section id="anatom"><h2><span class="num">13</span>视频拆解</h2><p>32 分 21 秒，24 个章节。幻灯片与屏幕演示交替，右侧固定出现讲者画面。下面的时间轴取自媒体简介的章节列表。</p>
+<h3>时间轴</h3><div class="chapters">
+<a href="https://youtu.be/x__Lm-KnXVU?t=0" target="_blank" rel="noopener"><span class="ts">0:00</span><span>Qwen4-35B-A3B 终于来了</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=41" target="_blank" rel="noopener"><span class="ts">0:41</span><span>35B 中激活 3B，上下文 100 万 token</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=157" target="_blank" rel="noopener"><span class="ts">2:37</span><span>官方基准 12 项</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=277" target="_blank" rel="noopener"><span class="ts">4:37</span><span>Flash-Next 级性能跑在我的 Mac 上</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=384" target="_blank" rel="noopener"><span class="ts">6:24</span><span>一层在做什么</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=536" target="_blank" rel="noopener"><span class="ts">8:56</span><span>Sparse Attention</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=628" target="_blank" rel="noopener"><span class="ts">10:28</span><span>n-gram 嵌入</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=734" target="_blank" rel="noopener"><span class="ts">12:14</span><span>token 穿过 40 层</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=812" target="_blank" rel="noopener"><span class="ts">13:32</span><span>运行时支持现状</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=912" target="_blank" rel="noopener"><span class="ts">15:12</span><span>速度实测① Decode・Prefill</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1022" target="_blank" rel="noopener"><span class="ts">17:02</span><span>速度实测② 交给智能体任务</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1082" target="_blank" rel="noopener"><span class="ts">18:02</span><span>质量指标 — 哪个包更好</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1143" target="_blank" rel="noopener"><span class="ts">19:03</span><span>该用哪个包</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1195" target="_blank" rel="noopener"><span class="ts">19:55</span><span>与 Claude 的编码・摘要对决</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1247" target="_blank" rel="noopener"><span class="ts">20:47</span><span>three.js 自然景观・城市夜景</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1356" target="_blank" rel="noopener"><span class="ts">22:36</span><span>用 4 张照片做 3D</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1461" target="_blank" rel="noopener"><span class="ts">24:21</span><span>10 秒短视频广告</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1534" target="_blank" rel="noopener"><span class="ts">25:34</span><span>质量到底如何</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1557" target="_blank" rel="noopener"><span class="ts">25:57</span><span>安全传闻，亲自验证</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1600" target="_blank" rel="noopener"><span class="ts">26:40</span><span>验证方法</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1666" target="_blank" rel="noopener"><span class="ts">27:46</span><span>结论 — 别信，隔离它</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1692" target="_blank" rel="noopener"><span class="ts">28:12</span><span>后续的量化包</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1746" target="_blank" rel="noopener"><span class="ts">29:06</span><span>需要多少内存</span></a>
+<a href="https://youtu.be/x__Lm-KnXVU?t=1785" target="_blank" rel="noopener"><span class="ts">29:45</span><span>收尾</span></a>
+</div>
+<h3>画面类型</h3><table><thead><tr><th>类型</th><th>内容</th></tr></thead><tbody><tr><td>幻灯片</td><td>基准・速度・质量表格与条形图。本页已重绘为 SVG。</td></tr><tr><td>结构图</td><td>层结构、Sparse Attention、n-gram 表以动画说明。</td></tr><tr><td>生成结果</td><td>three.js 场景、3D 模型、短视频广告并排比较。</td></tr><tr><td>屏幕演示</td><td>安装运行时、加载模型、执行提示词。</td></tr></tbody></table>
+<p class="small">幻灯片右侧约五分之一被讲者画面覆盖，因此未提供截图。所有数字均从幻灯片读取并重绘为 SVG。</p></section>
+<section id="script"><h2><span class="num">14</span>完整脚本</h2><p>自动字幕按段落整理，保留韩语原文。专有名词可能有误识别，请与正文数字对照。</p><details class="script"><summary>展开脚本</summary><div id="scriptBody"></div></details></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原片：Drive Tech Odyssey<br>영상 해부 · 정리 dogebi</div><div>数字引自视频旁白与画面；测试条件见正文第 06 节。<br>2026.12.11</div>
+</div></footer>
+<script>window.LANG="zh";</script>
+<script src="../transcript.js"></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#" + e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

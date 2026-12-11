@@ -1,0 +1,495 @@
+{
+  "tag": "DRIVE TECH ODYSSEY · QWEN4 35B-A3B",
+  "charts": [
+    {
+      "id": "bench-a",
+      "type": "rows",
+      "title": {
+        "ko": "공식 벤치 12개 (앞쪽 6개)",
+        "en": "Twelve official benchmarks (first six)",
+        "zh": "官方基准 12 项（前 6 项）",
+        "ja": "公式ベンチ 12 個（前半 6 個）"
+      },
+      "sub": {
+        "ko": "파랑 Qwen4 · 회색 옆 칸은 Flash-Next 와 27B",
+        "en": "Blue: Qwen4. Cap line: Flash-Next and 27B",
+        "zh": "蓝色为 Qwen4；右侧为 Flash-Next 与 27B",
+        "ja": "青が Qwen4、右は Flash-Next と 27B"
+      },
+      "columns": {
+        "value": {
+          "ko": "Qwen4",
+          "en": "Qwen4",
+          "zh": "Qwen4",
+          "ja": "Qwen4"
+        },
+        "cap": {
+          "ko": "Flash-Next · 27B",
+          "en": "Flash-Next · 27B",
+          "zh": "Flash-Next · 27B",
+          "ja": "Flash-Next · 27B"
+        }
+      },
+      "rows": [
+        {
+          "label": "DeepSWE",
+          "value": 61.8,
+          "cap": "58.7 · 42.2",
+          "color": "blue"
+        },
+        {
+          "label": "FrontierCode-AA",
+          "value": 27.1,
+          "cap": "16.1 · 14.9",
+          "color": "blue"
+        },
+        {
+          "label": "NL2Repo",
+          "value": 51.7,
+          "cap": "48.1 · 42.3",
+          "color": "blue"
+        },
+        {
+          "label": "HealthBench Pro",
+          "value": 47.4,
+          "cap": "34.8 · 29.8",
+          "color": "blue"
+        },
+        {
+          "label": "AutomationBench",
+          "value": 57.9,
+          "cap": "55.9 · 48.2",
+          "color": "blue"
+        },
+        {
+          "label": "Terminal Bench",
+          "value": 21.2,
+          "cap": "24.2 · 5.6",
+          "color": "red"
+        }
+      ],
+      "y0": 336,
+      "step": 66,
+      "scale": 70,
+      "foot": {
+        "ko": "빨간 막대가 진 쪽 — 터미널 작업만 Flash-Next 가 앞선다",
+        "en": "Red marks a loss: only terminal tasks favour Flash-Next",
+        "zh": "红色为落后项：只有终端任务不及 Flash-Next",
+        "ja": "赤は負け — ターミナル作業だけ Flash-Next が上"
+      }
+    },
+    {
+      "id": "bench-b",
+      "type": "rows",
+      "title": {
+        "ko": "공식 벤치 12개 (뒤쪽 5개 + Elo)",
+        "en": "Twelve official benchmarks (last five + Elo)",
+        "zh": "官方基准 12 项（后 5 项 + Elo）",
+        "ja": "公式ベンチ 12 個（後半 5 個＋Elo）"
+      },
+      "sub": {
+        "ko": "AA-Briefcase 만 Elo 라 눈금이 다르다",
+        "en": "AA-Briefcase is Elo, a different scale",
+        "zh": "AA-Briefcase 是 Elo，刻度不同",
+        "ja": "AA-Briefcase は Elo で目盛りが違う"
+      },
+      "columns": {
+        "value": {
+          "ko": "Qwen4",
+          "en": "Qwen4",
+          "zh": "Qwen4",
+          "ja": "Qwen4"
+        },
+        "cap": {
+          "ko": "Flash-Next · 27B",
+          "en": "Flash-Next · 27B",
+          "zh": "Flash-Next · 27B",
+          "ja": "Flash-Next · 27B"
+        }
+      },
+      "rows": [
+        {
+          "label": "APEX Agents",
+          "value": 59.0,
+          "cap": "61.0 · 47.5",
+          "color": "red"
+        },
+        {
+          "label": "GPQA",
+          "value": 86.9,
+          "cap": "91.7 · 89.2",
+          "color": "red"
+        },
+        {
+          "label": "Work360",
+          "value": 42.9,
+          "cap": "43.7 · 37.1",
+          "color": "red"
+        },
+        {
+          "label": "Chartography",
+          "value": 27.8,
+          "cap": "24.6 · 27.8",
+          "color": "teal"
+        },
+        {
+          "label": "VideoIndex",
+          "value": 52.9,
+          "cap": "51.4 · 51.9",
+          "color": "teal"
+        }
+      ],
+      "y0": 336,
+      "step": 74,
+      "scale": 100,
+      "foot": {
+        "ko": "AA-Briefcase Elo 1486 (Flash-Next 1567 · 27B 1391) — 12개 중 6대 6, 27B 와는 10대 2",
+        "en": "AA-Briefcase Elo 1486 (Flash-Next 1567, 27B 1391). Six wins and six losses against Flash-Next, ten to two against 27B",
+        "zh": "AA-Briefcase Elo 1486（Flash-Next 1567、27B 1391）— 对 Flash-Next 6 胜 6 负，对 27B 10 胜 2 负",
+        "ja": "AA-Briefcase Elo 1486（Flash-Next 1567、27B 1391）。Flash-Next と 6 勝 6 敗、27B に 10 勝 2 敗"
+      }
+    },
+    {
+      "id": "decode",
+      "type": "bars",
+      "title": {
+        "ko": "Decode 속도 (입력 32K)",
+        "en": "Decode speed (32K input)",
+        "zh": "Decode 速度（输入 32K）",
+        "ja": "Decode 速度（入力 32K）"
+      },
+      "sub": {
+        "ko": "M5 Max 64GB · mlx-serve 26.12.1 · tokens/sec · 27B 의 약 5배",
+        "en": "M5 Max 64GB · mlx-serve 26.12.1 · tokens/sec · ≈5× the 27B",
+        "zh": "M5 Max 64GB · mlx-serve 26.12.1 · tokens/sec · 约为 27B 的 5 倍",
+        "ja": "M5 Max 64GB · mlx-serve 26.12.1 · tokens/sec · 27B の約 5 倍"
+      },
+      "rows": [
+        {
+          "label": "Qwen4 균일 4bit",
+          "value": 140,
+          "unit": "tok/s",
+          "color": "teal"
+        },
+        {
+          "label": "Qwen3.6 DWQ",
+          "value": 122,
+          "unit": "tok/s",
+          "color": "blue"
+        },
+        {
+          "label": "Qwen4 Unsloth",
+          "value": 73,
+          "unit": "tok/s",
+          "color": "violet"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "value": 29,
+          "unit": "tok/s",
+          "color": "red"
+        }
+      ],
+      "y0": 330,
+      "step": 132,
+      "scale": 160,
+      "foot": {
+        "ko": "27B 값은 mlx-lm 직접 호출이라 조건이 다르다 — 같은 선상 비교는 아니다",
+        "en": "The 27B figure came through mlx-lm directly, so it is not a like-for-like comparison",
+        "zh": "27B 数值来自直接调用 mlx-lm，条件不同，并非同条件对比",
+        "ja": "27B の値は mlx-lm 直接呼び出しで条件が違う。同条件の比較ではない"
+      }
+    },
+    {
+      "id": "prefill",
+      "type": "bars",
+      "title": {
+        "ko": "Prefill 속도 (입력 32K)",
+        "en": "Prefill speed (32K input)",
+        "zh": "Prefill 速度（输入 32K）",
+        "ja": "Prefill 速度（入力 32K）"
+      },
+      "sub": {
+        "ko": "긴 글을 먹일 때의 속도 · tokens/sec · Qwen4 의 유일한 약점",
+        "en": "How fast a long prompt is swallowed · tokens/sec · Qwen4's one weak spot",
+        "zh": "读入长文本的速度 · tokens/sec · Qwen4 唯一的短板",
+        "ja": "長い入力を飲み込む速度 · tokens/sec · Qwen4 唯一の弱点"
+      },
+      "rows": [
+        {
+          "label": "Qwen3.6 DWQ",
+          "value": 3665,
+          "unit": "tok/s",
+          "color": "blue"
+        },
+        {
+          "label": "Qwen4 균일 4bit",
+          "value": 2820,
+          "unit": "tok/s",
+          "color": "teal"
+        },
+        {
+          "label": "Qwen4 Unsloth",
+          "value": 1678,
+          "unit": "tok/s",
+          "color": "violet"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "value": 722,
+          "unit": "tok/s",
+          "color": "red"
+        }
+      ],
+      "y0": 330,
+      "step": 132,
+      "scale": 4000,
+      "foot": {
+        "ko": "Decode 는 이겼지만 Prefill 은 DWQ 보다 느리다 — 화자는 새 레이어 구조 탓으로 추정",
+        "en": "It wins decode but trails DWQ on prefill; the author blames the new layer structure",
+        "zh": "Decode 领先，Prefill 却慢于 DWQ — 作者推测是新层结构所致",
+        "ja": "Decode は勝つが Prefill は DWQ より遅い。話者は新しい層構造のせいと推測"
+      }
+    },
+    {
+      "id": "agent",
+      "type": "bars",
+      "title": {
+        "ko": "에이전트 작업 시간",
+        "en": "Agent task time",
+        "zh": "智能体任务耗时",
+        "ja": "エージェント作業の時間"
+      },
+      "sub": {
+        "ko": "입력 20K · 출력 500 · 짧을수록 좋다 (초) · 27B 의 1/4",
+        "en": "20K input, 500 output — lower is better (s) · a quarter of the 27B",
+        "zh": "输入 20K、输出 500 — 越低越好（秒） · 27B 的四分之一",
+        "ja": "入力 20K・出力 500 — 短いほど良い（秒） · 27B の 4 分の 1"
+      },
+      "rows": [
+        {
+          "label": "Qwen3.6 DWQ",
+          "value": 8.7,
+          "unit": "s",
+          "color": "blue"
+        },
+        {
+          "label": "Qwen4 균일 4bit",
+          "value": 10.6,
+          "unit": "s",
+          "color": "teal"
+        },
+        {
+          "label": "Qwen4 Unsloth",
+          "value": 18.1,
+          "unit": "s",
+          "color": "violet"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "value": 43.5,
+          "unit": "s",
+          "color": "red"
+        }
+      ],
+      "y0": 330,
+      "step": 132,
+      "scale": 50,
+      "foot": {
+        "ko": "긴 작업(입력 32K·출력 800)은 15.2 / 16.7 / 30.7 / 73.7초 — 순서는 그대로",
+        "en": "The long task (32K in, 800 out): 15.2 / 16.7 / 30.7 / 73.7 s — same order",
+        "zh": "长任务（输入 32K、输出 800）为 15.2 / 16.7 / 30.7 / 73.7 秒，顺序不变",
+        "ja": "長い作業（入力 32K・出力 800）は 15.2 / 16.7 / 30.7 / 73.7 秒で順序は同じ"
+      }
+    },
+    {
+      "id": "quality",
+      "type": "rows",
+      "title": {
+        "ko": "품질 지표 (낮을수록 좋다)",
+        "en": "Quality metrics (lower is better)",
+        "zh": "质量指标（越低越好）",
+        "ja": "品質指標（低いほど良い）"
+      },
+      "sub": {
+        "ko": "Perplexity 와 한국어 오염도",
+        "en": "Perplexity and Korean contamination",
+        "zh": "Perplexity 与韩语污染",
+        "ja": "Perplexity と韓国語の混入"
+      },
+      "columns": {
+        "value": {
+          "ko": "Perplexity",
+          "en": "Perplexity",
+          "zh": "Perplexity",
+          "ja": "Perplexity"
+        },
+        "cap": {
+          "ko": "한자 답 / 18",
+          "en": "Hanja answers / 18",
+          "zh": "汉字回答 / 18",
+          "ja": "漢字の回答 / 18"
+        }
+      },
+      "rows": [
+        {
+          "label": "Unsloth 4bit",
+          "value": 4.17,
+          "cap": "3 · 10",
+          "color": "teal",
+          "display": "4.17"
+        },
+        {
+          "label": "균일 4bit",
+          "value": 6.04,
+          "cap": "4 · 12",
+          "color": "red",
+          "display": "6.04"
+        }
+      ],
+      "y0": 300,
+      "step": 140,
+      "scale": 7,
+      "foot": {
+        "ko": "한국어 bpc 는 1.74 대 2.00 (Qwen3.8 27B 1.66 참고). 한자 답은 temp 0.6 / 1.0 두 번 측정",
+        "en": "Korean bpc 1.74 vs 2.00 (Qwen3.8 27B: 1.66 for reference). Hanja counts at temp 0.6 and 1.0",
+        "zh": "韩语 bpc 1.74 对 2.00（参考 Qwen3.8 27B 为 1.66）。汉字回答为 temp 0.6 / 1.0 两次测量",
+        "ja": "韓国語 bpc は 1.74 対 2.00（Qwen3.8 27B は 1.66）。漢字の回答は temp 0.6 / 1.0 の 2 回"
+      }
+    },
+    {
+      "id": "packs",
+      "type": "cards",
+      "title": {
+        "ko": "양자화 팩 3종",
+        "en": "Three quantization packs",
+        "zh": "三种量化包",
+        "ja": "量子化パック 3 種"
+      },
+      "sub": {
+        "ko": "메모리(GB) 와 속도(tok/s, 입력 512)",
+        "en": "Memory (GB) and speed (tok/s at 512 input)",
+        "zh": "内存（GB）与速度（tok/s，输入 512）",
+        "ja": "メモリ（GB）と速度（tok/s、入力 512）"
+      },
+      "cards": [
+        {
+          "name": "균일 4bit",
+          "big": 21,
+          "unit": {
+            "ko": "GB 메모리",
+            "en": "GB memory",
+            "zh": "GB 内存",
+            "ja": "GB メモリ"
+          },
+          "value": 151,
+          "vunit": "tok/s",
+          "color": "teal"
+        },
+        {
+          "name": "Unsloth 4bit",
+          "big": 23,
+          "unit": {
+            "ko": "GB 메모리",
+            "en": "GB memory",
+            "zh": "GB 内存",
+            "ja": "GB メモリ"
+          },
+          "value": 83,
+          "vunit": "tok/s",
+          "color": "violet"
+        },
+        {
+          "name": "oQ4e-mtp",
+          "big": 23,
+          "unit": {
+            "ko": "GB 메모리",
+            "en": "GB memory",
+            "zh": "GB 内存",
+            "ja": "GB メモリ"
+          },
+          "value": 161,
+          "vunit": "tok/s",
+          "color": "amber"
+        }
+      ],
+      "foot": {
+        "ko": "균일 6.04 · Unsloth 4.17 · oQ 는 품질을 재지 않았고 사진에서 오답이 나왔다",
+        "en": "Perplexity 6.04 vs 4.17; oQ was not quality-tested and misread images",
+        "zh": "PPL 6.04 对 4.17；oQ 未测质量，且图像题出错",
+        "ja": "PPL は 6.04 対 4.17。oQ は品質未測定で画像で誤答"
+      }
+    },
+    {
+      "id": "memory",
+      "type": "bars",
+      "title": {
+        "ko": "메모리는 얼마나",
+        "en": "How much memory",
+        "zh": "需要多少内存",
+        "ja": "メモリはどれくらい"
+      },
+      "sub": {
+        "ko": "실측 사용량과 권장 용량 (GB) · 64GB 맥이면 4bit",
+        "en": "Measured usage against recommended RAM (GB) · a 64GB Mac runs 4bit",
+        "zh": "实测用量与推荐容量（GB） · 64GB 的 Mac 选 4bit",
+        "ja": "実測使用量と推奨容量（GB） · 64GB の Mac なら 4bit"
+      },
+      "rows": [
+        {
+          "label": {
+            "ko": "4bit 실제 사용",
+            "en": "4bit, actually used",
+            "zh": "4bit 实际占用",
+            "ja": "4bit 実使用"
+          },
+          "value": 21,
+          "unit": "GB",
+          "color": "teal"
+        },
+        {
+          "label": {
+            "ko": "4bit 권장 메모리",
+            "en": "4bit, recommended",
+            "zh": "4bit 推荐内存",
+            "ja": "4bit 推奨メモリ"
+          },
+          "value": 64,
+          "unit": "GB",
+          "color": "teal"
+        },
+        {
+          "label": {
+            "ko": "8bit 파일 크기",
+            "en": "8bit file size",
+            "zh": "8bit 文件大小",
+            "ja": "8bit ファイルサイズ"
+          },
+          "value": 60.8,
+          "unit": "GB",
+          "color": "violet"
+        },
+        {
+          "label": {
+            "ko": "8bit 권장 메모리",
+            "en": "8bit, recommended",
+            "zh": "8bit 推荐内存",
+            "ja": "8bit 推奨メモリ"
+          },
+          "value": 96,
+          "unit": "GB",
+          "color": "violet"
+        }
+      ],
+      "y0": 330,
+      "step": 132,
+      "scale": 110,
+      "foot": {
+        "ko": "모델만 올리면 끝이 아니다 — 컨텍스트와 비전까지 쓰면 여유가 더 필요하다",
+        "en": "Loading the model is not the end: context and vision need headroom on top",
+        "zh": "只加载模型还不够 — 上下文与视觉还需要额外余量",
+        "ja": "モデルを載せるだけでは終わらない。コンテキストと視覚にも余裕が要る"
+      }
+    }
+  ]
+}
