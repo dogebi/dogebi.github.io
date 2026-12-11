@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4-35B-A3B — 35B 的本地模型，上下文一百万</title>
+<meta name="description" content="Drive Tech Odyssey 32 分钟 Qwen4-35B-A3B 实测整理：12 项官方基准、M5 Max 实测速度、量化包对比、与 Claude 的对比以及联网检查。">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-note/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-note/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/qwen4-note/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-note/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-note/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>视频拆解笔记 · 本地 LLM / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a class='on' href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">视频拆解笔记 · 本地 LLM</p>
+<h1>35B 只开 3B，<br>上下文一百万<br><em>在一台 Mac 上跑起来</em></h1>
+<p class="lede">阿里 Qwen 团队的 Qwen4-35B-A3B，在 64GB 的 MacBook Pro M5 Max 上跑了 32 分钟。骨架与 Qwen3.6 相同，上下文扩大四倍，新增 Sparse Attention 与 n-gram 嵌入。官方 12 项基准中 10 项胜过 Qwen3.8-27B，与体积大四倍的 Flash-Next 打成 6 比 6。</p>
+</div><dl class="hero-meta">
+<dt>原片</dt><dd>Drive Tech Odyssey<br>「Qwen4-35B-A3B」</dd>
+<dt>发布</dt><dd>2026.12.06 · 32:21</dd>
+<dt>运行环境</dt><dd>MacBook Pro M5 Max 64GB · mlx-serve 26.12.1</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目录</div>
+<a href="#s1">一句话结论</a>
+<a href="#s2">变化的三件事</a>
+<a href="#s3">一层在做什么</a>
+<a href="#s4">12 项基准</a>
+<a href="#s5">运行时支持</a>
+<a href="#s6">速度实测</a>
+<a href="#s7">量化包</a>
+<a href="#s8">与 Claude 对比</a>
+<a href="#s9">安全传闻</a>
+<a href="#s10">内存与结论</a>
+<a href="#script">脚本</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一句话结论</h2>
+<p>作者的结论是「我用过的本地 LLM 里最强」。35B 中只激活 3B 的 MoE，在 64GB 的 Mac 上约占 21GB，上下文从 Qwen3.6 的 26 万增加到一百万。排名仍随测试而变：12 项中 10 项胜过 Qwen3.8-27B，与体积大四倍的 Flash-Next 打成 6 比 6。</p>
+<div class="kpis">
+<div class="kpi"><span class="v">35B / 3B</span><span class="k">总参数 / 激活</span></div>
+<div class="kpi"><span class="v">256</span><span class="k">专家数 · 用 8+1</span></div>
+<div class="kpi"><span class="v">1M</span><span class="k">上下文 token（4 倍）</span></div>
+<div class="kpi"><span class="v">140 tok/s</span><span class="k">M5 Max 解码</span></div>
+</div>
+<p class="small">数字取自视频旁白与画面。测量为同一台 Mac、每项测试 1 次。</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>变化的三件事</h2>
+<p>骨架与 Qwen3.6 MoE 相同。变化有三：上下文窗口从 26 万扩到一百万 token，加入 Sparse Attention，新增 n-gram 嵌入。</p>
+<table><thead><tr><th>项目</th><th>Qwen3.6</th><th>Qwen4-35B-A3B</th></tr></thead><tbody><tr><td>上下文</td><td>26 万 token</td><td>100 万 token（4 倍）</td></tr><tr><td>注意力</td><td>全量扫描</td><td>Sparse Attention</td></tr><tr><td>嵌入</td><td>按 token</td><td>新增 n-gram 嵌入</td></tr><tr><td>专家</td><td>MoE</td><td>256 中取 8 + 共享 1</td></tr></tbody></table>
+<p>一百万上下文本身就吃内存，所以这个模型的实际门槛不是「能放多少字」，而是「你的 Mac 有多大」。</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>一层在做什么</h2>
+<p>一个 token 依次经过 40 层。每层发生两件事：注意力从前面文字中取出需要的信息加到该 token 上，然后 MoE 计算它。</p>
+<p>Qwen4 的 MoE 有 256 名专家。一个 token 只经过其中 8 名加 1 名共享专家，共九名。模型带着 350 亿参数，实际激活约 30 亿。dense 模型在同一步必须点亮全部专家，速度差距的一半来自这里。</p>
+<p>Sparse Attention 减少要读的地方。token 每四个成一组，一个小索引器只挑出当前需要的那几组，再在组内细读。组最多约 500 个，一个 token 看的范围约 2,000 token。这一方法由 DeepSeek V3 为人所知，Qwen3.8-Flash-Next 作为预览先放进去了，Qwen4 原样接收。</p>
+<p>n-gram 嵌入把两三个 token 当成一组，到一张巨大的查表里取值。不靠计算上下文，而靠查表，用更少的算力拿到同样的质量。</p>
+</section>
+<section id="s4"><h2><span class="num">04</span>12 项基准 — 10 胜、与 Flash-Next 打平</h2>
+<p>阿里公布的 12 项基准。蓝色是 Qwen4。12 项中 10 项领先 Qwen3.8-27B，与 Flash-Next 6 比 6。</p>
+<table class="bench"><thead><tr><th>基准</th><th>Qwen4-35B-A3B</th><th>Qwen3.8-Flash-Next</th><th>Qwen3.8-27B</th><th>Inkling2 Mini</th></tr></thead><tbody><tr><td>DeepSWE</td><td class="win">61.8</td><td>58.7</td><td>42.2</td><td>48.2</td></tr><tr><td>Terminal Bench</td><td>21.2</td><td class="win">24.2</td><td>5.6</td><td>5.6</td></tr><tr><td>FrontierCode-AA</td><td>16.1</td><td class="win">27.1</td><td>14.9</td><td>15.1</td></tr><tr><td>NL2Repo</td><td class="win">51.7</td><td>48.1</td><td>42.3</td><td>41.8</td></tr><tr><td>Work360</td><td>42.9</td><td class="win">43.7</td><td>37.1</td><td>30.4</td></tr><tr><td>APEX Agents</td><td>59.0</td><td class="win">61.0</td><td>47.5</td><td>50.9</td></tr><tr><td>AA-Briefcase (Elo)</td><td>1,486</td><td class="win">1,567</td><td>1,391</td><td>1,263</td></tr><tr><td>AutomationBench</td><td class="win">57.9</td><td>55.9</td><td>48.2</td><td>41.8</td></tr><tr><td>HealthBench Pro</td><td class="win">47.4</td><td>34.8</td><td>29.8</td><td>45.7</td></tr><tr><td>GPQA</td><td>86.9</td><td class="win">91.7</td><td>89.2</td><td>86.9</td></tr><tr><td>Chartography</td><td class="win">27.8</td><td>24.6</td><td class="win">27.8</td><td>22.1</td></tr><tr><td>VideoIndex</td><td class="win">52.9</td><td>51.4</td><td>51.9</td><td>44.0</td></tr></tbody></table>
+<p class="small">越高越好 · AA-Briefcase 为 Elo</p>
+<p>重点是体积差。Flash-Next 是 1,200 亿级，根本放不进作者的 Mac；Qwen3.8-27B 是 dense，所以慢。35B 的 MoE 站在两者之间，这就是这张表要说的。</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>运行时 — 先更新再加载</h2>
+<p>截至 12 月 4 日的支持情况。mlx-serve 26.12.1 与 llama.cpp 1.1.1 的正式版可直接加载。mlx-lm 没有正式版，需要开发版加补丁；vLLM 于 12 月 4 日合入开发版。Ollama 与 mlx-vlm 在模型卡上有注明，但作者没有亲自跑。</p>
+<table><thead><tr><th>运行时</th><th>最新正式版</th><th>Qwen4</th><th>备注</th></tr></thead><tbody><tr><td>mlx-serve</td><td>26.12.1</td><td>可用</td><td>26.10.2 加载不了</td></tr><tr><td>llama.cpp</td><td>1.1.1</td><td>可用</td><td>1.1.0 不行 · 图片可以</td></tr><tr><td>mlx-lm</td><td>0.32.2</td><td>无正式版</td><td>开发版 + 补丁</td></tr><tr><td>vLLM</td><td>0.34.0</td><td>无正式版</td><td>12/4 合入开发版</td></tr><tr><td>Ollama · mlx-vlm</td><td>—</td><td>卡片注明</td><td>作者未实测</td></tr></tbody></table>
+<p>警告：旧版本根本加载不了 — mlx-serve 26.10.2、llama.cpp 1.1.0。另外 mlx-serve 从 26.8.4 升到 26.10.2，H3 流式约快 20%（26.12.1 未测）。</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>速度实测 — 解码约 27B 的五倍</h2>
+<p>M5 Max 64GB、mlx-serve 26.12.1、32K 提示词。均匀 4bit 解码 140 tok/s，与 Qwen3.6 DWQ 相同，约为 dense 27B（29 tok/s）的五倍。Unsloth 包降到 73 tok/s。</p>
+<h3>解码 · token/秒</h3>
+<div class="bars"><div class="bar-row"><span class="label">Qwen3.6 DWQ</span><span class="bar-track"><span class="bar-fill" style="width:87.1%"></span></span><span class="val">122 tok/s</span></div><div class="bar-row accent"><span class="label">Qwen4 · uniform 4bit</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">140 tok/s</span></div><div class="bar-row accent"><span class="label">Qwen4 · Unsloth 4bit</span><span class="bar-track"><span class="bar-fill" style="width:52.1%"></span></span><span class="val">73 tok/s</span></div><div class="bar-row"><span class="label">Qwen3.8-27B (dense)</span><span class="bar-track"><span class="bar-fill" style="width:20.7%"></span></span><span class="val">29 tok/s</span></div></div>
+<h3>预填 · token/秒</h3>
+<div class="bars"><div class="bar-row"><span class="label">Qwen3.6 DWQ</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">3,665 tok/s</span></div><div class="bar-row accent"><span class="label">Qwen4 · uniform 4bit</span><span class="bar-track"><span class="bar-fill" style="width:76.9%"></span></span><span class="val">2,820 tok/s</span></div><div class="bar-row accent"><span class="label">Qwen4 · Unsloth 4bit</span><span class="bar-track"><span class="bar-fill" style="width:45.8%"></span></span><span class="val">1,678 tok/s</span></div><div class="bar-row"><span class="label">Qwen3.8-27B (dense)</span><span class="bar-track"><span class="bar-fill" style="width:19.7%"></span></span><span class="val">722 tok/s</span></div></div>
+<p>预填相反。Qwen3.6 DWQ 3,665 tok/s 最快，Qwen4 均匀 4bit 2,820，Unsloth 1,678，27B 722。要一次性塞进长文档，3.6 仍领先。</p>
+<p>真派活时是这样：Qwen3.8-27B 花 8.7 秒的任务，Qwen4 均匀 4bit 用了 10 秒，Unsloth 16 秒，同一个 27B 43 秒。</p>
+<h3>一次 agent 任务</h3>
+<table class="plain"><tbody><tr><td>Qwen3.8-27B (dense)</td><td>8.7 s</td></tr><tr><td>Qwen4 · uniform 4bit</td><td>10 s</td></tr><tr><td>Qwen4 · Unsloth 4bit</td><td>16 s</td></tr><tr><td>Qwen3.8-27B·같은 작업 재측정</td><td>43 s</td></tr></tbody></table>
+<p class="small">柱状数值取自视频画面。灰色为对比模型。</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>量化包 — 质量归 Unsloth，速度归均匀</h2>
+<p>越低越好。Unsloth 4bit 的 Perplexity 4.17、韩语 bpc 1.74，优于均匀 4bit（6.04 / 2.00）。18 个韩语提问中混入汉字的答案，Unsloth 3 个、均匀 4bit 4 个（温度 0.6）。dense 27B 的 bpc 是 1.66。</p>
+<table><thead><tr><th>包</th><th>Perplexity</th><th>韩语 bpc</th><th>汉字答案 (0.6)</th><th>汉字答案 (1.0)</th></tr></thead><tbody><tr><td>Unsloth 4bit</td><td>4.17</td><td>1.74</td><td>3</td><td>10</td></tr><tr><td>均匀 4bit</td><td>6.04</td><td>2.00</td><td>4</td><td>12</td></tr><tr><td>参考: Qwen3.8 27B</td><td>—</td><td>1.66</td><td>—</td><td>—</td></tr></tbody></table>
+<p class="small">汉字答案 = 18 个韩语提问中混入汉字的数量。仅在作者自己的测试中出现。</p>
+<p>速度却相反：解码 140 对 73 tok/s。作者把它总结为质量与速度的交换 — 短任务用均匀 4bit，长文与翻译这类看重质量的用 Unsloth。</p>
+</section>
+<section id="s8"><h2><span class="num">08</span>与 Claude 对比 — 编码打平，摘要分出高下</h2>
+<p>15 道编码题，Sonnet、Opus、Haiku、Qwen4、Qwen3.8-27B 全部满分，只有 Qwen3.6 DWQ 是 11，区分度很低。摘要不同：Qwen4 格式通过但有 2 处事实错误，Sonnet 5.5 格式通过却没找出错误。</p>
+<table><thead><tr><th>模型</th><th>编码（15 中）</th><th>摘要格式</th><th>摘要事实</th></tr></thead><tbody><tr><td>Sonnet 5.5</td><td>15</td><td>通过</td><td>没找出错误</td></tr><tr><td>Opus 5.5</td><td>15</td><td>通过</td><td>超出原文 2</td></tr><tr><td>Haiku 5.5</td><td>15</td><td>越界</td><td>因果表述 1</td></tr><tr><td>Qwen4</td><td>15</td><td>通过</td><td>错 2 处</td></tr><tr><td>Qwen3.8 27B</td><td>15</td><td>通过</td><td>不准确 1</td></tr><tr><td>Qwen3.6 DWQ</td><td>11</td><td>失败</td><td>错 4 处</td></tr></tbody></table>
+<p class="small">每项测试生成 1 次，判定为主观。</p>
+<p>three.js 自然景观，Qwen4 与 Sonnet 接近；Qwen3.8 卡在加载画面，改了四次仍失败。城市夜景相反，Qwen4 把「夜」理解过头，做得太黑，不如 3.6。用四张照片做 3D：Opus 第一、Sonnet 第二、其余接近，Qwen4 也能理解基本形状。作者的体感是「在 Haiku 5.5 之上，接近 Sonnet 5.5」。</p>
+</section>
+<section id="s9"><h2><span class="num">09</span>安全传闻 — 从四个方向查</h2>
+<p>查模型是否外传数据：文件、套接字、网络、产物四个方向。结论是「找不到发送路径」。全面断网后输出仍是同样的 233 字，40 个产物里没有阿里或中国地址。</p>
+<table><thead><tr><th>方法</th><th>做了什么</th><th>结果</th></tr></thead><tbody><tr><td>文件检查</td><td>头部 · 4 个 .py</td><td>没有联网代码</td></tr><tr><td>套接字观察</td><td>lsof 71 次</td><td>0 个套接字</td></tr><tr><td>断网</td><td>全面断网后生成</td><td>输出相同（233 字）</td></tr><tr><td>产物检查</td><td>40 个文件</td><td>0 个阿里/中国地址</td></tr></tbody></table>
+<p class="small">没能覆盖 — 权重的条件行为 · 密码试验被拒因而无效 · shell 库未测。</p>
+<p>作者也写下做不到的部分：权重里的条件行为无法排除，密码试验被模型拒绝因而无效，shell 库没有测。每项都只测一次。既无法靠读权重证明「没有」，结论就不是验证而是隔离 — 在模型生成数据时，用一层软件把网络挡住。</p>
+</section>
+<section id="s10"><h2><span class="num">10</span>内存与结论</h2>
+<p>4bit 建议 64GB 以上，实测约占 21GB。8bit 建议 96GB，文件 60.8GB，作者没有亲自运行。</p>
+<table><thead><tr><th>量化</th><th>建议内存</th><th>作者实测</th></tr></thead><tbody><tr><td>4bit</td><td>64GB 以上</td><td>约 21GB</td></tr><tr><td>8bit</td><td>96GB 以上</td><td>文件 60.8GB · 未跑</td></tr></tbody></table>
+<p>所以是有条件的推荐。需要一百万上下文、手上有 64GB 的 Mac，本地几乎没有别的选择。若只看预填速度与摘要准确度，Qwen3.6 DWQ 与 Claude 仍然领先。他最后一句是「别相信它，把它关起来」。</p>
+</section>
+<section id="script"><h2><span class="num">11</span>脚本</h2><p>自动字幕整理后的韩语原文。数字与专有名词请与正文对照。</p><details class="script"><summary>展开脚本</summary><div id="scriptBody"></div></details><p class="small">原片与脚本归 Drive Tech Odyssey 所有。本页引用其数字与画面作为笔记，不发布原始 mp4。如权利人要求即撤下。</p><p class="small"><a href="https://youtu.be/x__Lm-KnXVU" target="_blank" rel="noopener">youtu.be/x__Lm-KnXVU</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原片：Drive Tech Odyssey<br>영상 해부 · 정리 dogebi</div><div>数字引自视频旁白与画面；所有测量为同一台 Mac、1 次。<br>2026.12.11</div>
+</div></footer>
+<script>window.LANG="zh";</script>
+<script src="../transcript.js"></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT){const ps=window.TRANSCRIPT.slice(0,400);sb.innerHTML=ps.map(p=>"<p>"+p+"</p>").join("");}
+</script></body></html>

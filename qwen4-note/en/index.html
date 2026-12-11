@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4-35B-A3B — a 35B local model with a million-token context</title>
+<meta name="description" content="Notes on Drive Tech Odyssey's 32-minute Qwen4-35B-A3B review: 12 benchmarks, measured speed on an M5 Max, quant packs, the Claude comparison and a network check.">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-note/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-note/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/qwen4-note/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-note/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-note/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>VIDEO TEARDOWN · LOCAL LLM / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a class='on' href="../en/">EN</a><a href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">VIDEO TEARDOWN · LOCAL LLM</p>
+<h1>35B total, 3B on,<br>a million tokens<br><em>on one MacBook</em></h1>
+<p class="lede">Qwen4-35B-A3B from Alibaba's Qwen team, run for 32 minutes on a MacBook Pro M5 Max 64GB. The skeleton is Qwen3.6's, the context is four times larger, and Sparse Attention plus n-gram embeddings are new. It beat Qwen3.8-27B on 10 of 12 official benchmarks and split 6–6 with Flash-Next, a model four times its size.</p>
+</div><dl class="hero-meta">
+<dt>Source</dt><dd>Drive Tech Odyssey<br>「Qwen4-35B-A3B」</dd>
+<dt>Published</dt><dd>2026.12.06 · 32:21</dd>
+<dt>Test machine</dt><dd>MacBook Pro M5 Max 64GB · mlx-serve 26.12.1</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">Contents</div>
+<a href="#s1">Verdict</a>
+<a href="#s2">Three changes</a>
+<a href="#s3">Inside one layer</a>
+<a href="#s4">12 benchmarks</a>
+<a href="#s5">Runtime support</a>
+<a href="#s6">Measured speed</a>
+<a href="#s7">Quant packs</a>
+<a href="#s8">Against Claude</a>
+<a href="#s9">The security claim</a>
+<a href="#s10">Memory and verdict</a>
+<a href="#script">Transcript</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>One-line verdict</h2>
+<p>The author's conclusion is "the best local LLM I have used". A 35B MoE with 3B active runs in about 21GB on a 64GB Mac, and the context grew from Qwen3.6's 262K to a million tokens. The ranking still depends on the test: it beat Qwen3.8-27B on 10 of 12 benchmarks and split 6–6 with Flash-Next, four times its size.</p>
+<div class="kpis">
+<div class="kpi"><span class="v">35B / 3B</span><span class="k">total / active</span></div>
+<div class="kpi"><span class="v">256</span><span class="k">experts · 8+1 used</span></div>
+<div class="kpi"><span class="v">1M</span><span class="k">context tokens (4×)</span></div>
+<div class="kpi"><span class="v">140 tok/s</span><span class="k">decode on M5 Max</span></div>
+</div>
+<p class="small">Every figure comes from the video's narration or on-screen graphics. Measurements are one Mac, one run per test.</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>Three changes</h2>
+<p>The skeleton is the same as Qwen3.6 MoE. Three things changed: the context window grew from 262K to 1M tokens, Sparse Attention came in, and n-gram embeddings were added.</p>
+<table><thead><tr><th>Item</th><th>Qwen3.6</th><th>Qwen4-35B-A3B</th></tr></thead><tbody><tr><td>Context</td><td>262K tokens</td><td>1M tokens (4×)</td></tr><tr><td>Attention</td><td>full scan</td><td>Sparse Attention</td></tr><tr><td>Embedding</td><td>per token</td><td>n-gram embeddings added</td></tr><tr><td>Experts</td><td>MoE</td><td>8 of 256 + 1 shared</td></tr></tbody></table>
+<p>A million-token context costs memory, so the practical question about this model is less "how much text can it hold" than "how big is your Mac".</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>Inside one layer</h2>
+<p>A token passes through 40 layers in order. Two things happen in each layer: attention pulls what it needs from the text before it and adds it to the token, then the MoE computes that token.</p>
+<p>Qwen4's MoE holds 256 experts. A token runs through only eight of them plus one shared expert — nine in all. The model carries 35B parameters but activates roughly 3B. A dense model has to turn on every expert at this step, which is why it is slow; half of the speed gap comes from here.</p>
+<p>Sparse Attention cuts down what gets read. Tokens are grouped four at a time and a small indexer picks only the groups needed now, then reads inside them. There are up to about 500 groups, and one token ends up looking at roughly 2,000 tokens. The method was publicised by DeepSeek V3, and Qwen3.8-Flash-Next shipped it first as a preview of what Qwen4 would carry.</p>
+<p>n-gram embeddings look up two or three tokens together in a very large table and pull the value out. Instead of computing more context, the model searches a table — the same quality for less arithmetic.</p>
+</section>
+<section id="s4"><h2><span class="num">04</span>12 benchmarks — 10 wins, 6–6 with Flash-Next</h2>
+<p>Alibaba's twelve published benchmarks. Blue is Qwen4. It leads Qwen3.8-27B on ten of twelve and ties Flash-Next six to six.</p>
+<table class="bench"><thead><tr><th>Benchmark</th><th>Qwen4-35B-A3B</th><th>Qwen3.8-Flash-Next</th><th>Qwen3.8-27B</th><th>Inkling2 Mini</th></tr></thead><tbody><tr><td>DeepSWE</td><td class="win">61.8</td><td>58.7</td><td>42.2</td><td>48.2</td></tr><tr><td>Terminal Bench</td><td>21.2</td><td class="win">24.2</td><td>5.6</td><td>5.6</td></tr><tr><td>FrontierCode-AA</td><td>16.1</td><td class="win">27.1</td><td>14.9</td><td>15.1</td></tr><tr><td>NL2Repo</td><td class="win">51.7</td><td>48.1</td><td>42.3</td><td>41.8</td></tr><tr><td>Work360</td><td>42.9</td><td class="win">43.7</td><td>37.1</td><td>30.4</td></tr><tr><td>APEX Agents</td><td>59.0</td><td class="win">61.0</td><td>47.5</td><td>50.9</td></tr><tr><td>AA-Briefcase (Elo)</td><td>1,486</td><td class="win">1,567</td><td>1,391</td><td>1,263</td></tr><tr><td>AutomationBench</td><td class="win">57.9</td><td>55.9</td><td>48.2</td><td>41.8</td></tr><tr><td>HealthBench Pro</td><td class="win">47.4</td><td>34.8</td><td>29.8</td><td>45.7</td></tr><tr><td>GPQA</td><td>86.9</td><td class="win">91.7</td><td>89.2</td><td>86.9</td></tr><tr><td>Chartography</td><td class="win">27.8</td><td>24.6</td><td class="win">27.8</td><td>22.1</td></tr><tr><td>VideoIndex</td><td class="win">52.9</td><td>51.4</td><td>51.9</td><td>44.0</td></tr></tbody></table>
+<p class="small">higher is better · AA-Briefcase is Elo</p>
+<p>The size gap is the point. Flash-Next is in the 120B class and does not fit on the author's Mac at all; Qwen3.8-27B is dense and therefore slow. A 35B MoE sitting between them is what this table shows.</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>Runtimes — update before you load</h2>
+<p>Support as of December 4. mlx-serve 26.12.1 and llama.cpp 1.1.1 load the model in their stable builds. mlx-lm has no stable build and needs a dev build plus a patch; vLLM merged support into its dev branch on December 4. Ollama and mlx-vlm name the model in their cards, but the author did not run them.</p>
+<table><thead><tr><th>Runtime</th><th>Latest stable</th><th>Qwen4</th><th>Note</th></tr></thead><tbody><tr><td>mlx-serve</td><td>26.12.1</td><td>works</td><td>26.10.2 will not load</td></tr><tr><td>llama.cpp</td><td>1.1.1</td><td>works</td><td>1.1.0 fails · images work</td></tr><tr><td>mlx-lm</td><td>0.32.2</td><td>no stable</td><td>dev build + patch</td></tr><tr><td>vLLM</td><td>0.34.0</td><td>no stable</td><td>merged to dev on 12/4</td></tr><tr><td>Ollama · mlx-vlm</td><td>—</td><td>stated in card</td><td>not run by the author</td></tr></tbody></table>
+<p>The warning: older builds will not load it at all — mlx-serve 26.10.2 and llama.cpp 1.1.0. Updating mlx-serve from 26.8.4 to 26.10.2 also made H3 streaming about 20% faster (not measured on 26.12.1).</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>Measured speed — 5× the decode of the 27B</h2>
+<p>M5 Max 64GB, mlx-serve 26.12.1, 32K prompt. The uniform 4bit pack decodes at 140 tok/s, the same as Qwen3.6 DWQ and about five times the dense 27B (29 tok/s). The Unsloth pack halves it to 73 tok/s.</p>
+<h3>Decode · tokens/s</h3>
+<div class="bars"><div class="bar-row"><span class="label">Qwen3.6 DWQ</span><span class="bar-track"><span class="bar-fill" style="width:87.1%"></span></span><span class="val">122 tok/s</span></div><div class="bar-row accent"><span class="label">Qwen4 · uniform 4bit</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">140 tok/s</span></div><div class="bar-row accent"><span class="label">Qwen4 · Unsloth 4bit</span><span class="bar-track"><span class="bar-fill" style="width:52.1%"></span></span><span class="val">73 tok/s</span></div><div class="bar-row"><span class="label">Qwen3.8-27B (dense)</span><span class="bar-track"><span class="bar-fill" style="width:20.7%"></span></span><span class="val">29 tok/s</span></div></div>
+<h3>Prefill · tokens/s</h3>
+<div class="bars"><div class="bar-row"><span class="label">Qwen3.6 DWQ</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">3,665 tok/s</span></div><div class="bar-row accent"><span class="label">Qwen4 · uniform 4bit</span><span class="bar-track"><span class="bar-fill" style="width:76.9%"></span></span><span class="val">2,820 tok/s</span></div><div class="bar-row accent"><span class="label">Qwen4 · Unsloth 4bit</span><span class="bar-track"><span class="bar-fill" style="width:45.8%"></span></span><span class="val">1,678 tok/s</span></div><div class="bar-row"><span class="label">Qwen3.8-27B (dense)</span><span class="bar-track"><span class="bar-fill" style="width:19.7%"></span></span><span class="val">722 tok/s</span></div></div>
+<p>Prefill goes the other way. Qwen3.6 DWQ leads at 3,665 tok/s, then Qwen4 uniform 4bit at 2,820, Unsloth at 1,678, the 27B at 722. For shoving a long document in at once, 3.6 still wins.</p>
+<p>With real work it looks like this: a task that took Qwen3.8-27B 8.7 seconds took Qwen4 uniform 4bit 10 seconds, Unsloth 16, and the same 27B 43.</p>
+<h3>One agent task</h3>
+<table class="plain"><tbody><tr><td>Qwen3.8-27B (dense)</td><td>8.7 s</td></tr><tr><td>Qwen4 · uniform 4bit</td><td>10 s</td></tr><tr><td>Qwen4 · Unsloth 4bit</td><td>16 s</td></tr><tr><td>Qwen3.8-27B·같은 작업 재측정</td><td>43 s</td></tr></tbody></table>
+<p class="small">Bars use the numbers printed on the video's slides. Grey bars are the comparison models.</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>Quant packs — quality to Unsloth, speed to uniform</h2>
+<p>Lower is better here. Unsloth 4bit scores 4.17 perplexity and 1.74 Korean bpc against 6.04 / 2.00 for uniform 4bit. On 18 Korean questions at temperature 0.6, Chinese characters leaked into 3 answers with Unsloth and 4 with uniform. The dense 27B sits at 1.66 bpc.</p>
+<table><thead><tr><th>Pack</th><th>Perplexity</th><th>Korean bpc</th><th>Hanja answers (0.6)</th><th>Hanja answers (1.0)</th></tr></thead><tbody><tr><td>Unsloth 4bit</td><td>4.17</td><td>1.74</td><td>3</td><td>10</td></tr><tr><td>uniform 4bit</td><td>6.04</td><td>2.00</td><td>4</td><td>12</td></tr><tr><td>ref: Qwen3.8 27B</td><td>—</td><td>1.66</td><td>—</td><td>—</td></tr></tbody></table>
+<p class="small">Hanja answers = how many of 18 Korean questions came back with Chinese characters. From the author's own test.</p>
+<p>Speed is the mirror image: 140 against 73 tok/s on decode. The author frames it as a straight trade — uniform 4bit for short tasks, Unsloth when the text and translation quality matter.</p>
+</section>
+<section id="s8"><h2><span class="num">08</span>Against Claude — coding ties, summaries split</h2>
+<p>On 15 coding tasks Sonnet, Opus, Haiku, Qwen4 and Qwen3.8-27B all scored 15; only Qwen3.6 DWQ fell to 11, so the test barely discriminates. Summaries were different: Qwen4 passed the format and got two facts wrong, Sonnet 5.5 passed the format and missed an error.</p>
+<table><thead><tr><th>Model</th><th>Coding (of 15)</th><th>Summary format</th><th>Summary facts</th></tr></thead><tbody><tr><td>Sonnet 5.5</td><td>15</td><td>pass</td><td>missed an error</td></tr><tr><td>Opus 5.5</td><td>15</td><td>pass</td><td>2 overshoots</td></tr><tr><td>Haiku 5.5</td><td>15</td><td>over the limit</td><td>1 causal claim</td></tr><tr><td>Qwen4</td><td>15</td><td>pass</td><td>2 wrong</td></tr><tr><td>Qwen3.8 27B</td><td>15</td><td>pass</td><td>1 inaccurate</td></tr><tr><td>Qwen3.6 DWQ</td><td>11</td><td>fail</td><td>4 wrong</td></tr></tbody></table>
+<p class="small">One generation per test; the grading is the author's own.</p>
+<p>A three.js nature scene: Qwen4 came out close to Sonnet, while Qwen3.8 stuck on a loading screen and failed after four fixes. A night city flipped it — Qwen4 read "night" too literally and made it too dark, worse than 3.6. Turning four photos into a 3D model ranked Opus first, Sonnet second, the rest similar; Qwen4 understood the basic shape. The author's ranking: "above Haiku 5.5, close to Sonnet 5.5".</p>
+</section>
+<section id="s9"><h2><span class="num">09</span>The security claim — four angles</h2>
+<p>He checked whether the model sends data out: files, sockets, network and outputs. The result — no outbound path found. With the network fully blocked the output was identical (233 characters), and none of 40 generated files contained Alibaba or Chinese addresses.</p>
+<table><thead><tr><th>Method</th><th>What he did</th><th>Result</th></tr></thead><tbody><tr><td>File check</td><td>headers, 4 .py files</td><td>no network code</td></tr><tr><td>Socket watch</td><td>lsof, 71 checks</td><td>0 sockets</td></tr><tr><td>Network block</td><td>block everything, then generate</td><td>identical output (233 chars)</td></tr><tr><td>Output check</td><td>40 generated files</td><td>0 Alibaba/China addresses</td></tr></tbody></table>
+<p class="small">Not covered — conditional behaviour in the weights · the password test was refused, so void · shell libraries were not tested.</p>
+<p>He also lists what the test cannot cover: conditional behaviour inside the weights, a password test that was refused and therefore void, and shell libraries left untested. Every measurement is a single run. Since there is no way to prove "absent" by reading weights, the conclusion is not verification but isolation — put a software layer in front that blocks the network while the model generates.</p>
+</section>
+<section id="s10"><h2><span class="num">10</span>Memory and the verdict</h2>
+<p>4bit wants 64GB or more and actually ran in about 21GB. 8bit wants 96GB and the file is 60.8GB; the author did not run it.</p>
+<table><thead><tr><th>Quant</th><th>Recommended memory</th><th>What he saw</th></tr></thead><tbody><tr><td>4bit</td><td>64GB or more</td><td>about 21GB</td></tr><tr><td>8bit</td><td>96GB or more</td><td>60.8GB file · not run</td></tr></tbody></table>
+<p>So the recommendation is conditional. If you need a million-token context and own a 64GB Mac, there is little else like it locally. If what you want is prefill speed and accurate summaries, Qwen3.6 DWQ and Claude still lead. His last line: don't trust it, cage it.</p>
+</section>
+<section id="script"><h2><span class="num">11</span>Transcript</h2><p>The auto-captions, cleaned up, in the original Korean. Check numbers and proper nouns against the body text.</p><details class="script"><summary>Open transcript</summary><div id="scriptBody"></div></details><p class="small">The video and script belong to Drive Tech Odyssey. This page quotes its numbers and screens as a note; the source mp4 is not distributed. Takedown on request.</p><p class="small"><a href="https://youtu.be/x__Lm-KnXVU" target="_blank" rel="noopener">youtu.be/x__Lm-KnXVU</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>Source video: Drive Tech Odyssey<br>영상 해부 · 정리 dogebi</div><div>Figures quoted from narration and screen. All measurements are one Mac, one run.<br>2026.12.11</div>
+</div></footer>
+<script>window.LANG="en";</script>
+<script src="../transcript.js"></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT){const ps=window.TRANSCRIPT.slice(0,400);sb.innerHTML=ps.map(p=>"<p>"+p+"</p>").join("");}
+</script></body></html>
