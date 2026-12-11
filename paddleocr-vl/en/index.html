@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaddleOCR-VL 1.8 — a crumpled receipt, read on the Mac</title>
+<meta name="description" content="A 115-second test of the 0.9B document model PaddleOCR-VL 1.8 on a 24GB Mac mini M5 Pro.">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/paddleocr-vl/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/paddleocr-vl/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/paddleocr-vl/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/paddleocr-vl/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/paddleocr-vl/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>VIDEO TEARDOWN · DOCUMENT MODEL / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a class="on" href="../en/">EN</a><a href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">VIDEO TEARDOWN · DOCUMENT MODEL</p>
+<h1>A crumpled receipt,<br>read entirely<br><em>on the Mac</em></h1>
+<p class="lede">Baidu's Paddle team released PaddleOCR-VL 1.8 on December 3 — a 0.9B text-reading model. Installed on a 24GB Mac mini M5 Pro, it got the amount and phone number right on all ten test photos and restored tables down to rows and columns. 2.4–3.3 seconds per photo on MLX, 23–60 seconds on CPU alone. Against Claude Haiku 5.5 the two split on the dark, shaken shots — each wrong in a different place.</p>
+</div><dl class="hero-meta">
+<dt>Source</dt><dd>Solostack<br>「PaddleOCR-VL 1.8」</dd>
+<dt>Published</dt><dd>2026.12.08 · 1:55</dd>
+<dt>Test machine</dt><dd>Mac mini M5 Pro 24GB · photos never left the machine</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">Contents</div>
+<a href="#s1">Verdict</a>
+<a href="#s2">What was tested</a>
+<a href="#s3">How it reads</a>
+<a href="#s4">Speed</a>
+<a href="#s5">Accuracy</a>
+<a href="#s6">Against Haiku</a>
+<a href="#s7">Both models' trap</a>
+<a href="#s8">Install and sources</a>
+<a href="#refs">Figures</a>
+<a href="#anatom">Anatomy</a>
+<a href="#script">Transcript</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>One-line verdict</h2>
+<p>Turning receipts into tables is usable on one Mac mini. All ten photos had their amounts and phone numbers read correctly, and tables survived with rows and columns intact. The catch: on blurry spots both models produce plausible wrong values, so anything headed for a spreadsheet still needs a check against the original.</p><div class="kpis">
+<div class="kpi"><span class="v">0.9B</span><span class="k">text-reading model</span></div>
+<div class="kpi"><span class="v">10 / 10</span><span class="k">amounts and phones correct</span></div>
+<div class="kpi"><span class="v">2.4–3.3s</span><span class="k">per photo · MLX</span></div>
+<div class="kpi"><span class="v">23–60s</span><span class="k">per photo · CPU only</span></div>
+</div><p class="small">Every figure comes from the video's narration or on-screen graphics. The test set is eight deliberately damaged photos plus two real ones from the web.</p></section>
+<section id="s2"><h2><span class="num">02</span>What was tested</h2>
+<p>Eight photos of test documents and receipts, deliberately crumpled, shadowed, shot off a monitor, or darkened and shaken. Two real photos from the web were added — a supermarket receipt and a public parking sign — for ten in total.</p><p>The conditions are bad on purpose, because real office photos usually are. A clean scan test would not show what this model is for.</p>
+<figure><img src="../assets/svg/en/testset.svg" alt="The ten test photos"><figcaption><b>0:22 · the ten test photos</b> The ten test photos</figcaption></figure>
+</section>
+<section id="s3"><h2><span class="num">03</span>How it reads — find, crop, read</h2>
+<p>First it finds the title, body and table regions in the photo. Version 1.8 pins region corners even when the paper is bent or tilted. The cropped regions then go to the 0.9B model, and tables come out with their row and column structure intact.</p><p>That is why the reading model is only 0.9B. Instead of understanding the whole photo at once, it is handed narrow crops with one job each — which is what lets it run on a 24GB Mac mini.</p></section>
+<section id="s4"><h2><span class="num">04</span>Speed — twenty times with the GPU</h2>
+<p>Eight test photos on CPU alone take 23 to 60 seconds each. Attach the Mac GPU (MLX) to the text-reading step and it drops to 2.4–3.3 seconds. A receipt the model had never seen took four seconds.</p>
+<figure><img src="../assets/svg/en/speed.svg" alt="Seconds per photo"><figcaption><b>0:22 · test set</b> Seconds per photo</figcaption></figure>
+<p>Against the time a person needs to retype one table, that gap decides whether this is usable. The numbers come from the same eight photos; heavier text will take longer.</p></section>
+<section id="s5"><h2><span class="num">05</span>Accuracy — every number right</h2>
+<p>Amounts and phone numbers were correct in all ten photos. What the author singles out is table restoration: the table in the photo comes back as a table with rows and columns, so it can be moved across without redrawing it by hand.</p><p>That is the difference from character-level OCR. Strip the characters and the table collapses into one line, leaving a person to rebuild the cells.</p></section>
+<section id="s6"><h2><span class="num">06</span>Against Claude Haiku 5.5 — four photos</h2>
+<p>Four of the ten were also shown, one at a time, to Claude Haiku 5.5. Both models got the two real photos almost entirely right. The split came on the two dark, shaken shots.</p>
+<table><thead><tr><th>Photo</th><th>PaddleOCR-VL 1.8</th><th>Claude Haiku 5.5</th></tr></thead><tbody><tr><td>Two real photos</td><td>almost all correct</td><td>almost all correct</td></tr><tr><td>Dark, shaken photos</td><td>numbers right, word wrong (무농약→무능력)</td><td>words right, amount wrong (9,192→9,991)</td></tr><tr><td>Parking sign small print</td><td>invented a sentence</td><td>marked unreadable</td></tr></tbody></table>
+<p>PaddleOCR-VL read the numbers but missed a word, turning “무농약” (pesticide-free) into “무능력” (incompetent). Haiku read the words but missed an amount, writing 9,991 for 9,192. On the small print of the parking sign, PaddleOCR produced a sentence that is not in the original; Haiku marked it unreadable.</p></section>
+<section id="s7"><h2><span class="num">07</span>Both models' trap</h2>
+<p>Different directions, same conclusion. Neither leaves a blurry gap blank — both fill it with something plausible. PaddleOCR wrote a sentence for a spot it could not read; Haiku changed a number to a plausible one.</p><p>Hence the advice: check against the original. Verify amounts and blurry text before the spreadsheet or the ledger. The gain from automation is entry time; the duty to verify stays with the person.</p></section>
+<section id="s8"><h2><span class="num">08</span>Install and sources</h2>
+<p>Installation follows PaddleOCR's official “PaddleOCR-VL Apple Silicon Usage Tutorial”. The weights are PaddlePaddle/PaddleOCR-VL-1.8 on Hugging Face; the code is PaddlePaddle/PaddleOCR on GitHub.</p>
+<ul class="links"><li>Model: <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8" target="_blank" rel="noopener">https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8</a></li><li>Docs: <a href="https://github.com/PaddlePaddle/PaddleOCR" target="_blank" rel="noopener">https://github.com/PaddlePaddle/PaddleOCR</a></li></ul>
+<p>Photos in the video come from Wikimedia Commons: the supermarket receipt by Woodarelaisku (CC BY-SA 3.0, representative name redacted) and the parking sign by Bykim2012 (CC0). Live-action footage is Karola G via Pexels; the 3D factory background and screen graphics are the author's own.</p>
+<p class="small">The video and script belong to Solostack. This page quotes its numbers and screens as a note; the source mp4 is not distributed. Takedown on request.</p>
+<p class="small"><a href="https://youtube.com/shorts/D-gDBSD62GM" target="_blank" rel="noopener">youtube.com/shorts/D-gDBSD62GM</a></p>
+</section>
+<section id="refs"><h2><span class="num">09</span>Reference figures</h2><p>Numbers from the video, redrawn as SVG. Labels follow the page language.</p><div class="gallery">
+<figure><img src="../assets/svg/en/testset.svg" alt="The ten test photos"><figcaption><span class="t">The ten test photos</span>Eight damaged on purpose, two real. Amounts and phone numbers right on all ten.</figcaption></figure>
+<figure><img src="../assets/svg/en/speed.svg" alt="Seconds per photo"><figcaption><span class="t">Seconds per photo</span>CPU 23–60 s, MLX 2.4–3.3 s; a first-time receipt took 4 s.</figcaption></figure>
+</div></section>
+<section id="anatom"><h2><span class="num">10</span>Video anatomy</h2><p>One minute fifty-five, no chapters. Screen graphics over a 3D factory background, no presenter. Captions are burned into the frame, so no stills are shipped here.</p>
+<h3>Screen types</h3><table><thead><tr><th>Type</th><th>Content</th></tr></thead><tbody><tr><td>Number cards</td><td>Time per photo and accuracy figures in large type.</td></tr><tr><td>Comparison tables</td><td>What PaddleOCR and Haiku each got wrong on the same photo, side by side.</td></tr><tr><td>Model cards</td><td>The Hugging Face model page and a pipeline diagram.</td></tr><tr><td>Background</td><td>A self-made 3D factory that visually carries the topic (warehouse, stock).</td></tr></tbody></table>
+<p class="small">No screen captures are used: the Korean captions are burned into the picture, so lifting frames would leave untranslated text on the other locales.</p></section>
+<section id="script"><h2><span class="num">11</span>Transcript</h2><p>The auto-captions, cleaned up, in the original Korean. Check numbers and proper nouns against the body text.</p><details class="script"><summary>Open transcript</summary><div id="scriptBody"></div></details></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>Source video: Solostack<br>영상 해부 · 정리 dogebi</div><div>Figures quoted from narration and screen; photo credits are in section 08.<br>2026.12.11</div>
+</div></footer>
+<script>window.LANG="en";</script>
+<script src="../transcript.js"></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#" + e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

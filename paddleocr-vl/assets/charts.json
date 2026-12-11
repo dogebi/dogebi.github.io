@@ -1,0 +1,32 @@
+{
+  "tag": "SOLOSTACK · PADDLEOCR-VL 1.8",
+  "charts": [
+    {
+      "id": "speed",
+      "type": "bars",
+      "title": { "ko": "장당 걸린 시간", "en": "Seconds per photo", "zh": "每张耗时", "ja": "1 枚あたりの時間" },
+      "sub": { "ko": "맥 미니 M5 Pro 24GB · 시험용 사진 8장 · 낮을수록 좋다", "en": "Mac mini M5 Pro 24GB, eight test photos — lower is better", "zh": "Mac mini M5 Pro 24GB，8 张试验照片 — 越低越好", "ja": "Mac mini M5 Pro 24GB・試験用 8 枚 — 低いほど良い" },
+      "rows": [
+        { "label": { "ko": "CPU 만 쓸 때", "en": "CPU only", "zh": "仅用 CPU", "ja": "CPU のみ" }, "value": 60, "display": "23–60", "unit": "s", "color": "red" },
+        { "label": { "ko": "MLX (맥 GPU)", "en": "MLX (Mac GPU)", "zh": "MLX（Mac GPU）", "ja": "MLX（Mac GPU）" }, "value": 3.3, "display": "2.4–3.3", "unit": "s", "color": "teal" },
+        { "label": { "ko": "MLX · 처음 본 영수증", "en": "MLX, first-time receipt", "zh": "MLX・首次见到的收据", "ja": "MLX・初見のレシート" }, "value": 4.0, "unit": "s", "color": "violet" }
+      ],
+      "y0": 330,
+      "step": 145,
+      "scale": 65,
+      "foot": { "ko": "글자 읽기 단계에 맥 GPU 를 붙이면 20배 안팎 빨라진다 — 표 만드는 시간이 분에서 초로", "en": "Attaching the Mac GPU to the text-reading step is roughly a twenty-fold gain — minutes become seconds", "zh": "给文字识别阶段接上 Mac GPU，快约 20 倍：分钟变秒", "ja": "文字読み取り段階に Mac GPU を足すと約 20 倍。分が秒になる" }
+    },
+    {
+      "id": "testset",
+      "type": "stack",
+      "title": { "ko": "시험 사진 10장의 구성", "en": "The ten test photos", "zh": "10 张试验照片的构成", "ja": "試験写真 10 枚の内訳" },
+      "sub": { "ko": "일부러 망가뜨린 8장 + 인터넷 실제 사진 2장", "en": "Eight deliberately damaged plus two real photos from the web", "zh": "8 张刻意弄差的 + 2 张网络真实照片", "ja": "わざと崩した 8 枚＋ネットの実写真 2 枚" },
+      "items": [
+        { "label": { "ko": "구김 · 그림자 · 모니터 촬영 · 어둡게 흔들기", "en": "Crumpled · shadowed · shot off a monitor · dark and shaken", "zh": "折痕・阴影・拍屏幕・暗且晃动", "ja": "折り目・影・モニター撮影・暗くぶれ" }, "value": "8", "size": 150, "color": "teal" },
+        { "label": { "ko": "인터넷 실제 사진 (영수증 · 주차장 안내판)", "en": "Real photos from the web (receipt, parking sign)", "zh": "网络真实照片（收据・停车场告示）", "ja": "ネットの実写真（レシート・駐車場案内）" }, "value": "2", "size": 96, "color": "violet" }
+      ],
+      "badge": { "big": "10", "small": "photos", "note": { "ko": "금액과 전화번호는 10장 모두 맞았다", "en": "Amounts and phone numbers correct on all ten", "zh": "10 张的金额与电话号码全部正确", "ja": "金額と電話番号は 10 枚すべて正解" } },
+      "foot": { "ko": "표는 줄과 칸까지 복원됐다 — 사진이 표가 되는 게 이 모델의 판매 포인트", "en": "Tables came back with rows and columns intact — that is what this model is selling", "zh": "表格连行与列都还原了 — 这是该模型的卖点", "ja": "表は行と列まで復元された — これがこのモデルの売り" }
+    }
+  ]
+}

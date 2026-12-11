@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaddleOCR-VL 1.8 — しわくちゃのレシートを Mac で</title>
+<meta name="description" content="0.9B の文書読み取りモデル PaddleOCR-VL 1.8 を 24GB の Mac mini M5 Pro で回した 115 秒の検証まとめ。">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/paddleocr-vl/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/paddleocr-vl/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/paddleocr-vl/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/paddleocr-vl/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/paddleocr-vl/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>動画解剖ノート · 文書モデル / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a class="on" href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">動画解剖ノート · 文書モデル</p>
+<h1>しわくちゃのレシートを、<br>この Mac の中だけで<br><em>表に変えた</em></h1>
+<p class="lede">Baidu の Paddle チームが 12 月 3 日に公開した PaddleOCR-VL 1.8（文字読み取りモデル 0.9B）を、24GB の Mac mini M5 Pro で動かした。10 枚の写真すべてで金額と電話番号が正解し、表は行と列まで復元された。MLX で 1 枚 2.4〜3.3 秒、CPU のみだと 23〜60 秒。Claude Haiku 5.5 との比較では、暗くぶれた写真でそれぞれ違う場所を間違えた。</p>
+</div><dl class="hero-meta">
+<dt>原典</dt><dd>Solostack<br>「PaddleOCR-VL 1.8」</dd>
+<dt>公開</dt><dd>2026.12.08 · 1:55</dd>
+<dt>実行環境</dt><dd>Mac mini M5 Pro 24GB · 写真は外に出ない</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目次</div>
+<a href="#s1">結論</a>
+<a href="#s2">何を試したか</a>
+<a href="#s3">読み取りの順序</a>
+<a href="#s4">速度</a>
+<a href="#s5">精度</a>
+<a href="#s6">Haiku との比較</a>
+<a href="#s7">両者の罠</a>
+<a href="#s8">導入と出典</a>
+<a href="#refs">参考図</a>
+<a href="#anatom">動画解剖</a>
+<a href="#script">スクリプト</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一行の結論</h2>
+<p>レシートを表にする作業は Mac mini 1 台で使える。10 枚すべてで金額と電話番号が正しく、表は行と列の構造ごと残った。ただしぼやけた箇所ではどちらのモデルも「それらしい誤答」を出すので、Excel に入れる前に原本と照合する条件が付く。</p><div class="kpis">
+<div class="kpi"><span class="v">0.9B</span><span class="k">文字読み取りモデル</span></div>
+<div class="kpi"><span class="v">10 / 10</span><span class="k">金額・電話が正解</span></div>
+<div class="kpi"><span class="v">2.4–3.3s</span><span class="k">1 枚 · MLX</span></div>
+<div class="kpi"><span class="v">23–60s</span><span class="k">1 枚 · CPU のみ</span></div>
+</div><p class="small">数値は動画のナレーションと画面から。試験写真はわざと崩した 8 枚とネットの実写真 2 枚。</p></section>
+<section id="s2"><h2><span class="num">02</span>何を試したか</h2>
+<p>試験用の案内文とレシートを折り曲げ、影を入れ、モニター越しに撮り、暗くしてぶらした写真が 8 枚。そこへネット上の実写真 2 枚（スーパーのレシート、公共駐車場の案内）を足して 10 枚。</p><p>条件をわざと悪くしたのは、実際の仕事写真がたいていそうだからだ。きれいなスキャンでは、このモデルの用途は見えない。</p>
+<figure><img src="../assets/svg/ja/testset.svg" alt="試験写真 10 枚"><figcaption><b>0:22 · 試験写真 10 枚</b> 試験写真 10 枚</figcaption></figure>
+</section>
+<section id="s3"><h2><span class="num">03</span>読み取りの順序 — 探し、切り、読む</h2>
+<p>まず写真から見出し・本文・表の領域を見つける。1.8 は紙が曲がっていても傾いていても、四隅で領域を捉える。切り出した領域を 0.9B モデルが読み、表は行と列の構造まで保って出力する。</p><p>読み取りモデルが 0.9B で済む理由がここにある。写真全体を一度に理解するのではなく、狭い領域に 1 つの仕事をさせる構造なので、24GB の Mac mini で動く。</p></section>
+<section id="s4"><h2><span class="num">04</span>速度 — GPU で 20 倍</h2>
+<p>試験写真 8 枚を CPU のみで回すと 1 枚 23〜60 秒。文字読み取り段階に Mac GPU（MLX）を足すと 2.4〜3.3 秒になる。初見のレシートは 4 秒だった。</p>
+<figure><img src="../assets/svg/ja/speed.svg" alt="1 枚あたりの時間"><figcaption><b>0:22 · 試験セット</b> 1 枚あたりの時間</figcaption></figure>
+<p>人が表 1 枚を打ち直す時間と比べれば、この差が実用を分ける。数値は同じ写真群での測定で、文字量が増えれば遅くなる。</p></section>
+<section id="s5"><h2><span class="num">05</span>精度 — 数字はすべて正解</h2>
+<p>10 枚すべてで金額と電話番号が合った。話者が特に挙げるのは表の復元だ。写真の中の表が、行と列を保った表として出てくるので、人が描き直さずに移せる。</p><p>文字だけの OCR との違いはここにある。文字だけ抜くと表は 1 行に潰れ、人がセルを切り直すことになる。</p></section>
+<section id="s6"><h2><span class="num">06</span>Claude Haiku 5.5 との比較 — 4 枚</h2>
+<p>10 枚のうち 4 枚は Claude Haiku 5.5 にも 1 枚ずつ見せた。実写真 2 枚はどちらもほぼ全問正解。差が出たのは暗くぶれた 2 枚だった。</p>
+<table><thead><tr><th>写真</th><th>PaddleOCR-VL 1.8</th><th>Claude Haiku 5.5</th></tr></thead><tbody><tr><td>実写真 2 枚</td><td>ほぼ全問正解</td><td>ほぼ全問正解</td></tr><tr><td>暗くぶれた写真</td><td>数字は正解・語を誤り（무농약→무능력）</td><td>語は正解・金額を誤り（9,192→9,991）</td></tr><tr><td>駐車場案内の小さい文字</td><td>存在しない文を生成</td><td>判読不能と表示</td></tr></tbody></table>
+<p>PaddleOCR は数字を当てて語を外した — 「무농약（無農薬）」を「무능력（無能）」と読んだ。Haiku は逆で、語はほぼ正しく読み、金額を外した — 9,192 を 9,991 と書いた。駐車場案内の小さな文字では、PaddleOCR が原文にない文を作り、Haiku は判読不能と表示した。</p></section>
+<section id="s7"><h2><span class="num">07</span>両者の罠</h2>
+<p>方向は違えど結論は同じ。どちらもぼやけた箇所を空欄にせず、それらしい値で埋める。PaddleOCR は読めない箇所に文を作り、Haiku は数字をそれらしく変えた。</p><p>だから助言は原本との照合になる。Excel や帳簿に入れる前に、金額とぼやけた文字を原本と突き合わせる。自動化の利得は入力時間で、検証の責任は人に残る。</p></section>
+<section id="s8"><h2><span class="num">08</span>導入と出典</h2>
+<p>導入は PaddleOCR 公式ドキュメントの「PaddleOCR-VL Apple Silicon Usage Tutorial」に従った。重みは Hugging Face の PaddlePaddle/PaddleOCR-VL-1.8、コードは GitHub の PaddlePaddle/PaddleOCR。</p>
+<ul class="links"><li>モデル: <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8" target="_blank" rel="noopener">https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8</a></li><li>公式ドキュメント: <a href="https://github.com/PaddlePaddle/PaddleOCR" target="_blank" rel="noopener">https://github.com/PaddlePaddle/PaddleOCR</a></li></ul>
+<p>動画内の写真はウィキメディア・コモンズ。スーパーのレシートは Woodarelaisku（CC BY-SA 3.0、代表者名は伏せ字）、駐車場案内は Bykim2012（CC0）。実写素材は Karola G（Pexels）、背景の 3D 工場と画面グラフィックは話者の自作と明記されている。</p>
+<p class="small">原典とスクリプトは Solostack のもの。本ページは数値と画面を引用したノートで、元の mp4 は配布しない。権利者の申し出があれば取り下げる。</p>
+<p class="small"><a href="https://youtube.com/shorts/D-gDBSD62GM" target="_blank" rel="noopener">youtube.com/shorts/D-gDBSD62GM</a></p>
+</section>
+<section id="refs"><h2><span class="num">09</span>参考図</h2><p>動画の数値を SVG で描き直した。ラベルはページの言語に従う。</p><div class="gallery">
+<figure><img src="../assets/svg/ja/testset.svg" alt="試験写真 10 枚"><figcaption><span class="t">試験写真 10 枚</span>わざと崩した 8 枚＋実写真 2 枚。10 枚とも金額と電話番号は正解。</figcaption></figure>
+<figure><img src="../assets/svg/ja/speed.svg" alt="1 枚あたりの時間"><figcaption><span class="t">1 枚あたりの時間</span>CPU 23〜60 秒、MLX 2.4〜3.3 秒。初見のレシートは 4 秒。</figcaption></figure>
+</div></section>
+<section id="anatom"><h2><span class="num">10</span>動画解剖</h2><p>1 分 55 秒、チャプターなし。3D 工場の背景に画面グラフィックを重ねる構成で、人物は出ない。字幕が画面に焼き込まれているため、フレームは載せていない。</p>
+<h3>画面の種類</h3><table><thead><tr><th>種類</th><th>内容</th></tr></thead><tbody><tr><td>数字カード</td><td>1 枚あたりの時間と精度を大きな文字で示す。</td></tr><tr><td>比較表</td><td>PaddleOCR と Haiku が同じ写真で何を間違えたかを並べる。</td></tr><tr><td>モデルカード</td><td>Hugging Face のモデルページとパイプライン図。</td></tr><tr><td>背景</td><td>自作の 3D 工場 — 倉庫と在庫という主題を視覚的に支える。</td></tr></tbody></table>
+<p class="small">画面キャプチャは使っていない。韓国語字幕が画面に焼き込まれており、そのまま移すと他言語ページに未翻訳の文字が残るため。</p></section>
+<section id="script"><h2><span class="num">11</span>スクリプト</h2><p>自動字幕を整えた韓国語の原文。数値と固有名詞は本文と照合して読んでほしい。</p><details class="script"><summary>スクリプトを開く</summary><div id="scriptBody"></div></details></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原典: Solostack<br>영상 해부 · 정리 dogebi</div><div>数値は動画のナレーションと画面から。写真の出典は本文 08 節に記した。<br>2026.12.11</div>
+</div></footer>
+<script>window.LANG="ja";</script>
+<script src="../transcript.js"></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#" + e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

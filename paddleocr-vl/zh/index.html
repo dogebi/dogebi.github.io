@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaddleOCR-VL 1.8 — 在 Mac 上读皱巴巴的收据</title>
+<meta name="description" content="在 24GB 的 Mac mini M5 Pro 上运行 0.9B 文档模型 PaddleOCR-VL 1.8 的 115 秒实测整理。">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/paddleocr-vl/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/paddleocr-vl/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/paddleocr-vl/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/paddleocr-vl/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/paddleocr-vl/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>视频拆解笔记 · 文档模型 / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a class="on" href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">视频拆解笔记 · 文档模型</p>
+<h1>皱巴巴的收据，<br>只在这台 Mac 上<br><em>变成了表格</em></h1>
+<p class="lede">百度飞桨团队 12 月 3 日发布 PaddleOCR-VL 1.8（读字模型 0.9B）。在 24GB 的 Mac mini M5 Pro 上运行，10 张测试照片的金额与电话号码全部正确，表格连行列都还原了。MLX 每张 2.4~3.3 秒，仅用 CPU 则 23~60 秒。与 Claude Haiku 5.5 相比，在昏暗且晃动的照片上各自错了不同的地方。</p>
+</div><dl class="hero-meta">
+<dt>原片</dt><dd>Solostack<br>「PaddleOCR-VL 1.8」</dd>
+<dt>发布</dt><dd>2026.12.08 · 1:55</dd>
+<dt>运行环境</dt><dd>Mac mini M5 Pro 24GB · 照片不出本机</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目录</div>
+<a href="#s1">一句话结论</a>
+<a href="#s2">测试了什么</a>
+<a href="#s3">读取流程</a>
+<a href="#s4">速度</a>
+<a href="#s5">准确率</a>
+<a href="#s6">与 Haiku 对比</a>
+<a href="#s7">两者的陷阱</a>
+<a href="#s8">安装与出处</a>
+<a href="#refs">参考图表</a>
+<a href="#anatom">视频拆解</a>
+<a href="#script">脚本</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一句话结论</h2>
+<p>把收据转成表格，一台 Mac mini 就够用。10 张照片的金额与电话全部正确，表格连行列结构都保住了。但模糊处两个模型都会给出看似合理的错误值 —— 进 Excel 之前仍要与原件核对。</p><div class="kpis">
+<div class="kpi"><span class="v">0.9B</span><span class="k">读字模型规模</span></div>
+<div class="kpi"><span class="v">10 / 10</span><span class="k">金额・电话正确</span></div>
+<div class="kpi"><span class="v">2.4–3.3s</span><span class="k">每张 · MLX</span></div>
+<div class="kpi"><span class="v">23–60s</span><span class="k">每张 · 仅 CPU</span></div>
+</div><p class="small">数字取自视频旁白与画面。测试集为 8 张刻意弄差的照片加 2 张网络真实照片。</p></section>
+<section id="s2"><h2><span class="num">02</span>测试了什么</h2>
+<p>把试验用告示和收据折皱、加阴影、对着屏幕拍摄、调暗并晃动，共 8 张。再加上网络上的 2 张真实照片（超市收据、公共停车场告示），合计 10 张。</p><p>故意把条件弄差，是因为真实的办公照片通常如此。干净的扫描件测不出这个模型的用途。</p>
+<figure><img src="../assets/svg/zh/testset.svg" alt="10 张试验照片"><figcaption><b>0:22 · 10 张测试照片</b> 10 张试验照片</figcaption></figure>
+</section>
+<section id="s3"><h2><span class="num">03</span>读取流程 — 找、切、读</h2>
+<p>先在照片中定位标题、正文与表格区域。1.8 版本即使纸张弯曲或倾斜，也能用四个角点框住。切出的区域交给 0.9B 模型读取，表格连行列结构一起输出。</p><p>读字模型只有 0.9B 的原因就在这里：不整体理解一张照片，而是切成小块各做一件事，所以能在 24GB 的 Mac mini 上跑。</p></section>
+<section id="s4"><h2><span class="num">04</span>速度 — 接上 GPU 快二十倍</h2>
+<p>8 张试验照片仅用 CPU 时每张 23~60 秒。把文字识别阶段交给 Mac GPU（MLX）后降到 2.4~3.3 秒。首次见到的收据是 4 秒。</p>
+<figure><img src="../assets/svg/zh/speed.svg" alt="每张耗时"><figcaption><b>0:22 · 测试集</b> 每张耗时</figcaption></figure>
+<p>与人工把一张表敲进电脑相比，这个差距决定能否实用。数据来自同一组照片，文字量更大的照片会更慢。</p></section>
+<section id="s5"><h2><span class="num">05</span>准确率 — 号码全对</h2>
+<p>10 张照片的金额与电话全部正确。作者特别强调的是表格还原：照片里的表会以保留行列的表输出，不必人手重画。</p><p>这是与纯字符 OCR 的分界。只抽字符，表格会被压成一行，还得人重新分格。</p></section>
+<section id="s6"><h2><span class="num">06</span>与 Claude Haiku 5.5 对比 — 4 张</h2>
+<p>10 张中的 4 张也逐张给 Claude Haiku 5.5 看过。2 张真实照片两者几乎全对，分歧出现在 2 张昏暗且晃动的照片上。</p>
+<table><thead><tr><th>照片</th><th>PaddleOCR-VL 1.8</th><th>Claude Haiku 5.5</th></tr></thead><tbody><tr><td>真实照片 2 张</td><td>几乎全对</td><td>几乎全对</td></tr><tr><td>昏暗晃动照片</td><td>数字对・词错（무농약→무능력）</td><td>词对・金额错（9,192→9,991）</td></tr><tr><td>停车场告示小字</td><td>生成了不存在的句子</td><td>标注无法辨认</td></tr></tbody></table>
+<p>PaddleOCR 数字读对、词读错 —— 把「무농약（无农药）」读成「무능력（无能）」。Haiku 相反，词大多读对、金额读错 —— 把 9,192 写成 9,991。停车场告示的小字，PaddleOCR 生成了原文没有的句子，Haiku 标注为无法辨认。</p></section>
+<section id="s7"><h2><span class="num">07</span>两者的陷阱</h2>
+<p>方向不同，结论相同：两个模型都不留空白，而是用看似合理的值填满。PaddleOCR 为读不出的地方编了一句，Haiku 把数字改成了像样的数。</p><p>所以建议是与原件核对。进 Excel 或账簿之前，把金额和模糊字迹对照原件。自动化的收益是录入时间，核对的責任仍留给人。</p></section>
+<section id="s8"><h2><span class="num">08</span>安装与出处</h2>
+<p>安装按 PaddleOCR 官方文档「PaddleOCR-VL Apple Silicon Usage Tutorial」进行。权重在 Hugging Face 的 PaddlePaddle/PaddleOCR-VL-1.8，代码在 GitHub 的 PaddlePaddle/PaddleOCR。</p>
+<ul class="links"><li>模型: <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8" target="_blank" rel="noopener">https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8</a></li><li>官方文档: <a href="https://github.com/PaddlePaddle/PaddleOCR" target="_blank" rel="noopener">https://github.com/PaddlePaddle/PaddleOCR</a></li></ul>
+<p>视频中的照片来自维基共享资源：超市收据为 Woodarelaisku（CC BY-SA 3.0，代表姓名已遮），停车场告示为 Bykim2012（CC0）。实拍素材为 Karola G（Pexels），背景 3D 工厂与画面图形由作者自制。</p>
+<p class="small">原片与脚本归 Solostack 所有。本页引用其数字与画面作为笔记，不发布原始 mp4。如权利人要求即撤下。</p>
+<p class="small"><a href="https://youtube.com/shorts/D-gDBSD62GM" target="_blank" rel="noopener">youtube.com/shorts/D-gDBSD62GM</a></p>
+</section>
+<section id="refs"><h2><span class="num">09</span>参考图表</h2><p>按视频数字重绘为 SVG，标签随页面语言。</p><div class="gallery">
+<figure><img src="../assets/svg/zh/testset.svg" alt="10 张试验照片"><figcaption><span class="t">10 张试验照片</span>8 张刻意弄差＋2 张真实照片。10 张金额与电话全部正确。</figcaption></figure>
+<figure><img src="../assets/svg/zh/speed.svg" alt="每张耗时"><figcaption><span class="t">每张耗时</span>CPU 23~60 秒，MLX 2.4~3.3 秒；首次见到的收据 4 秒。</figcaption></figure>
+</div></section>
+<section id="anatom"><h2><span class="num">10</span>视频拆解</h2><p>1 分 55 秒，无章节。3D 工厂背景上叠加屏幕图形，没有人物。字幕直接烧在画面里，因此本页不放截图。</p>
+<h3>画面类型</h3><table><thead><tr><th>类型</th><th>内容</th></tr></thead><tbody><tr><td>数字卡</td><td>用大字展示每张耗时与准确率。</td></tr><tr><td>对比表</td><td>把 PaddleOCR 与 Haiku 在同一张照片上的错误并排呈现。</td></tr><tr><td>模型卡</td><td>Hugging Face 模型页与流程示意。</td></tr><tr><td>背景</td><td>自制的 3D 工厂 —— 用仓库与库存呼应主题。</td></tr></tbody></table>
+<p class="small">不使用画面截图：韩语字幕烧在画面内，直接搬运会让其他语言页面出现未翻译文字。</p></section>
+<section id="script"><h2><span class="num">11</span>脚本</h2><p>自动字幕整理后的韩语原文。数字与专有名词请与正文对照。</p><details class="script"><summary>展开脚本</summary><div id="scriptBody"></div></details></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原片：Solostack<br>영상 해부 · 정리 dogebi</div><div>数字引自视频旁白与画面；照片出处在正文第 08 节。<br>2026.12.11</div>
+</div></footer>
+<script>window.LANG="zh";</script>
+<script src="../transcript.js"></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#" + e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

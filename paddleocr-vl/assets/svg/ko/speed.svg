@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<rect width="1600" height="900" fill="#0b0f15"/>
+<g stroke="#243040" stroke-width="1" opacity=".45"><path d="M0 120H1600M0 812H1600"/></g>
+<text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">SOLOSTACK · PADDLEOCR-VL 1.8</text>
+<text x="88" y="196" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">장당 걸린 시간</text>
+<text x="88" y="242" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="24" fill="#93a0b1">맥 미니 M5 Pro 24GB · 시험용 사진 8장 · 낮을수록 좋다</text>
+<text x="88" y="306" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">CPU 만 쓸 때</text>
+<rect x="88" y="330" width="880" height="72" rx="10" fill="#161e29"/>
+<rect x="88" y="330" width="812" height="72" rx="10" fill="#ff6b5e"/>
+<text x="1010" y="378" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="44" font-weight="700" fill="#ff6b5e">23–60<tspan font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" dx="12" fill="#93a0b1">s</tspan></text>
+<text x="88" y="451" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">MLX (맥 GPU)</text>
+<rect x="88" y="475" width="880" height="72" rx="10" fill="#161e29"/>
+<rect x="88" y="475" width="44" height="72" rx="10" fill="#2fd3a8"/>
+<text x="1010" y="523" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="44" font-weight="700" fill="#2fd3a8">2.4–3.3<tspan font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" dx="12" fill="#93a0b1">s</tspan></text>
+<text x="88" y="596" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">MLX · 처음 본 영수증</text>
+<rect x="88" y="620" width="880" height="72" rx="10" fill="#161e29"/>
+<rect x="88" y="620" width="54" height="72" rx="10" fill="#b9a6ff"/>
+<text x="1010" y="668" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="44" font-weight="700" fill="#b9a6ff">4<tspan font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="22" font-weight="400" dx="12" fill="#93a0b1">s</tspan></text>
+<text x="88" y="858" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="21" fill="#93a0b1">글자 읽기 단계에 맥 GPU 를 붙이면 20배 안팎 빨라진다 — 표 만드는 시간이 분에서 초로</text>
+</svg>
