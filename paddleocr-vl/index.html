@@ -45,6 +45,8 @@
 <section id="s2"><h2><span class="num">02</span>무엇을 시험했나</h2>
 <p>시험용 안내문과 영수증을 구기고, 그림자를 넣고, 모니터째 찍고, 어둡게 흔든 사진 여덟 장. 여기에 인터넷에 올라온 실제 사진 두 장(마트 영수증, 공영주차장 안내판)을 더해 열 장이다.</p><p>조건을 일부러 나쁘게 만든 이유는 실제 업무 사진이 대개 그렇기 때문이다. 스캔본을 깨끗하게 넣는 시험은 이 모델의 용도를 보여주지 못한다.</p>
 <figure><img src="assets/svg/ko/testset.svg" alt="시험 사진 10장"><figcaption><b>0:22 · 시험 사진 10장</b> 시험 사진 10장</figcaption></figure>
+<figure class="photo"><img src="assets/img/receipt.jpg" alt="마트 영수증 원본 사진" width="900" height="1205"><figcaption><b>0:52 · 실제 사진 ①</b> 마트 영수증 원본. 시험에 쓴 실제 사진 두 장 가운데 하나다.</figcaption></figure>
+<p class="small">사진: Wikimedia Commons · Woodarelaisku (CC BY-SA 3.0). 대표·계산원 이름은 가렸습니다.</p>
 </section>
 <section id="s3"><h2><span class="num">03</span>읽는 순서 — 찾고, 자르고, 읽는다</h2>
 <p>먼저 사진에서 제목·본문·표가 있는 영역을 찾는다. 1.8 버전은 휘거나 기울어진 영역도 네 꼭짓점으로 잡는다. 이렇게 잘라낸 영역을 0.9B 모델이 읽고, 표는 줄과 칸 구조까지 살려서 내놓는다.</p><p>글자를 읽는 모델이 0.9B로 작은 이유가 여기 있다. 사진 전체를 한 번에 이해하는 대신, 영역을 잘라 좁은 일만 시키는 구조다. 그래서 맥 미니 24GB에서 돌아간다.</p></section>
@@ -62,8 +64,8 @@
 <p>방향은 다르지만 결론은 같다. 두 모델 모두 흐린 곳을 비워 두지 않고 그럴듯한 값으로 채운다. 패들은 읽지 못한 자리에 문장을 지어냈고, 하이쿠는 숫자를 그럴듯하게 바꿔 적었다.</p><p>그래서 화자의 권고는 원본 대조다. 엑셀이나 장부에 넣기 전에 금액과 흐린 글씨를 원본과 맞춰 보라는 것. 자동화의 이득은 '입력 시간'에서 오고, 검증 책임은 사람에게 남는다.</p></section>
 <section id="s8"><h2><span class="num">08</span>설치와 출처</h2>
 <p>설치는 패들 OCR 공식 문서의 'PaddleOCR-VL Apple Silicon Usage Tutorial'을 따랐다. 모델은 Hugging Face의 PaddlePaddle/PaddleOCR-VL-1.8, 코드는 GitHub PaddlePaddle/PaddleOCR에서 받는다.</p>
-<ul class="links"><li>모델: <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8" target="_blank" rel="noopener">https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8</a></li><li>공식 문서: <a href="https://github.com/PaddlePaddle/PaddleOCR" target="_blank" rel="noopener">https://github.com/PaddlePaddle/PaddleOCR</a></li></ul>
-<p>영상 속 사진 출처는 위키미디어 커먼즈다. 마트 영수증은 Woodarelaisku(CC BY-SA 3.0, 대표 이름은 가림), 공영주차장 안내문은 Bykim2012(CC0). 실사 영상은 Karola G(Pexels), 배경 3D 공장과 화면 그래픽은 화자가 직접 만들었다고 밝힌다.</p>
+<ul class="links"><li>모델: <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8" target="_blank" rel="noopener">https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8</a></li><li>공식 문서: <a href="https://github.com/PaddlePaddle/PaddleOCR" target="_blank" rel="noopener">https://github.com/PaddlePaddle/PaddleOCR</a></li><li>사진 원본: <a href="https://commons.wikimedia.org/wiki/File:SK_Korea_tour_%E9%A6%96%E7%88%BE_supermarket_official_receipt_computer_print_out_in_Korean_language_only_July-2013.JPG" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:SK_Korea_tour_%E9%A6%96%E7%88%BE_supermarket_official_receipt_computer_print_out_in_Korean_language_only_July-2013.JPG</a></li></ul>
+<p>영상 속 사진 출처는 위키미디어 커먼즈다. 마트 영수증은 Woodarelaisku(CC BY-SA 3.0, 대표·계산원 이름은 가림), 공영주차장 안내문은 Bykim2012(CC0). 실사 영상은 Karola G(Pexels), 배경 3D 공장과 화면 그래픽은 화자가 직접 만들었다고 밝힌다.</p>
 <p class="small">원본 영상과 대본은 Solostack의 것입니다. 수치와 화면을 인용해 정리한 노트이며, 원본 mp4는 배포하지 않습니다. 권리자 요청 시 내리겠습니다.</p>
 <p class="small"><a href="https://youtube.com/shorts/D-gDBSD62GM" target="_blank" rel="noopener">youtube.com/shorts/D-gDBSD62GM</a></p>
 </section>

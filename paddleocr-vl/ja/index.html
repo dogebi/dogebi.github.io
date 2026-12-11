@@ -45,6 +45,8 @@
 <section id="s2"><h2><span class="num">02</span>何を試したか</h2>
 <p>試験用の案内文とレシートを折り曲げ、影を入れ、モニター越しに撮り、暗くしてぶらした写真が 8 枚。そこへネット上の実写真 2 枚（スーパーのレシート、公共駐車場の案内）を足して 10 枚。</p><p>条件をわざと悪くしたのは、実際の仕事写真がたいていそうだからだ。きれいなスキャンでは、このモデルの用途は見えない。</p>
 <figure><img src="../assets/svg/ja/testset.svg" alt="試験写真 10 枚"><figcaption><b>0:22 · 試験写真 10 枚</b> 試験写真 10 枚</figcaption></figure>
+<figure class="photo"><img src="../assets/img/receipt.jpg" alt="スーパーのレシートの実写真" width="900" height="1205"><figcaption><b>0:52 · 実写真 ①</b> スーパーのレシート原図。試験に使った実写真 2 枚のうちの 1 枚。</figcaption></figure>
+<p class="small">写真: Wikimedia Commons · Woodarelaisku（CC BY-SA 3.0）。代表者・レジ担当の氏名は伏せています。</p>
 </section>
 <section id="s3"><h2><span class="num">03</span>読み取りの順序 — 探し、切り、読む</h2>
 <p>まず写真から見出し・本文・表の領域を見つける。1.8 は紙が曲がっていても傾いていても、四隅で領域を捉える。切り出した領域を 0.9B モデルが読み、表は行と列の構造まで保って出力する。</p><p>読み取りモデルが 0.9B で済む理由がここにある。写真全体を一度に理解するのではなく、狭い領域に 1 つの仕事をさせる構造なので、24GB の Mac mini で動く。</p></section>
@@ -62,8 +64,8 @@
 <p>方向は違えど結論は同じ。どちらもぼやけた箇所を空欄にせず、それらしい値で埋める。PaddleOCR は読めない箇所に文を作り、Haiku は数字をそれらしく変えた。</p><p>だから助言は原本との照合になる。Excel や帳簿に入れる前に、金額とぼやけた文字を原本と突き合わせる。自動化の利得は入力時間で、検証の責任は人に残る。</p></section>
 <section id="s8"><h2><span class="num">08</span>導入と出典</h2>
 <p>導入は PaddleOCR 公式ドキュメントの「PaddleOCR-VL Apple Silicon Usage Tutorial」に従った。重みは Hugging Face の PaddlePaddle/PaddleOCR-VL-1.8、コードは GitHub の PaddlePaddle/PaddleOCR。</p>
-<ul class="links"><li>モデル: <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8" target="_blank" rel="noopener">https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8</a></li><li>公式ドキュメント: <a href="https://github.com/PaddlePaddle/PaddleOCR" target="_blank" rel="noopener">https://github.com/PaddlePaddle/PaddleOCR</a></li></ul>
-<p>動画内の写真はウィキメディア・コモンズ。スーパーのレシートは Woodarelaisku（CC BY-SA 3.0、代表者名は伏せ字）、駐車場案内は Bykim2012（CC0）。実写素材は Karola G（Pexels）、背景の 3D 工場と画面グラフィックは話者の自作と明記されている。</p>
+<ul class="links"><li>モデル: <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8" target="_blank" rel="noopener">https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8</a></li><li>公式ドキュメント: <a href="https://github.com/PaddlePaddle/PaddleOCR" target="_blank" rel="noopener">https://github.com/PaddlePaddle/PaddleOCR</a></li><li>写真の原典: <a href="https://commons.wikimedia.org/wiki/File:SK_Korea_tour_%E9%A6%96%E7%88%BE_supermarket_official_receipt_computer_print_out_in_Korean_language_only_July-2013.JPG" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:SK_Korea_tour_%E9%A6%96%E7%88%BE_supermarket_official_receipt_computer_print_out_in_Korean_language_only_July-2013.JPG</a></li></ul>
+<p>動画内の写真はウィキメディア・コモンズ。スーパーのレシートは Woodarelaisku（CC BY-SA 3.0、代表者名・レジ担当名は伏せ字）、駐車場案内は Bykim2012（CC0）。実写素材は Karola G（Pexels）、背景の 3D 工場と画面グラフィックは話者の自作と明記されている。</p>
 <p class="small">原典とスクリプトは Solostack のもの。本ページは数値と画面を引用したノートで、元の mp4 は配布しない。権利者の申し出があれば取り下げる。</p>
 <p class="small"><a href="https://youtube.com/shorts/D-gDBSD62GM" target="_blank" rel="noopener">youtube.com/shorts/D-gDBSD62GM</a></p>
 </section>

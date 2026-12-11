@@ -45,6 +45,8 @@
 <section id="s2"><h2><span class="num">02</span>测试了什么</h2>
 <p>把试验用告示和收据折皱、加阴影、对着屏幕拍摄、调暗并晃动，共 8 张。再加上网络上的 2 张真实照片（超市收据、公共停车场告示），合计 10 张。</p><p>故意把条件弄差，是因为真实的办公照片通常如此。干净的扫描件测不出这个模型的用途。</p>
 <figure><img src="../assets/svg/zh/testset.svg" alt="10 张试验照片"><figcaption><b>0:22 · 10 张测试照片</b> 10 张试验照片</figcaption></figure>
+<figure class="photo"><img src="../assets/img/receipt.jpg" alt="超市收据原图" width="900" height="1205"><figcaption><b>0:52 · 真实照片 ①</b> 超市收据原图 —— 测试所用两张真实照片之一。</figcaption></figure>
+<p class="small">照片：维基共享资源 · Woodarelaisku（CC BY-SA 3.0）。代表与收银员姓名已遮盖。</p>
 </section>
 <section id="s3"><h2><span class="num">03</span>读取流程 — 找、切、读</h2>
 <p>先在照片中定位标题、正文与表格区域。1.8 版本即使纸张弯曲或倾斜，也能用四个角点框住。切出的区域交给 0.9B 模型读取，表格连行列结构一起输出。</p><p>读字模型只有 0.9B 的原因就在这里：不整体理解一张照片，而是切成小块各做一件事，所以能在 24GB 的 Mac mini 上跑。</p></section>
@@ -62,8 +64,8 @@
 <p>方向不同，结论相同：两个模型都不留空白，而是用看似合理的值填满。PaddleOCR 为读不出的地方编了一句，Haiku 把数字改成了像样的数。</p><p>所以建议是与原件核对。进 Excel 或账簿之前，把金额和模糊字迹对照原件。自动化的收益是录入时间，核对的責任仍留给人。</p></section>
 <section id="s8"><h2><span class="num">08</span>安装与出处</h2>
 <p>安装按 PaddleOCR 官方文档「PaddleOCR-VL Apple Silicon Usage Tutorial」进行。权重在 Hugging Face 的 PaddlePaddle/PaddleOCR-VL-1.8，代码在 GitHub 的 PaddlePaddle/PaddleOCR。</p>
-<ul class="links"><li>模型: <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8" target="_blank" rel="noopener">https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8</a></li><li>官方文档: <a href="https://github.com/PaddlePaddle/PaddleOCR" target="_blank" rel="noopener">https://github.com/PaddlePaddle/PaddleOCR</a></li></ul>
-<p>视频中的照片来自维基共享资源：超市收据为 Woodarelaisku（CC BY-SA 3.0，代表姓名已遮），停车场告示为 Bykim2012（CC0）。实拍素材为 Karola G（Pexels），背景 3D 工厂与画面图形由作者自制。</p>
+<ul class="links"><li>模型: <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8" target="_blank" rel="noopener">https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8</a></li><li>官方文档: <a href="https://github.com/PaddlePaddle/PaddleOCR" target="_blank" rel="noopener">https://github.com/PaddlePaddle/PaddleOCR</a></li><li>照片原图: <a href="https://commons.wikimedia.org/wiki/File:SK_Korea_tour_%E9%A6%96%E7%88%BE_supermarket_official_receipt_computer_print_out_in_Korean_language_only_July-2013.JPG" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:SK_Korea_tour_%E9%A6%96%E7%88%BE_supermarket_official_receipt_computer_print_out_in_Korean_language_only_July-2013.JPG</a></li></ul>
+<p>视频中的照片来自维基共享资源：超市收据为 Woodarelaisku（CC BY-SA 3.0，代表与收银员姓名已遮），停车场告示为 Bykim2012（CC0）。实拍素材为 Karola G（Pexels），背景 3D 工厂与画面图形由作者自制。</p>
 <p class="small">原片与脚本归 Solostack 所有。本页引用其数字与画面作为笔记，不发布原始 mp4。如权利人要求即撤下。</p>
 <p class="small"><a href="https://youtube.com/shorts/D-gDBSD62GM" target="_blank" rel="noopener">youtube.com/shorts/D-gDBSD62GM</a></p>
 </section>

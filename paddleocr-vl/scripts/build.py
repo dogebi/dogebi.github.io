@@ -8,6 +8,8 @@ import pathlib, json, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VIDEO = "D-gDBSD62GM"
 DATE = "2026.12.11"
+COMMONS = ("https://commons.wikimedia.org/wiki/File:SK_Korea_tour_%E9%A6%96%E7%88%BE_supermarket_"
+           "official_receipt_computer_print_out_in_Korean_language_only_July-2013.JPG")
 
 GAL = [
     ("testset", {"ko": "시험 사진 10장", "en": "The ten test photos", "zh": "10 张试验照片", "ja": "試験写真 10 枚"},
@@ -15,6 +17,21 @@ GAL = [
     ("speed", {"ko": "장당 걸린 시간", "en": "Seconds per photo", "zh": "每张耗时", "ja": "1 枚あたりの時間"},
      {"ko": "CPU 23~60초, MLX 2.4~3.3초. 처음 본 영수증은 4초.", "en": "CPU 23–60 s, MLX 2.4–3.3 s; a first-time receipt took 4 s.", "zh": "CPU 23~60 秒，MLX 2.4~3.3 秒；首次见到的收据 4 秒。", "ja": "CPU 23〜60 秒、MLX 2.4〜3.3 秒。初見のレシートは 4 秒。"}),
 ]
+
+PHOTO = {
+    "ko": {"alt": "마트 영수증 원본 사진", "cap": "0:52 · 실제 사진 ①",
+           "t": "마트 영수증 원본. 시험에 쓴 실제 사진 두 장 가운데 하나다.",
+           "src": "사진: Wikimedia Commons · Woodarelaisku (CC BY-SA 3.0). 대표·계산원 이름은 가렸습니다."},
+    "en": {"alt": "Photograph of the supermarket receipt used in the test", "cap": "0:52 · real photo 1",
+           "t": "The supermarket receipt itself — one of the two real photos in the test.",
+           "src": "Photo: Wikimedia Commons · Woodarelaisku (CC BY-SA 3.0). Representative and cashier names redacted."},
+    "zh": {"alt": "超市收据原图", "cap": "0:52 · 真实照片 ①",
+           "t": "超市收据原图 —— 测试所用两张真实照片之一。",
+           "src": "照片：维基共享资源 · Woodarelaisku（CC BY-SA 3.0）。代表与收银员姓名已遮盖。"},
+    "ja": {"alt": "スーパーのレシートの実写真", "cap": "0:52 · 実写真 ①",
+           "t": "スーパーのレシート原図。試験に使った実写真 2 枚のうちの 1 枚。",
+           "src": "写真: Wikimedia Commons · Woodarelaisku（CC BY-SA 3.0）。代表者・レジ担当の氏名は伏せています。"},
+}
 
 T = {
 "ko": {
@@ -54,8 +71,8 @@ T = {
    "p2":"그래서 화자의 권고는 원본 대조다. 엑셀이나 장부에 넣기 전에 금액과 흐린 글씨를 원본과 맞춰 보라는 것. 자동화의 이득은 '입력 시간'에서 오고, 검증 책임은 사람에게 남는다."},
  "s8": {"h":"설치와 출처",
    "p":"설치는 패들 OCR 공식 문서의 'PaddleOCR-VL Apple Silicon Usage Tutorial'을 따랐다. 모델은 Hugging Face의 PaddlePaddle/PaddleOCR-VL-1.8, 코드는 GitHub PaddlePaddle/PaddleOCR에서 받는다.",
-   "p2":"영상 속 사진 출처는 위키미디어 커먼즈다. 마트 영수증은 Woodarelaisku(CC BY-SA 3.0, 대표 이름은 가림), 공영주차장 안내문은 Bykim2012(CC0). 실사 영상은 Karola G(Pexels), 배경 3D 공장과 화면 그래픽은 화자가 직접 만들었다고 밝힌다.",
-   "links":[["모델","https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"],["공식 문서","https://github.com/PaddlePaddle/PaddleOCR"]]},
+   "p2":"영상 속 사진 출처는 위키미디어 커먼즈다. 마트 영수증은 Woodarelaisku(CC BY-SA 3.0, 대표·계산원 이름은 가림), 공영주차장 안내문은 Bykim2012(CC0). 실사 영상은 Karola G(Pexels), 배경 3D 공장과 화면 그래픽은 화자가 직접 만들었다고 밝힌다.",
+   "links":[["모델","https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"],["공식 문서","https://github.com/PaddlePaddle/PaddleOCR"],["사진 원본",COMMONS]]},
  "refs": {"h":"참조 그래픽","p":"영상의 수치를 SVG로 다시 그렸습니다. 라벨은 페이지 언어를 따릅니다."},
  "anatom": {"h":"영상 해부","p":"1분 55초, 챕터 없음. 3D 공장 배경 위에 화면 그래픽을 얹은 형태이고, 사람은 나오지 않습니다. 자막은 영상에 직접 박혀 있어(번인) 프레임을 싣지 않았습니다.",
    "tl":"구성","types":"화면 유형",
@@ -104,8 +121,8 @@ T = {
    "p2":"Hence the advice: check against the original. Verify amounts and blurry text before the spreadsheet or the ledger. The gain from automation is entry time; the duty to verify stays with the person."},
  "s8": {"h":"Install and sources",
    "p":"Installation follows PaddleOCR's official “PaddleOCR-VL Apple Silicon Usage Tutorial”. The weights are PaddlePaddle/PaddleOCR-VL-1.8 on Hugging Face; the code is PaddlePaddle/PaddleOCR on GitHub.",
-   "p2":"Photos in the video come from Wikimedia Commons: the supermarket receipt by Woodarelaisku (CC BY-SA 3.0, representative name redacted) and the parking sign by Bykim2012 (CC0). Live-action footage is Karola G via Pexels; the 3D factory background and screen graphics are the author's own.",
-   "links":[["Model","https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"],["Docs","https://github.com/PaddlePaddle/PaddleOCR"]]},
+   "p2":"Photos in the video come from Wikimedia Commons: the supermarket receipt by Woodarelaisku (CC BY-SA 3.0, representative and cashier names redacted) and the parking sign by Bykim2012 (CC0). Live-action footage is Karola G via Pexels; the 3D factory background and screen graphics are the author's own.",
+   "links":[["Model","https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"],["Docs","https://github.com/PaddlePaddle/PaddleOCR"],["Photo source",COMMONS]]},
  "refs": {"h":"Reference figures","p":"Numbers from the video, redrawn as SVG. Labels follow the page language."},
  "anatom": {"h":"Video anatomy","p":"One minute fifty-five, no chapters. Screen graphics over a 3D factory background, no presenter. Captions are burned into the frame, so no stills are shipped here.",
    "tl":"Structure","types":"Screen types",
@@ -154,8 +171,8 @@ T = {
    "p2":"所以建议是与原件核对。进 Excel 或账簿之前，把金额和模糊字迹对照原件。自动化的收益是录入时间，核对的責任仍留给人。"},
  "s8": {"h":"安装与出处",
    "p":"安装按 PaddleOCR 官方文档「PaddleOCR-VL Apple Silicon Usage Tutorial」进行。权重在 Hugging Face 的 PaddlePaddle/PaddleOCR-VL-1.8，代码在 GitHub 的 PaddlePaddle/PaddleOCR。",
-   "p2":"视频中的照片来自维基共享资源：超市收据为 Woodarelaisku（CC BY-SA 3.0，代表姓名已遮），停车场告示为 Bykim2012（CC0）。实拍素材为 Karola G（Pexels），背景 3D 工厂与画面图形由作者自制。",
-   "links":[["模型","https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"],["官方文档","https://github.com/PaddlePaddle/PaddleOCR"]]},
+   "p2":"视频中的照片来自维基共享资源：超市收据为 Woodarelaisku（CC BY-SA 3.0，代表与收银员姓名已遮），停车场告示为 Bykim2012（CC0）。实拍素材为 Karola G（Pexels），背景 3D 工厂与画面图形由作者自制。",
+   "links":[["模型","https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"],["官方文档","https://github.com/PaddlePaddle/PaddleOCR"],["照片原图",COMMONS]]},
  "refs": {"h":"参考图表","p":"按视频数字重绘为 SVG，标签随页面语言。"},
  "anatom": {"h":"视频拆解","p":"1 分 55 秒，无章节。3D 工厂背景上叠加屏幕图形，没有人物。字幕直接烧在画面里，因此本页不放截图。",
    "tl":"构成","types":"画面类型",
@@ -204,8 +221,8 @@ T = {
    "p2":"だから助言は原本との照合になる。Excel や帳簿に入れる前に、金額とぼやけた文字を原本と突き合わせる。自動化の利得は入力時間で、検証の責任は人に残る。"},
  "s8": {"h":"導入と出典",
    "p":"導入は PaddleOCR 公式ドキュメントの「PaddleOCR-VL Apple Silicon Usage Tutorial」に従った。重みは Hugging Face の PaddlePaddle/PaddleOCR-VL-1.8、コードは GitHub の PaddlePaddle/PaddleOCR。",
-   "p2":"動画内の写真はウィキメディア・コモンズ。スーパーのレシートは Woodarelaisku（CC BY-SA 3.0、代表者名は伏せ字）、駐車場案内は Bykim2012（CC0）。実写素材は Karola G（Pexels）、背景の 3D 工場と画面グラフィックは話者の自作と明記されている。",
-   "links":[["モデル","https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"],["公式ドキュメント","https://github.com/PaddlePaddle/PaddleOCR"]]},
+   "p2":"動画内の写真はウィキメディア・コモンズ。スーパーのレシートは Woodarelaisku（CC BY-SA 3.0、代表者名・レジ担当名は伏せ字）、駐車場案内は Bykim2012（CC0）。実写素材は Karola G（Pexels）、背景の 3D 工場と画面グラフィックは話者の自作と明記されている。",
+   "links":[["モデル","https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"],["公式ドキュメント","https://github.com/PaddlePaddle/PaddleOCR"],["写真の原典",COMMONS]]},
  "refs": {"h":"参考図","p":"動画の数値を SVG で描き直した。ラベルはページの言語に従う。"},
  "anatom": {"h":"動画解剖","p":"1 分 55 秒、チャプターなし。3D 工場の背景に画面グラフィックを重ねる構成で、人物は出ない。字幕が画面に焼き込まれているため、フレームは載せていない。",
    "tl":"構成","types":"画面の種類",
@@ -289,6 +306,11 @@ def page(lang, t):
     w.append(f'<section id="s2"><h2><span class="num">{NUM["s2"]}</span>{esc(s["h"])}</h2>')
     w.append(f'<p>{esc(s["p"])}</p><p>{esc(s["p2"])}</p>')
     figs("testset", s["cap"])
+    ph = PHOTO[L]
+    w.append(f'<figure class="photo"><img src="{pre}assets/img/receipt.jpg" alt="{esc(ph["alt"])}" '
+             f'width="900" height="1205">'
+             f'<figcaption><b>{esc(ph["cap"])}</b> {esc(ph["t"])}</figcaption></figure>')
+    w.append(f'<p class="small">{esc(ph["src"])}</p>')
     w.append('</section>')
 
     s = t["s3"]
