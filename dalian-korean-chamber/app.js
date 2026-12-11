@@ -185,6 +185,7 @@ function home(articles) {
       else link.removeAttribute("aria-current");
     }
     const phrase = search.value.trim().toLocaleLowerCase();
+    const searchPending = Boolean(phrase) && !indexReady;
     const results = window.chamberSearch.rank(articles, search.value);
     const matches = new Map(results.map(result => [result.article.id, result]));
     const visible = results.map(result => result.article).filter((article) => (
@@ -194,8 +195,9 @@ function home(articles) {
     ));
     if (visible.length) {
       const totalPages = Math.ceil(visible.length / pageSize);
-      currentPage = Math.min(currentPage, totalPages);
-      feed.replaceChildren(...visible.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(article => articleCard(article, matches.get(article.id))));
+      if (!searchPending) currentPage = Math.min(currentPage, totalPages);
+      const displayPage = Math.min(currentPage, totalPages);
+      feed.replaceChildren(...visible.slice((displayPage - 1) * pageSize, displayPage * pageSize).map(article => articleCard(article, matches.get(article.id))));
     } else {
       const state = node("div", { class: "empty" });
       const noUpcoming = selected === "event" && eventFilter === "upcoming" && !savedOnly && !phrase;
@@ -212,7 +214,7 @@ function home(articles) {
       }
       feed.replaceChildren(state);
     }
-    if (!visible.length) currentPage = 1;
+    if (!visible.length && !searchPending) currentPage = 1;
     const status = main.querySelector("#feed-status");
     status.textContent = visible.length
       ? `${savedOnly ? "저장한 소식 · " : ""}${visible.length}건 · ${currentPage} / ${Math.ceil(visible.length / pageSize)}페이지`
@@ -226,7 +228,7 @@ function home(articles) {
     history.replaceState(null, "", stateUrl);
     try { sessionStorage.setItem("chamber-list-url", stateUrl.href); } catch { /* 목록 링크는 기본 홈으로 복원됩니다. */ }
     pagination.replaceChildren();
-    if (visible.length) {
+    if (visible.length && !searchPending) {
       const totalPages = Math.ceil(visible.length / pageSize);
       const addPage = (text, target, disabled, className, current = false, name = text) => {
         const button = node("button", { type: "button", class: className, "aria-label": name }, text);
