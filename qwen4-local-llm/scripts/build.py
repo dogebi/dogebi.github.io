@@ -353,7 +353,9 @@ def page(lang, t):
     w('<meta name="viewport" content="width=device-width, initial-scale=1">')
     w(f'<title>{esc(t["title"])}</title>')
     w(f'<meta name="description" content="{esc(t["desc"])}">')
-    w('<meta name="theme-color" content="#f4f2ee">')
+    w('<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">')
+    w('<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">')
+    w('<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>')
     w(f'<link rel="stylesheet" href="{pre}styles.css">')
     for lg in ("ko", "en", "zh", "ja"):
         href = f"https://dogebi.github.io/qwen4-local-llm/{'' if lg == 'ko' else lg + '/'}"
@@ -366,7 +368,7 @@ def page(lang, t):
     langs = [("ko", "", "KO"), ("en", "en/", "EN"), ("zh", "zh/", "中文"), ("ja", "ja/", "日本語")]
     links = "".join(f'<a{" class=\"on\"" if lg == L else ""} href="{pre}{href}">{lbl}</a>' for lg, href, lbl in langs)
     w(f'<div class="topbar"><div class="wrap"><span>{esc(t["kicker"])} / {DATE}</span>'
-      f'<span class="right"><span class="langs">{links}</span></span></div></div>')
+      f'<span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs">{links}</span></span></div></div>')
 
     w('<header class="wrap"><div class="hero"><div>')
     w(f'<p class="kicker">{esc(t["kicker"])}</p>')
@@ -518,6 +520,7 @@ def page(lang, t):
     w('</div></footer>')
     w(f'<script>window.LANG="{L}";</script>')
     w(f'<script src="{pre}transcript.js"></script>')
+    w(f'<script src="{pre}theme.js" defer></script>')
     w('<script>')
     w('const links=[...document.querySelectorAll("aside.toc a")];')
     w('const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);')

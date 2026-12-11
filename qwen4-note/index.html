@@ -3,7 +3,9 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qwen4-35B-A3B, 로컬 35B가 1M 컨텍스트를 달았다</title>
 <meta name="description" content="드라이브 테크 오디세이의 Qwen4-35B-A3B 32분 리뷰 정리. 벤치마크 12개, M5 Max 실측 속도, 양자화 팩, Claude 비교, 보안 확인까지.">
-<meta name="theme-color" content="#f4f2ee">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
 <link rel="stylesheet" href="styles.css">
 <link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-note/">
 <link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-note/en/">
@@ -11,7 +13,7 @@
 <link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-note/ja/">
 <link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-note/">
 </head><body>
-<div class="topbar"><div class="wrap"><span>영상 해부 노트 · 로컬 LLM / 2026.12.11</span><span class="right"><span class="langs"><a class='on' href="">KO</a><a href="en/">EN</a><a href="zh/">中文</a><a href="ja/">日本語</a></span></span></div></div>
+<div class="topbar"><div class="wrap"><span>영상 해부 노트 · 로컬 LLM / 2026.12.11</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a class='on' href="">KO</a><a href="en/">EN</a><a href="zh/">中文</a><a href="ja/">日本語</a></span></span></div></div>
 <header class="wrap"><div class="hero"><div>
 <p class="kicker">영상 해부 노트 · 로컬 LLM</p>
 <h1>35B 중 3B만 켜고,<br>컨텍스트는 100만<br><em>로컬에서 돌았다</em></h1>
@@ -109,6 +111,7 @@
 </div></footer>
 <script>window.LANG="ko";</script>
 <script src="transcript.js"></script>
+<script src="theme.js" defer></script>
 <script>
 const links=[...document.querySelectorAll("aside.toc a")];
 const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);

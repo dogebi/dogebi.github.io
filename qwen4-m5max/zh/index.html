@@ -3,7 +3,9 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qwen4 35B-A3B · M5 Max 实测</title>
 <meta name="description" content="在 64GB MacBook Pro M5 Max 上跑 Qwen4 35B-A3B：12 项官方基准、速度与质量数据的整理。">
-<meta name="theme-color" content="#f4f2ee">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
 <link rel="stylesheet" href="../styles.css">
 <link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-m5max/">
 <link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-m5max/en/">
@@ -11,7 +13,7 @@
 <link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-m5max/ja/">
 <link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-m5max/">
 </head><body>
-<div class="topbar"><div class="wrap"><span>视频拆解笔记 · 本地大模型 / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a class="on" href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<div class="topbar"><div class="wrap"><span>视频拆解笔记 · 本地大模型 / 2026.12.11</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a class="on" href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
 <header class="wrap"><div class="hero"><div>
 <p class="kicker">视频拆解笔记 · 本地大模型</p>
 <h1>180B 级性能，<br>21GB，<br><em>跑在自己的 Mac 上</em></h1>
@@ -139,6 +141,7 @@
 </div></footer>
 <script>window.LANG="zh";</script>
 <script src="../transcript.js"></script>
+<script src="../theme.js" defer></script>
 <script>
 const links=[...document.querySelectorAll("aside.toc a")];
 const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);

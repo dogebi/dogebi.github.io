@@ -3,7 +3,9 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PaddleOCR-VL 1.8 · 구겨진 영수증을 맥 안에서</title>
 <meta name="description" content="0.9B 문서 읽기 모델 PaddleOCR-VL 1.8 을 Mac mini M5 Pro 24GB 에서 돌린 115초 시험 정리.">
-<meta name="theme-color" content="#f4f2ee">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
 <link rel="stylesheet" href="styles.css">
 <link rel="alternate" hreflang="ko" href="https://dogebi.github.io/paddleocr-vl/">
 <link rel="alternate" hreflang="en" href="https://dogebi.github.io/paddleocr-vl/en/">
@@ -11,7 +13,7 @@
 <link rel="alternate" hreflang="ja" href="https://dogebi.github.io/paddleocr-vl/ja/">
 <link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/paddleocr-vl/">
 </head><body>
-<div class="topbar"><div class="wrap"><span>영상 해부 노트 · 문서 읽기 모델 / 2026.12.11</span><span class="right"><span class="langs"><a class="on" href="">KO</a><a href="en/">EN</a><a href="zh/">中文</a><a href="ja/">日本語</a></span></span></div></div>
+<div class="topbar"><div class="wrap"><span>영상 해부 노트 · 문서 읽기 모델 / 2026.12.11</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a class="on" href="">KO</a><a href="en/">EN</a><a href="zh/">中文</a><a href="ja/">日本語</a></span></span></div></div>
 <header class="wrap"><div class="hero"><div>
 <p class="kicker">영상 해부 노트 · 문서 읽기 모델</p>
 <h1>구겨진 영수증을<br>맥 안에서만<br><em>표로 바꿨다</em></h1>
@@ -99,6 +101,7 @@ web_mart.jpg              4.3 s</pre>
 </div></footer>
 <script>window.LANG="ko";</script>
 <script src="transcript.js"></script>
+<script src="theme.js" defer></script>
 <script>
 const links=[...document.querySelectorAll("aside.toc a")];
 const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
