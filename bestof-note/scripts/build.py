@@ -279,7 +279,10 @@ def page(lang, t):
     w.append('<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">')
     w.append(f'<title>{esc(t["title"])}</title>')
     w.append(f'<meta name="description" content="{esc(t["desc"])}">')
-    w.append('<meta name="theme-color" content="#f4f2ee">')
+    w.append('<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">')
+    w.append('<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">')
+    w.append("<script>(function(){try{var s=localStorage.getItem('theme');"
+             "if(s==='light'||s==='dark')document.documentElement.dataset.theme=s;}catch(e){}})();</script>")
     w.append(f'<link rel="stylesheet" href="{pre}styles.css">')
     for lg in ("ko", "en", "zh", "ja"):
         href = f"https://dogebi.github.io/bestof-note/{'' if lg == 'ko' else lg + '/'}"
@@ -289,8 +292,10 @@ def page(lang, t):
 
     langs = [("ko", "", "KO"), ("en", "en/", "EN"), ("zh", "zh/", "中文"), ("ja", "ja/", "日本語")]
     links = "".join(f'<a{" class=\'on\'" if lg == lang else ""} href="{pre}{href}">{lbl}</a>' for lg, href, lbl in langs)
+    theme_btn = ('<button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode">'
+                 '<span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>')
     w.append(f'<div class="topbar"><div class="wrap"><span>{esc(t["kicker"])} / {DATE}</span>'
-             f'<span class="right"><span class="langs">{links}</span></span></div></div>')
+             f'<span class="right">{theme_btn}<span class="langs">{links}</span></span></div></div>')
 
     w.append('<header class="wrap"><div class="hero"><div>')
     w.append(f'<p class="kicker">{esc(t["kicker"])}</p>')
@@ -356,6 +361,7 @@ def page(lang, t):
     w.append('</div></footer>')
     w.append(f'<script>window.LANG="{lang}";</script>')
     w.append(f'<script src="{pre}transcript.js"></script>')
+    w.append(f'<script src="{pre}theme.js" defer></script>')
     w.append('<script>')
     w.append('const links=[...document.querySelectorAll("aside.toc a")];')
     w.append('const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);')
