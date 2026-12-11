@@ -286,3 +286,17 @@ html { scroll-behavior: smooth; }
 .event-state { padding: 2px 7px; border-radius: 5px; background: #edf1f5; color: var(--muted); font-weight: 700; }
 .event-state[data-state="upcoming"] { background: #e0f2ed; color: #145744; }
 .event-filters { margin-top: -4px; }
+.list-copy .search-excerpt { margin-top: 10px; padding: 9px 11px; border-left: 3px solid var(--blue); background: #edf4fd; color: var(--navy); }
+mark { background: #ffecad; color: #332500; border-radius: 2px; }
+@media (max-width: 699px) {
+  .updates { margin-top: 22px; }
+  .feed-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+  .feed-heading h2 { grid-column: 1 / -1; margin: 0; }
+  .feed-heading .search { width: auto; min-width: 0; }
+  .search input { font-size: 16px; }
+  .saved-filter { justify-content: center; padding-inline: 10px; white-space: nowrap; }
+  .filters { margin-block: 12px 10px; }
+  #feed-status { margin-block: 8px; }
+  .chat-toggle { width: 48px; height: 48px; padding: 0; font-size: 0; }
+  .chat-toggle::after { content: "질문"; font-size: 13px; }
+}

@@ -5,7 +5,7 @@ const pages = document.documentElement.dataset.mode === "pages";
 const homeUrl = new URL("./", document.currentScript.src);
 
 function articleUrl(id) {
-  return pages ? new URL(`?article=${id}`, homeUrl).href : `/articles/${id}`;
+  return pages ? new URL(`articles/${id}.html`, homeUrl).href : `/articles/${id}`;
 }
 
 function publicAsset(path) {
@@ -60,7 +60,7 @@ function meta(article) {
   return result;
 }
 
-function articleCard(article) {
+function articleCard(article, match) {
   const item = node("article", { class: "list-card" });
   const link = node("a", { href: articleUrl(article.id), class: "article-link" });
   if (article.cover) {
@@ -72,6 +72,11 @@ function articleCard(article) {
   copy.append(meta(article), node("h3", {}, article.title));
   if (article.category === "event") copy.append(eventMeta(article));
   if (article.summary) copy.append(node("p", {}, article.summary));
+  if (match?.snippet) {
+    const excerpt = node("p", { class: "search-excerpt" });
+    window.chamberSearch.highlight(excerpt, match.snippet, match.words);
+    copy.append(excerpt);
+  }
   link.append(copy, node("span", { class: "list-arrow", "aria-hidden": "true" }, "↗"));
   item.append(link);
   return item;
@@ -114,7 +119,7 @@ function home(articles) {
     <section id="updates" class="updates" aria-labelledby="feed-title">
       <div class="feed-heading">
         <h2 id="feed-title">최신 소식</h2>
-        <label class="search"><span class="sr-only">소식 검색</span><input id="search" type="search" placeholder="소식 검색"></label>
+        <label class="search"><span class="sr-only">제목·본문·행사 장소 검색</span><input id="search" type="search" placeholder="제목·본문·장소 검색"></label>
       </div>
       <div class="filters" role="group" aria-label="소식 분류"></div>
       <div id="event-filters" class="filters event-filters" role="group" aria-label="행사 일정 구분" hidden></div>
@@ -127,11 +132,12 @@ function home(articles) {
   const search = main.querySelector("#search");
   const pagination = main.querySelector("#pagination");
   const pageSize = 6;
+  let indexReady = false, indexComplete = false;
   const initial = new URLSearchParams(location.search);
   let eventFilter = ["upcoming", "past", "unknown"].includes(initial.get("event")) ? initial.get("event") : "all";
   let currentPage = Math.max(1, Number.parseInt(initial.get("page"), 10) || 1);
   search.value = initial.get("q") || "";
-  const savedButton = node("button", { type: "button", class: "secondary", "aria-pressed": initial.get("saved") === "1" }, "저장한 소식");
+  const savedButton = node("button", { type: "button", class: "secondary saved-filter", "aria-label": "저장한 소식만 보기", "aria-pressed": initial.get("saved") === "1" }, "저장한 글");
   let savedOnly = initial.get("saved") === "1";
   main.querySelector(".feed-heading").append(savedButton);
   savedButton.onclick = () => { savedOnly = !savedOnly; currentPage = 1; render(); };
@@ -179,20 +185,21 @@ function home(articles) {
       else link.removeAttribute("aria-current");
     }
     const phrase = search.value.trim().toLocaleLowerCase();
-    const visible = articles.filter((article) => (
+    const results = window.chamberSearch.rank(articles, search.value);
+    const matches = new Map(results.map(result => [result.article.id, result]));
+    const visible = results.map(result => result.article).filter((article) => (
       (selected === "all" || article.category === selected) &&
       (selected !== "event" || eventFilter === "all" || chamberEventInfo(article).key === eventFilter) &&
-      (!savedOnly || saved.includes(article.source_url)) &&
-      [article.title, article.summary, article.publisher].join(" ").toLocaleLowerCase().includes(phrase)
+      (!savedOnly || saved.includes(article.source_url))
     ));
     if (visible.length) {
       const totalPages = Math.ceil(visible.length / pageSize);
       currentPage = Math.min(currentPage, totalPages);
-      feed.replaceChildren(...visible.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(articleCard));
+      feed.replaceChildren(...visible.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(article => articleCard(article, matches.get(article.id))));
     } else {
       const state = node("div", { class: "empty" });
       const noUpcoming = selected === "event" && eventFilter === "upcoming" && !savedOnly && !phrase;
-      state.append(node("strong", {}, noUpcoming ? "등록된 예정 행사가 없습니다." : articles.length ? "조건에 맞는 소식이 없습니다." : "아직 등록된 소식이 없습니다."));
+      state.append(node("strong", {}, phrase && !indexReady ? "본문과 장소를 검색하고 있습니다…" : noUpcoming ? "등록된 예정 행사가 없습니다." : articles.length ? "조건에 맞는 소식이 없습니다." : "아직 등록된 소식이 없습니다."));
       if (articles.length) {
         state.append(node("p", {}, savedOnly ? "이 브라우저에 저장한 소식이 없거나 검색 조건에 맞지 않습니다." : "다른 분류를 선택하거나 검색어를 지워 보세요."));
         const reset = node("button", { type: "button", class: "secondary" }, "전체 소식 보기");
@@ -206,9 +213,12 @@ function home(articles) {
       feed.replaceChildren(state);
     }
     if (!visible.length) currentPage = 1;
-    main.querySelector("#feed-status").textContent = visible.length
+    const status = main.querySelector("#feed-status");
+    status.textContent = visible.length
       ? `${savedOnly ? "저장한 소식 · " : ""}${visible.length}건 · ${currentPage} / ${Math.ceil(visible.length / pageSize)}페이지`
       : "검색 결과 0건";
+    if (phrase && !indexReady) status.textContent = "본문과 행사 장소를 불러오는 중입니다…";
+    else if (!indexComplete && indexReady) status.textContent += " · 일부 본문을 불러오지 못해 검색 범위가 제한됩니다.";
     const stateUrl = new URL(location.href);
     for (const [key, value] of Object.entries({ q: search.value.trim(), page: currentPage > 1 ? String(currentPage) : "", saved: savedOnly ? "1" : "", event: selected === "event" && eventFilter !== "all" ? eventFilter : "" })) {
       if (value) stateUrl.searchParams.set(key, value); else stateUrl.searchParams.delete(key);
@@ -243,6 +253,12 @@ function home(articles) {
   search.addEventListener("input", () => { currentPage = 1; render(); });
   render();
   window.chamberEffects.home();
+  const applyIndex = result => {
+    if (main.querySelector("#search") !== search || (indexReady && articles === result.articles)) return;
+    articles = result.articles; indexReady = true; indexComplete = result.complete; render();
+  };
+  window.addEventListener("chamber-search-ready", event => applyIndex(event.detail));
+  window.chamberSearch.load(articles).then(applyIndex).catch(() => { indexReady = true; render(); });
 }
 
 function hydrateArticle(html, sourceUrl) {
@@ -287,8 +303,9 @@ function showArticle(article) {
   const share = node("button", { type: "button", class: "secondary" }, "공유");
   share.onclick = async () => {
     try {
-      if (navigator.share) await navigator.share({ title: article.title, url: location.href });
-      else { await navigator.clipboard.writeText(location.href); share.textContent = "링크 복사됨 ✓"; }
+      const url = new URL(articleUrl(article.id), homeUrl).href;
+      if (navigator.share) await navigator.share({ title: article.title, url });
+      else { await navigator.clipboard.writeText(url); share.textContent = "링크 복사됨 ✓"; }
     } catch (error) { if (error.name !== "AbortError") share.textContent = "주소창의 링크를 복사해 주세요."; }
   };
   actions.append(share);
@@ -469,7 +486,8 @@ function admin() {
 async function openPage() {
   try {
     if (pages) {
-      const article = new URLSearchParams(location.search).get("article");
+      const articlePath = location.pathname.slice(homeUrl.pathname.length).match(/^articles\/([1-9][0-9]*)\.html$/u);
+      const article = articlePath ? articlePath[1] : new URLSearchParams(location.search).get("article");
       if (article === null) {
         home(await request(new URL("articles.json", homeUrl)));
         if (location.hash === "#updates") document.querySelector("#updates").scrollIntoView();
