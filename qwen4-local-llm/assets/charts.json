@@ -1,0 +1,368 @@
+{
+  "tag": "FUTURE, ALREADY · QWEN4 35B-A3B",
+  "charts": [
+    {
+      "id": "anatomy",
+      "type": "stack",
+      "title": {
+        "ko": "113GB의 정체",
+        "en": "What the 113GB consists of",
+        "zh": "113GB 的构成",
+        "ja": "113GB の中身"
+      },
+      "sub": {
+        "ko": "원본 파일 · 40개 레이어 · 전문가 256개",
+        "en": "Original weights · 40 layers · 256 experts",
+        "zh": "原始权重 · 40 层 · 256 个专家",
+        "ja": "元の重み · 40 レイヤー · 256 エキスパート"
+      },
+      "items": [
+        {
+          "label": {
+            "ko": "본체 35B",
+            "en": "Body 35B",
+            "zh": "本体 35B",
+            "ja": "本体 35B"
+          },
+          "value": "GPU 40GB",
+          "size": 150,
+          "color": "teal"
+        },
+        {
+          "label": {
+            "ko": "엔그램(PLE) 20B",
+            "en": "Engram (PLE) 20B",
+            "zh": "N-gram（PLE）20B",
+            "ja": "エングラム（PLE）20B"
+          },
+          "value": "CPU 20GB",
+          "size": 96,
+          "color": "violet"
+        },
+        {
+          "label": {
+            "ko": "MTP 모듈",
+            "en": "MTP module",
+            "zh": "MTP 模块",
+            "ja": "MTP モジュール"
+          },
+          "value": "aux",
+          "size": 64,
+          "color": "amber"
+        }
+      ],
+      "badge": {
+        "big": "3B",
+        "small": "active",
+        "note": {
+          "ko": "토큰 1개당 실제 계산은 30억 개",
+          "en": "3B computed per token",
+          "zh": "每个 token 实际计算 30 亿",
+          "ja": "トークン 1 個あたり 30 億だけ計算"
+        }
+      },
+      "foot": {
+        "ko": "메모리는 35B 전부 상주 — 어떤 전문가가 불릴지 미리 알 수 없기 때문",
+        "en": "All 35B stay resident: you cannot predict which expert gets called",
+        "zh": "35B 全部常驻显存：无法预知调用哪个专家",
+        "ja": "35B は全部常駐 — どのエキスパートが呼ばれるか予測できない"
+      }
+    },
+    {
+      "id": "lineup",
+      "type": "cards",
+      "title": {
+        "ko": "같은 H200 한 장, 세 모델",
+        "en": "Three models, one H200",
+        "zh": "同一张 H200，三个模型",
+        "ja": "同じ H200 1 枚に 3 モデル"
+      },
+      "sub": {
+        "ko": "요청 하나씩 순차 측정",
+        "en": "One request at a time, measured sequentially",
+        "zh": "逐条请求顺序测量",
+        "ja": "1 リクエストずつ順に測定"
+      },
+      "cards": [
+        {
+          "name": "Qwen4 35B-A3B · MoE",
+          "big": 35,
+          "unit": "B",
+          "value": 147,
+          "vunit": "tok/s",
+          "color": "teal"
+        },
+        {
+          "name": "Gemma4 31B · dense",
+          "big": 31,
+          "unit": "B",
+          "value": 51,
+          "vunit": "tok/s",
+          "color": "violet"
+        },
+        {
+          "name": "Qwen3.8 27B · dense",
+          "big": 27,
+          "unit": "B",
+          "value": 48,
+          "vunit": "tok/s",
+          "color": "blue"
+        }
+      ],
+      "ratio": "×3",
+      "foot": {
+        "ko": "Qwen4만 활성 3B — 나머지 둘은 31B·27B 전부를 매 토큰 계산한다",
+        "en": "Only Qwen4 activates 3B; the other two compute all 31B·27B every token",
+        "zh": "只有 Qwen4 激活 3B；另两个每 token 计算全部 31B·27B",
+        "ja": "Qwen4 だけ 3B 稼働。他は毎トークン 31B・27B を全部計算"
+      },
+      "scale": 35
+    },
+    {
+      "id": "vendor",
+      "type": "rows",
+      "title": {
+        "ko": "개발사가 공개한 시험",
+        "en": "The vendor's own benchmarks",
+        "zh": "开发方公开的测试",
+        "ja": "開発元が公開したベンチ"
+      },
+      "sub": {
+        "ko": "한국어 항목은 없다 · 전부 자체 측정",
+        "en": "No Korean row — all self-reported",
+        "zh": "没有韩语项 — 全部自测",
+        "ja": "韓国語の項目はなし — すべて自社測定"
+      },
+      "columns": {
+        "value": {
+          "ko": "Qwen4",
+          "en": "Qwen4",
+          "zh": "Qwen4",
+          "ja": "Qwen4"
+        },
+        "cap": {
+          "ko": "Qwen3.8 27B",
+          "en": "Qwen3.8 27B",
+          "zh": "Qwen3.8 27B",
+          "ja": "Qwen3.8 27B"
+        }
+      },
+      "rows": [
+        {
+          "label": {
+            "ko": "코드 버그 수정",
+            "en": "Code bug fixing",
+            "zh": "代码修复",
+            "ja": "コードのバグ修正"
+          },
+          "value": 62,
+          "cap": "42 → 62",
+          "color": "teal"
+        },
+        {
+          "label": {
+            "ko": "터미널 작업",
+            "en": "Terminal tasks",
+            "zh": "终端任务",
+            "ja": "ターミナル作業"
+          },
+          "value": 21,
+          "cap": "6 → 21",
+          "color": "teal"
+        },
+        {
+          "label": {
+            "ko": "지식 추론",
+            "en": "Knowledge reasoning",
+            "zh": "知识推理",
+            "ja": "知識推論"
+          },
+          "value": 87,
+          "cap": "89 → 87",
+          "color": "red"
+        }
+      ],
+      "y0": 356,
+      "step": 200,
+      "foot": {
+        "ko": "코딩·에이전트 쪽으로 크게 이동, 지식 추론은 소폭 하락",
+        "en": "Big shift toward coding and agents, a small dip in knowledge reasoning",
+        "zh": "明显偏向编码与智能体，知识推理小幅下降",
+        "ja": "コーディング・エージェント寄りに大きく移動、知識推論は微減"
+      }
+    },
+    {
+      "id": "korean",
+      "type": "bars",
+      "title": {
+        "ko": "한국어 1,130문제",
+        "en": "1,130 Korean items",
+        "zh": "韩语 1,130 题",
+        "ja": "韓国語 1,130 問"
+      },
+      "sub": {
+        "ko": "KLUE · KoBEST · 객관식",
+        "en": "KLUE · KoBEST · multiple choice",
+        "zh": "KLUE · KoBEST · 选择题",
+        "ja": "KLUE · KoBEST · 選択式"
+      },
+      "rows": [
+        {
+          "label": "Gemma4 31B",
+          "value": 90.4,
+          "unit": "%",
+          "color": "violet"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "value": 89.5,
+          "unit": "%",
+          "color": "blue"
+        },
+        {
+          "label": "Qwen4 35B-A3B",
+          "value": 85.8,
+          "unit": "%",
+          "color": "teal"
+        }
+      ],
+      "scale": 100,
+      "chip": {
+        "ko": "추론 켜면 90.8 대 88.8",
+        "en": "With reasoning: 90.8 vs 88.8",
+        "zh": "开启推理：90.8 对 88.8",
+        "ja": "推論オン：90.8 対 88.8"
+      },
+      "foot": {
+        "ko": "100문제당 4문제를 더 틀리는 차이, 순서는 뒤집히지 않았다",
+        "en": "Four more wrong per hundred, and the order never flipped",
+        "zh": "每 100 题多错 4 题，顺序始终未变",
+        "ja": "100 問あたり 4 問多く間違える。順位は変わらない"
+      },
+      "y0": 330,
+      "step": 145
+    },
+    {
+      "id": "judgment",
+      "type": "bars",
+      "title": {
+        "ko": "게임 안의 판단",
+        "en": "Judgment inside the game",
+        "zh": "游戏内的判断",
+        "ja": "ゲーム内の判断"
+      },
+      "sub": {
+        "ko": "외로움 수치를 올렸을 때 누군가를 찾아간 비율",
+        "en": "Share that went looking for someone when loneliness rose",
+        "zh": "孤独值升高后主动去找人的比例",
+        "ja": "孤独値が上がったとき誰かを探しに行った割合"
+      },
+      "rows": [
+        {
+          "label": "Qwen3.8 27B",
+          "value": 91,
+          "unit": "%",
+          "color": "blue"
+        },
+        {
+          "label": "Qwen4 35B-A3B",
+          "value": 57,
+          "unit": "%",
+          "color": "teal"
+        },
+        {
+          "label": {
+            "ko": "Qwen4 · 반대로 행동",
+            "en": "Qwen4 · opposite way",
+            "zh": "Qwen4 · 反向行动",
+            "ja": "Qwen4 · 逆方向"
+          },
+          "value": 11,
+          "unit": "%",
+          "color": "red"
+        }
+      ],
+      "scale": 100,
+      "chip": {
+        "ko": "압축을 꺼도 같았다",
+        "en": "Unchanged with compression off",
+        "zh": "关闭压缩结果相同",
+        "ja": "圧縮オフでも同じ"
+      },
+      "foot": {
+        "ko": "설정이 아니라 모델 자체의 차이 — 메모리 압축을 끄고 다시 돌려도 재현",
+        "en": "Not a setting: reproduced with the memory-compression option off",
+        "zh": "不是设置问题 — 关闭内存压缩后仍复现",
+        "ja": "設定ではなくモデル差 — メモリ圧縮を切っても再現"
+      },
+      "y0": 330,
+      "step": 145
+    },
+    {
+      "id": "mixing",
+      "type": "bars",
+      "title": {
+        "ko": "한자·일본어가 섞인 대사",
+        "en": "Lines with Hanja or Japanese",
+        "zh": "混入汉字或日语的台词",
+        "ja": "漢字・日本語が混ざった台詞"
+      },
+      "sub": {
+        "ko": "NPC 대사 150개 중",
+        "en": "Out of 150 NPC lines",
+        "zh": "150 条 NPC 台词中",
+        "ja": "NPC 台詞 150 本のうち"
+      },
+      "rows": [
+        {
+          "label": "Qwen4 35B-A3B",
+          "value": 32,
+          "unit": {
+            "ko": "개",
+            "en": "lines",
+            "zh": "条",
+            "ja": "本"
+          },
+          "color": "red"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "value": 2,
+          "unit": {
+            "ko": "개",
+            "en": "lines",
+            "zh": "条",
+            "ja": "本"
+          },
+          "color": "blue"
+        },
+        {
+          "label": "Gemma4 31B",
+          "value": 0,
+          "unit": {
+            "ko": "개",
+            "en": "lines",
+            "zh": "条",
+            "ja": "本"
+          },
+          "color": "violet"
+        }
+      ],
+      "scale": 36,
+      "chip": {
+        "ko": "5개 중 1개꼴",
+        "en": "One in five",
+        "zh": "五分之一",
+        "ja": "5 本に 1 本"
+      },
+      "foot": {
+        "ko": "presence_penalty는 0 — 섞였던 요청 20개를 다시 보내도 12개가 또 섞였다",
+        "en": "presence_penalty was 0; 12 of 20 re-sent mixed requests mixed again",
+        "zh": "presence_penalty 为 0；重发 20 条中又有 12 条混入",
+        "ja": "presence_penalty は 0。混ざった 20 件を再送しても 12 件が再び混ざった"
+      },
+      "y0": 330,
+      "step": 145
+    }
+  ]
+}

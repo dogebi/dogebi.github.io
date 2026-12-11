@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 35B-A3B — ローカル LLM 3 モデル実測</title>
+<meta name="description" content="Qwen4 35B-A3B を韓国語ゲームの NPC に入れ、Gemma4 31B・Qwen3.8 27B と比較した動画の数値整理。">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-local-llm/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-local-llm/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/qwen4-local-llm/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-local-llm/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-local-llm/">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>動画解剖ノート · ローカル LLM / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a class="on" href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">動画解剖ノート · ローカル LLM</p>
+<h1>3 倍速いモデルが、 韓国語では<br><em>一歩譲った</em></h1>
+<p class="lede">同じ H200 1 枚で、Qwen4 35B-A3B は毎秒 147 トークンを出した。Gemma4 31B は 51、Qwen3.8 27B は 48。一方で韓国語の判断と台詞ではデンスモデルに負け、150 本の台詞のうち 32 本に漢字や日本語が混ざった。以下の数字はすべて動画のナレーションと画面から取っている。</p>
+</div><dl class="hero-meta">
+<dt>原典</dt><dd>Future, Already<br>「Qwen4 35B-A3B」</dd>
+<dt>公開</dt><dd>2026.12.06 · 9:27</dd>
+<dt>比較対象</dt><dd>Qwen4 35B-A3B · Gemma4 31B · Qwen3.8 27B</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目次</div>
+<a href="#s1">結論</a>
+<a href="#s2">モデルと条件</a>
+<a href="#s3">構造</a>
+<a href="#s4">開発元ベンチ</a>
+<a href="#s5">私たちの実験</a>
+<a href="#s6">速度</a>
+<a href="#s7">韓国語</a>
+<a href="#s8">ゲーム内判断</a>
+<a href="#s9">台詞</a>
+<a href="#s10">まとめ</a>
+<a href="#refs">参考図</a>
+<a href="#anatom">動画解剖</a>
+<a href="#script">スクリプト</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一行の結論</h2>
+<p>速度は MoE の勝ち、韓国語はデンスの勝ち。同じ条件に並べると Qwen4 は 3 倍近く速く、それでも韓国語の選択式・ゲーム内判断・台詞の盲比較で 3 位だった。話者が挙げた用途はコーディングとエージェント作業である。</p><div class="kpis">
+<div class="kpi"><span class="v">147</span><span class="k">tok/s · Qwen4</span></div>
+<div class="kpi"><span class="v">85.8%</span><span class="k">韓国語 1,130 問</span></div>
+<div class="kpi"><span class="v">32/150</span><span class="k">漢字が混ざった台詞</span></div>
+<div class="kpi"><span class="v">3B</span><span class="k">1 トークンあたりの計算</span></div>
+</div><p class="small">数値はすべて動画のナレーションと画面から。開発元の測定と話者自身の測定が混在するため、項目ごとに出所を記している。</p></section>
+<section id="s2"><h2><span class="num">02</span>モデルと条件</h2>
+<p>今回公開されたのは Qwen4 35B-A3B の 1 種類だけ。35B は本体、A3B は 1 トークンあたり実際に計算するのが 30 億パラメータという意味で、全体の 10 分の 1 にも満たない。それでも元ファイルは 113GB ある。本体の隣に 200 億パラメータのエングラム表が付いているためだ。</p><p>比較相手は話者がゲームで既に使っていた 2 つのデンスモデル。NPC の行動判断が Qwen3.8 27B、1 対 1 の会話が Gemma4 31B だった。デンスモデルはトークンごとに全パラメータを計算する。</p>
+<table><thead><tr><th>モデル</th><th>構造</th><th>稼働パラメータ</th><th>元の役割</th></tr></thead><tbody>
+<tr><td>Qwen4 35B-A3B</td><td>MoE · 専門家 256</td><td>3B</td><td>（新規投入）</td></tr>
+<tr><td>Qwen3.8 27B</td><td>デンス</td><td>27B</td><td>NPC の行動判断</td></tr>
+<tr><td>Gemma4 31B</td><td>デンス</td><td>31B</td><td>1 対 1 の会話</td></tr>
+</tbody></table></section>
+<section id="s3"><h2><span class="num">03</span>構造 — なぜ速いのか</h2>
+<p>MoE はモデル内に小さな専門家を 256 個持ち、トークンごとに 8 個だけ選んで働かせる。常時参加する共用の専門家 1 個を足して 9 個が稼働する。計算は 3B だけなので速い。ただしどの専門家が呼ばれるか予測できないため、メモリには 35B すべてを載せておく必要がある。</p><p>さらに 3 つが載る。① エングラム（正式名 PLE）：頻出する 2〜3 トークンの組み合わせを 1,000 万行の表にし、トークンごとに 16 行だけ参照する。計算ではなく参照なので CPU メモリに置ける。② 長文：40 レイヤーのうち 30 を低メモリの方式に変え、一度に 100 万トークンまで読める。③ MTP：次のトークンの下書きを先に作る小さなモジュール。</p>
+<figure><img src="../assets/svg/ja/anatomy.svg" alt="本体 35B は GPU、エングラム 20B は CPU メモリ。1 トークン 3B 計算。"><figcaption><b>2:16 · 構造の説明</b> 本体 35B は GPU、エングラム 20B は CPU メモリ。1 トークン 3B 計算。</figcaption></figure>
+<p>話者のサーバーで実際に見えた配置は GPU 40GB、CPU メモリ 20GB。表 20GB が GPU の外にあったということだ。</p></section>
+<section id="s4"><h2><span class="num">04</span>開発元が公開したベンチ</h2>
+<p>コードのバグ修正テストが 42 から 62 へ、ターミナル作業が 6 から 21 へ上がった。知識推論は逆に 89 から 87 へ下がった。開発元が示す方向はコーディングとエージェント。</p><p>この表には 2 つ足りない。韓国語の点数と、第三者による検証だ。すべて自社測定である。</p>
+<figure><img src="../assets/svg/ja/vendor.svg" alt="コード 42→62、ターミナル 6→21、知識推論 89→87。韓国語の項目はない。"><figcaption><b>3:17 · 開発元ベンチの区間</b> コード 42→62、ターミナル 6→21、知識推論 89→87。韓国語の項目はない。</figcaption></figure>
+<p class="note">動画ではこの表を出発点に使うだけで、すぐ自分の測定に移る。</p></section>
+<section id="s5"><h2><span class="num">05</span>実験の条件</h2>
+<p>H200 NVL 1 枚に各モデルを単独で載せ、ゲームで実際にやり取りされたリクエストを 1 件ずつ再送した。実行設定はモデルごとに違い、Gemma4 は W4A16、Qwen 系は FP8。</p><p>韓国語は 1,130 問（KLUE の YNAT・NLI、KoBEST の HellaSwag・COPA・BoolQ・SentiNeg）。会話実験はシナリオ 8 × 設定 4 × 2 回、各 7 往復で計 64 会話。採点はモデル名を伏せた状態で別の AI（Claude）が行い、設定あたり 16 会話なので 0.3 点程度の差は偶然であり得ると話者は断っている。</p><p class="small">会話画面は記録されたトークンの時刻どおりに描き直したもの、と動画は明記している。</p>
+<figure><img src="../assets/frames/setup.jpg" alt="実験の構成"><figcaption><b>4:08</b> 実験の構成 — H200 NVL 1 枚に各モデルを単独で載せ、1 リクエストずつ送った。</figcaption></figure>
+<p>実際に載せたチェックポイントは FP8 で 56.03GiB、GPU の KV キャッシュは 703,548 トークン。元の 113GB との差は量子化と形式による。</p>
+<figure><img src="../assets/frames/fp8.jpg" alt="4:13 · モデル読み込み画面"><figcaption><b>4:13 · モデル読み込み画面</b> FP8 · 56.03GiB · KV 703,548</figcaption></figure>
+</section>
+<section id="s6"><h2><span class="num">06</span>結果① 速度 — 3 倍</h2>
+<p>毎秒トークン数は Qwen3.8 27B が 48、Gemma4 31B が 51、Qwen4 が 147。同じハード、1 件ずつという条件で、MoE の利点が最もはっきり出た項目だ。ただし量子化と実行設定がモデルごとに異なり、完全な統制比較ではない。</p>
+<figure><img src="../assets/svg/ja/lineup.svg" alt="147 対 51 対 48 tok/s。MoE の利点が最もはっきり出た項目。"><figcaption><b>4:18 · 速度の測定</b> 147 対 51 対 48 tok/s。MoE の利点が最もはっきり出た項目。</figcaption></figure></section>
+<section id="s7"><h2><span class="num">07</span>結果② 韓国語 — 3 位</h2>
+<p>1,130 問で Gemma4 31B が 90.4%、Qwen3.8 27B が 89.5%、Qwen4 が 85.8%。100 問あたり 4 問ほど多く間違える差だ。推論をオンにすると両方上がるが、90.8% 対 88.8% で順位は変わらない。</p>
+<figure><img src="../assets/svg/ja/korean.svg" alt="90.4 / 89.5 / 85.8。推論をオンにしても順位は同じ。"><figcaption><b>4:40 · 韓国語ベンチの区間</b> 90.4 / 89.5 / 85.8。推論をオンにしても順位は同じ。</figcaption></figure></section>
+<section id="s8"><h2><span class="num">08</span>結果③ ゲーム内の判断 — 差は広がる</h2>
+<p>選択式よりゲーム内判断のほうが差が大きかった。NPC の孤独値を上げると誰かを探しに行く設計で、Qwen3.8 27B は 91% がそう動き、Qwen4 は 57% にとどまった。むしろ 11% は逆方向に動いた。メモリ圧縮を切って回し直しても結果はほぼ同じ — 設定ではなくモデル自体の差である。</p>
+<figure><img src="../assets/svg/ja/judgment.svg" alt="孤独→誰かを探す 91% 対 57%、11% は逆方向に動いた。"><figcaption><b>4:40–5:43 · 判断実験の区間</b> 孤独→誰かを探す 91% 対 57%、11% は逆方向に動いた。</figcaption></figure>
+<figure><img src="../assets/frames/npc-setting.jpg" alt="判断実験の設定"><figcaption><b>5:15</b> 孤独値を上げ、「誰かを探しに行く」行動が増えるかを見た。</figcaption></figure></section>
+<section id="s9"><h2><span class="num">09</span>結果④ 台詞 — 混入と評価</h2>
+<p>モデル名を伏せて別の AI に 150 回比較させた結果、推論オフで 60 対 58、オンで 75 対 35 と Qwen3.8 27B が上回った。</p><p>より大きな問題は文字の混入だった。Qwen4 が作った 150 本のうち 32 本に漢字や日本語が混ざった。5 本に 1 本の割合で、Qwen3.8 27B は 2 本。開発元の文書には繰り返しを抑える値（presence_penalty）を上げると言語が混ざり得るとの警告があるが、話者の設定では 0 で、混ざった 20 件を再送しても 12 件が再び混ざった。</p>
+<figure><img src="../assets/svg/ja/mixing.svg" alt="150 本中 32 本。設定ではなくモデル側の問題と確認された。"><figcaption><b>5:43–6:43 · 台詞実験の区間</b> 150 本中 32 本。設定ではなくモデル側の問題と確認された。</figcaption></figure>
+<div class="gallery">
+<figure><img src="../assets/frames/gemma4.jpg" alt="フローラ × Gemma4 31B"><figcaption><span class="t">7:12 · フローラ × Gemma4 31B</span>ドラゴンのバイト面接シナリオ。Gemma4 は丁寧に乗ってくる。</figcaption></figure>
+<figure><img src="../assets/frames/qwen38.jpg" alt="フローラ × Qwen3.8 27B"><figcaption><span class="t">7:22 · フローラ × Qwen3.8 27B</span>同じ悪戯に、方言でやり直せという要求まで付く。</figcaption></figure>
+<figure><img src="../assets/frames/qwen4.jpg" alt="フローラ × Qwen4 35B-A3B"><figcaption><span class="t">7:26 · フローラ × Qwen4 35B-A3B</span>一番うまく乗ってくれるが、その台詞にも漢字が混ざった。</figcaption></figure>
+</div>
+<p>会話全体を数えると、各モデル 112 回の返答のうち漢字・日本語が入ったのは Gemma4 が 0、Qwen3.8 が 7、Qwen4 が 16。不要な英語まで含めると Qwen4 は 34 だった。一方で機知の点数は Qwen4 が最も高く、自然さは Gemma4 が 1 位、Qwen4 が最下位だった。</p></section>
+<section id="s10"><h2><span class="num">10</span>まとめ — 用途で選ぶ</h2>
+<p>話者の結論は用途の分離だ。コーディングとエージェント作業なら Qwen4 を試す価値があり、韓国語で判断し会話する用途ではデンスモデルがまだ上。30 億を選んで使うモデルが、270 億を丸ごと使うモデルを超えなかった、というのがこの実験の要約である。</p><p>次はデンス版に期待が集まる。Hugging Face のコードには 27B のデンスモデルが既に追加されているが、公開日は未定。</p>
+<p class="small">原典とスクリプトは Future, Already のもの。本ページは数値と画面を引用したノートで、元の mp4 は配布しない。権利者の申し出があれば取り下げる。</p>
+<p class="small"><a href="https://youtu.be/hb7BoGkT0jE" target="_blank" rel="noopener">youtu.be/hb7BoGkT0jE</a></p>
+</section>
+<section id="refs"><h2><span class="num">11</span>参考図</h2><p>動画の数値と構成をそのまま SVG で描き直した。ラベルはページの言語に従う。</p><div class="gallery">
+<figure><img src="../assets/svg/ja/anatomy.svg" alt="113GB の中身"><figcaption><span class="t">113GB の中身</span>本体 35B は GPU、エングラム 20B は CPU メモリ。1 トークン 3B 計算。</figcaption></figure>
+<figure><img src="../assets/svg/ja/lineup.svg" alt="同じ H200 1 枚に 3 モデル"><figcaption><span class="t">同じ H200 1 枚に 3 モデル</span>147 対 51 対 48 tok/s。MoE の利点が最もはっきり出た項目。</figcaption></figure>
+<figure><img src="../assets/svg/ja/vendor.svg" alt="開発元が公開したベンチ"><figcaption><span class="t">開発元が公開したベンチ</span>コード 42→62、ターミナル 6→21、知識推論 89→87。韓国語の項目はない。</figcaption></figure>
+<figure><img src="../assets/svg/ja/korean.svg" alt="韓国語 1,130 問"><figcaption><span class="t">韓国語 1,130 問</span>90.4 / 89.5 / 85.8。推論をオンにしても順位は同じ。</figcaption></figure>
+<figure><img src="../assets/svg/ja/judgment.svg" alt="ゲーム内の判断"><figcaption><span class="t">ゲーム内の判断</span>孤独→誰かを探す 91% 対 57%、11% は逆方向に動いた。</figcaption></figure>
+<figure><img src="../assets/svg/ja/mixing.svg" alt="漢字・日本語が混ざった台詞"><figcaption><span class="t">漢字・日本語が混ざった台詞</span>150 本中 32 本。設定ではなくモデル側の問題と確認された。</figcaption></figure>
+</div></section>
+<section id="anatom"><h2><span class="num">12</span>動画解剖</h2><p>9 分 27 秒、チャプター 13。構成はゲーム画面、スライド、結果グラフィックの繰り返し。下のタイムラインは概要欄のチャプターをそのまま移したもの。</p>
+<h3>タイムライン</h3><div class="chapters">
+<a href="https://youtu.be/hb7BoGkT0jE?t=0" target="_blank" rel="noopener"><span class="ts">0:00</span><span>予告</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=12" target="_blank" rel="noopener"><span class="ts">0:12</span><span>Qwen4 を自分で回した</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=39" target="_blank" rel="noopener"><span class="ts">0:39</span><span>名前の読み解き：35B-A3B</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=78" target="_blank" rel="noopener"><span class="ts">1:18</span><span>MoE（専門家混合）の仕組み</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=136" target="_blank" rel="noopener"><span class="ts">2:16</span><span>Qwen4 固有の構造：エングラム（PLE）・長文・MTP</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=197" target="_blank" rel="noopener"><span class="ts">3:17</span><span>開発元の公式ベンチ</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=231" target="_blank" rel="noopener"><span class="ts">3:51</span><span>私たちの実験：エコタウン NPC</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=258" target="_blank" rel="noopener"><span class="ts">4:18</span><span>結果①：速度</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=280" target="_blank" rel="noopener"><span class="ts">4:40</span><span>結果②：韓国語の判断</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=343" target="_blank" rel="noopener"><span class="ts">5:43</span><span>結果③：NPC 台詞・漢字混入</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=403" target="_blank" rel="noopener"><span class="ts">6:43</span><span>3 モデルの実際の会話</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=496" target="_blank" rel="noopener"><span class="ts">8:16</span><span>まとめ</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=540" target="_blank" rel="noopener"><span class="ts">9:00</span><span>次に期待：Qwen4 デンス</span></a>
+</div>
+<h3>画面の種類</h3><table><thead><tr><th>種類</th><th>内容</th></tr></thead><tbody>
+<tr><td>ゲーム画面</td><td>エコタウン実機と会話パネル。会話画面は記録されたトークン時刻で描き直されている。</td></tr>
+<tr><td>スライド</td><td>MoE・構造・実験条件の説明。暗い背景に大きな見出し。</td></tr>
+<tr><td>結果グラフィック</td><td>速度・韓国語・台詞の比較バー。本ページでは SVG で描き直した。</td></tr>
+<tr><td>コード・設定</td><td>モデルファイルの設定と評価基準の表。</td></tr>
+</tbody></table>
+<h3>フレーム標本</h3><div class="gallery">
+<figure><img src="../assets/frames/cover.jpg" alt="エコタウン プレイ画面"><figcaption><span class="t">0:22 · エコタウン プレイ画面</span>このゲームの NPC 判断と会話に 3 モデルを入れ替えた。</figcaption></figure>
+<figure><img src="../assets/frames/name.jpg" alt="モデル名と発表"><figcaption><span class="t">0:52 · モデル名と発表</span>今回の公開は 35B-A3B の 1 種類。35B が本体、A3B が 1 トークンあたりの実計算量。</figcaption></figure>
+<figure><img src="../assets/frames/moe.jpg" alt="MoE スライド"><figcaption><span class="t">1:25 · MoE スライド</span>256 のエキスパートのうち 8 個＋共用 1 個、トークンごとに 9 個だけ稼働する。</figcaption></figure>
+<figure><img src="../assets/frames/setup.jpg" alt="実験の構成"><figcaption><span class="t">4:08 · 実験の構成</span>H200 NVL 1 枚に各モデルを単独で載せ、1 リクエストずつ送った。</figcaption></figure>
+<figure><img src="../assets/frames/npc-setting.jpg" alt="判断実験の設定"><figcaption><span class="t">5:15 · 判断実験の設定</span>孤独値を上げ、「誰かを探しに行く」行動が増えるかを見た。</figcaption></figure>
+</div></section>
+<section id="script"><h2><span class="num">13</span>スクリプト全文</h2><p>自動字幕を段落単位に整えた韓国語の原文。誤認識があるため、本文の数値と照合して読んでほしい。</p><details class="script"><summary>スクリプトを開く</summary><div id="scriptBody"></div></details></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原典: Future, Already<br>영상 해부 · 정리 dogebi</div><div>数値は動画のナレーションと画面からの引用。開発元の測定と話者の測定を区別して記す。<br>2026.12.11</div>
+</div></footer>
+<script>window.LANG="ja";</script>
+<script src="../transcript.js"></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#" + e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

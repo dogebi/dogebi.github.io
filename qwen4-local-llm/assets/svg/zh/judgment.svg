@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<rect width="1600" height="900" fill="#0b0f15"/>
+<g stroke="#243040" stroke-width="1" opacity=".45"><path d="M0 120H1600M0 812H1600"/></g>
+<text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">FUTURE, ALREADY · QWEN4 35B-A3B</text>
+<text x="88" y="196" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">游戏内的判断</text>
+<text x="88" y="242" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="24" fill="#93a0b1">孤独值升高后主动去找人的比例</text>
+<text x="88" y="306" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">Qwen3.8 27B</text>
+<rect x="88" y="330" width="880" height="72" rx="10" fill="#161e29"/>
+<rect x="88" y="330" width="800" height="72" rx="10" fill="#63b3ff"/>
+<text x="1010" y="378" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="44" font-weight="700" fill="#63b3ff">91<tspan font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="400" dx="12" fill="#93a0b1">%</tspan></text>
+<text x="88" y="451" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">Qwen4 35B-A3B</text>
+<rect x="88" y="475" width="880" height="72" rx="10" fill="#161e29"/>
+<rect x="88" y="475" width="501" height="72" rx="10" fill="#2fd3a8"/>
+<text x="1010" y="523" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="44" font-weight="700" fill="#2fd3a8">57<tspan font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="400" dx="12" fill="#93a0b1">%</tspan></text>
+<text x="88" y="596" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="30" font-weight="600" fill="#eef2f7">Qwen4 · 反向行动</text>
+<rect x="88" y="620" width="880" height="72" rx="10" fill="#161e29"/>
+<rect x="88" y="620" width="96" height="72" rx="10" fill="#ff6b5e"/>
+<text x="1010" y="668" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="44" font-weight="700" fill="#ff6b5e">11<tspan font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="400" dx="12" fill="#93a0b1">%</tspan></text>
+<rect x="88" y="712" width="260" height="62" rx="10" fill="#2fd3a8" fill-opacity=".10" stroke="#2fd3a8" stroke-opacity=".5"/>
+<text x="218" y="752" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="24" fill="#2fd3a8">关闭压缩结果相同</text>
+<text x="88" y="858" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="21" fill="#93a0b1">不是设置问题 — 关闭内存压缩后仍复现</text>
+</svg>

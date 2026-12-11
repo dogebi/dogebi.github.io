@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 35B-A3B — 三个本地大模型实测</title>
+<meta name="description" content="把 Qwen4 35B-A3B 放进韩语游戏 NPC，与 Gemma4 31B、Qwen3.8 27B 对比的数据整理。">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-local-llm/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-local-llm/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/qwen4-local-llm/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-local-llm/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-local-llm/">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>视频拆解笔记 · 本地大模型 / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a class="on" href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">视频拆解笔记 · 本地大模型</p>
+<h1>快了三倍， 在韩语上<br><em>却退了一步</em></h1>
+<p class="lede">在同一张 H200 上，Qwen4 35B-A3B 每秒产出 147 个 token，Gemma4 31B 为 51，Qwen3.8 27B 为 48。但在韩语判断与对话上，它输给了两个稠密模型，150 条 NPC 台词中有 32 条混入汉字或日文。以下数字全部取自视频旁白与画面。</p>
+</div><dl class="hero-meta">
+<dt>原片</dt><dd>Future, Already<br>「Qwen4 35B-A3B」</dd>
+<dt>发布</dt><dd>2026.12.06 · 9:27</dd>
+<dt>对比对象</dt><dd>Qwen4 35B-A3B · Gemma4 31B · Qwen3.8 27B</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目录</div>
+<a href="#s1">一句话结论</a>
+<a href="#s2">模型与条件</a>
+<a href="#s3">结构</a>
+<a href="#s4">官方基准</a>
+<a href="#s5">我们的实验</a>
+<a href="#s6">速度</a>
+<a href="#s7">韩语成绩</a>
+<a href="#s8">游戏内判断</a>
+<a href="#s9">台词</a>
+<a href="#s10">总结</a>
+<a href="#refs">参考图表</a>
+<a href="#anatom">视频拆解</a>
+<a href="#script">完整脚本</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一句话结论</h2>
+<p>速度属于 MoE，韩语属于稠密模型。在同等条件下 Qwen4 快了近三倍，但在韩语选择题、游戏内判断、盲测对话三项上都排第三。作者给出的适用场景是编码与智能体任务。</p><div class="kpis">
+<div class="kpi"><span class="v">147</span><span class="k">tok/s · Qwen4</span></div>
+<div class="kpi"><span class="v">85.8%</span><span class="k">韩语 1,130 题</span></div>
+<div class="kpi"><span class="v">32/150</span><span class="k">混入汉字的台词</span></div>
+<div class="kpi"><span class="v">3B</span><span class="k">每个 token 实际计算</span></div>
+</div><p class="small">所有数字均来自视频旁白与画面。开发方自测与作者自测混在一起，因此逐项标注来源。</p></section>
+<section id="s2"><h2><span class="num">02</span>模型与条件</h2>
+<p>本次只公开了一个型号：Qwen4 35B-A3B。35B 是本体参数量，A3B 指每个 token 实际只计算 30 亿参数——不到整体的十分之一。原始文件仍有 113GB，因为本体旁边还挂着一张 200 亿参数的 N-gram 表。</p><p>对比对象是作者游戏里已在使用的两个稠密模型：NPC 行为判断用 Qwen3.8 27B，一对一对话用 Gemma4 31B。稠密模型每生成一个 token 都要计算全部参数。</p>
+<table><thead><tr><th>模型</th><th>结构</th><th>激活参数</th><th>原本负责</th></tr></thead><tbody>
+<tr><td>Qwen4 35B-A3B</td><td>MoE · 256 个专家</td><td>3B</td><td>（新加入）</td></tr>
+<tr><td>Qwen3.8 27B</td><td>稠密</td><td>27B</td><td>NPC 行为判断</td></tr>
+<tr><td>Gemma4 31B</td><td>稠密</td><td>31B</td><td>一对一对话</td></tr>
+</tbody></table></section>
+<section id="s3"><h2><span class="num">03</span>结构 —— 为什么快</h2>
+<p>MoE 在模型内放 256 个小专家，每个 token 只挑 8 个干活，再加 1 个常驻的公用专家，共 9 个被激活。只算 3B 所以快。但无法预知会调用哪个专家，内存里必须常驻全部 35B。</p><p>其上再叠三层。(1) N-gram（官方名 PLE）：把高频的两三个 token 组合预先做成 1,000 万行的表，每个 token 只查 16 行。这是查表而非计算，所以可以放在 CPU 内存。(2) 长文本：40 层中有 30 层改为低内存注意力，一次可读 100 万 token。(3) MTP：预先起草后续 token 的小模块。</p>
+<figure><img src="../assets/svg/zh/anatomy.svg" alt="35B 本体在 GPU，20B N-gram 表在 CPU 内存，每 token 计算 3B。"><figcaption><b>2:16 · 结构讲解段</b> 35B 本体在 GPU，20B N-gram 表在 CPU 内存，每 token 计算 3B。</figcaption></figure>
+<p>作者服务器上实测的分布是 GPU 40GB、CPU 内存 20GB —— 那张表在 GPU 之外。</p></section>
+<section id="s4"><h2><span class="num">04</span>开发方公开的基准</h2>
+<p>代码修 bug 测试从 42 升到 62，终端任务从 6 升到 21。知识推理反向下降，从 89 到 87。开发方给出的方向是编码与智能体。</p><p>这张表缺两样东西：韩语成绩，以及第三方验证。数字全部为自测。</p>
+<figure><img src="../assets/svg/zh/vendor.svg" alt="代码 42→62、终端 6→21、知识推理 89→87。没有韩语项。"><figcaption><b>3:17 · 官方基准段</b> 代码 42→62、终端 6→21、知识推理 89→87。没有韩语项。</figcaption></figure>
+<p class="note">视频里作者只把它当起点，随即转到自己的测量。</p></section>
+<section id="s5"><h2><span class="num">05</span>实验条件</h2>
+<p>三个模型各自独占一张 H200 NVL，把游戏里真实发生的请求逐条重放。运行设置因模型而异：Gemma4 为 W4A16，Qwen 系列为 FP8。</p><p>韩语用 1,130 题（KLUE YNAT、NLI，KoBEST HellaSwag、COPA、BoolQ、SentiNeg）。对话实验为 8 个场景 × 4 种设置 × 2 轮，每轮 7 句，共 64 次对话。评分由另一个 AI（Claude）在隐藏模型名的条件下给出；每种设置只有 16 次对话，作者说明 0.3 分左右的差异可能是偶然。</p><p class="small">视频注明：对话画面是按记录下来的 token 时间重新绘制的。</p>
+<figure><img src="../assets/frames/setup.jpg" alt="实验构成"><figcaption><b>4:08</b> 实验构成 — 同一张 H200 NVL 上分别加载三个模型，逐条发送请求。</figcaption></figure>
+<p>实际加载的权重是 FP8 量化的 56.03GiB，GPU KV 缓存为 703,548 个 token；与原始 113GB 的差距来自量化与格式。</p>
+<figure><img src="../assets/frames/fp8.jpg" alt="4:13 · 模型加载画面"><figcaption><b>4:13 · 模型加载画面</b> FP8 · 56.03GiB · KV 703,548</figcaption></figure>
+</section>
+<section id="s6"><h2><span class="num">06</span>结果① 速度：三倍</h2>
+<p>每秒 token 数：Qwen3.8 27B 为 48，Gemma4 31B 为 51，Qwen4 为 147。相同硬件、逐条请求的条件下，这是 MoE 优势最明显的一项。但各模型的量化与运行设置不同，并非完全受控的对比。</p>
+<figure><img src="../assets/svg/zh/lineup.svg" alt="147 对 51 对 48 tok/s，MoE 优势最明显的一项。"><figcaption><b>4:18 · 速度测量段</b> 147 对 51 对 48 tok/s，MoE 优势最明显的一项。</figcaption></figure></section>
+<section id="s7"><h2><span class="num">07</span>结果② 韩语：第三名</h2>
+<p>1,130 题中 Gemma4 31B 为 90.4%，Qwen3.8 27B 为 89.5%，Qwen4 为 85.8% —— 每 100 题多错约 4 题。开启推理后两者都上升，但顺序不变：90.8% 对 88.8%。</p>
+<figure><img src="../assets/svg/zh/korean.svg" alt="90.4 / 89.5 / 85.8，开启推理后顺序不变。"><figcaption><b>4:40 · 韩语基准段</b> 90.4 / 89.5 / 85.8，开启推理后顺序不变。</figcaption></figure></section>
+<section id="s8"><h2><span class="num">08</span>结果③ 游戏内判断：差距更大</h2>
+<p>差距在游戏内比在选择题上更大。把 NPC 的孤独值调高后，它本应去找人：Qwen3.8 27B 有 91% 这么做，Qwen4 只有 57%，另有 11% 反向行动。关闭内存压缩后重跑，结果几乎一致 —— 是模型本身的差异，不是设置。</p>
+<figure><img src="../assets/svg/zh/judgment.svg" alt="孤独→找人 91% 对 57%，另有 11% 反向行动。"><figcaption><b>4:40–5:43 · 判断实验段</b> 孤独→找人 91% 对 57%，另有 11% 反向行动。</figcaption></figure>
+<figure><img src="../assets/frames/npc-setting.jpg" alt="判断实验设置"><figcaption><b>5:15</b> 提高孤独值，观察“去找人”的行为是否增加。</figcaption></figure></section>
+<section id="s9"><h2><span class="num">09</span>结果④ 台词：混字与评分</h2>
+<p>隐藏模型名后由另一个 AI 比较两家生成的台词，共 150 次。关闭推理时 60 对 58，开启推理后 75 对 35，Qwen3.8 27B 领先。</p><p>更大的问题是文字混入。Qwen4 生成的 150 条台词中有 32 条混入汉字或日文，约五分之一；Qwen3.8 27B 只有 2 条。开发方文档警告：提高抑制重复的参数（presence_penalty）可能导致语言混入。作者的设置为 0，把混过的 20 条请求重发，仍有 12 条再次混入。</p>
+<figure><img src="../assets/svg/zh/mixing.svg" alt="150 条中 32 条，确认不是设置而是模型侧问题。"><figcaption><b>5:43–6:43 · 台词实验段</b> 150 条中 32 条，确认不是设置而是模型侧问题。</figcaption></figure>
+<div class="gallery">
+<figure><img src="../assets/frames/gemma4.jpg" alt="Flora × Gemma4 31B"><figcaption><span class="t">7:12 · Flora × Gemma4 31B</span>巨龙兼职面试场景。Gemma4 客气地配合演出。</figcaption></figure>
+<figure><img src="../assets/frames/qwen38.jpg" alt="Flora × Qwen3.8 27B"><figcaption><span class="t">7:22 · Flora × Qwen3.8 27B</span>同样的玩笑，还追加了“用方言再说一遍”的要求。</figcaption></figure>
+<figure><img src="../assets/frames/qwen4.jpg" alt="Flora × Qwen4 35B-A3B"><figcaption><span class="t">7:26 · Flora × Qwen4 35B-A3B</span>最会接梗，可这句台词里还是混进了汉字。</figcaption></figure>
+</div>
+<p>统计整段对话，每个模型各回答 112 次：混入汉字或日文 Gemma4 为 0 次，Qwen3.8 为 7 次，Qwen4 为 16 次（若把多余的英文也算上则为 34 次）。幽默感得分 Qwen4 最高，自然度则是 Gemma4 第一、Qwen4 垫底。</p></section>
+<section id="s10"><h2><span class="num">10</span>总结 —— 按用途选</h2>
+<p>作者的结论是按用途分工：编码与智能体任务可以试 Qwen4，而用韩语判断与对话，稠密模型仍然更好。挑选 30 亿参数计算的模型，没能超过整块计算 270 亿参数的模型。</p><p>下一个期待是稠密版本。Hugging Face 代码里已经加入了 27B 稠密模型，但发布日期未公布。</p>
+<p class="small">原片与脚本归 Future, Already 所有。本页引用其数字与画面作为笔记，不发布原始 mp4。如权利人要求即撤下。</p>
+<p class="small"><a href="https://youtu.be/hb7BoGkT0jE" target="_blank" rel="noopener">youtu.be/hb7BoGkT0jE</a></p>
+</section>
+<section id="refs"><h2><span class="num">11</span>参考图表</h2><p>按视频中的数字与构图重绘为 SVG，标签随页面语言。</p><div class="gallery">
+<figure><img src="../assets/svg/zh/anatomy.svg" alt="113GB 的构成"><figcaption><span class="t">113GB 的构成</span>35B 本体在 GPU，20B N-gram 表在 CPU 内存，每 token 计算 3B。</figcaption></figure>
+<figure><img src="../assets/svg/zh/lineup.svg" alt="同一张 H200，三个模型"><figcaption><span class="t">同一张 H200，三个模型</span>147 对 51 对 48 tok/s，MoE 优势最明显的一项。</figcaption></figure>
+<figure><img src="../assets/svg/zh/vendor.svg" alt="开发方公开的测试"><figcaption><span class="t">开发方公开的测试</span>代码 42→62、终端 6→21、知识推理 89→87。没有韩语项。</figcaption></figure>
+<figure><img src="../assets/svg/zh/korean.svg" alt="韩语 1,130 题"><figcaption><span class="t">韩语 1,130 题</span>90.4 / 89.5 / 85.8，开启推理后顺序不变。</figcaption></figure>
+<figure><img src="../assets/svg/zh/judgment.svg" alt="游戏内的判断"><figcaption><span class="t">游戏内的判断</span>孤独→找人 91% 对 57%，另有 11% 反向行动。</figcaption></figure>
+<figure><img src="../assets/svg/zh/mixing.svg" alt="混入汉字或日语的台词"><figcaption><span class="t">混入汉字或日语的台词</span>150 条中 32 条，确认不是设置而是模型侧问题。</figcaption></figure>
+</div></section>
+<section id="anatom"><h2><span class="num">12</span>视频拆解</h2><p>9 分 27 秒，13 个章节。结构是游戏画面、幻灯片、结果图表的循环。下面的时间轴取自媒体简介中的章节列表。</p>
+<h3>时间轴</h3><div class="chapters">
+<a href="https://youtu.be/hb7BoGkT0jE?t=0" target="_blank" rel="noopener"><span class="ts">0:00</span><span>预告</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=12" target="_blank" rel="noopener"><span class="ts">0:12</span><span>亲自跑了一遍 Qwen4</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=39" target="_blank" rel="noopener"><span class="ts">0:39</span><span>解读名字：35B-A3B</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=78" target="_blank" rel="noopener"><span class="ts">1:18</span><span>MoE（专家混合）原理</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=136" target="_blank" rel="noopener"><span class="ts">2:16</span><span>Qwen4 独有结构：N-gram（PLE）·长文本·MTP</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=197" target="_blank" rel="noopener"><span class="ts">3:17</span><span>开发方官方基准</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=231" target="_blank" rel="noopener"><span class="ts">3:51</span><span>我们的实验：Ecotown NPC</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=258" target="_blank" rel="noopener"><span class="ts">4:18</span><span>结果①：速度</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=280" target="_blank" rel="noopener"><span class="ts">4:40</span><span>结果②：韩语判断</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=343" target="_blank" rel="noopener"><span class="ts">5:43</span><span>结果③：NPC 台词·汉字混入</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=403" target="_blank" rel="noopener"><span class="ts">6:43</span><span>三个模型的真实对话</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=496" target="_blank" rel="noopener"><span class="ts">8:16</span><span>总结</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=540" target="_blank" rel="noopener"><span class="ts">9:00</span><span>下一个期待：稠密 Qwen4</span></a>
+</div>
+<h3>画面类型</h3><table><thead><tr><th>类型</th><th>内容</th></tr></thead><tbody>
+<tr><td>游戏画面</td><td>Ecotown 实机与对话框。对话画面按记录的 token 时间重绘。</td></tr>
+<tr><td>幻灯片</td><td>MoE、结构与实验条件说明，深色底大字。</td></tr>
+<tr><td>结果图表</td><td>速度、韩语、台词对比条形图。本页已重绘为 SVG。</td></tr>
+<tr><td>代码与设置</td><td>模型文件设置与评分标准表。</td></tr>
+</tbody></table>
+<h3>画面样本</h3><div class="gallery">
+<figure><img src="../assets/frames/cover.jpg" alt="Ecotown 游戏画面"><figcaption><span class="t">0:22 · Ecotown 游戏画面</span>三个模型轮流接入这款游戏的 NPC 判断与对话。</figcaption></figure>
+<figure><img src="../assets/frames/name.jpg" alt="模型名称与发布"><figcaption><span class="t">0:52 · 模型名称与发布</span>本次只公开 35B-A3B 一种：35B 是本体，A3B 是每个 token 实际计算量。</figcaption></figure>
+<figure><img src="../assets/frames/moe.jpg" alt="MoE 幻灯片"><figcaption><span class="t">1:25 · MoE 幻灯片</span>256 个专家中取 8 个、加 1 个公用专家，每个 token 只激活 9 个。</figcaption></figure>
+<figure><img src="../assets/frames/setup.jpg" alt="实验构成"><figcaption><span class="t">4:08 · 实验构成</span>同一张 H200 NVL 上分别加载三个模型，逐条发送请求。</figcaption></figure>
+<figure><img src="../assets/frames/npc-setting.jpg" alt="判断实验设置"><figcaption><span class="t">5:15 · 判断实验设置</span>提高孤独值，观察“去找人”的行为是否增加。</figcaption></figure>
+</div></section>
+<section id="script"><h2><span class="num">13</span>完整脚本</h2><p>自动字幕按段落整理，保留韩语原文。存在识别错误，请与正文数字对照阅读。</p><details class="script"><summary>展开脚本</summary><div id="scriptBody"></div></details></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原片：Future, Already<br>영상 해부 · 정리 dogebi</div><div>数字引自视频旁白与画面；开发方测量与作者测量分别标注。<br>2026.12.11</div>
+</div></footer>
+<script>window.LANG="zh";</script>
+<script src="../transcript.js"></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#" + e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

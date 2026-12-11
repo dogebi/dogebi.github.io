@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<rect width="1600" height="900" fill="#0b0f15"/>
+<g stroke="#243040" stroke-width="1" opacity=".45"><path d="M0 120H1600M0 812H1600"/></g>
+<text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">FUTURE, ALREADY · QWEN4 35B-A3B</text>
+<text x="88" y="196" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">開発元が公開したベンチ</text>
+<text x="88" y="242" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" fill="#93a0b1">韓国語の項目はなし — すべて自社測定</text>
+<text x="560" y="292" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="22" fill="#93a0b1">Qwen4</text>
+<text x="1280" y="292" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="22" fill="#93a0b1">Qwen3.8 27B</text>
+<text x="88" y="382" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">コードのバグ修正</text>
+<rect x="560" y="356" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="356" width="330" height="38" rx="6" fill="#2fd3a8"/>
+<text x="1110" y="385" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">62</text>
+<text x="1280" y="385" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="23" fill="#93a0b1">42 → 62</text>
+<text x="88" y="582" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">ターミナル作業</text>
+<rect x="560" y="556" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="556" width="112" height="38" rx="6" fill="#2fd3a8"/>
+<text x="1110" y="585" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">21</text>
+<text x="1280" y="585" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="23" fill="#93a0b1">6 → 21</text>
+<text x="88" y="782" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="26" font-weight="600" fill="#eef2f7">知識推論</text>
+<rect x="560" y="756" width="520" height="38" rx="6" fill="#1a2330"/>
+<rect x="560" y="756" width="464" height="38" rx="6" fill="#ff6b5e"/>
+<text x="1110" y="785" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="28" fill="#eef2f7">87</text>
+<text x="1280" y="785" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="23" fill="#93a0b1">89 → 87</text>
+<text x="88" y="858" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="21" fill="#93a0b1">コーディング・エージェント寄りに大きく移動、知識推論は微減</text>
+</svg>

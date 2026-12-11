@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 35B-A3B — three local LLMs, measured</title>
+<meta name="description" content="Numbers from a Korean teardown that ran Qwen4 35B-A3B against Gemma4 31B and Qwen3.8 27B on game NPC work.">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/qwen4-local-llm/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/qwen4-local-llm/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/qwen4-local-llm/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/qwen4-local-llm/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/qwen4-local-llm/">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>VIDEO TEARDOWN · LOCAL LLM / 2026.12.11</span><span class="right"><span class="langs"><a href="../">KO</a><a class="on" href="../en/">EN</a><a href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">VIDEO TEARDOWN · LOCAL LLM</p>
+<h1>Three times faster, one step behind<br><em>in Korean</em></h1>
+<p class="lede">On one H200, Qwen4 35B-A3B produced 147 tokens per second. Gemma4 31B did 51, Qwen3.8 27B did 48. On Korean judgment and dialogue it lost to both dense models, and 32 of its 150 NPC lines carried Hanja or Japanese characters. Everything below is taken from the video's narration and on-screen graphics.</p>
+</div><dl class="hero-meta">
+<dt>Source</dt><dd>Future, Already<br>「Qwen4 35B-A3B」</dd>
+<dt>Published</dt><dd>2026.12.06 · 9:27</dd>
+<dt>Compared</dt><dd>Qwen4 35B-A3B · Gemma4 31B · Qwen3.8 27B</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">Contents</div>
+<a href="#s1">Verdict</a>
+<a href="#s2">Models and setup</a>
+<a href="#s3">Structure</a>
+<a href="#s4">Vendor benchmarks</a>
+<a href="#s5">Our test</a>
+<a href="#s6">Speed</a>
+<a href="#s7">Korean scores</a>
+<a href="#s8">In-game judgment</a>
+<a href="#s9">Dialogue</a>
+<a href="#s10">Summary</a>
+<a href="#refs">Figures</a>
+<a href="#anatom">Anatomy</a>
+<a href="#script">Script</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>One-line verdict</h2>
+<p>Speed goes to the MoE, Korean goes to the dense models. On identical hardware Qwen4 was nearly three times faster, and still placed third on Korean multiple choice, in-game NPC judgment, and blind dialogue comparison. The author's own recommendation is to use it for coding and agent work.</p><div class="kpis">
+<div class="kpi"><span class="v">147</span><span class="k">tok/s · Qwen4</span></div>
+<div class="kpi"><span class="v">85.8%</span><span class="k">Korean, 1,130 items</span></div>
+<div class="kpi"><span class="v">32/150</span><span class="k">lines with Hanja</span></div>
+<div class="kpi"><span class="v">3B</span><span class="k">computed per token</span></div>
+</div><p class="small">Every number comes from the video's narration or on-screen graphics. Vendor measurements and the author's own measurements are mixed, so each figure is tagged with its source.</p></section>
+<section id="s2"><h2><span class="num">02</span>The model and the setup</h2>
+<p>Only one model shipped: Qwen4 35B-A3B. 35B is the body; A3B means three billion parameters are actually computed per token — under a tenth of the whole. The original file is still 113GB, because a separate 20-billion-parameter engram table rides alongside the body.</p><p>The comparison targets are the two dense models already in the author's game: Qwen3.8 27B decided NPC behaviour, Gemma4 31B handled one-on-one conversation. A dense model computes all of its parameters for every token.</p>
+<table><thead><tr><th>Model</th><th>Structure</th><th>Active params</th><th>Role in the game</th></tr></thead><tbody>
+<tr><td>Qwen4 35B-A3B</td><td>MoE · 256 experts</td><td>3B</td><td>(new entrant)</td></tr>
+<tr><td>Qwen3.8 27B</td><td>dense</td><td>27B</td><td>NPC behaviour</td></tr>
+<tr><td>Gemma4 31B</td><td>dense</td><td>31B</td><td>one-on-one dialogue</td></tr>
+</tbody></table></section>
+<section id="s3"><h2><span class="num">03</span>Structure — why it's fast</h2>
+<p>MoE keeps 256 small experts inside the model and picks eight of them per token. One shared expert always joins, so nine are active. Computing 3B is what makes it fast. But you cannot predict which expert will be called, so all 35B must stay in memory.</p><p>Three more pieces sit on top. (1) Engram, officially PLE: frequent two-and-three-token combinations are pre-built into a table of 10 million rows, and 16 rows are looked up per token. It is a lookup, not arithmetic, so it can live in CPU memory. (2) Long context: 30 of the 40 layers switched to a low-memory attention scheme, allowing a million tokens at once. (3) MTP: a small module that drafts the next few tokens ahead of time.</p>
+<figure><img src="../assets/svg/en/anatomy.svg" alt="35B body on GPU, 20B engram table in CPU RAM, 3B computed per token."><figcaption><b>2:16 · structure section</b> 35B body on GPU, 20B engram table in CPU RAM, 3B computed per token.</figcaption></figure>
+<p>On the author's server the split was 40GB on the GPU and 20GB in CPU memory — the table sat outside the GPU.</p></section>
+<section id="s4"><h2><span class="num">04</span>What the vendor published</h2>
+<p>The code bug-fixing benchmark went from 42 to 62, and the terminal-task benchmark from 6 to 21. Knowledge reasoning moved the other way, 89 down to 87. The direction the vendor claims is coding and agents.</p><p>Two things are missing from that table: a Korean score, and any third-party verification. All of it is self-reported.</p>
+<figure><img src="../assets/svg/en/vendor.svg" alt="Code 42→62, terminal 6→21, knowledge 89→87. No Korean row."><figcaption><b>3:17 · vendor benchmark section</b> Code 42→62, terminal 6→21, knowledge 89→87. No Korean row.</figcaption></figure>
+<p class="note">In the video the table is used only as a starting point before the author switches to his own measurements.</p></section>
+<section id="s5"><h2><span class="num">05</span>How the test was run</h2>
+<p>Each model ran alone on one H200 NVL, and real requests captured from the game were replayed one at a time. Runtime settings differed by model: W4A16 for Gemma4, FP8 for the Qwen models.</p><p>Korean was measured on 1,130 items (KLUE YNAT and NLI, KoBEST HellaSwag, COPA, BoolQ, SentiNeg). The dialogue test was 8 scenarios × 4 settings × 2 runs, seven turns each, 64 conversations in total. Scores were assigned by another AI (Claude) with the model names hidden; with 16 dialogues per setting, the author notes a difference of about 0.3 points could be chance.</p><p class="small">The dialogue panels were redrawn to follow the recorded token timings, as stated in the video.</p>
+<figure><img src="../assets/frames/setup.jpg" alt="Test setup"><figcaption><b>4:08</b> Test setup — Each model sat alone on one H200 NVL, one request at a time.</figcaption></figure>
+<p>The checkpoint actually served was FP8 at 56.03GiB with a GPU KV cache of 703,548 tokens; the gap to the 113GB original comes from quantization and format.</p>
+<figure><img src="../assets/frames/fp8.jpg" alt="4:13 · model load screen"><figcaption><b>4:13 · model load screen</b> FP8 · 56.03GiB · KV 703,548</figcaption></figure>
+</section>
+<section id="s6"><h2><span class="num">06</span>Result 1: speed, three-fold</h2>
+<p>Tokens per second: 48 for Qwen3.8 27B, 51 for Gemma4 31B, 147 for Qwen4. Same hardware, one request at a time — the item where the MoE advantage is clearest. It is not a fully controlled comparison, since quantization and runtime settings differ per model.</p>
+<figure><img src="../assets/svg/en/lineup.svg" alt="147 vs 51 vs 48 tok/s — where the MoE advantage is clearest."><figcaption><b>4:18 · speed section</b> 147 vs 51 vs 48 tok/s — where the MoE advantage is clearest.</figcaption></figure></section>
+<section id="s7"><h2><span class="num">07</span>Result 2: Korean, third place</h2>
+<p>On the 1,130 items Gemma4 31B scored 90.4%, Qwen3.8 27B 89.5%, and Qwen4 85.8% — roughly four extra wrong answers per hundred. Turning reasoning on raised both, but the order held: 90.8% against 88.8%.</p>
+<figure><img src="../assets/svg/en/korean.svg" alt="90.4 / 89.5 / 85.8 — the order held with reasoning on."><figcaption><b>4:40 · Korean benchmark section</b> 90.4 / 89.5 / 85.8 — the order held with reasoning on.</figcaption></figure></section>
+<section id="s8"><h2><span class="num">08</span>Result 3: in-game judgment, a wider gap</h2>
+<p>The gap was larger inside the game than on multiple choice. When an NPC's loneliness value is raised, it is supposed to go looking for someone: Qwen3.8 27B did so 91% of the time, Qwen4 only 57%, and 11% moved the opposite way. Rerunning with memory compression off changed almost nothing — a model difference, not a setting.</p>
+<figure><img src="../assets/svg/en/judgment.svg" alt="Loneliness→seeking: 91% vs 57%, with 11% moving the other way."><figcaption><b>4:40–5:43 · judgment section</b> Loneliness→seeking: 91% vs 57%, with 11% moving the other way.</figcaption></figure>
+<figure><img src="../assets/frames/npc-setting.jpg" alt="Judgment test setting"><figcaption><b>5:15</b> Raising the loneliness value: does the NPC go looking for someone?</figcaption></figure></section>
+<section id="s9"><h2><span class="num">09</span>Result 4: dialogue, mixing and scores</h2>
+<p>With model names hidden, another AI compared 150 generated lines. Qwen3.8 27B came out ahead, 60 to 58 with reasoning off and 75 to 35 with it on.</p><p>The bigger problem was character mixing. Of 150 lines Qwen4 produced, 32 carried Hanja or Japanese — one in five, against 2 for Qwen3.8 27B. The vendor docs warn that raising the repetition penalty (presence_penalty) can mix languages; in this setup that value was 0, and 12 of 20 re-sent requests mixed again.</p>
+<figure><img src="../assets/svg/en/mixing.svg" alt="32 of 150 — confirmed as a model-side problem, not a setting."><figcaption><b>5:43–6:43 · dialogue section</b> 32 of 150 — confirmed as a model-side problem, not a setting.</figcaption></figure>
+<div class="gallery">
+<figure><img src="../assets/frames/gemma4.jpg" alt="Flora × Gemma4 31B"><figcaption><span class="t">7:12 · Flora × Gemma4 31B</span>The dragon part-timer interview. Gemma4 plays along politely.</figcaption></figure>
+<figure><img src="../assets/frames/qwen38.jpg" alt="Flora × Qwen3.8 27B"><figcaption><span class="t">7:22 · Flora × Qwen3.8 27B</span>Same prank, and then the demand to redo it in dialect.</figcaption></figure>
+<figure><img src="../assets/frames/qwen4.jpg" alt="Flora × Qwen4 35B-A3B"><figcaption><span class="t">7:26 · Flora × Qwen4 35B-A3B</span>It takes the teasing best of the three, and still mixes Hanja into the line.</figcaption></figure>
+</div>
+<p>Counting whole conversations, each model answered 112 times: Gemma4 had 0 answers with Hanja or Japanese, Qwen3.8 7, Qwen4 16 — 34 if unnecessary English is included. Wit was the one axis Qwen4 won; naturalness ranked Gemma4 first and Qwen4 last.</p></section>
+<section id="s10"><h2><span class="num">10</span>Summary — pick by job</h2>
+<p>The author's conclusion is a split by use: Qwen4 is worth trying for coding and agent work, while Korean judgment and dialogue still favour the dense models. A model that selects three billion parameters did not beat one that computes 27 billion in full.</p><p>Next up is the dense version. A 27B dense model is already in the Hugging Face code, with no release date announced.</p>
+<p class="small">The video and script belong to Future, Already. This page quotes its numbers and screens as a note, and the source mp4 is not distributed here. Takedown on request.</p>
+<p class="small"><a href="https://youtu.be/hb7BoGkT0jE" target="_blank" rel="noopener">youtu.be/hb7BoGkT0jE</a></p>
+</section>
+<section id="refs"><h2><span class="num">11</span>Reference figures</h2><p>Numbers and composition from the video, redrawn as SVG. Labels follow the page language.</p><div class="gallery">
+<figure><img src="../assets/svg/en/anatomy.svg" alt="What the 113GB consists of"><figcaption><span class="t">What the 113GB consists of</span>35B body on GPU, 20B engram table in CPU RAM, 3B computed per token.</figcaption></figure>
+<figure><img src="../assets/svg/en/lineup.svg" alt="Three models, one H200"><figcaption><span class="t">Three models, one H200</span>147 vs 51 vs 48 tok/s — where the MoE advantage is clearest.</figcaption></figure>
+<figure><img src="../assets/svg/en/vendor.svg" alt="The vendor's own benchmarks"><figcaption><span class="t">The vendor's own benchmarks</span>Code 42→62, terminal 6→21, knowledge 89→87. No Korean row.</figcaption></figure>
+<figure><img src="../assets/svg/en/korean.svg" alt="1,130 Korean items"><figcaption><span class="t">1,130 Korean items</span>90.4 / 89.5 / 85.8 — the order held with reasoning on.</figcaption></figure>
+<figure><img src="../assets/svg/en/judgment.svg" alt="Judgment inside the game"><figcaption><span class="t">Judgment inside the game</span>Loneliness→seeking: 91% vs 57%, with 11% moving the other way.</figcaption></figure>
+<figure><img src="../assets/svg/en/mixing.svg" alt="Lines with Hanja or Japanese"><figcaption><span class="t">Lines with Hanja or Japanese</span>32 of 150 — confirmed as a model-side problem, not a setting.</figcaption></figure>
+</div></section>
+<section id="anatom"><h2><span class="num">12</span>Video anatomy</h2><p>Nine minutes twenty-seven seconds, thirteen chapters. The structure repeats: game capture, slides, result graphics. The timeline below is the chapter list from the description.</p>
+<h3>Timeline</h3><div class="chapters">
+<a href="https://youtu.be/hb7BoGkT0jE?t=0" target="_blank" rel="noopener"><span class="ts">0:00</span><span>Preview</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=12" target="_blank" rel="noopener"><span class="ts">0:12</span><span>I ran Qwen4 myself</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=39" target="_blank" rel="noopener"><span class="ts">0:39</span><span>Reading the name: 35B-A3B</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=78" target="_blank" rel="noopener"><span class="ts">1:18</span><span>How MoE works</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=136" target="_blank" rel="noopener"><span class="ts">2:16</span><span>Qwen4's own structure: engram (PLE) · long context · MTP</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=197" target="_blank" rel="noopener"><span class="ts">3:17</span><span>The vendor's benchmarks</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=231" target="_blank" rel="noopener"><span class="ts">3:51</span><span>Our test: Ecotown NPCs</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=258" target="_blank" rel="noopener"><span class="ts">4:18</span><span>Result 1: speed</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=280" target="_blank" rel="noopener"><span class="ts">4:40</span><span>Result 2: Korean judgment</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=343" target="_blank" rel="noopener"><span class="ts">5:43</span><span>Result 3: NPC lines, Hanja mixing</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=403" target="_blank" rel="noopener"><span class="ts">6:43</span><span>Three models, real dialogue</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=496" target="_blank" rel="noopener"><span class="ts">8:16</span><span>Summary</span></a>
+<a href="https://youtu.be/hb7BoGkT0jE?t=540" target="_blank" rel="noopener"><span class="ts">9:00</span><span>What's next: dense Qwen4</span></a>
+</div>
+<h3>Screen types</h3><table><thead><tr><th>Type</th><th>Content</th></tr></thead><tbody>
+<tr><td>Game capture</td><td>Ecotown gameplay and dialogue panels. The dialogue panels were redrawn from recorded token timings.</td></tr>
+<tr><td>Slides</td><td>MoE, structure and test conditions. Large titles on a dark background.</td></tr>
+<tr><td>Result graphics</td><td>Speed, Korean and dialogue comparisons. Redrawn as SVG on this page.</td></tr>
+<tr><td>Code and settings</td><td>Model file settings and the scoring rubric.</td></tr>
+</tbody></table>
+<h3>Frames</h3><div class="gallery">
+<figure><img src="../assets/frames/cover.jpg" alt="Ecotown gameplay"><figcaption><span class="t">0:22 · Ecotown gameplay</span>The three models were swapped into this game's NPC judgment and dialogue.</figcaption></figure>
+<figure><img src="../assets/frames/name.jpg" alt="Model name and release"><figcaption><span class="t">0:52 · Model name and release</span>One model this time: 35B-A3B. 35B is the body, A3B is what actually gets computed per token.</figcaption></figure>
+<figure><img src="../assets/frames/moe.jpg" alt="MoE slide"><figcaption><span class="t">1:25 · MoE slide</span>Eight of 256 experts plus one shared expert: nine active per token.</figcaption></figure>
+<figure><img src="../assets/frames/setup.jpg" alt="Test setup"><figcaption><span class="t">4:08 · Test setup</span>Each model sat alone on one H200 NVL, one request at a time.</figcaption></figure>
+<figure><img src="../assets/frames/npc-setting.jpg" alt="Judgment test setting"><figcaption><span class="t">5:15 · Judgment test setting</span>Raising the loneliness value: does the NPC go looking for someone?</figcaption></figure>
+</div></section>
+<section id="script"><h2><span class="num">13</span>Full transcript</h2><p>The auto-captions, paragraph-split, in the original Korean. Expect recognition errors; check any figure against the body text.</p><details class="script"><summary>Open transcript</summary><div id="scriptBody"></div></details></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>Source video: Future, Already<br>영상 해부 · 정리 dogebi</div><div>Figures quoted from narration and on-screen graphics; vendor and author measurements are labelled separately.<br>2026.12.11</div>
+</div></footer>
+<script>window.LANG="en";</script>
+<script src="../transcript.js"></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#" + e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>
