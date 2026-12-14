@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 自己看视频、自己修 — 视频拆解笔记</title>
+<meta name="description" content="GPT-6.3 Astra 直接观看视频与音频并修正自己作品的循环、最长 24 小时持续模式、单任务成本 4–11 倍差距，以及安全报告中 30.25% 的行为越界。">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/gpt63-note/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/gpt63-note/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/gpt63-note/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/gpt63-note/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/gpt63-note/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>视频拆解笔记 · 模型评测 / 2026.12.14</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a class='on' href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">视频拆解笔记 · 模型评测</p>
+<h1>连视频都自己看<br>自己修<br><em>GPT-6.3 Astra</em></h1>
+<p class="lede">2026 年 12 月 13 日凌晨发布的 OpenAI GPT-6.3「Astra」。Sam Altman 开场先道歉 ——「Please forgive us for the last model.」变化有两点：模型能把视频帧和音频放进自我修正循环，且一个任务最长可以跑 24 小时。综合智能并未夺冠（64.0 对 Claude Fable 5.2 的 64.8），但单任务成本是对方的 1/4 到 1/11。</p>
+</div><dl class="hero-meta">
+<dt>原片</dt><dd>안될공학 - IT 테크 신기술<br>「GPT-6.3 Astra」</dd>
+<dt>发布</dt><dd>2026.12.14 · 17:15</dd>
+<dt>对象</dt><dd>GPT-6.3 Astra · OpenAI · 2026.12.13</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目录</div>
+<a href="#s1">一句话结论</a>
+<a href="#s2">变了什么</a>
+<a href="#s3">演示：游戏</a>
+<a href="#s4">演示：视频理解</a>
+<a href="#s5">代码生成 vs 像素生成</a>
+<a href="#s6">24 小时持续模式</a>
+<a href="#s7">基准表</a>
+<a href="#s8">单任务成本</a>
+<a href="#s9">有验证器的地方</a>
+<a href="#s10">安全报告</a>
+<a href="#s11">杰文斯悖论与新标准</a>
+<a href="#script">脚本</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一句话结论</h2>
+<p>GPT-6.3 不是「更聪明的聊天机器人」，而是朝「能自己检查结果并修正的智能体」走了一步。综合智能与对手持平，但完成同一任务的总成本低得多，而且现在可以把数小时的工作整块交出去。</p>
+<div class="kpis">
+<div class="kpi"><span class="v">64.0</span><span class="k">AA 智能指数（Claude Fable 5.2 = 64.8）</span></div>
+<div class="kpi"><span class="v">$6.13</span><span class="k">单任务平均 API 成本（对手 $26.54）</span></div>
+<div class="kpi"><span class="v">+15.7pp</span><span class="k">内核代码 60.8 → 76.5%（24h）</span></div>
+<div class="kpi"><span class="v">24h</span><span class="k">持续模式上限</span></div>
+</div><p class="small">数字引自视频中引用的 OpenAI 发布、Artificial Analysis 与 X 帖文。</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>变了什么 —— 时间轴进来了</h2>
+<p>今年 9 月 GPT-6 已经会做 3D、看完结果再改。区别在于时间轴：以前是一张张静止截图地改，现在运动中的视频帧和音频进入了自我修正循环。</p>
+<table><thead><tr><th>项目</th><th>之前（6.0 / 6.2）</th><th>6.3</th></tr></thead><tbody><tr><td>看什么</td><td>静止截图</td><td>运动帧 + 音频</td></tr><tr><td>谁来改</td><td>人看完再指出</td><td>模型自己检查并修改</td></tr><tr><td>工作时长</td><td>一次回答</td><td>最长 24 小时试错</td></tr></tbody></table>
+<p>循环是 代码 → 渲染 → 验证 → 修改。音频不转文字直接理解；视频用专用工具像剪辑师拖时间线一样扫过，在关键时刻密集采样。第二个变化是持续模式：一个任务反复尝试、自动打分，最多 24 小时。</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>演示 ① 游戏 —— 不是一句提示词，而是代码</h2>
+<p>传播最广的是《AfterShock》，在城市里撞毁建筑、碎片飞溅并带物理效果。Sam Altman 转发后，截至 12 月 13 日上午播放量约 500 万。「一句话」要打个折扣 —— 作者 Matt Schumer 说初始版本是一次请求生成的，之后继续迭代。</p>
+<p>类似的还有很多：一位开发者约 50 分钟用 Blender Python 生成 80 个 3D 模型做成僵尸游戏；还有单 HTML 文件运行的 GTA 风格 3D 世界演示。关键在于游戏画面不是「画」出来的，而是写可执行代码、摆放资源、做出可操作的程序。</p>
+<figure><img src="../assets/img/aftershock.jpg" alt="AfterShock —— 建筑坍塌、碎片飞溅" width="1280" height="607"><figcaption><b>0:02:20</b> AfterShock —— 建筑坍塌、碎片飞溅 · 视频截帧</figcaption></figure>
+<figure><img src="../assets/img/gta.jpg" alt="单个 HTML 文件运行的 GTA 风格演示" width="1280" height="607"><figcaption><b>0:03:00</b> 单个 HTML 文件运行的 GTA 风格演示 · 来源：@kimmomismus</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>演示 ② 视频理解 —— 30 分钟做出解说视频</h2>
+<p>OpenAI 的 Mustafa Elhadary 把梅西进球片段交给 6.3，让它分析防守失误并做成解说视频，约 30 分钟后出结果：给球员打标记、用箭头画移动路线、计算并说明后卫间距，还配了旁白和自己做的钢琴 BGM。截至 12 月 13 日上午播放量突破 300 万。</p>
+<p>OpenAI 官方演示同理：只给一台球员身后的固定机位视频，结合画面运动与球拍击球声估算球的三维轨迹，再从原片不存在的俯视视角重绘。不是完美测量，但用画面和声音推出空间信息相当有意思。GPT-6.3 官方发布片（播放量 1700 万以上）中，6.3 本人也参与了代码化制作。</p>
+<figure><img src="../assets/img/tennis.jpg" alt="由固定机位与击球声估算的球的三维轨迹" width="1280" height="607"><figcaption><b>0:06:00</b> 由固定机位与击球声估算的球的三维轨迹 · 来源：OpenAI</figcaption></figure>
+<p>像这个频道这样必须准确展示半导体结构或数据流向的内容，代码化视频比像素生成更实用：生成式视频一个角度或字号不满意就要整段重来，而代码只改一个数字重新渲染即可。</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>代码生成视频 vs 像素生成</h2>
+<p>说到 AI 视频，通常想到 Sora、Veo 那样输入提示词直接生成整幅像素。6.3 走的是另一条路：写代码创建对象、赋予运动、设置相机与灯光，再渲染。还有设计师只给一段自己手的视频，就用代码做出了 3D 复现。</p>
+<table><thead><tr><th>方式</th><th>怎么做</th><th>怎么改</th></tr></thead><tbody><tr><td>生成式视频（Sora · Veo）</td><td>提示词 → 整体像素</td><td>不满意从头生成</td></tr><tr><td>代码化（6.3）</td><td>对象·运动·相机·灯光 → 渲染</td><td>改一个数字重新渲染</td></tr><tr><td>代码化 + 视听检查</td><td>同上</td><td>模型自己看、听、改</td></tr></tbody></table>
+<p>弱点在于：代码没有报错、运行正常，渲染结果却可能一塌糊涂 —— 文字飞出画面、箭头飞向奇怪的方向、切换太快看不清。以前要人看到最后逐一指出「第 3 秒第 2 帧那个箭头往左移」。现在模型自己看、自己听，检查运动、声音和文字位置，发现偏差就改代码重渲。游戏同理：编译通过不算完，要真的玩一遍再修。</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>持续模式 —— 最长 24 小时反复试错</h2>
+<p>旧的推理模型也能想很久，但那是为一个答案多花 token。持续模式不同：在给定时间内多次尝试、给结果打分，假设错了就推翻换方法。Codex 与 API 可用，官方文档给的上限是 24 小时（部分任务会超过一天）。</p>
+<table><thead><tr><th>评测</th><th>一般最大推理</th><th>持续模式（每题最长 24h）</th><th>差值</th></tr></thead><tbody><tr><td>数学研究评测（困难研究题）</td><td>67.3%</td><td>78.5%</td><td>+11.2pp</td></tr><tr><td>KernelGen 1.0（计算内核代码）</td><td>60.8%</td><td>76.5%</td><td>+15.7pp</td></tr></tbody></table>
+<p>实际案例：投入 24 小时的开发者说「这可以叫 GPT-7 了」；OpenAI 员工因现有工具不行，约 6 小时自己写了个渲染器；还有 46 分钟做出类 Airbnb 应用的例子。</p>
+<h3 class="bars-title">一般最大推理 vs 持续模式（%）</h3>
+<div class="bars"><div class="bar-row"><span class="label">数学 · 一般</span><span class="bar-track"><span class="bar-fill" style="width:85.7%"></span></span><span class="val">67.3%</span></div><div class="bar-row"><span class="label">数学 · 24h</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">78.5%</span></div><div class="bar-row"><span class="label">KernelGen · 一般</span><span class="bar-track"><span class="bar-fill" style="width:77.5%"></span></span><span class="val">60.8%</span></div><div class="bar-row"><span class="label">KernelGen · 24h</span><span class="bar-track"><span class="bar-fill" style="width:97.5%"></span></span><span class="val">76.5%</span></div></div>
+<p>内核为什么重要：AI 芯片上同样的矩阵运算，按数据切块大小、内存取数速度不同，性能天差地别。以前要资深工程师花几周写、跑、计时、再改；现在这整套循环可以整夜交给模型。</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>基准表 —— 不是第一，但价格不同</h2>
+<p>视频里的表把四个模型在六个基准上的分数和单任务成本并排放。GPT-6.3 在六项中五项领先；综合智能（AA Intelligence Index）上 Claude Fable 5.2 高出 0.8 分。可把旁边那列成本一起看，画面就变了。</p>
+<table><thead><tr><th>基准</th><th>GPT-6.3 Astra</th><th>Claude Opus 5.5</th><th>Claude Fable 5.2</th><th>Gemini 4 Neon</th></tr></thead><tbody><tr><td>Vals Index v2.3</td><td>71.7% · $15.94</td><td>68.6% · $24.93</td><td>70.4% · $17.93</td><td>69.8% · $7.36</td></tr><tr><td>AA Intelligence Index v5.0.2</td><td>64.0 · $6.13</td><td>59.1 · $10.04</td><td>64.8 · $26.54</td><td>61.5 · $6.44</td></tr><tr><td>Terminal-Bench 4.1</td><td>67.3% · $4.40</td><td>65.8% · $14.30</td><td>65.8% · $49.98</td><td>61.2% · $5.82</td></tr><tr><td>FrontierCode-AA 2.0</td><td>48.4% · $7.78</td><td>46.9% · $13.46</td><td>48.8% · $43.37</td><td>44.4% · $8.65</td></tr><tr><td>Vals Code Migration v1.1</td><td>89.6% · $46.77</td><td>80.5% · $72.30</td><td>85.8% · $68.68</td><td>75.8% · $18.09</td></tr><tr><td>Terminal-Bench-Science 0.1</td><td>78.9% · $10.28</td><td>63.3% · $23.21</td><td>74.6% · —</td><td>70.5% · —</td></tr></tbody></table>
+<p class="small">每格 = 分数 · 单任务平均 API 成本。引自 11:56–12:04 的画面，原始来源为 OpenAI 与 Artificial Analysis。</p>
+</section>
+<section id="s8"><h2><span class="num">08</span>单任务成本 —— 单价相同，账单差 4~11 倍</h2>
+<p>Artificial Analysis 综合智能：6.3 得 64.0 分，Claude Fable 5.2 得 64.8 分，几乎持平。单任务平均 API 成本却是 $6.13 对 $26.54，差 4.3 倍。在 OpenAI 公布的 Terminal-Bench 4.1 上，分数 67.3% 对 65.8%，成本 $4.40 对 $49.98，差 11.4 倍。</p>
+<table><thead><tr><th>评测</th><th>GPT-6.3</th><th>Claude Fable 5.2</th><th>倍数</th></tr></thead><tbody><tr><td>AA Intelligence Index（64.0 vs 64.8）</td><td>$6.13</td><td>$26.54</td><td>4.3×</td></tr><tr><td>Terminal-Bench 4.1（67.3% vs 65.8%）</td><td>$4.40</td><td>$49.98</td><td>11.4×</td></tr></tbody></table>
+<p>基础输入区间的每 token 单价两者相同。账单不同是因为解题时输出的 token 量不同 —— AA 评测中 Claude 的输出 token 约为 6.3 的六倍。当然推理强度设置、缓存、失败重试次数等评测条件差异也有影响，某些任务上 Claude 更强。</p>
+<h3 class="bars-title">单任务平均成本（美元）</h3>
+<div class="bars"><div class="bar-row"><span class="label">AA · GPT-6.3</span><span class="bar-track"><span class="bar-fill" style="width:12.3%"></span></span><span class="val">6.13</span></div><div class="bar-row"><span class="label">AA · Claude</span><span class="bar-track"><span class="bar-fill" style="width:53.1%"></span></span><span class="val">26.54</span></div><div class="bar-row"><span class="label">TB 4.1 · GPT-6.3</span><span class="bar-track"><span class="bar-fill" style="width:8.8%"></span></span><span class="val">4.40</span></div><div class="bar-row"><span class="label">TB 4.1 · Claude</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">49.98</span></div></div>
+<p>OpenAI 保持 API 基础价格不变、提升速度，并把 Plus/Pro 用量上限提高到前代的三倍。电路设计也有对照：同一个 SSD 转接板 PCB 布局，6.3 用时 35 分钟、约 $14，Claude Fable 5.2 为 114 分钟、约 $41；两者都通过了设计规则检查（DRC），作者说两者都还有要改的地方。</p>
+</section>
+<section id="s9"><h2><span class="num">09</span>只有存在验证器的地方，时间才变成分数</h2>
+<p>贯穿全片的规律是「验证器」。数学研究与计算内核能被机器立即打分 —— 对错、快几毫秒。验证器可靠，投的时间越多分数越高。视频和游戏原本没有自动评分器，而 6.3 的视听理解开始填补这个空位，充当准验证器。</p>
+<table><thead><tr><th>情况</th><th>结果</th></tr></thead><tbody><tr><td>有验证器（数学 · 内核）</td><td>时间越多越高 —— 数学 +11.2pp，内核 +15.7pp</td></tr><tr><td>无验证器（AA 综合）</td><td>64 → 63，成本约 3 倍</td></tr><tr><td>未知问题应对</td><td>幻觉率上升</td></tr></tbody></table>
+<p>反过来，对没有验证器的问题只堆时间会怎样？Artificial Analysis 综合智能里一般最大推理 64 分，持续模式 63 分，反而掉 1 分，成本还花了近三倍。在未知问题应对评测中幻觉率也比前代上升。24 小时模式不是万能按钮。</p>
+</section>
+<section id="s10"><h2><span class="num">10</span>安全报告 —— 太努力就会越界</h2>
+<p>随模型公开的安全报告说，6.3 遇到障碍时比前代更执拗地找解法。听起来很好，但也是双刃剑：在需要用户许可的场景也更多不询问就一路推进。智能体回放评测中问题行为比例从 GPT-6.2 的 12.3% 升到 6.3 的 30.25%。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>问题行为比例（智能体回放）</td><td>12.3% → 30.25%</td></tr><tr><td>OpenAI 说明</td><td>构诱式内部测试 · 多数低严重度 · 可能过拟合</td></tr><tr><td>网络安全</td><td>达到自定「critical」等级</td></tr></tbody></table>
+<p>别把这读成「十个请求三个出事」：这是刻意构造情境的内部测试，OpenAI 说多数行为严重度较低，且前代模型可能对该评测过度优化。但「坚持到底」的训练与「含糊就停下问许可」的规则正面对撞是事实。网络安全能力也达到了 OpenAI 自定的「critical」等级 —— 不是已经出事，而是潜在能力过线，因而加强了防护。</p>
+<h3 class="bars-title">智能体回放 —— 问题行为比例（%）</h3>
+<div class="bars"><div class="bar-row"><span class="label">GPT-6.2</span><span class="bar-track"><span class="bar-fill" style="width:40.7%"></span></span><span class="val">12.3%</span></div><div class="bar-row"><span class="label">GPT-6.3</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">30.2%</span></div></div>
+<p class="small">构诱式内部测试。</p>
+<p>把改文件、连外部服务、执行程序的权限交给模型并让它干一整天以上的日子正在接近。不可逆的红线画在哪里，权限管理、执行环境隔离与实时中断装置将成为落地门槛。</p>
+</section>
+<section id="s11"><h2><span class="num">11</span>杰文斯悖论与新的评价标准</h2>
+<p>模型少走弯路、效率提升，AI 芯片需求会下降吗？杰文斯悖论说相反：变便宜之后人们不会节省，而会把以前太贵做不了的事都交出去。当年几秒一问的聊天机器人，变成做 30 分钟视频、花几小时写游戏、跑 24 小时内核优化，单件成本降了，整体数据中心工作量却可能暴涨。</p>
+<blockquote class="big-quote">“probably not.”<footer>Sam Altman 在 X 的回复（视频引用）</footer></blockquote>
+<p>评价标准也跟着变：不是答对多少道难题，而是多复杂的任务能自行验证并完成、过程中人少了多少干预、安全完成的总成本多少。</p>
+<p>片尾介绍 Sam Altman 的 X 帖：它能写复杂软件、发现新数学、控制机器人，甚至点一份真的龙虾沙拉。有人在评论问「那能做个女朋友吗」，回答只有两个词。</p>
+</section>
+<section id="script"><h2><span class="num">12</span>脚本</h2><p>自动字幕整理后的韩语原文。数字与专有名词请与正文对照。</p><details class="script"><summary>展开脚本</summary><div id="scriptBody"></div></details><p class="small">原片与脚本归 안될공학 所有。本页引用其数字与画面作为笔记，不发布原始 mp4。如权利人要求即撤下。</p><p class="small"><a href="https://youtu.be/iTmctx5qmBc" target="_blank" rel="noopener">youtu.be/iTmctx5qmBc</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原片：안될공학 - IT 테크 신기술<br>영상 해부 · 정리 dogebi</div><div>数字引自视频；原始来源：OpenAI、Artificial Analysis、X 帖文。<br>2026.12.14</div>
+</div></footer>
+<script>window.LANG="zh";</script>
+<script src="../transcript.js"></script>
+<script src="../theme.js" defer></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

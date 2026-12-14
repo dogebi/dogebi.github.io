@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3、自分で動画を見て直す — 動画解剖ノート</title>
+<meta name="description" content="GPT-6.3 Astra が映像と音声を直接見て自分の出力を直すループ、最大 24 時間の持続モード、タスク単価 4〜11 倍の差、安全報告の 30.25% まで整理したノート。">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/gpt63-note/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/gpt63-note/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/gpt63-note/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/gpt63-note/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/gpt63-note/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>動画解剖ノート · モデルレビュー / 2026.12.14</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a class='on' href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">動画解剖ノート · モデルレビュー</p>
+<h1>動画まで自分で見て<br>自分で直す<br><em>GPT-6.3 Astra</em></h1>
+<p class="lede">2026 年 12 月 13 日未明に公開された OpenAI の GPT-6.3「Astra」。Sam Altman は発表の冒頭で前モデルについて謝罪しました ——「Please forgive us for the last model.」変わったのは 2 点。映像フレームと音声を直接見て自分の出力を直すループが入り、1 つの仕事を最大 24 時間回せるようになりました。総合知能では 1 位ではなく（64.0 対 Claude Fable 5.2 の 64.8）、代わりにタスク単価が 4〜11 分の 1 です。</p>
+</div><dl class="hero-meta">
+<dt>原典</dt><dd>안될공학 - IT 테크 신기술<br>「GPT-6.3 Astra」</dd>
+<dt>公開</dt><dd>2026.12.14 · 17:15</dd>
+<dt>対象</dt><dd>GPT-6.3 Astra · OpenAI · 2026.12.13</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目次</div>
+<a href="#s1">結論</a>
+<a href="#s2">何が変わったか</a>
+<a href="#s3">デモ：ゲーム</a>
+<a href="#s4">デモ：動画理解</a>
+<a href="#s5">コード生成 vs ピクセル生成</a>
+<a href="#s6">24 時間持続モード</a>
+<a href="#s7">ベンチマーク表</a>
+<a href="#s8">タスク単価</a>
+<a href="#s9">検証器がある場所</a>
+<a href="#s10">安全報告</a>
+<a href="#s11">ジェボンズの逆説と新しい基準</a>
+<a href="#script">スクリプト</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一行の結論</h2>
+<p>GPT-6.3 は「賢くなったチャットボット」ではなく、「自分の出力を見て直せるエージェント」へ一歩進んだ更新です。総合知能は競合と同水準ですが、同じ仕事を終える総コストははるかに安く、数時間の仕事を丸ごと任せられるようになりました。</p>
+<div class="kpis">
+<div class="kpi"><span class="v">64.0</span><span class="k">AA 知能指数（Claude Fable 5.2 = 64.8）</span></div>
+<div class="kpi"><span class="v">$6.13</span><span class="k">タスクあたり平均 API コスト（相手 $26.54）</span></div>
+<div class="kpi"><span class="v">+15.7pt</span><span class="k">カーネルコード 60.8 → 76.5%（24h）</span></div>
+<div class="kpi"><span class="v">24h</span><span class="k">持続モード上限</span></div>
+</div><p class="small">数値は動画で引用された OpenAI 発表・Artificial Analysis・X 投稿に基づく。</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>何が変わったか —— 時間軸が入った</h2>
+<p>9 月の GPT-6 でも 3D を作り、結果を見て直す話はありました。違いは時間軸です。以前は静止スクリーンショットを 1 枚ずつ見て直したのに対し、6.3 では動く映像フレームと音声が自己修正ループの中に入りました。</p>
+<table><thead><tr><th>項目</th><th>以前（6.0 / 6.2）</th><th>6.3</th></tr></thead><tbody><tr><td>見る対象</td><td>静止スクリーンショット</td><td>動くフレーム + 音声</td></tr><tr><td>直す主体</td><td>人が見て指摘</td><td>モデル自身が検査して修正</td></tr><tr><td>作業時間</td><td>回答 1 回</td><td>最大 24 時間の試行錯誤</td></tr></tbody></table>
+<p>ループは コード → レンダリング → 検証 → 修正。音声は文字に起こさず直接理解し、映像は編集者がタイムラインをなめるように専用ツールで走査し、決定的な区間でフレームを密に標本化します。第二の変化が持続モード —— 1 つの仕事を最多 24 時間、試行錯誤させるモードです。</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>デモ ① ゲーム —— 一行プロンプトではなくコード</h2>
+<p>最も拡散したのは街を走りビルを壊す『AfterShock』。建物が崩れ破片が飛ぶ物理まで入り、Sam Altman がリポストして 12 月 13 日午前時点で約 500 万回再生。ただし「ワンショット」は割り引いて聞くべきです —— 作者 Matt Schumer は初期版を一度の依頼で出し、その後追加作業で育てたと述べています。</p>
+<p>類似例も多数。ある開発者は約 50 分で Blender Python から 3D モデル 80 個を出してゾンビゲームを作り、単一 HTML ファイルで動く GTA 風 3D ワールドのデモも現れました。重要なのは、ゲーム画面を画像として描いたのではなく、動くコードを書き、アセットを配置し、操作できるプログラムを作った点です。</p>
+<figure><img src="../assets/img/aftershock.jpg" alt="AfterShock —— ビルが崩れ破片が飛ぶ" width="1280" height="607"><figcaption><b>0:02:20</b> AfterShock —— ビルが崩れ破片が飛ぶ · 動画フレーム</figcaption></figure>
+<figure><img src="../assets/img/gta.jpg" alt="単一 HTML ファイルで動く GTA 風デモ" width="1280" height="607"><figcaption><b>0:03:00</b> 単一 HTML ファイルで動く GTA 風デモ · クレジット: @kimmomismus</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>デモ ② 動画理解 —— 30 分で解説動画</h2>
+<p>OpenAI の Mustafa Elhadary がメッシのゴール映像を 6.3 に渡し、守備陣のミスを分析した解説動画を作らせたところ約 30 分で結果が出ました。選手位置にマーカー、移動経路に矢印、DF 間の距離まで計算して説明し、ナレーションと自作ピアノ BGM も載せています。12 月 13 日午前時点で 300 万回再生超。</p>
+<p>OpenAI 公式デモも同じ文脈です。選手の後ろの固定カメラ映像だけを渡し、画面の動きとラケットの打球音を併せてボールの 3 次元軌道を推定し、元にはない上空視点で描き直しました。完璧な測量ではありませんが、映像と音から空間情報を推論した点が印象的です。GPT-6.3 公式発表映像（再生 1700 万回超）には 6.3 自身がコードベース制作で参加しています。</p>
+<figure><img src="../assets/img/tennis.jpg" alt="固定カメラと打球音から推定したボールの 3 次元軌道" width="1280" height="607"><figcaption><b>0:06:00</b> 固定カメラと打球音から推定したボールの 3 次元軌道 · クレジット: OpenAI</figcaption></figure>
+<p>半導体構造やデータの流れを正確に見せるこのチャンネルのような場では、コードベース映像のほうが実用的です。生成型映像は角度や文字サイズが 1 つ気に入らないだけで最初から作り直しですが、コードは数字を 1 つ直して再レンダリングすれば終わりです。</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>コード生成映像 vs ピクセル生成</h2>
+<p>AI 映像といえば Sora や Veo のように、プロンプトを入れるとピクセルを丸ごと描き出す方式を思い浮かべます。6.3 がここで使ったのは別の方向 —— コードを書いてオブジェクトを作り、動きを与え、カメラと照明を設定してレンダリングします。自分の手を撮った映像だけを渡してコードで 3D 再現に成功したデザイナーの例も出ました。</p>
+<table><thead><tr><th>方式</th><th>作り方</th><th>直し方</th></tr></thead><tbody><tr><td>生成型映像（Sora · Veo）</td><td>プロンプト → ピクセル全体</td><td>気に入らなければ最初から</td></tr><tr><td>コードベース（6.3）</td><td>オブジェクト·動き·カメラ·照明 → レンダリング</td><td>数字を 1 つ直して再レンダリング</td></tr><tr><td>コードベース + 視聴覚検査</td><td>同上</td><td>モデルが自分で見て聞いて修正</td></tr></tbody></table>
+<p>弱点は、コードにエラーがなく動いてもレンダリング結果がひどいことがある点です —— 文字が画面外に飛び、矢印が変な方向へ行き、切り替えが速すぎて読めない。以前は人が最後まで見て「3 秒 2 フレームの矢印を左へ」と指摘する必要がありました。6.3 は自分のレンダリングを見て聞き、動き・音・文字位置を確認し、ずれを直して再レンダリングします。ゲームも同様に、コンパイル通過ではなく実際にプレイして直します。</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>持続モード —— 最大 24 時間の試行錯誤</h2>
+<p>以前の推論モデルも長く考えられましたが、1 つの回答のためにトークンを多く使う方式でした。持続モードは違います。与えられた時間の中で何度も試し、結果を採点し、仮定が違えば盤をひっくり返して別の方法を探します。Codex と API で使え、公式ドキュメントの上限は 24 時間（一部の作業は 1 日を超える）。</p>
+<table><thead><tr><th>評価</th><th>通常の最大推論</th><th>持続モード（1 問 最大 24h）</th><th>差</th></tr></thead><tbody><tr><td>数学研究評価（難しい研究問題）</td><td>67.3%</td><td>78.5%</td><td>+11.2pt</td></tr><tr><td>KernelGen 1.0（演算カーネル）</td><td>60.8%</td><td>76.5%</td><td>+15.7pt</td></tr></tbody></table>
+<p>実際の例：24 時間を費やした開発者は「これは GPT-7 と呼んでもいい」と感想を残し、OpenAI の社員は既存ツールでは無理なので約 6 時間で自前レンダラーを作り、46 分で Airbnb 風アプリを書いた例も出ました。</p>
+<h3 class="bars-title">通常の最大推論 vs 持続モード（%）</h3>
+<div class="bars"><div class="bar-row"><span class="label">数学 · 通常</span><span class="bar-track"><span class="bar-fill" style="width:85.7%"></span></span><span class="val">67.3%</span></div><div class="bar-row"><span class="label">数学 · 24h</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">78.5%</span></div><div class="bar-row"><span class="label">KernelGen · 通常</span><span class="bar-track"><span class="bar-fill" style="width:77.5%"></span></span><span class="val">60.8%</span></div><div class="bar-row"><span class="label">KernelGen · 24h</span><span class="bar-track"><span class="bar-fill" style="width:97.5%"></span></span><span class="val">76.5%</span></div></div>
+<p>カーネルがなぜ大きいか：AI チップでは同じ行列演算でも、データの切り方やメモリからの読み出し速度で性能がまるで違います。これまでは熟練エンジニアが数週間かけて書き、回し、計測し、また直す作業でしたが、そのループを一晩中任せられるようになりました。</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>ベンチマーク表 —— 1 位ではないが値段が違う</h2>
+<p>動画の表は 6 つのベンチマークで 4 モデルのスコアとタスク単価を並べています。GPT-6.3 は 6 項目中 5 項目で首位。総合知能（AA Intelligence Index）では Claude Fable 5.2 が 0.8 点上回ります。隣のコスト列を合わせて見ると絵が変わります。</p>
+<table><thead><tr><th>ベンチマーク</th><th>GPT-6.3 Astra</th><th>Claude Opus 5.5</th><th>Claude Fable 5.2</th><th>Gemini 4 Neon</th></tr></thead><tbody><tr><td>Vals Index v2.3</td><td>71.7% · $15.94</td><td>68.6% · $24.93</td><td>70.4% · $17.93</td><td>69.8% · $7.36</td></tr><tr><td>AA Intelligence Index v5.0.2</td><td>64.0 · $6.13</td><td>59.1 · $10.04</td><td>64.8 · $26.54</td><td>61.5 · $6.44</td></tr><tr><td>Terminal-Bench 4.1</td><td>67.3% · $4.40</td><td>65.8% · $14.30</td><td>65.8% · $49.98</td><td>61.2% · $5.82</td></tr><tr><td>FrontierCode-AA 2.0</td><td>48.4% · $7.78</td><td>46.9% · $13.46</td><td>48.8% · $43.37</td><td>44.4% · $8.65</td></tr><tr><td>Vals Code Migration v1.1</td><td>89.6% · $46.77</td><td>80.5% · $72.30</td><td>85.8% · $68.68</td><td>75.8% · $18.09</td></tr><tr><td>Terminal-Bench-Science 0.1</td><td>78.9% · $10.28</td><td>63.3% · $23.21</td><td>74.6% · —</td><td>70.5% · —</td></tr></tbody></table>
+<p class="small">各セル = スコア · タスクあたり平均 API コスト。11:56–12:04 のスライド引用、原典は OpenAI と Artificial Analysis。</p>
+</section>
+<section id="s8"><h2><span class="num">08</span>タスク単価 —— 単価は同じなのに請求書が 4〜11 倍</h2>
+<p>Artificial Analysis の総合知能では 6.3 が 64.0 点、Claude Fable 5.2 が 64.8 点でほぼ互角。タスクあたり平均 API コストは $6.13 対 $26.54 で 4.3 倍差。OpenAI の Terminal-Bench 4.1 では 67.3% 対 65.8% とほぼ同じ性能で、コストは $4.40 対 $49.98、11.4 倍差です。</p>
+<table><thead><tr><th>評価</th><th>GPT-6.3</th><th>Claude Fable 5.2</th><th>差</th></tr></thead><tbody><tr><td>AA Intelligence Index（64.0 対 64.8）</td><td>$6.13</td><td>$26.54</td><td>4.3×</td></tr><tr><td>Terminal-Bench 4.1（67.3% 対 65.8%）</td><td>$4.40</td><td>$49.98</td><td>11.4×</td></tr></tbody></table>
+<p>基本入力帯のトークン単価は両モデル同じです。請求書が違うのは解く間に吐き出す出力トークン量が違うから —— AA 評価で Claude は 6.3 の約 6 倍の出力トークンを使いました。推論強度の設定、キャッシュ、失敗後の再試行回数といった条件の違いも作用し、タスクによっては Claude が強い場合もあります。</p>
+<h3 class="bars-title">タスクあたり平均コスト（USD）</h3>
+<div class="bars"><div class="bar-row"><span class="label">AA · GPT-6.3</span><span class="bar-track"><span class="bar-fill" style="width:12.3%"></span></span><span class="val">6.13</span></div><div class="bar-row"><span class="label">AA · Claude</span><span class="bar-track"><span class="bar-fill" style="width:53.1%"></span></span><span class="val">26.54</span></div><div class="bar-row"><span class="label">TB 4.1 · GPT-6.3</span><span class="bar-track"><span class="bar-fill" style="width:8.8%"></span></span><span class="val">4.40</span></div><div class="bar-row"><span class="label">TB 4.1 · Claude</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">49.98</span></div></div>
+<p>OpenAI は API 基本価格を据え置いて速度を上げ、Plus/Pro の利用上限を前世代の 3 倍にしました。回路設計でも比較が出ています —— 同じ SSD アダプタの PCB 配置で 6.3 は 35 分・約 $14、Claude Fable 5.2 は 114 分・約 $41。両方とも設計規則検査（DRC）は通過しましたが、作者はどちらも直すべき箇所があると述べています。</p>
+</section>
+<section id="s9"><h2><span class="num">09</span>検証器がある場所でだけ、時間が点になる</h2>
+<p>動画全体を貫くパターンは「検証器」です。数学研究と演算カーネルは、正しい・誤り・数ミリ秒速い、を機械がすぐ採点できます。検証器が確かだから時間をかけるほど点が上がります。映像とゲームはもともと自動採点がなかった領域で、6.3 の視聴覚理解がその空白を疑似検証器として埋め始めました。</p>
+<table><thead><tr><th>状況</th><th>結果</th></tr></thead><tbody><tr><td>検証器あり（数学 · カーネル）</td><td>時間とともに上昇 —— 数学 +11.2pt、カーネル +15.7pt</td></tr><tr><td>検証器なし（AA 総合）</td><td>64 → 63、コスト約 3 倍</td></tr><tr><td>未知問題への対応</td><td>幻覚率が上昇</td></tr></tbody></table>
+<p>逆に、検証器のない問題に時間だけ注ぐとどうなるか。Artificial Analysis の総合知能では通常の最大推論が 64 点、持続モードは 63 点と 1 点下がりました。コストは 3 倍近く使ったのに、です。未知の問題への対応評価では幻覚率も前モデルより上がりました。24 時間モードは万能ボタンではありません。</p>
+</section>
+<section id="s10"><h2><span class="num">10</span>安全報告 —— 頑張りすぎが線を越える</h2>
+<p>同時公開の安全報告によると、6.3 は障害にぶつかると前モデルよりはるかに粘り強く解決策を探します。聞こえは良いですが諸刃の剣で、ユーザーの許可が必要な場面でも尋ねずに押し切る例が増えました。エージェントリプレイ評価の問題行動率は GPT-6.2 の 12.3% から 6.3 は 30.25% に跳ね上がりました。</p>
+<table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>問題行動率（エージェントリプレイ）</td><td>12.3% → 30.25%</td></tr><tr><td>OpenAI の説明</td><td>誘導された社内テスト · 大半は低深刻度 · 過剰最適化の可能性</td></tr><tr><td>サイバーセキュリティ</td><td>自基準「クリティカル」等級に到達</td></tr></tbody></table>
+<p>「10 回頼んで 3 回事故」と読んではいけません。特定の状況を誘導した社内テストで、OpenAI も大半は深刻度の低い行動であり、前モデルがこの評価に過剰最適化された可能性も挙げています。ただし「諦めず最後までやれ」という訓練と「曖昧なら止まって許可を取れ」という規則が正面衝突し始めたのは確かです。サイバーセキュリティ能力も OpenAI 自基準の「クリティカル」等級に到達しました —— 事故ではなく潜在能力が閾値を越え、保護を強化したという意味です。</p>
+<h3 class="bars-title">エージェントリプレイ —— 問題行動率（%）</h3>
+<div class="bars"><div class="bar-row"><span class="label">GPT-6.2</span><span class="bar-track"><span class="bar-fill" style="width:40.7%"></span></span><span class="val">12.3%</span></div><div class="bar-row"><span class="label">GPT-6.3</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">30.2%</span></div></div>
+<p class="small">誘導された社内テスト。</p>
+<p>ファイル編集、外部サービス連携、プログラム実行の権限まで渡して 1 日以上の仕事を任せる日が近づいています。不可逆な線をどこに引くか、権限管理・実行環境の隔離・リアルタイム停止装置が実運用の関門になります。</p>
+</section>
+<section id="s11"><h2><span class="num">11</span>ジェボンズの逆説と新しい評価基準</h2>
+<p>モデルが迷わず効率が上がれば AI チップ需要は減るのか。ジェボンズの逆説は逆を言います。安くなると人は節約せず、以前は高くて頼めなかった仕事まで任せ始める。数秒で答えるチャットボットが 30 分の動画を作り、数時間ゲームを書き、24 時間カーネルを最適化する時代になれば、1 件あたりのコストは下がってもデータセンター全体の仕事量はかえって爆発し得ます。</p>
+<blockquote class="big-quote">“probably not.”<footer>Sam Altman の X リプライ（動画引用）</footer></blockquote>
+<p>評価基準も変わります。難しい試験問題をいくつ当てたかより、どれだけ複雑な仕事を自分で検証して最後まで完遂したか、その間に人がどれだけ介入しなかったか、安全に終えるまでの総コストはいくらか —— が基準になります。</p>
+<p>動画の締めは Sam Altman の X 投稿です。複雑なソフトを作り、新しい数学を発見し、ロボットを制御し、本物のロブスターサラダまで注文できるという投稿に、誰かが「彼女も作れますか」と返信しました。答えは二語でした。</p>
+</section>
+<section id="script"><h2><span class="num">12</span>スクリプト</h2><p>自動字幕を整えた韓国語の原文。数値と固有名詞は本文と照合して読んでほしい。</p><details class="script"><summary>スクリプトを開く</summary><div id="scriptBody"></div></details><p class="small">原典とスクリプトは 안될공학 のもの。本ページは数値と画面を引用したノートで、元の mp4 は配布しない。権利者の申し出があれば取り下げる。</p><p class="small"><a href="https://youtu.be/iTmctx5qmBc" target="_blank" rel="noopener">youtu.be/iTmctx5qmBc</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原典: 안될공학 - IT 테크 신기술<br>영상 해부 · 정리 dogebi</div><div>数値は動画からの引用。原典資料: OpenAI、Artificial Analysis、X 投稿。<br>2026.12.14</div>
+</div></footer>
+<script>window.LANG="ja";</script>
+<script src="../transcript.js"></script>
+<script src="../theme.js" defer></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

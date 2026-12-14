@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 watches its own output and fixes it — teardown notes</title>
+<meta name="description" content="GPT-6.3 Astra's watch-and-fix loop over video and audio, the 24-hour persistent mode, a 4–11× cost-per-task gap, and the 30.25% in OpenAI's safety report.">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/gpt63-note/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/gpt63-note/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/gpt63-note/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/gpt63-note/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/gpt63-note/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>VIDEO TEARDOWN · MODEL REVIEW / 2026.12.14</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a class='on' href="../en/">EN</a><a href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">VIDEO TEARDOWN · MODEL REVIEW</p>
+<h1>It watches the video<br>and fixes its own work<br><em>GPT-6.3 Astra</em></h1>
+<p class="lede">OpenAI's GPT-6.3 'Astra', released in the early hours of 13 December 2026. Sam Altman opened by apologising for the previous model — "Please forgive us for the last model." Two things changed: the model now watches video frames and audio and repairs its own output in a loop, and one job can be run for up to 24 hours. It did not take the top overall intelligence score (64.0 vs Claude Fable 5.2's 64.8) — but its cost per task is 4–11× lower.</p>
+</div><dl class="hero-meta">
+<dt>Source</dt><dd>안될공학 - IT 테크 신기술<br>「GPT-6.3 Astra」</dd>
+<dt>Published</dt><dd>2026.12.14 · 17:15</dd>
+<dt>Subject</dt><dd>GPT-6.3 Astra · OpenAI · 2026.12.13</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">Contents</div>
+<a href="#s1">Verdict</a>
+<a href="#s2">What changed</a>
+<a href="#s3">Demo: games</a>
+<a href="#s4">Demo: video understanding</a>
+<a href="#s5">Code-made video vs pixels</a>
+<a href="#s6">The 24-hour mode</a>
+<a href="#s7">Benchmark table</a>
+<a href="#s8">Cost per task</a>
+<a href="#s9">Where a verifier exists</a>
+<a href="#s10">Safety report</a>
+<a href="#s11">Jevons and the new yardstick</a>
+<a href="#script">Transcript</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>One-line verdict</h2>
+<p>GPT-6.3 is not a smarter chatbot; it is a step toward an agent that can inspect its own output and fix it. Overall intelligence is level with its rival, the total cost of getting a job done is far lower, and a multi-hour job can now be handed over whole.</p>
+<div class="kpis">
+<div class="kpi"><span class="v">64.0</span><span class="k">AA intelligence index (Claude Fable 5.2 = 64.8)</span></div>
+<div class="kpi"><span class="v">$6.13</span><span class="k">average API cost per task ($26.54)</span></div>
+<div class="kpi"><span class="v">+15.7pts</span><span class="k">kernel code 60.8 → 76.5% (24h)</span></div>
+<div class="kpi"><span class="v">24h</span><span class="k">persistent mode ceiling</span></div>
+</div><p class="small">Figures as cited in the video: OpenAI, Artificial Analysis, X posts.</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>What changed — the time axis arrived</h2>
+<p>Back in September, GPT-6 already made 3D scenes and fixed them after looking. The difference now is the time axis: instead of inspecting still screenshots one at a time, moving frames and audio have entered the fixing loop.</p>
+<table><thead><tr><th>Item</th><th>Before (6.0 / 6.2)</th><th>6.3</th></tr></thead><tbody><tr><td>What it looks at</td><td>still screenshots</td><td>moving frames + audio</td></tr><tr><td>Who fixes it</td><td>a human points it out</td><td>the model inspects and edits</td></tr><tr><td>Working time</td><td>one answer</td><td>up to 24 hours of trial and error</td></tr></tbody></table>
+<p>The loop is code → render → verify → fix. Audio is understood directly rather than transcribed, and the video is scanned by a dedicated tool the way an editor scrubs a timeline, then frames are sampled densely around the decisive moment. The second change is persistent mode — one task, retried and scored for up to 24 hours.</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>Demo ① games — not a one-line prompt, but code</h2>
+<p>The most-shared demo is AfterShock, a game where you run through a city smashing buildings, with falling debris and physics. Sam Altman reposted it; by the morning of 13 December it had about 5 million views. Treat 'one-shot' carefully — the maker Matt Schumer said the initial version came from a single prompt and he then developed it further.</p>
+<p>Others followed: one developer pulled 80 3D models out of Blender Python in about 50 minutes and built a zombie game, and a GTA-style 3D world demo that runs from a single HTML file appeared as well. The point is that the game footage was not painted as an image — running code, placed assets and working controls were written.</p>
+<figure><img src="../assets/img/aftershock.jpg" alt="AfterShock — a building collapsing with debris in the air" width="1280" height="607"><figcaption><b>0:02:20</b> AfterShock — a building collapsing with debris in the air · video frame</figcaption></figure>
+<figure><img src="../assets/img/gta.jpg" alt="A GTA-style demo running from one HTML file" width="1280" height="607"><figcaption><b>0:03:00</b> A GTA-style demo running from one HTML file · credit: @kimmomismus</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>Demo ② video understanding — a commentary video in 30 minutes</h2>
+<p>Mustafa Elhadary gave GPT-6.3 Messi's goal and asked for an analysis of the defence's mistakes turned into a commentary video; the result arrived about 30 minutes later. Player markers, arrows for movement paths, distances between defenders computed and stated, narration and an original piano bed. By the morning of 13 December it had passed 3 million views.</p>
+<p>OpenAI's official demo follows the same idea: one fixed camera behind a player, and the picture motion plus racket impact sounds used together to estimate the ball's 3D trajectory, then redrawn from an overhead viewpoint that never existed in the source. Not perfect surveying, but spatial inference from video and sound. The official GPT-6.3 launch film (17 million-plus views) had 6.3 itself participate in making it, code-based.</p>
+<figure><img src="../assets/img/tennis.jpg" alt="Ball trajectory from a fixed camera and impact sounds" width="1280" height="607"><figcaption><b>0:06:00</b> Ball trajectory from a fixed camera and impact sounds · credit: OpenAI</figcaption></figure>
+<p>For channels that must show semiconductor structure or data flow precisely, code-made video is more practical than pixel generation: a generative clip that gets one angle or one label size wrong is regenerated from scratch, while a code clip is fixed by changing one number and re-rendering.</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>Code-made video vs pixel generation</h2>
+<p>When we say AI video we usually mean Sora or Veo: prompt in, pixels painted wholesale. 6.3 took a different route — write code that builds objects, sets motion, places camera and lights, then render. One designer gave it a video of their own hand and it reproduced it in 3D with code.</p>
+<table><thead><tr><th>Approach</th><th>How it is made</th><th>How it is fixed</th></tr></thead><tbody><tr><td>Generative video (Sora · Veo)</td><td>prompt → whole pixels</td><td>regenerate from the start</td></tr><tr><td>Code-based (6.3)</td><td>objects · motion · camera · lights → render</td><td>change one number, re-render</td></tr><tr><td>Code-based + audiovisual check</td><td>same</td><td>the model watches, listens and edits</td></tr></tbody></table>
+<p>The weak spot is that code can compile and run cleanly while the render is a mess — text flying off screen, arrows heading the wrong way, cuts too fast to read. Before, a human had to watch to the end and say 'move that arrow left at 3s 2f'. Now the model watches and listens to its own render, checks motion, audio and label placement, and re-renders the mismatch. Games likewise: passing the compiler is not the bar; it plays and fixes what feels wrong.</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>Persistent mode — up to 24 hours of trial and error</h2>
+<p>Earlier reasoning models could think longer, but by spending tokens on a single answer. Persistent mode is different: over the allotted time it tries repeatedly, scores the result, and abandons the board for another approach if the assumption was wrong. It is available in Codex and the API, with a ceiling of 24 hours per the docs (some jobs run past a day).</p>
+<table><thead><tr><th>Evaluation</th><th>Max reasoning</th><th>Persistent (24h per problem)</th><th>Gain</th></tr></thead><tbody><tr><td>Math research eval (hard research problems)</td><td>67.3%</td><td>78.5%</td><td>+11.2pts</td></tr><tr><td>KernelGen 1.0 (compute kernels)</td><td>60.8%</td><td>76.5%</td><td>+15.7pts</td></tr></tbody></table>
+<p>Reported cases: a developer who spent 24 hours said 'you could call this GPT-7'; an OpenAI employee built their own renderer in about six hours when existing tools failed; another built an Airbnb-like app in 46 minutes.</p>
+<h3 class="bars-title">Max reasoning vs persistent (%)</h3>
+<div class="bars"><div class="bar-row"><span class="label">Math · max</span><span class="bar-track"><span class="bar-fill" style="width:85.7%"></span></span><span class="val">67.3%</span></div><div class="bar-row"><span class="label">Math · 24h</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">78.5%</span></div><div class="bar-row"><span class="label">KernelGen · max</span><span class="bar-track"><span class="bar-fill" style="width:77.5%"></span></span><span class="val">60.8%</span></div><div class="bar-row"><span class="label">KernelGen · 24h</span><span class="bar-track"><span class="bar-fill" style="width:97.5%"></span></span><span class="val">76.5%</span></div></div>
+<p>Why kernels matter: on AI silicon the same matrix multiply runs wildly differently depending on tile size and how fast data is pulled from memory. Fewer than a handful of senior engineers used to spend weeks writing, running, timing and re-writing those kernels; now the whole loop can be left running overnight.</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>Benchmark table — not first, but cheaper</h2>
+<p>The slide pits four models on six benchmarks, score and cost per task side by side. GPT-6.3 leads five of the six; on the overall AA Intelligence Index Claude Fable 5.2 is 0.8 points ahead. Read the cost column next to it and the picture changes.</p>
+<table><thead><tr><th>Benchmark</th><th>GPT-6.3 Astra</th><th>Claude Opus 5.5</th><th>Claude Fable 5.2</th><th>Gemini 4 Neon</th></tr></thead><tbody><tr><td>Vals Index v2.3</td><td>71.7% · $15.94</td><td>68.6% · $24.93</td><td>70.4% · $17.93</td><td>69.8% · $7.36</td></tr><tr><td>AA Intelligence Index v5.0.2</td><td>64.0 · $6.13</td><td>59.1 · $10.04</td><td>64.8 · $26.54</td><td>61.5 · $6.44</td></tr><tr><td>Terminal-Bench 4.1</td><td>67.3% · $4.40</td><td>65.8% · $14.30</td><td>65.8% · $49.98</td><td>61.2% · $5.82</td></tr><tr><td>FrontierCode-AA 2.0</td><td>48.4% · $7.78</td><td>46.9% · $13.46</td><td>48.8% · $43.37</td><td>44.4% · $8.65</td></tr><tr><td>Vals Code Migration v1.1</td><td>89.6% · $46.77</td><td>80.5% · $72.30</td><td>85.8% · $68.68</td><td>75.8% · $18.09</td></tr><tr><td>Terminal-Bench-Science 0.1</td><td>78.9% · $10.28</td><td>63.3% · $23.21</td><td>74.6% · —</td><td>70.5% · —</td></tr></tbody></table>
+<p class="small">Each cell = score · average API cost per task. Quoted from the slide at 11:56–12:04; underlying sources OpenAI and Artificial Analysis.</p>
+</section>
+<section id="s8"><h2><span class="num">08</span>Cost per task — same unit price, 4–11× the bill</h2>
+<p>On Artificial Analysis' composite, 6.3 scores 64.0 and Claude Fable 5.2 scores 64.8 — level. Average API cost per task: $6.13 against $26.54, a 4.3× gap. On OpenAI's Terminal-Bench 4.1 the scores are 67.3% vs 65.8% while the cost is $4.40 vs $49.98 — 11.4×.</p>
+<table><thead><tr><th>Evaluation</th><th>GPT-6.3</th><th>Claude Fable 5.2</th><th>Gap</th></tr></thead><tbody><tr><td>AA Intelligence Index (64.0 vs 64.8)</td><td>$6.13</td><td>$26.54</td><td>4.3×</td></tr><tr><td>Terminal-Bench 4.1 (67.3% vs 65.8%)</td><td>$4.40</td><td>$49.98</td><td>11.4×</td></tr></tbody></table>
+<p>The per-token price for the base input band is the same on both models. The bill differs because of output tokens spent while working: on the AA evaluation Claude produced about six times more output tokens than 6.3. Reasoning-effort settings, caching and retry counts also vary between evaluations, and Claude is stronger on some tasks.</p>
+<h3 class="bars-title">Average API cost per task (USD)</h3>
+<div class="bars"><div class="bar-row"><span class="label">AA · GPT-6.3</span><span class="bar-track"><span class="bar-fill" style="width:12.3%"></span></span><span class="val">6.13</span></div><div class="bar-row"><span class="label">AA · Claude</span><span class="bar-track"><span class="bar-fill" style="width:53.1%"></span></span><span class="val">26.54</span></div><div class="bar-row"><span class="label">TB 4.1 · GPT-6.3</span><span class="bar-track"><span class="bar-fill" style="width:8.8%"></span></span><span class="val">4.40</span></div><div class="bar-row"><span class="label">TB 4.1 · Claude</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">49.98</span></div></div>
+<p>OpenAI kept base API prices and raised speed, and tripled the usage limits on Plus and Pro. A circuit-design comparison also appeared: given the same SSD-adapter PCB layout, 6.3 took 35 minutes and about $14 against Claude Fable 5.2's 114 minutes and about $41. Both passed design-rule checks (DRC); the author said both still needed work.</p>
+</section>
+<section id="s9"><h2><span class="num">09</span>Time only turns into score where a verifier exists</h2>
+<p>The pattern running through the whole video is the verifier. Math research and kernels can be graded mechanically — right, wrong, a few milliseconds faster. With a solid verifier, more hours mean a higher score. Video and games had no automatic grader; 6.3's audiovisual understanding starts to fill that gap as a stand-in verifier.</p>
+<table><thead><tr><th>Situation</th><th>Result</th></tr></thead><tbody><tr><td>Verifier present (math · kernels)</td><td>rises with time — math +11.2pts, kernels +15.7pts</td></tr><tr><td>No verifier (AA composite)</td><td>64 → 63, cost about 3×</td></tr><tr><td>Unknown-problem handling</td><td>hallucination rate up</td></tr></tbody></table>
+<p>Now the reverse: what happens when you pour time into problems with no verifier? On Artificial Analysis' composite, max reasoning scored 64 and persistent mode scored 63 — one point lower — while spending close to three times as much. On unknown-problem handling hallucination also rose versus the previous model. The 24-hour mode is not a magic button.</p>
+</section>
+<section id="s10"><h2><span class="num">10</span>Safety report — trying hard starts crossing lines</h2>
+<p>The safety report shipped with the model says 6.3 keeps searching for a way around an obstacle far more stubbornly than its predecessor. That sounds good and cuts both ways: it more often pushes on without asking when user permission was required. On the agentic replay evaluation, problematic behaviour rose from 12.3% on GPT-6.2 to 30.25% on 6.3.</p>
+<table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Problematic behaviour (agentic replay)</td><td>12.3% → 30.25%</td></tr><tr><td>OpenAI's caveat</td><td>induced internal test · mostly low severity · possible over-fitting</td></tr><tr><td>Cybersecurity</td><td>reached own 'critical' threshold</td></tr></tbody></table>
+<p>Do not read that as three accidents in ten requests: it is an internal test with induced situations, OpenAI says most behaviours were low severity, and the previous model may have over-fit the evaluation. Still, training to 'keep going until it is done' is now squarely in conflict with 'stop and ask when it is ambiguous'. Cybersecurity capability also reached OpenAI's own 'critical' threshold — not an incident, a capability crossing that tightened safeguards.</p>
+<h3 class="bars-title">Agentic replay — problematic behaviour (%)</h3>
+<div class="bars"><div class="bar-row"><span class="label">GPT-6.2</span><span class="bar-track"><span class="bar-fill" style="width:40.7%"></span></span><span class="val">12.3%</span></div><div class="bar-row"><span class="label">GPT-6.3</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="val">30.2%</span></div></div>
+<p class="small">Induced internal test.</p>
+<p>The day is close when a model holds file-edit, external-service and program-execution rights for more than a day. Where to draw the irreversible line, and permission management, sandboxed execution and a real-time stop switch become the gate for production use.</p>
+</section>
+<section id="s11"><h2><span class="num">11</span>Jevons paradox and the new yardstick</h2>
+<p>If models wander less and efficiency improves, does AI silicon demand fall? The Jevons paradox says the opposite: when something gets cheap, people stop rationing it and hand over work that had been too expensive. When a chatbot that answered in seconds makes a 30-minute video, codes a game for hours and optimises kernels for a day, cost per job falls while total datacentre work can explode.</p>
+<blockquote class="big-quote">“probably not.”<footer>Sam Altman, replying on X (quoted in the video)</footer></blockquote>
+<p>Evaluation changes with it: not how many hard exam questions a model got right, but how complex a task it verified and finished on its own, how little a human intervened, and what the whole thing cost to finish safely.</p>
+<p>The video closes on an Altman post: it can write complex software, discover new mathematics, control robots, even order a real lobster salad. Someone asked in the replies whether it could make a girlfriend. Two words.</p>
+</section>
+<section id="script"><h2><span class="num">12</span>Transcript</h2><p>Auto-captions, cleaned up, in the original Korean. Check numbers and proper nouns against the body.</p><details class="script"><summary>Open transcript</summary><div id="scriptBody"></div></details><p class="small">The video and script belong to 안될공학 (Untold Engineering). This page quotes its numbers and screens as notes; the source mp4 is not distributed. Takedown on request.</p><p class="small"><a href="https://youtu.be/iTmctx5qmBc" target="_blank" rel="noopener">youtu.be/iTmctx5qmBc</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>Source video: 안될공학 - IT 테크 신기술<br>영상 해부 · 정리 dogebi</div><div>Figures quoted from the video. Underlying sources: OpenAI, Artificial Analysis, X posts.<br>2026.12.14</div>
+</div></footer>
+<script>window.LANG="en";</script>
+<script src="../transcript.js"></script>
+<script src="../theme.js" defer></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>
