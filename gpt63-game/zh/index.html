@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 用 3,400 行代码画出一条日本小巷 — 视频拆解笔记</title>
+<meta name="description" content="GPT-6.3 Astra 自己写渲染器，渲染出 960 张 4K 画面做成日本小巷视频，并与同样提示词下的 Claude Opus 5.5、Gemini Neon 对比，最后把同一条小巷变成可在浏览器里行走的 WebGL2 游戏。">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/gpt63-game/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/gpt63-game/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/gpt63-game/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/gpt63-game/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/gpt63-game/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>视频拆解笔记 · 演示分析 / 2026.12.15</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a class='on' href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">视频拆解笔记 · 演示分析</p>
+<h1>一条日本小巷<br>用 3,400 行画出来<br><em>Astra 的渲染器</em></h1>
+<p class="lede">YouTube 频道「코드깎는노인」把 X 上流传的一段提示词交给 GPT-6.3 Astra，给出 2 小时工作时长就去睡了。醒来时，40 秒的黄昏日本小巷视频已经完成，而且同一条小巷还能在浏览器里用 WASD 走起来。提示词的核心是：不要用现成的视频工具，用 C++ 或 Rust 自己写一个利用 GPU 的程序。视频跑在约 3,400 行（含着色器）的渲染器上。</p>
+</div><dl class="hero-meta">
+<dt>原片</dt><dd>코드깎는노인<br>「GPT-6.3 아스트라 × 일본 골목」</dd>
+<dt>发布</dt><dd>2026.12.15</dd>
+<dt>对象</dt><dd>GPT-6.3 Astra · Codex · Claude Opus 5.5 · Gemini Neon</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目录</div>
+<a href="#s1">一句话结论</a>
+<a href="#s2">任务是什么</a>
+<a href="#s3">三个模型对比</a>
+<a href="#s4">自己写渲染器</a>
+<a href="#s5">光：三次弹射的间接光</a>
+<a href="#s6">相机与 960 帧</a>
+<a href="#s7">视频如何变成游戏</a>
+<a href="#s8">差异从哪来</a>
+<a href="#s9">总结与局限</a>
+<a href="#script">脚本</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一句话结论</h2>
+<p>这条视频的重点不是「AI 画得好」，而是「AI 自己写了一个渲染器，并在渲染器里用代码搭出场景」。同样提示词下 Claude Opus 5.5 与 Gemini Neon 也做出了不错的结果，但三者中唯一另外制作了声音、且输出分辨率最大的（4K）是 GPT-6.3 Astra。作者也明确说这是「在我看来」的主观判断。</p>
+<div class="kpis">
+<div class="kpi"><span class="v">3,400 行</span><span class="k">C++ + 着色器手写的渲染器</span></div>
+<div class="kpi"><span class="v">960 张</span><span class="k">40 秒视频的 4K 帧数</span></div>
+<div class="kpi"><span class="v">13 次</span><span class="k">每帧分 13 次采样（运动模糊）</span></div>
+<div class="kpi"><span class="v">18 核</span><span class="k">没有显卡，用 CPU 模拟 GPU</span></div>
+</div><p class="small">数字读自旁白与画面字幕。</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>任务是什么 —— 一段提示词，两小时</h2>
+<p>提示词取自 X 上 Dominic Kundel 的帖子，原样使用：不用现成的视频制作软件，用 C++ 或 Rust 从零写一个利用 GPU 生成视频的程序；写实实现光反射与相机镜头效果；并写明要做多久。原始请求是从驾驶座视角看黄昏森林公路行驶的 40 秒画面。</p>
+<p>作者保留提示词只换了场景，改成走过日本小巷，工作时长给 2 小时，然后去睡觉。与成品一起留下的中间产物是代码和图片文件：铺地、墙面、瓦片、碎石这类重复纹理用代码生成；海报这类带图案的部分用 Codex 的图像生成功能制作。不过提示词里并没有提到图像生成 —— 是模型自己觉得需要才用的。</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>三个模型对比 —— 同一提示词，不同工具</h2>
+<p>同一提示词也交给 Claude Opus 5.5（Claude Code）与 Gemini Neon（Antigravity）。需要生成图像的部分，给 Claude 多加了一句「用 Codex 图像生成」，Gemini 则用自己的工具。三个模型都做出了小巷，差别在质感和光上。</p>
+<table><thead><tr><th>工具</th><th>Codex</th><th>Claude Code</th><th>Antigravity</th></tr></thead><tbody><tr><td>图像生成</td><td>自己调用 OpenAI 图像生成</td><td>被要求委托 Codex 图像生成</td><td>Antigravity 自带工具</td></tr><tr><td>光</td><td>间接光 3 次弹射 + 反射 + 空气散射</td><td>光线追踪，左侧低角度阳光与长影处理得好</td><td>只在当前画面内计算反射与间接光</td></tr><tr><td>几何</td><td>连一块铺路石都用代码写</td><td>约 5,000 个简单几何体</td><td>—</td></tr><tr><td>材质</td><td>以实拍照片贴图为主（海报·招牌用图像生成）</td><td>生成图</td><td>生成图</td></tr><tr><td>被指出的问题</td><td>—</td><td>招牌文字镜像，横向镜头光斑出现频繁</td><td>店内过亮的橙色，相似店铺重复，落日方向不明，湿润地面是提示词没有的</td></tr><tr><td>声音</td><td>另做了脚步声与水声（三者中唯一）</td><td>无</td><td>无</td></tr><tr><td>分辨率</td><td>4K 3840px（三者中最大）</td><td>—</td><td>—</td></tr></tbody></table>
+<p>Claude Opus 5.5 把左侧低角度阳光和拉长的影子处理得很好，但招牌文字出现了镜像，横向镜头光斑在画面里出现得比较频繁。Gemini 第一眼不错 —— 湿地面映着灯笼，暖帘上的字写对了，巷尾有鸟居和石阶 —— 但店铺内部是过亮的橙色，看不清陈列的东西，相似的店铺反复出现，也感受不到落日方向。</p>
+<figure><img src="../assets/img/gpt.jpg" alt="GPT-6.3 Astra 做的小巷（第 20 秒）" width="1280" height="613"><figcaption><b>0:00:20</b> GPT-6.3 Astra 做的小巷（第 20 秒） · 视频截帧</figcaption></figure>
+<figure><img src="../assets/img/gemini.jpg" alt="Gemini Neon 的小巷 —— 仿佛湿漉漉的地面与灯笼倒影" width="1280" height="525"><figcaption><b>0:04:10</b> Gemini Neon 的小巷 —— 仿佛湿漉漉的地面与灯笼倒影 · 视频截帧</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>自己写渲染器 —— 3,400 行</h2>
+<p>渲染器是接收 3D 场景信息、逐帧计算相机所见画面的程序。通常用 Unreal Engine、Blender 这类现成工具；这次提示词要求连渲染器一起写，GPT-6.3 Astra 写了约 3,400 行 C++ 和着色器。</p>
+<p>小巷里的所有形状都用代码搭建：屋顶与格栅窗、灯笼与自行车，连地上每块铺路石的大小和位置都用数字逐一摆好。没有导入 3D 模型文件。表面的照片纹理（木、灰泥、瓦、石铺地）则取自免费公开的实拍材质贴图。</p>
+<figure><img src="../assets/img/code.jpg" alt="「自己写了约 3,400 行」—— 屏幕上的渲染器代码" width="1280" height="613"><figcaption><b>0:05:40</b> 「自己写了约 3,400 行」—— 屏幕上的渲染器代码 · 视频截帧</figcaption></figure>
+<p>也就是说这不是调用现成库的代码，而是一个新写的计算光的程序。这也是后面游戏版和光照计算方式的根基。</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>光 —— 三次弹射的间接光，预先算好</h2>
+<p>形状和材质齐了也不会自己变成照片，关键在光。夕阳从左侧低处射入，在墙上和地面拉出长影。真实小巷的阴影里并不会全黑 —— 阳光打在墙上反弹，把阴影微微照亮。GPT-6.3 Astra 连间接光弹射三次都算了进去。</p>
+<p>计算方法是光线追踪：沿着光走过的路径逐条追踪。间接光很耗时，所以在渲染前先算一次存起来；玻璃上的反射也是沿光线追踪落点画出来的。远处发雾的塔，则是计算了阳光穿过空气的结果。</p>
+<figure><img src="../assets/img/light.jpg" alt="「预先算好存下来」—— 用线条追踪间接光" width="1280" height="613"><figcaption><b>0:07:00</b> 「预先算好存下来」—— 用线条追踪间接光 · 视频截帧</figcaption></figure>
+</section>
+<section id="s6"><h2><span class="num">06</span>相机 —— 40 秒走 34 米，每帧分 13 次画</h2>
+<p>想要看起来像人走路，相机也得像人一样移动：40 秒走过约 34 米，视高在 1.6 米上下随步伐轻微起伏。</p>
+<p>每帧把极短的一瞬分 13 次采样再叠成一张，这样得到真实相机那种运动模糊。朝向太阳时的光晕，以及光在镜头内反射形成的小光斑，也用计算叠加了上去。960 张 4K 画面组成了 40 秒成片。</p>
+<figure><img src="../assets/img/frames.jpg" alt="「一帧分成十三次画再叠起来」—— 13 张子帧" width="1280" height="613"><figcaption><b>0:07:35</b> 「一帧分成十三次画再叠起来」—— 13 张子帧 · 视频截帧</figcaption></figure>
+<p>有个细节很醒目：渲染这 960 张的电脑没有显卡。渲染器跑在用 18 个 CPU 核心模拟显卡的软件上。</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>视频如何变成游戏 —— 慢的预先算，剩下的实时算</h2>
+<p>能走动的游戏不能用同一套做法。视频一帧可以画很久，游戏必须每秒立刻画出几十帧。所以游戏把耗时计算全部提前：间接光和阴影预先算好存成文件，反射则用每个巷段预先画好的图。</p>
+<table><thead><tr><th>对象</th><th>视频渲染</th><th>浏览器游戏</th></tr></thead><tbody><tr><td>每帧耗时</td><td>可以很慢（4K 一帧采样 13 次）</td><td>每秒数十帧，即时</td></tr><tr><td>间接光与阴影</td><td>渲染前算一次并存盘</td><td>读取预计算文件</td></tr><tr><td>反射</td><td>沿光线追踪计算</td><td>每个巷段预先画好的图</td></tr><tr><td>实时计算</td><td>全部</td><td>视角、随风摆动的树叶、老人的动作</td></tr></tbody></table>
+<p>浏览器实时计算的只是：我在哪、看向哪，随风摆动的树叶，以及老人的动作。小巷的形状信息直接从做视频的程序里导出，所以同一条小巷在 WebGL2 上原样运行。视频里只能沿固定路线直走，游戏里可以转头看伸出屋顶的树，也可以凑到自动售货机前。</p>
+<figure><img src="../assets/img/game.jpg" alt="在浏览器里用 WebGL2 运行的小巷 —— WASD 移动，鼠标看，Esc 释放光标" width="1280" height="613"><figcaption><b>0:10:32</b> 在浏览器里用 WebGL2 运行的小巷 —— WASD 移动，鼠标看，Esc 释放光标 · 视频截帧</figcaption></figure>
+</section>
+<section id="s8"><h2><span class="num">08</span>差异从哪来</h2>
+<p>三条小巷的差别归根到底在光的计算范围、几何和材质。Claude Opus 5.5 也做了光线追踪，但把整条巷子用约 5,000 个方盒、椭圆、圆柱等简单几何体搭成，建筑就显得有棱角。Gemini Neon 只在当前镜头能看到的一帧内计算反射与间接光，画面外的墙和天空的光就进不了计算。</p>
+<table><thead><tr><th>模型</th><th>做了什么</th><th>对结果的影响</th></tr></thead><tbody><tr><td>Claude Opus 5.5</td><td>做了光线追踪，但用约 5,000 个简单几何体搭巷子</td><td>建筑显得棱角分明</td></tr><tr><td>Gemini Neon</td><td>反射与间接光只在当前镜头这一帧内计算</td><td>画面外的墙和天空的光算不进去</td></tr><tr><td>三者</td><td>GPT 用实拍照片贴图，另两个用生成图</td><td>覆盖画面大部分的墙地材质不同</td></tr><tr><td>作者说明</td><td>只给 Claude、Gemini 多加了一句「用图像生成工具」</td><td>比较条件并非完全相同</td></tr></tbody></table>
+<p>材质也分了岔：覆盖画面大部分的墙和地面，GPT-6.3 Astra 用了实拍照片贴图，另两个用的是生成图。不过作者也承认，只给 Claude 和 Gemini 多加了一句「用图像生成工具」，所以三次实验的条件并不完全相同。</p>
+<figure><img src="../assets/img/textures.jpg" alt="「墙和地面材质」—— GPT-6.3 Astra · Claude Opus 5.5 · Gemini Neon" width="1280" height="613"><figcaption><b>0:09:40</b> 「墙和地面材质」—— GPT-6.3 Astra · Claude Opus 5.5 · Gemini Neon · 视频截帧</figcaption></figure>
+<p>视频最后把这一切总结成「给个提示词一点就出来」，但更让人惊讶的是：写渲染器、用代码搭巷子、预先算光，全都从一次请求开始。</p>
+</section>
+<section id="s9"><h2><span class="num">09</span>总结与局限 —— 什么是确定的，什么不是</h2>
+<p>确定的是：三个模型拿到同一提示词并排放结果，作者的评价是 GPT-6.3 Astra 的小巷最接近实拍、也是唯一带声音的。没有测任何量化指标 —— 谁更逼真靠的是作者的眼睛，交替播放第 20 秒也是默认观众自行判断。</p>
+<p>另一个局限是时间：GPT 给了 2 小时，但视频没说 Claude 和 Gemini 是否给了同样的时间，三者的提示词也不完全一致。所以「GPT 在这方面更强」只能当作一次对比留下的印象。</p>
+<p>不过这个演示展示的东西是明确的：为了做一条视频而从零写渲染器，用代码搭出场景、预先算好光，再把同一条小巷作为可玩的 WebGL2 游戏交出来 —— 全部始于一段提示词。</p>
+</section>
+<section id="script"><h2><span class="num">10</span>脚本</h2><p>自动字幕整理后的韩语原文。数字与专有名词请与正文对照。</p><details class="script"><summary>展开脚本</summary><div id="scriptBody"></div></details><p class="small">原片与脚本归 코드깎는노인 所有。本页引用其数字与画面作为笔记，不发布原始 mp4。如权利人要求即撤下。</p><p class="small"><a href="https://youtu.be/F-zxapuRPiE" target="_blank" rel="noopener">youtu.be/F-zxapuRPiE</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原片：코드깎는노인<br>영상 해부 · 정리 dogebi</div><div>数字直接读自旁白与画面字幕。<br>2026.12.15</div>
+</div></footer>
+<script>window.LANG="zh";</script>
+<script src="../transcript.js"></script>
+<script src="../theme.js" defer></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3, 일본 골목을 3,400줄로 그리다 — 영상 해부 노트</title>
+<meta name="description" content="GPT-6.3 Astra가 렌더러를 직접 짜서 4K 960장으로 만든 일본 골목, 같은 프롬프트로 비교한 클로드 오퍼스 5.5·제미나이 네온, 그리고 그 골목을 WebGL2 게임으로 걸어 다니게 만든 과정.">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/gpt63-game/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/gpt63-game/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/gpt63-game/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/gpt63-game/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/gpt63-game/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>영상 해부 노트 · 데모 분석 / 2026.12.15</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a class='on' href="">KO</a><a href="en/">EN</a><a href="zh/">中文</a><a href="ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">영상 해부 노트 · 데모 분석</p>
+<h1>일본 골목 하나를<br>3,400줄로 그렸다<br><em>아스트라의 렌더러</em></h1>
+<p class="lede">유튜버 '코드깎는노인'이 X에 돌던 프롬프트 하나를 GPT-6.3 아스트라에 넣고, 작업 시간 2시간을 주고 잤다. 일어나니 노을 지는 일본 골목이 40초 영상으로 나와 있었고, 같은 골목을 웹 브라우저에서 WASD로 걸어 다닐 수도 있었습니다. 프롬프트의 핵심은 "기존 영상 프로그램을 쓰지 말고, C++나 러스트로 GPU를 쓰는 프로그램을 처음부터 직접 짜라"였습니다. 영상은 렌더러 약 3,400줄 — 셰이더 포함 — 위에서 돌았습니다.</p>
+</div><dl class="hero-meta">
+<dt>원본</dt><dd>코드깎는노인<br>「GPT-6.3 아스트라 × 일본 골목」</dd>
+<dt>공개</dt><dd>2026.12.15</dd>
+<dt>대상</dt><dd>GPT-6.3 Astra · Codex · Claude Opus 5.5 · Gemini Neon</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">목차</div>
+<a href="#s1">한 줄 결론</a>
+<a href="#s2">무엇을 시켰나</a>
+<a href="#s3">세 모델 비교</a>
+<a href="#s4">렌더러를 직접 짰다</a>
+<a href="#s5">빛: 세 번 튕기는 간접광</a>
+<a href="#s6">카메라와 960장</a>
+<a href="#s7">영상이 게임이 되기까지</a>
+<a href="#s8">차이는 어디서 났나</a>
+<a href="#s9">정리와 한계</a>
+<a href="#script">대본</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>한 줄 결론</h2>
+<p>이 영상의 핵심은 "AI가 그림을 잘 그린다"가 아니라 "AI가 렌더러를 직접 짜고, 그 렌더러 안에서 장면을 코드로 지었다"입니다. 비교 대상인 클로드 오퍼스 5.5와 제미나이 네온도 같은 프롬프트로 상당한 결과를 냈지만, 세 모델 중 유일하게 소리까지 따로 만들고 가장 큰 4K 해상도로 뽑은 쪽이 GPT-6.3 아스트라였습니다. 저자는 이 판단이 "제가 보기에는"이라는 주관임을 분명히 밝힙니다.</p>
+<div class="kpis">
+<div class="kpi"><span class="v">3,400줄</span><span class="k">C++ + 셰이더로 직접 짠 렌더러</span></div>
+<div class="kpi"><span class="v">960장</span><span class="k">40초 영상용 4K 프레임</span></div>
+<div class="kpi"><span class="v">13번</span><span class="k">한 프레임을 나눠 그리는 횟수 (모션 블러)</span></div>
+<div class="kpi"><span class="v">18코어</span><span class="k">GPU 없이 CPU로 그래픽카드를 흉내</span></div>
+</div><p class="small">수치는 영상 내레이션과 화면 자막에서 읽었습니다.</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>무엇을 시켰나 — 프롬프트 한 장, 작업 시간 2시간</h2>
+<p>프롬프트는 X의 도미닉 쿤델이 올린 것을 그대로 썼습니다. 내용은 기존 영상 제작 프로그램 대신 C++이나 러스트로 GPU를 활용해 영상을 만드는 프로그램 자체를 처음부터 개발하라, 빛의 반사와 카메라 렌즈 효과까지 사실적으로 구현하라, 그리고 얼마 동안 작업할지까지 적으라는 요청이었습니다. 원래 요청은 노을 지는 숲길을 운전석에서 바라보며 달리는 40초짜리 영상이었습니다.</p>
+<p>저자는 같은 프롬프트에서 장면만 바꿔 일본 골목을 걷는 모습으로, 작업 시간은 2시간으로 주고 잤습니다. 결과물과 함께 남은 중간 산출물은 코드와 이미지 파일이었습니다. 바닥·벽·기와·자갈의 반복되는 재질은 코드로 만들고, 포스터처럼 그림이 들어가는 부분은 코덱스의 이미지 생성 기능으로 만들었습니다. 그런데 프롬프트에는 이미지 생성 이야기가 없었습니다 — 모델이 스스로 필요하다고 판단해 쓴 것입니다.</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>세 모델 비교 — 같은 프롬프트, 다른 도구</h2>
+<p>같은 프롬프트를 클로드 오퍼스 5.5(Claude Code)와 제미나이 네온(Antigravity)에게도 줬습니다. 이미지 생성이 필요한 부분은 클로드에게는 "코덱스 이미지젠을 쓰라"고 한 줄을 더했고, 제미나이는 자체 도구를 썼습니다. 결과는 세 모델 모두 골목을 만들어 냈지만 질감과 빛에서 차이가 났습니다.</p>
+<table><thead><tr><th>도구</th><th>Codex</th><th>Claude Code</th><th>Antigravity</th></tr></thead><tbody><tr><td>이미지 생성</td><td>OpenAI 이미지젠을 직접 호출</td><td>Codex 이미지젠에 위탁하도록 지시</td><td>Antigravity 자체 도구</td></tr><tr><td>빛</td><td>간접광 3번 바운스 + 반사 + 공기 중 산란</td><td>광선 추적, 왼쪽 햇빛·긴 그림자 잘 살림</td><td>지금 화면 안에서만 반사·간접광 계산</td></tr><tr><td>형상</td><td>돌 하나까지 코드로 직접</td><td>단순 도형 약 5,000개</td><td>—</td></tr><tr><td>재질</td><td>실사 사진 텍스처 중심 (+ 포스터·간판은 이미지젠)</td><td>이미지 생성 그림</td><td>이미지 생성 그림</td></tr><tr><td>지적된 약점</td><td>—</td><td>간판 글자가 거꾸로, 가로줄 렌즈 플레어 잦음</td><td>가게 안쪽이 너무 밝은 주황, 비슷한 가게 반복, 해 방향 불명확, 요청에 없던 젖은 바닥</td></tr><tr><td>소리</td><td>발소리·물소리까지 따로 제작 (셋 중 유일)</td><td>없음</td><td>없음</td></tr><tr><td>해상도</td><td>4K 3840px (셋 중 최대)</td><td>—</td><td>—</td></tr></tbody></table>
+<p>클로드 오퍼스 5.5는 왼쪽에서 낮게 드는 햇빛과 길게 늘어진 그림자를 잘 살렸지만 간판 글자가 거꾸로 걸렸고 화면을 가로지르는 렌즈 플레어 가로줄이 잦았습니다. 제미나이는 첫인상이 좋았습니다 — 젖은 바닥에 등불이 비치고 노렌에 글자가 제대로 적혔고 골목 끝에 도리이와 돌계단이 보였습니다. 다만 가게 안쪽이 하얗게 뜬 주황색이라 진열된 물건이 안 보이고 비슷한 가게가 반복됐으며, 해가 어느 쪽에서 지는지도 느껴지지 않았습니다.</p>
+<figure><img src="assets/img/gpt.jpg" alt="GPT-6.3 아스트라가 만든 골목 (20초 지점)" width="1280" height="613"><figcaption><b>0:00:20</b> GPT-6.3 아스트라가 만든 골목 (20초 지점) · 영상 캡처</figcaption></figure>
+<figure><img src="assets/img/gemini.jpg" alt="제미나이 네온의 골목 — 젖은 듯한 바닥과 등불 반사" width="1280" height="525"><figcaption><b>0:04:10</b> 제미나이 네온의 골목 — 젖은 듯한 바닥과 등불 반사 · 영상 캡처</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>렌더러를 직접 짰다 — 3,400줄</h2>
+<p>렌더러는 3D 장면 정보를 받아 카메라에 보이는 그림을 한 장씩 계산하는 프로그램입니다. 보통은 언리얼 엔진이나 블렌더처럼 이미 있는 도구를 씁니다. 이번 프롬프트는 그 렌더러부터 직접 만들라고 했고, GPT-6.3 아스트라는 C++ 프로그램과 셰이더를 합쳐 약 3,400줄을 짰습니다.</p>
+<p>골목을 이루는 모든 모양을 코드로 만들었습니다. 집의 지붕과 창살, 등불과 자전거, 바닥에 깔린 돌 한 장 한 장까지 크기와 자리를 숫자로 정해 하나씩 세웠습니다. 3D 모델 파일을 가져온 게 아닙니다. 반면 표면에 입히는 사진 무늬, 즉 텍스처는 나무·회벽·기와·돌바닥에 실제 재질을 찍어 무료로 공개한 사진을 가져다 썼습니다.</p>
+<figure><img src="assets/img/code.jpg" alt=""직접 짠 약 3,400줄" — 화면에 띄운 렌더러 코드" width="1280" height="613"><figcaption><b>0:05:40</b> "직접 짠 약 3,400줄" — 화면에 띄운 렌더러 코드 · 영상 캡처</figcaption></figure>
+<p>정리하면 영상은 라이브러리를 부르는 코드가 아니라, 빛을 계산하는 프로그램을 새로 쓴 결과물입니다. 이 점이 뒤에 나오는 게임 버전과 빛 계산 방식의 토대가 됩니다.</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>빛 — 세 번 튕기는 간접광을 미리 계산</h2>
+<p>모양과 재질이 갖춰져도 사진처럼 보이게 하는 건 빛입니다. 노을 빛은 왼쪽 낮은 곳에서 들어와 벽과 바닥에 긴 그림자를 만듭니다. 실제 골목의 그림자 속은 완전히 까맣지 않습니다 — 햇빛이 벽에 부딪혀 튕겨 나와 그늘을 은은하게 밝히기 때문입니다. GPT-6.3 아스트라는 이 간접광이 세 번 튕기는 것까지 계산했습니다.</p>
+<p>계산 방법은 광선 추적입니다. 빛이 지나가는 길을 선 하나하나 따라가 보는 방식입니다. 간접광은 시간이 오래 걸려 영상을 그리기 전에 한 번 계산해 저장해 두고, 유리창에 비치는 반사도 광선이 어디에 닿는지 따라가 그렸습니다. 멀리 있는 탑이 뿌옇게 보이는 것도 햇빛이 비치는 공기 속을 계산한 결과입니다.</p>
+<figure><img src="assets/img/light.jpg" alt=""미리 계산해서 저장" — 간접광을 선으로 따라가는 장면" width="1280" height="613"><figcaption><b>0:07:00</b> "미리 계산해서 저장" — 간접광을 선으로 따라가는 장면 · 영상 캡처</figcaption></figure>
+</section>
+<section id="s6"><h2><span class="num">06</span>카메라 — 40초에 34m, 한 장을 13번 나눠 그린다</h2>
+<p>사람이 걷는 것처럼 보이려면 카메라도 사람처럼 움직여야 합니다. 카메라는 40초 동안 골목을 약 34m 걸어갔고 눈높이는 1.6m 안팎에서 걸음에 맞춰 살짝씩 오르내렸습니다.</p>
+<p>한 장을 만들 때는 아주 짧은 순간을 13번 나눠 그리고 하나로 겹칩니다. 실제 카메라처럼 움직이는 것이 살짝 번져 보이는 모션 블러를 이렇게 만들었습니다. 해를 바라볼 때 생기는 빛 번짐과 렌즈 안에서 빛이 반사돼 생기는 작은 빛 무늬도 계산으로 덧입혔습니다. 이렇게 4K 그림 960장으로 40초 영상 한 편을 완성했습니다.</p>
+<figure><img src="assets/img/frames.jpg" alt=""한 장에 열세 번 나눠 그려 겹치기" — 13장의 부분 프레임" width="1280" height="613"><figcaption><b>0:07:35</b> "한 장에 열세 번 나눠 그려 겹치기" — 13장의 부분 프레임 · 영상 캡처</figcaption></figure>
+<p>여기서 눈에 띄는 대목이 하나 있습니다. 이 960장을 그린 컴퓨터에 그래픽 카드가 없었습니다. 렌더러는 CPU 18개 코어로 그래픽 카드를 흉내 내는 소프트웨어 위에서 돌았습니다.</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>영상이 게임이 되기까지 — 계산은 미리, 조작은 실시간</h2>
+<p>걸어 다니던 게임은 같은 방법으로 만들 수 없습니다. 영상은 한 장을 오래 걸려 그려도 되지만 게임은 1초에 수십 장을 바로바로 그려야 합니다. 그래서 게임은 오래 걸리는 계산을 미리 다 해 둡니다. 간접광과 그림자는 미리 계산해 파일로 저장하고, 반사는 골목 구간마다 미리 그려둔 그림을 씁니다.</p>
+<table><thead><tr><th>무엇을</th><th>영상 렌더링</th><th>브라우저 게임</th></tr></thead><tbody><tr><td>한 장 그리는 시간</td><td>오래 걸려도 됨 (4K 1장에 13번 샘플)</td><td>1초에 수십 장, 즉시</td></tr><tr><td>간접광·그림자</td><td>렌더링 전에 한 번 계산해 저장</td><td>미리 계산한 파일을 불러옴</td></tr><tr><td>반사</td><td>광선을 따라가 계산</td><td>골목 구간마다 미리 그려둔 그림</td></tr><tr><td>실시간 계산</td><td>전부</td><td>시점·바람에 흔들리는 잎·노인의 움직임</td></tr></tbody></table>
+<p>브라우저가 그때그때 계산하는 건 내가 어디서 어디를 보고 있는지, 바람에 흔들리는 나뭇잎, 노인의 움직임 정도입니다. 골목의 모양 정보도 영상을 만든 프로그램에서 그대로 뽑아왔기 때문에, 영상과 똑같은 골목이 브라우저의 3D 그래픽 기능인 WebGL2 위에서 바로 돌아갑니다. 영상에서는 정해진 길로 곧게 걸었지만 게임에서는 고개를 돌려 지붕 위로 뻗은 나무를 올려다보거나 자판기 앞에 바짝 다가갈 수 있습니다.</p>
+<figure><img src="assets/img/game.jpg" alt="브라우저에서 WebGL2로 도는 골목 — WASD 이동, 마우스 시선, Esc로 커서 풀기" width="1280" height="613"><figcaption><b>0:10:32</b> 브라우저에서 WebGL2로 도는 골목 — WASD 이동, 마우스 시선, Esc로 커서 풀기 · 영상 캡처</figcaption></figure>
+</section>
+<section id="s8"><h2><span class="num">08</span>차이는 어디서 났나</h2>
+<p>세 골목의 차이를 만든 건 결국 빛 계산 범위와 형상, 재질이었습니다. 클로드 오퍼스 5.5도 광선 추적으로 그림을 그렸지만 골목 전체를 상자·타원·원기둥 같은 단순 도형 약 5,000개로 지어 건물이 각져 보였습니다. 제미나이 네온은 반사와 간접광을 지금 카메라에 찍히는 화면 한 장 안에서만 계산해서, 그 화면 밖 벽이나 하늘에서 들어오는 빛은 계산에 넣지 못했습니다.</p>
+<table><thead><tr><th>모델</th><th>무엇을 했나</th><th>결과에 준 영향</th></tr></thead><tbody><tr><td>Claude Opus 5.5</td><td>광선 추적은 했지만 골목을 단순 도형 약 5,000개로 지음</td><td>건물이 각져 보임</td></tr><tr><td>Gemini Neon</td><td>반사·간접광을 현재 카메라에 보이는 한 장 안에서만 계산</td><td>화면 밖 벽·하늘의 빛이 빠짐</td></tr><tr><td>셋 모두</td><td>GPT는 실사 사진 텍스처, 나머지 둘은 이미지 생성 그림</td><td>화면 대부분을 덮는 벽·바닥 질감 차이</td></tr><tr><td>저자 해석</td><td>클로드·제미나이에게만 이미지 생성 도구를 쓰라는 한 줄을 더 넣음</td><td>비교 조건이 100% 같지는 않음</td></tr></tbody></table>
+<p>재질도 갈렸습니다. 화면 대부분을 덮는 벽과 바닥에 GPT-6.3 아스트라는 실사 사진으로 만든 텍스처를 썼고, 나머지 두 모델은 이미지 생성 도구로 그린 그림을 썼습니다. 다만 저자도 인정하듯 클로드와 제미나이에게만 "이미지 생성 도구를 쓰라"는 한 줄을 더 넣은 만큼 세 실험의 조건이 완전히 같지는 않습니다.</p>
+<figure><img src="assets/img/textures.jpg" alt=""벽과 바닥의 재질" — GPT-6.3 Astra · Claude Opus 5.5 · Gemini Neon" width="1280" height="613"><figcaption><b>0:09:40</b> "벽과 바닥의 재질" — GPT-6.3 Astra · Claude Opus 5.5 · Gemini Neon · 영상 캡처</figcaption></figure>
+<p>영상은 마지막에 "그냥 프롬프트 주면서 만들어 달라고 딸깍했더니 나온 결과"라고 정리하지만, 실제로는 렌더러를 짜고, 골목을 코드로 짓고, 빛을 미리 계산해 두는 일까지 한 번의 요청에서 시작됐다는 점이 더 놀라운 부분입니다.</p>
+</section>
+<section id="s9"><h2><span class="num">09</span>정리와 한계 — 무엇이 확실하고 무엇이 아닌가</h2>
+<p>확실한 것은 이 영상이 세 모델에 같은 프롬프트를 주고 결과물을 나란히 놓았다는 점, 그리고 GPT-6.3 아스트라가 가장 사실에 가까운 골목과 유일한 소리를 냈다는 저자의 평가입니다. 정량 지표는 측정하지 않았습니다 — 어느 쪽이 더 사실적인지는 저자의 눈으로 판단한 것이고, 20초 지점을 번갈아 보여 주는 방식도 시청자의 주관을 전제로 합니다.</p>
+<p>또 하나의 한계는 작업 시간입니다. GPT에게는 2시간을 줬지만 클로드와 제미나이에게 정확히 같은 시간이 주어졌는지는 영상에서 확인되지 않습니다. 프롬프트도 세 모델에 동일하지 않았습니다. 그러니 "GPT가 이 방면으로 더 낫다"는 결론은 한 번의 비교로 본 인상 정도로 읽는 것이 맞습니다.</p>
+<p>그래도 이 데모가 새로 보여 준 것은 분명합니다. 영상 한 편을 만들기 위해 렌더러부터 새로 써야 한다는 요청을 받아, 코드로 장면을 짓고 빛을 미리 계산한 뒤, 같은 장면을 WebGL2 게임으로 다시 내놓는 일까지 한 번의 프롬프트에서 시작했다는 점입니다.</p>
+</section>
+<section id="script"><h2><span class="num">10</span>대본</h2><p>자동 자막을 정리한 원문(한국어)입니다. 숫자와 고유명사는 본문과 대조해 읽으세요.</p><details class="script"><summary>대본 펼치기</summary><div id="scriptBody"></div></details><p class="small">원본 영상과 대본은 코드깎는노인의 것입니다. 수치와 화면을 인용해 정리한 노트이며, 원본 mp4는 배포하지 않습니다. 권리자 요청 시 내리겠습니다.</p><p class="small"><a href="https://youtu.be/F-zxapuRPiE" target="_blank" rel="noopener">youtu.be/F-zxapuRPiE</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>원본 영상: 코드깎는노인<br>영상 해부 · 정리 dogebi</div><div>수치는 영상 내레이션과 화면에서 직접 읽었습니다.<br>2026.12.15</div>
+</div></footer>
+<script>window.LANG="ko";</script>
+<script src="transcript.js"></script>
+<script src="theme.js" defer></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3、3,400 行で日本の路地を描く — 動画解剖ノート</title>
+<meta name="description" content="GPT-6.3 Astra がレンダラーを自分で書き、4K 960 枚で日本の路地を映像化。同じプロンプトで比較した Claude Opus 5.5・Gemini Neon、そしてその路地を WebGL2 ゲームとして歩けるようにした過程まで。">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/gpt63-game/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/gpt63-game/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/gpt63-game/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/gpt63-game/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/gpt63-game/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>動画解剖ノート · デモ分析 / 2026.12.15</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a class='on' href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">動画解剖ノート · デモ分析</p>
+<h1>日本の路地ひとつを<br>3,400 行で描いた<br><em>Astra のレンダラー</em></h1>
+<p class="lede">YouTuber「코드깎는노인」が X に流れていたプロンプトを GPT-6.3 Astra に渡し、作業時間 2 時間を与えて眠りました。起きると夕暮れの日本の路地が 40 秒の映像になっていて、同じ路地をブラウザで WASD で歩くこともできました。プロンプトの核心は「既存の映像ツールを使わず、C++ か Rust で GPU を使うプログラムを最初から自分で書け」。映像はシェーダー込みで約 3,400 行のレンダラーの上で動きました。</p>
+</div><dl class="hero-meta">
+<dt>原典</dt><dd>코드깎는노인<br>「GPT-6.3 아스트라 × 일본 골목」</dd>
+<dt>公開</dt><dd>2026.12.15</dd>
+<dt>対象</dt><dd>GPT-6.3 Astra · Codex · Claude Opus 5.5 · Gemini Neon</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目次</div>
+<a href="#s1">結論</a>
+<a href="#s2">何を頼んだか</a>
+<a href="#s3">3 モデル比較</a>
+<a href="#s4">レンダラーを自作</a>
+<a href="#s5">光：3 バウンスの間接光</a>
+<a href="#s6">カメラと 960 枚</a>
+<a href="#s7">映像がゲームになるまで</a>
+<a href="#s8">差はどこから</a>
+<a href="#s9">まとめと限界</a>
+<a href="#script">スクリプト</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一行の結論</h2>
+<p>この動画の要点は「AI が絵を描くのが上手い」ではなく、「AI がレンダラーを自分で書き、その中でシーンをコードで建てた」ことです。同じプロンプトで Claude Opus 5.5 と Gemini Neon も良い結果を出しましたが、3 つの中で唯一音まで別に作り、最も大きい 4K で出力したのが GPT-6.3 Astra でした。作者はこの順位が「私の見る限りでは」という主観であると明言しています。</p>
+<div class="kpis">
+<div class="kpi"><span class="v">3,400 行</span><span class="k">C++ + シェーダーで自作したレンダラー</span></div>
+<div class="kpi"><span class="v">960 枚</span><span class="k">40 秒のための 4K フレーム</span></div>
+<div class="kpi"><span class="v">13 回</span><span class="k">1 フレームを分割サンプルする回数（モーションブラー）</span></div>
+<div class="kpi"><span class="v">18 コア</span><span class="k">GPU なしで CPU が GPU を模擬</span></div>
+</div><p class="small">数値はナレーションと画面字幕から読み取りました。</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>何を頼んだか —— プロンプト 1 枚、作業時間 2 時間</h2>
+<p>プロンプトは X で Dominic Kundel が投稿したものをそのまま使いました。既存の映像制作ソフトの代わりに、C++ か Rust で GPU を使う映像生成プログラム自体を最初から開発せよ、光の反射とカメラのレンズ効果まで写実的に実装せよ、そして作業にどれだけかけるかも書け、という内容です。元の依頼は夕暮れの森の道を運転席から見て走る 40 秒の映像でした。</p>
+<p>作者は同じプロンプトでシーンだけを日本の路地を歩く姿に変え、作業時間を 2 時間にして寝ました。成果物と一緒に残った中間成果はコードと画像ファイルです。床・壁・瓦・砂利の繰り返し出る質感はコードで生成し、ポスターのように絵が入る部分は Codex の画像生成機能で作りました。ただしプロンプトには画像生成の話はなく、モデルが自分で必要と判断して使っています。</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>3 モデル比較 —— 同じプロンプト、違う道具</h2>
+<p>同じプロンプトを Claude Opus 5.5（Claude Code）と Gemini Neon（Antigravity）にも渡しました。画像生成が必要な部分は Claude にだけ「Codex の画像生成を使え」と一行足し、Gemini は自前のツールを使いました。3 モデルとも路地は作りましたが、質感と光に差が出ました。</p>
+<table><thead><tr><th>ツール</th><th>Codex</th><th>Claude Code</th><th>Antigravity</th></tr></thead><tbody><tr><td>画像生成</td><td>OpenAI 画像生成を自分で呼ぶ</td><td>Codex の画像生成に委ねるよう指示</td><td>Antigravity 自前のツール</td></tr><tr><td>光</td><td>間接光 3 バウンス + 反射 + 大気散乱</td><td>レイトレース、左の低い太陽と長い影は良く表現</td><td>今の画面内だけで反射・間接光を計算</td></tr><tr><td>形状</td><td>石ころまでコードで記述</td><td>単純な図形 約 5,000 個</td><td>—</td></tr><tr><td>質感</td><td>実写写真テクスチャ中心（ポスター・看板は画像生成）</td><td>生成画像</td><td>生成画像</td></tr><tr><td>指摘された弱点</td><td>—</td><td>看板の文字が鏡文字、横方向のレンズフレアが多い</td><td>店内が明るすぎるオレンジ、似た店の繰り返し、夕日の方向が不明、濡れた床は指示になかった</td></tr><tr><td>音</td><td>足音と水音を別に制作（3 モデルで唯一）</td><td>なし</td><td>なし</td></tr><tr><td>解像度</td><td>4K 3840px（3 つの中で最大）</td><td>—</td><td>—</td></tr></tbody></table>
+<p>Claude Opus 5.5 は左から低く差す陽光と長く伸びる影をよく表現しましたが、看板の文字が鏡文字になり、画面を横切るレンズフレアの筋が頻繁に出ました。Gemini は第一印象が良く、濡れた床に提灯が映り、暖簾の文字も正しく書かれ、路地の奥に鳥居と石段も見えました。ただ店の内側が明るすぎるオレンジで商品が見えず、似た店が繰り返され、夕日の方向も感じられませんでした。</p>
+<figure><img src="../assets/img/gpt.jpg" alt="GPT-6.3 Astra が作った路地（20 秒地点）" width="1280" height="613"><figcaption><b>0:00:20</b> GPT-6.3 Astra が作った路地（20 秒地点） · 動画フレーム</figcaption></figure>
+<figure><img src="../assets/img/gemini.jpg" alt="Gemini Neon の路地 —— 濡れたような床と提灯の反射" width="1280" height="525"><figcaption><b>0:04:10</b> Gemini Neon の路地 —— 濡れたような床と提灯の反射 · 動画フレーム</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>レンダラーを自作した —— 3,400 行</h2>
+<p>レンダラーは 3D シーンの情報を受け取り、カメラに映る絵を 1 枚ずつ計算するプログラムです。普通は Unreal Engine や Blender のような既存ツールを使いますが、今回はレンダラーから作れという指示で、GPT-6.3 Astra は C++ とシェーダーを合わせて約 3,400 行を書きました。</p>
+<p>路地を構成する形はすべてコードで作りました。家の屋根と格子窓、提灯と自転車、床に敷かれた石 1 個ずつまで、大きさと位置を数字で決めて並べています。3D モデルファイルを読み込んだわけではありません。一方で表面に貼る写真の模様、つまりテクスチャは、木・漆喰・瓦・石畳の実写素材を無料公開のものから使いました。</p>
+<figure><img src="../assets/img/code.jpg" alt="「自分で書いた約 3,400 行」—— 画面に映るレンダラーのコード" width="1280" height="613"><figcaption><b>0:05:40</b> 「自分で書いた約 3,400 行」—— 画面に映るレンダラーのコード · 動画フレーム</figcaption></figure>
+<p>つまりこの映像はライブラリを呼ぶコードではなく、光を計算するプログラムそのものを新しく書いた成果です。これが後のゲーム版と光の計算方法の土台になります。</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>光 —— 3 バウンスの間接光を事前に計算</h2>
+<p>形と質感が揃っても写真のようにはなりません。決め手は光です。夕日の光は左の低いところから入り、壁と床に長い影を作ります。実在の路地では影の中も真っ黒ではなく、日差しが壁に当たって跳ね返り、影をやわらかく照らしています。GPT-6.3 Astra はこの間接光が 3 回バウンスするまで計算しました。</p>
+<p>計算方法はレイトレーシングで、光が通る道を 1 本ずつたどります。間接光は時間がかかるのでレンダリング前に一度計算して保存し、ガラスに映る反射も光線の当たる先をたどって描きました。遠くの塔が霞んで見えるのは、日差しが通る空気の中を計算した結果です。</p>
+<figure><img src="../assets/img/light.jpg" alt="「事前に計算して保存」—— 間接光を線でたどる場面" width="1280" height="613"><figcaption><b>0:07:00</b> 「事前に計算して保存」—— 間接光を線でたどる場面 · 動画フレーム</figcaption></figure>
+</section>
+<section id="s6"><h2><span class="num">06</span>カメラ —— 40 秒で 34m、1 枚を 13 回に分けて描く</h2>
+<p>人が歩いているように見せるには、カメラも人のように動く必要があります。カメラは 40 秒で路地を約 34m 歩き、目の高さは 1.6m 前後で歩調に合わせてわずかに上下しました。</p>
+<p>1 枚を作るときは、ごく短い瞬間を 13 回に分けて描き、1 枚に重ねます。実在のカメラのように動くものがわずかににじむモーションブラーはこうして作りました。太陽を向いたときの光のにじみや、レンズ内で光が反射してできる小さな光の模様も計算で重ねています。こうして 4K の絵 960 枚で 40 秒の映像 1 本が完成しました。</p>
+<figure><img src="../assets/img/frames.jpg" alt="「1 枚を十三回に分けて描いて重ねる」—— 13 枚の部分フレーム" width="1280" height="613"><figcaption><b>0:07:35</b> 「1 枚を十三回に分けて描いて重ねる」—— 13 枚の部分フレーム · 動画フレーム</figcaption></figure>
+<p>目を引く点が一つあります。この 960 枚を描いたコンピュータにグラフィックカードがありませんでした。レンダラーは CPU 18 コアで GPU を模擬するソフトウェアの上で動きました。</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>映像がゲームになるまで —— 重い計算は事前、操作はリアルタイム</h2>
+<p>歩き回れるゲームは同じ方法では作れません。映像は 1 枚に時間をかけてもよいですが、ゲームは 1 秒に数十枚をすぐ描く必要があります。そこでゲームは時間のかかる計算をすべて先に済ませます。間接光と影は事前に計算してファイルに保存し、反射は路地区間ごとに事前に描いた絵を使います。</p>
+<table><thead><tr><th>対象</th><th>映像レンダリング</th><th>ブラウザゲーム</th></tr></thead><tbody><tr><td>1 フレームの時間</td><td>長くてよい（4K 1 枚に 13 サンプル）</td><td>毎秒数十枚、即時</td></tr><tr><td>間接光と影</td><td>レンダリング前に一度計算して保存</td><td>事前計算ファイルを読み込む</td></tr><tr><td>反射</td><td>光線をたどって計算</td><td>路地の区間ごとに事前に描いた絵</td></tr><tr><td>リアルタイム計算</td><td>すべて</td><td>視点、風に揺れる葉、老人の動き</td></tr></tbody></table>
+<p>ブラウザがその場で計算するのは、自分がどこにいてどこを見ているか、風に揺れる葉、老人の動き程度です。路地の形状情報も映像を作ったプログラムからそのまま抜き出したので、映像とまったく同じ路地が WebGL2 の上ですぐに動きます。映像では決まった道をまっすぐ歩くだけでしたが、ゲームでは首を回して屋根の上に伸びる木を見上げたり、自動販売機に近づいたりできます。</p>
+<figure><img src="../assets/img/game.jpg" alt="ブラウザの WebGL2 で動く路地 —— WASD で移動、マウスで視線、Esc でカーソル解放" width="1280" height="613"><figcaption><b>0:10:32</b> ブラウザの WebGL2 で動く路地 —— WASD で移動、マウスで視線、Esc でカーソル解放 · 動画フレーム</figcaption></figure>
+</section>
+<section id="s8"><h2><span class="num">08</span>差はどこから来たか</h2>
+<p>3 つの路地の違いを生んだのは、結局は光の計算範囲と形状、質感でした。Claude Opus 5.5 もレイトレーシングで描きましたが、路地全体を箱・楕円・円柱のような単純な図形 約 5,000 個で建てたため建物が角ばって見えました。Gemini Neon は反射と間接光を、今カメラに映る 1 枚の中だけで計算したため、その画面の外にある壁や空からの光は計算に入りませんでした。</p>
+<table><thead><tr><th>モデル</th><th>やったこと</th><th>結果への影響</th></tr></thead><tbody><tr><td>Claude Opus 5.5</td><td>レイトレースはしたが、路地を約 5,000 個の単純図形で構築</td><td>建物が角ばって見える</td></tr><tr><td>Gemini Neon</td><td>反射と間接光を今のカメラに映る 1 枚の中だけで計算</td><td>画面外の壁や空からの光が入らない</td></tr><tr><td>3 つとも</td><td>GPT は実写写真テクスチャ、他 2 つは生成画像</td><td>画面の大半を覆う壁・床の質感が違う</td></tr><tr><td>作者の補足</td><td>Claude と Gemini にだけ画像生成ツールを使えという一行を足した</td><td>比較条件は完全に同一ではない</td></tr></tbody></table>
+<p>質感も分かれました。画面の大半を覆う壁と床に GPT-6.3 Astra は実写写真のテクスチャを使い、残る 2 モデルは画像生成ツールで描いた絵を使いました。ただし作者も認めるとおり、Claude と Gemini にだけ「画像生成ツールを使え」と一行足しているので、3 つの実験条件は完全には同じではありません。</p>
+<figure><img src="../assets/img/textures.jpg" alt="「壁と床の質感」—— GPT-6.3 Astra · Claude Opus 5.5 · Gemini Neon" width="1280" height="613"><figcaption><b>0:09:40</b> 「壁と床の質感」—— GPT-6.3 Astra · Claude Opus 5.5 · Gemini Neon · 動画フレーム</figcaption></figure>
+<p>動画は最後に「プロンプトを渡して頼んだら一発で出た」とまとめていますが、レンダラーを書き、路地をコードで建て、光を事前に計算するまでが 1 回の依頼から始まった点のほうが驚きです。</p>
+</section>
+<section id="s9"><h2><span class="num">09</span>まとめと限界 —— 何が確かで何がそうでないか</h2>
+<p>確かなのは、3 モデルに同じプロンプトを与えて結果を並べたこと、そして作者の評価では GPT-6.3 Astra の路地が最も実写に近く、唯一音も作ったという点です。定量指標は測っていません —— どちらがより写実的かは作者の目による判断で、20 秒地点を交互に見せる方法も視聴者の主観を前提にしています。</p>
+<p>もう一つの限界は時間です。GPT には 2 時間が与えられましたが、Claude と Gemini に同じだけ時間が与えられたかは動画では確認できず、プロンプトも 3 モデルで同一ではありません。したがって「GPT がこの分野で優れている」という結論は、1 回の比較で得た印象として読むのが妥当です。</p>
+<p>それでもこのデモが示したのは明確です。映像 1 本のためにレンダラーから書き、コードで場面を建て、光を事前に計算し、同じ場面を WebGL2 のゲームとして出し直すまでを、1 回のプロンプトから始めたという点です。</p>
+</section>
+<section id="script"><h2><span class="num">10</span>スクリプト</h2><p>自動字幕を整えた韓国語の原文。数値と固有名詞は本文と照合して読んでほしい。</p><details class="script"><summary>スクリプトを開く</summary><div id="scriptBody"></div></details><p class="small">原典とスクリプトは 코드깎는노인 のもの。本ページは数値と画面を引用したノートで、元の mp4 は配布しない。権利者の申し出があれば取り下げる。</p><p class="small"><a href="https://youtu.be/F-zxapuRPiE" target="_blank" rel="noopener">youtu.be/F-zxapuRPiE</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原典: 코드깎는노인<br>영상 해부 · 정리 dogebi</div><div>数値はナレーションと画面字幕から直接読み取りました。<br>2026.12.15</div>
+</div></footer>
+<script>window.LANG="ja";</script>
+<script src="../transcript.js"></script>
+<script src="../theme.js" defer></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

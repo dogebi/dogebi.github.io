@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 drew a Japanese alley in 3,400 lines — teardown notes</title>
+<meta name="description" content="GPT-6.3 Astra wrote its own renderer to produce 960 4K frames of a Japanese alley, compared against Claude Opus 5.5 and Gemini Neon on the same prompt — and then turned the alley into a WebGL2 game you can walk through.">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/gpt63-game/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/gpt63-game/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/gpt63-game/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/gpt63-game/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/gpt63-game/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>VIDEO TEARDOWN · DEMO ANALYSIS / 2026.12.15</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a class='on' href="../en/">EN</a><a href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">VIDEO TEARDOWN · DEMO ANALYSIS</p>
+<h1>One Japanese alley,<br>drawn in 3,400 lines<br><em>Astra's own renderer</em></h1>
+<p class="lede">The YouTuber '코드깎는노인' fed GPT-6.3 Astra a prompt that was circulating on X, gave it two hours of working time and went to sleep. He woke to a 40-second video of a Japanese alley at sunset — and the same alley walkable with WASD in a web browser. The prompt's core: don't use an existing video tool, write the C++ or Rust GPU program yourself. The video ran on a renderer of about 3,400 lines, shaders included.</p>
+</div><dl class="hero-meta">
+<dt>Source</dt><dd>코드깎는노인<br>「GPT-6.3 아스트라 × 일본 골목」</dd>
+<dt>Published</dt><dd>2026.12.15</dd>
+<dt>Subject</dt><dd>GPT-6.3 Astra · Codex · Claude Opus 5.5 · Gemini Neon</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">Contents</div>
+<a href="#s1">Verdict</a>
+<a href="#s2">The brief</a>
+<a href="#s3">Three models compared</a>
+<a href="#s4">Writing the renderer</a>
+<a href="#s5">Light: three bounces</a>
+<a href="#s6">Camera and 960 frames</a>
+<a href="#s7">Video becomes a game</a>
+<a href="#s8">Where the gap came from</a>
+<a href="#s9">Summary and limits</a>
+<a href="#script">Transcript</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>One-line verdict</h2>
+<p>The point of this video is not that an AI draws well; it is that the AI wrote the renderer and then built the scene inside that renderer in code. Claude Opus 5.5 and Gemini Neon, on the same prompt, produced strong results too — but GPT-6.3 Astra was the only one to also produce audio and the largest, 4K, resolution. The author is explicit that the ranking is his own subjective reading.</p>
+<div class="kpis">
+<div class="kpi"><span class="v">3,400 lines</span><span class="k">the renderer, C++ plus shaders</span></div>
+<div class="kpi"><span class="v">960 frames</span><span class="k">4K stills for 40 seconds</span></div>
+<div class="kpi"><span class="v">13 samples</span><span class="k">sub-frames composited per frame (motion blur)</span></div>
+<div class="kpi"><span class="v">18 cores</span><span class="k">CPU standing in for a graphics card</span></div>
+</div><p class="small">Figures read from the narration and on-screen captions.</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>The brief — one prompt, two hours</h2>
+<p>The prompt was posted on X by Dominic Kundel and used as is: instead of an existing video tool, build from scratch a program in C++ or Rust that uses the GPU to make video; implement light reflection and camera lens effects realistically; and state how long the job should take. The original request was a 40-second driving shot through a sunset forest road seen from the driver's seat.</p>
+<p>The author kept the prompt and changed the scene to a walk through a Japanese alley, set two hours of working time and went to sleep. Next to the result, the intermediate artefacts were code and image files. Repeating surface patterns for paving, walls, tiles and gravel were generated in code; poster-like images were made with Codex's image generation. Image generation was not in the prompt — the model decided it needed it.</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>Three models compared — same prompt, different tools</h2>
+<p>The same prompt went to Claude Opus 5.5 (Claude Code) and Gemini Neon (Antigravity). Since Claude Code cannot generate images, it was told in one extra line to rely on Codex image gen; Gemini's Antigravity had its own tool. All three produced an alley; the differences were in surface and light.</p>
+<table><thead><tr><th>Tool</th><th>Codex</th><th>Claude Code</th><th>Antigravity</th></tr></thead><tbody><tr><td>Image gen</td><td>calls OpenAI image gen itself</td><td>told to delegate to Codex image gen</td><td>Antigravity's own tool</td></tr><tr><td>Light</td><td>3-bounce indirect + reflections + air scattering</td><td>ray traced; low left sun and long shadows well done</td><td>reflections and bounce only inside the current frame</td></tr><tr><td>Geometry</td><td>every stone written in code</td><td>about 5,000 simple primitives</td><td>—</td></tr><tr><td>Materials</td><td>mostly real photo textures (+ image gen for posters/signs)</td><td>generated images</td><td>generated images</td></tr><tr><td>Criticism</td><td>—</td><td>sign lettering mirrored, horizontal lens flares too often</td><td>shop interiors too bright orange, similar shops repeat, sunset direction unclear, wet ground not requested</td></tr><tr><td>Audio</td><td>footsteps and water recorded as separate audio (only one)</td><td>none</td><td>none</td></tr><tr><td>Resolution</td><td>4K 3840 px (largest of the three)</td><td>—</td><td>—</td></tr></tbody></table>
+<p>Claude Opus 5.5 handled the low left sun and long shadows well, but sign lettering came out mirrored and horizontal lens flare streaks crossed the frame often. Gemini made a strong first impression — wet ground reflecting lanterns, correctly lettered noren curtains, a red torii and stone steps at the end of the alley — but shop interiors were over-bright orange so the goods were hard to see, similar shops repeated, and the direction of the sunset was unclear.</p>
+<figure><img src="../assets/img/gpt.jpg" alt="The alley made by GPT-6.3 Astra (at 20 s)" width="1280" height="613"><figcaption><b>0:00:20</b> The alley made by GPT-6.3 Astra (at 20 s) · video frame</figcaption></figure>
+<figure><img src="../assets/img/gemini.jpg" alt="Gemini Neon's alley — wet-looking ground and lantern reflections" width="1280" height="525"><figcaption><b>0:04:10</b> Gemini Neon's alley — wet-looking ground and lantern reflections · video frame</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>Writing the renderer — 3,400 lines</h2>
+<p>A renderer takes 3D scene data and computes the picture the camera sees, frame by frame. Usually you use an existing one — Unreal Engine, Blender. This prompt asked for the renderer itself to be written, and GPT-6.3 Astra wrote about 3,400 lines of C++ and shaders.</p>
+<p>Every shape in the alley was built in code: house roofs and lattice windows, lanterns and bicycles, each paving stone placed with numbers for its size and position. No 3D model files were imported. Photographic surface textures — wood, plaster, tile, stone paving — did come from free photo texture libraries.</p>
+<figure><img src="../assets/img/code.jpg" alt="'About 3,400 lines written by hand' — the renderer code on screen" width="1280" height="613"><figcaption><b>0:05:40</b> 'About 3,400 lines written by hand' — the renderer code on screen · video frame</figcaption></figure>
+<p>In other words the video is not code calling a library; it is a newly written light-computing program. That is the foundation for both the game version and the way light is calculated.</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>Light — three bounces of indirect light, precomputed</h2>
+<p>Shape and material do not make something photographic; light does. Sunset light enters low from the left and casts long shadows. In a real alley the shade is not pure black: sunlight bounces off a wall and gently fills it. GPT-6.3 Astra computed indirect light out to three bounces.</p>
+<p>The method is ray tracing — following the path of light along individual lines. Bounce light is slow, so it was computed once before rendering and saved. Reflections in glass were traced to where the ray lands, and the hazy tower in the distance came from computing light through air.</p>
+<figure><img src="../assets/img/light.jpg" alt="'Computed in advance and saved' — ray tracing the bounce light" width="1280" height="613"><figcaption><b>0:07:00</b> 'Computed in advance and saved' — ray tracing the bounce light · video frame</figcaption></figure>
+</section>
+<section id="s6"><h2><span class="num">06</span>Camera — 34 m in 40 s, each frame drawn 13 times</h2>
+<p>To look like a person walking, the camera has to move like one: about 34 m along the alley in 40 seconds, eye height around 1.6 m rising and falling slightly with the steps.</p>
+<p>Each frame samples a very short instant 13 times and composites them into one, which is how motion blur like a real camera was produced. Glare when looking toward the sun, and small flare patterns from light bouncing inside the lens, were added computationally. 960 4K frames make the 40-second film.</p>
+<figure><img src="../assets/img/frames.jpg" alt="'Split into thirteen per frame and composited' — the 13 sub-frames" width="1280" height="613"><figcaption><b>0:07:35</b> 'Split into thirteen per frame and composited' — the 13 sub-frames · video frame</figcaption></figure>
+<p>One detail stands out: the machine that rendered those 960 frames had no graphics card. The renderer ran on software emulating a GPU across 18 CPU cores.</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>Video becomes a game — precompute the slow part, compute the rest live</h2>
+<p>The walkable game cannot use the same method. A film can take a long time per frame; a game must draw dozens per second immediately. So the game precomputes everything slow: indirect light and shadows are saved to files, and reflections use images drawn in advance for each alley segment.</p>
+<table><thead><tr><th>What</th><th>video render</th><th>browser game</th></tr></thead><tbody><tr><td>Time per frame</td><td>can take long (13 samples per 4K frame)</td><td>dozens per second, immediate</td></tr><tr><td>Bounce light and shadows</td><td>computed once before rendering, saved</td><td>loaded from baked files</td></tr><tr><td>Reflections</td><td>traced along the ray</td><td>pre-drawn images per alley segment</td></tr><tr><td>Real-time work</td><td>everything</td><td>viewpoint, wind-blown leaves, the old man's movement</td></tr></tbody></table>
+<p>What the browser computes live is where you are and what you are looking at, leaves moving in the wind, and the old man's motion. The alley geometry was exported from the video program, so the same alley runs on WebGL2. In the film the walk follows a fixed line; in the game you can turn your head to a tree reaching over a roof or step right up to a vending machine.</p>
+<figure><img src="../assets/img/game.jpg" alt="The alley running on WebGL2 in a browser — WASD to move, mouse to look, Esc to free the cursor" width="1280" height="613"><figcaption><b>0:10:32</b> The alley running on WebGL2 in a browser — WASD to move, mouse to look, Esc to free the cursor · video frame</figcaption></figure>
+</section>
+<section id="s8"><h2><span class="num">08</span>Where the gap came from</h2>
+<p>The differences came down to how much of the light was computed, the geometry, and the materials. Claude Opus 5.5 ray traced too, but built the alley from about 5,000 simple primitives — boxes, ellipses, cylinders — so the buildings looked angular. Gemini Neon computed reflections and bounce only inside the current camera frame, so light from walls and sky outside that frame never entered the calculation.</p>
+<table><thead><tr><th>Model</th><th>What it did</th><th>Effect on the result</th></tr></thead><tbody><tr><td>Claude Opus 5.5</td><td>ray traced, but built the alley from about 5,000 simple primitives</td><td>buildings look angular</td></tr><tr><td>Gemini Neon</td><td>reflections and bounce computed only inside the current camera frame</td><td>light from walls and sky outside the frame is lost</td></tr><tr><td>All three</td><td>GPT used real photo textures, the other two generated images</td><td>materials covering most of the screen differ</td></tr><tr><td>Author's own note</td><td>an extra line told Claude and Gemini to use image generation</td><td>the comparison was not 100% identical</td></tr></tbody></table>
+<p>Materials split too: for the walls and floor covering most of the screen, GPT-6.3 Astra used textures made from real photographs, while the other two used generated images. As the author concedes, adding the one-line 'use an image generation tool' only for Claude and Gemini means the three experiments were not perfectly controlled.</p>
+<figure><img src="../assets/img/textures.jpg" alt="'Wall and floor materials' — GPT-6.3 Astra · Claude Opus 5.5 · Gemini Neon" width="1280" height="613"><figcaption><b>0:09:40</b> 'Wall and floor materials' — GPT-6.3 Astra · Claude Opus 5.5 · Gemini Neon · video frame</figcaption></figure>
+<p>The video closes by calling it a one-click prompt-to-result story, but the surprising part is that writing the renderer, building the alley in code and precomputing the light all started from one request.</p>
+</section>
+<section id="s9"><h2><span class="num">09</span>Summary and limits — what is solid and what is not</h2>
+<p>What is solid: three models got the same prompt and their outputs were put side by side, and the author's judgement is that GPT-6.3 Astra made the most photographic alley and was the only one to produce audio. No quantitative metric was measured — which is more realistic is his eye, and the alternating 20-second comparison assumes the viewer's own judgement.</p>
+<p>Another limit is time: GPT got two hours, but the video does not show that Claude and Gemini received the same allowance, and the prompts were not identical across the three. The conclusion 'GPT is better at this' is therefore an impression from a single comparison.</p>
+<p>What the demo does show clearly: a request to write a renderer from scratch for one film, carried through building the scene in code, precomputing the light, and handing back the same scene as a playable WebGL2 game — all starting from one prompt.</p>
+</section>
+<section id="script"><h2><span class="num">10</span>Transcript</h2><p>Auto-captions, cleaned up, in the original Korean. Check numbers and proper nouns against the body.</p><details class="script"><summary>Open transcript</summary><div id="scriptBody"></div></details><p class="small">The video and script belong to 코드깎는노인. This page quotes its numbers and screens as notes; the source mp4 is not distributed. Takedown on request.</p><p class="small"><a href="https://youtu.be/F-zxapuRPiE" target="_blank" rel="noopener">youtu.be/F-zxapuRPiE</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>Source video: 코드깎는노인<br>영상 해부 · 정리 dogebi</div><div>Figures read directly from the narration and on-screen captions.<br>2026.12.15</div>
+</div></footer>
+<script>window.LANG="en";</script>
+<script src="../transcript.js"></script>
+<script src="../theme.js" defer></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>
