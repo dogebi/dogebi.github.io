@@ -378,7 +378,7 @@ def page(lang, t):
     pre = "" if lang == "ko" else "../"
     w = []
     w.append('<!doctype html>')
-    w.append(f'<html lang="{lang}">')
+    w.append(f'<html lang="{lang}" data-theme-default="dark">')
     w.append('<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">')
     w.append(f'<title>{esc(t["title"])}</title>')
     w.append(f'<meta name="description" content="{esc(t["desc"])}">')

@@ -21,6 +21,9 @@
     var forced = root.getAttribute('data-theme');
     if (forced === 'dark') return true;
     if (forced === 'light') return false;
+    /* dark-first stylesheet (styles.fileos.css): <html data-theme-default="dark">
+       makes dark the resting state whatever the OS says. */
+    if (root.getAttribute('data-theme-default') === 'dark') return true;
     return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   }
 
@@ -39,10 +42,10 @@
     }
     for (var i = 0; i < metas.length; i++) {
       if (forced) {
-        metas[i].setAttribute('content', dark ? '#12110f' : '#f4f2ee');
+        metas[i].setAttribute('content', dark ? '#0c0b14' : '#f6f5fa');
         metas[i].removeAttribute('media');
       } else {
-        metas[i].setAttribute('content', i === 0 ? '#f4f2ee' : '#12110f');
+        metas[i].setAttribute('content', i === 0 ? '#f6f5fa' : '#0c0b14');
         metas[i].setAttribute('media', i === 0 ? '(prefers-color-scheme: light)' : '(prefers-color-scheme: dark)');
       }
     }
