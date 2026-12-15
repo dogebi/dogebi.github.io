@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja" data-theme-default="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIニュース 12/14 — 42 チャプターを 1 ページで（GPT-6.3 Astra からハッキング事案まで）</title>
+<meta name="description" content="조코딩 AIニュース 2026 年 12 月 14 日放送回の 42 チャプター整理。GPT-6.3 Astra、Nano Banana 3、Anthropic Model 7 と Model 8 の噂、Meta Muse 韓国上陸と脳モデル、文字起こしモデル 3 種、エージェント記憶の苦い教訓、ハッキング事案と Kimi K3.1 Pro、ロボット、音楽法案まで。">
+<meta name="theme-color" content="#f6f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b14" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/ainews-1214/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/ainews-1214/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/ainews-1214/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/ainews-1214/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/ainews-1214/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>動画解剖ノート · AI ニュース / 2026.12.15</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a class='on' href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">動画解剖ノート · AI ニュース</p>
+<h1>今週の AI ニュース 42 本を<br>1 ページに<br><em>조코딩 12.14</em></h1>
+<p class="lede">35 分に 42 チャプターを詰め込んだ配信。半分近くが GPT-6.3 Astra で、続いて Google（Nano Banana 3、Gemini Notebook、Transcribe）、Anthropic（Model 7 の報告、Model 8 の噂、Claude Duet）、Meta（Muse 韓国上陸、脳モデル 2 種）、文字起こし・音楽・動画モデル 9 種、エージェント記憶とプロンプト不要論、そして今週続いたハッキング事案です。</p>
+</div><dl class="hero-meta">
+<dt>原典</dt><dd>조코딩 JoCoding<br>AI뉴스 2026.12.14</dd>
+<dt>公開</dt><dd>2026.12.14 · 35:00</dd>
+<dt>対象</dt><dd>GPT-6.3 Astra · Nano Banana 3 · Anthropic Model 7 · Meta Muse · Kimi K3.1 Pro</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目次</div>
+<a href="#s1">結論</a>
+<a href="#s2">トップ</a>
+<a href="#s3">OpenAI · GPT-6.3 Astra</a>
+<a href="#s4">Google · Nano Banana 3</a>
+<a href="#s5">Anthropic · Model 7 と Duet</a>
+<a href="#s6">Meta · Muse と脳モデル</a>
+<a href="#s7">文字起こし·音楽·動画 9 種</a>
+<a href="#s8">記憶とプロンプト</a>
+<a href="#s9">ハッキングと Kimi</a>
+<a href="#s10">ハードウェア·ロボット·法案</a>
+<a href="#s11">全 42 チャプター</a>
+<a href="#script">スクリプト</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一行の結論</h2>
+<p>今週の主役は間違いなく GPT-6.3 Astra。総合知能は 1 位ではない（Fable 5.2 と 1 点差）ものの、価格が圧倒的に安く、エージェントコーディングでは点数が上でコストは 11 分の 1。動画理解・3D・ゲーム・広告が一気にそろい、その後に文字起こし 3 種、オープンウェイト音楽、脳デコード、そして今週のハッキングとオープンウェイトの攻撃能力が続きます。</p>
+<div class="kpis">
+<div class="kpi"><span class="v">42</span><span class="k">動画のチャプター数</span></div>
+<div class="kpi"><span class="v">35:00</span><span class="k">再生時間</span></div>
+<div class="kpi"><span class="v">$4.40</span><span class="k">エージェントコーディングの 1 タスク単価（Fable 5.2: $49.98）</span></div>
+<div class="kpi"><span class="v">28%</span><span class="k">AI が 2 週間運営した 7 社のうち売上が出た割合</span></div>
+</div><p class="small">数値はナレーションと画面から。チャプターは動画説明欄の表記。</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>トップ — 今週出たもの</h2>
+<table><thead><tr><th>話題</th><th>ひとことで</th></tr></thead><tbody><tr><td>GPT-6.3 Astra</td><td>総合 2 位で 1 点差、Code Arena 1 位、エージェントコーディングのコスト 1/11</td></tr><tr><td>Nano Banana 3</td><td>レイヤー分離・透明背景・段階編集、キャラ設定 1 枚から 47 パーツのリグ</td></tr><tr><td>Anthropic Model 7・8</td><td>内部モデル 7 を公開、8 は隔離クラスタで再帰的自己改善との噂</td></tr><tr><td>Meta</td><td>Muse 韓国上陸、脳活動から見た場面を再構成、5 種の脳信号を 1 モデルで</td></tr><tr><td>ハッキング</td><td>LG CNS・NHN クラウド・サイバー司令部、6 か国の旅行記録 500 万件露出</td></tr><tr><td>エージェント</td><td>記憶はログ直検索が上、プロンプト技巧は不要、Cofounder 3</td></tr></tbody></table>
+<p>冒頭は対比です。1 年前は六角形テストで誰もが驚いたが、今は同じ水準を見ても平静。後半で今週のハッキングがその速度の裏側に置かれます。</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>OpenAI — GPT-6.3 Astra</h2>
+<p>中心は価格です。Artificial Analysis のコスト対知能で、Fable 5.2 級の性能をはるかに安く出し、Gemini 4 Neon より安い。推論強度を low まで下げれば DeepSeek より安くなります。Code Arena 1 位、Web Dev Arena でも Fable・Opus を超えて 1 位。エージェントコーディングは 67.3 点・1 タスク $4.40 で、$49.98 払う側より点数が高い。</p>
+<table><thead><tr><th>指標</th><th>GPT-6.3 Astra</th><th>比較</th></tr></thead><tbody><tr><td>エージェントコーディング（Terminal-Bench）</td><td>67.3 · $4.40</td><td>Fable 5.2：点数は下 · $49.98</td></tr><tr><td>Code Arena</td><td>1 位</td><td>Opus・Fable を上回る</td></tr><tr><td>価格</td><td>Gemini 4 Neon より安い / low effort は DeepSeek より安い</td><td>—</td></tr><tr><td>総合知能</td><td>2 位</td><td>Fable 5.2 と 1 点差</td></tr></tbody></table>
+<figure><img src="../assets/img/gpt.jpg" alt="GPT-6.3 Astra の紹介場面" width="1280" height="965"><figcaption><b>0:00:10</b> GPT-6.3 Astra の紹介場面 · 動画フレーム</figcaption></figure>
+<p>動画理解も大きく伸びました。テニスのラリーを 3D・2D に再構成し、ペン先の動きと音だけから画面外で書いた文字を追跡します —— ブログ動画の撮り方を間違えると何を書いたかばれる、という冗談が出るほど。スポーツ分析や Dario Amodei の映像で作った嘘発見器（繰り返し語・口の形）も紹介。</p>
+<p>3D は手をコードでモデリングして three.js で動かし、ブラウザで動く GTA 級 3D 空間、海洋シミュレーター、サグラダ・ファミリア 144 年の建設ショート。司会者は今は three.js や Blender ではなく C++ で書くと言います。2D は Kurzgesagt 風チャンネル、コード＋Blender のアニメ再現、レイヤー分けされた絵（悟空の変身を 5 分）、アプリ紹介だけでストーリー・多言語・横縦版の広告まで一気に。</p>
+<p>ゲームも自作します（C++ 物理エンジンの 3D ゲーム）。新モードは Ultra（サブエージェントを複数動員）と持続推論。Tibo はこれほど速い採用は見たことがないと述べ、ピーク時もトラフィックが伸び続け、基本・高速モードがやや遅くなったほど計算資源を再配分しています。</p>
+<p>同じ日に OpenAI は数学の未解決問題に関する論文 12 本（拡張リーマン予想、ABC 予想、Schanuel 予想など）を出し、エージェント Dots に独自のメールアドレスを付け、learn.chatgpt.com の韓国語対応と聖水洞のポップアップも紹介されました。</p>
+</section>
+<section id="s4"><h2><span class="num">04</span>Google — Nano Banana 3、Gemini Notebook、Transcribe</h2>
+<p>Nano Banana 3 の売りは段階編集です。オブジェクトをレイヤーに分け、背景を透過にして、2.1 のように画面全体がわずかに変わるのではなく欲しい部分だけをきれいに変えます。カエルを替えると鏡の中のカエルも変わり、メガネを保ったまま広告を作れ、韓国語の文字レンダリングも良くなりました。</p>
+<figure><img src="../assets/img/nanobanana.jpg" alt="Nano Banana 3 —— レイヤーで分けて編集" width="1280" height="965"><figcaption><b>0:09:20</b> Nano Banana 3 —— レイヤーで分けて編集 · 動画フレーム</figcaption></figure>
+<p>応用はすぐ出ます。レイヤー出力はパララックスなサイトや 2D ゲームに使え、キャラ設定 1 枚から 47 パーツを分けて Live2D のリギングが終わります。Gemini Notebook には漫画（ウェブトゥーン）生成が入り小説をウェブトゥーンにでき、Gemini Transcribe 1 と Live 1 は ElevenLabs Scribe、MAI、GPT Transcribe を上回る点数。Live 1 は雑音の中でも速く、Transcribe 1 は 6 時間のファイルを単語単位のタイムスタンプ付きで出します。</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>Anthropic — Model 7 公開と Model 8 の噂</h2>
+<p>Anthropic が内部モデルの進捗レポートを公開。合成推論の評価で、Model 7 と Claude Opus 4.6 の差は Mythos 5.2 と Opus 4.6 の差の約 3 倍 —— Model 4 も 6 も未公開のうちに、内部にはるかに強いモデルがあるということです。</p>
+<p>噂はさらに拡散：Model 8 は 11 月 10 日に再帰的自己改善に到達し、スパイ対策で隔離されたクラスタに置かれ、事前学習を 6 週間凍結、自らのリスク等級を「不確実」に上げたという話。動画は「OpenAI の中はもっと前から Astra を使っていたはず」と補足します。</p>
+<p>実際に使えるのは 2 つ。エージェント Claude Duet は研究プレビューを終え、Pro・Max・Ultra・Team で 150 か国以上（韓国含む）に即時公開。Claude Artifacts Explore は成果物を互いに見せ合い、企業専用ページも作れます。</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>Meta — Muse 韓国上陸と脳モデル</h2>
+<p>Meta Muse が韓国でも公開。強みは Meta 系サービスとの連携で、Instagram・Threads・Facebook のコメント自動化がそのまま動きます。第三者の自動化は濫用として止められても、Meta 自身にその理由は立てにくいためです。</p>
+<figure><img src="../assets/img/muse.jpg" alt="Meta Muse の場面" width="1280" height="965"><figcaption><b>0:13:15</b> Meta Muse の場面 · 動画フレーム</figcaption></figure>
+<p>研究では脳知覚デコーダ。見て理解している場面の脳活動を読み、見ている場面を逆向きに生成します —— そっくりではなく、見分けられる近似です。Meta Universal Brain Model は脳波、EEG 2 種、fMRI、fNIRS の 5 種を 1 モデルで解析。重みは MIT ライセンス（非商用）で公開。</p>
+<p>小型モデルも：Muse Ember 1.1 は Haiku・Luna と並ぶコスパ狙いで、12 月 15 日まで無料。</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>文字起こし・音楽・動画モデル 9 種</h2>
+<p>一週間で文字起こしモデルが 3 つ。Microsoft MAI Whisper 2.5 は単語誤り率 1.95% で Whisper V3 より正確かつ高速。Cohere Transcribe 2 はオープンウェイトで WER 4.39、Transcribe 2 と有料の Scribe V3 を上回り、ローカルで Whisper を使っている人は乗り換えろと司会者は言います。Google の Gemini Transcribe 1・Live 1 も雑音下で健闘。</p>
+<table><thead><tr><th>モデル</th><th>何</th><th>数字 · 特徴</th></tr></thead><tbody><tr><td>MAI Whisper 2.5（Microsoft）</td><td>文字起こし</td><td>WER 1.95% · 高速</td></tr><tr><td>Cohere Transcribe 2</td><td>オープンウェイト文字起こし</td><td>WER 4.39 · 有料 Scribe V3 超え</td></tr><tr><td>Gemini Transcribe 1 · Live 1</td><td>バッチ · リアルタイム</td><td>ElevenLabs Scribe・MAI・GPT Transcribe 超え · 6 時間ファイルを単語単位タイムスタンプ</td></tr><tr><td>ACE Music v1 Flash</td><td>オープンウェイト音楽</td><td>AA ボーカルランキング 1 位 · 5090 で最初の音 4.4 秒 · 3 分 40 秒曲を 55 秒</td></tr><tr><td>YuE2-RS-FTW-4.6B</td><td>オープンウェイト音楽</td><td>ロック・バラード</td></tr><tr><td>Tavus PAL Portal</td><td>リアルタイム端末</td><td>顔認証 · 常連の注文を記憶</td></tr><tr><td>Vidu S3 · Avatar · Editing</td><td>オープンウェイトのリアルタイム動画</td><td>130B MoE · 衣装をリアルタイム変更</td></tr><tr><td>Alibaba HappyWan</td><td>動画生成</td><td>45 秒ワンパス（Seedance 2.5 は 30 秒）· 参照 70 個</td></tr><tr><td>Qwen-SVG</td><td>SVG 生成</td><td>Astra が上手く効用は低下</td></tr></tbody></table>
+<p>Suno の解約もありだと言うほどで、ACE Music v1 Flash はオープンウェイト、5090 で 4.4 秒に最初の音、3 分 40 秒の曲を 55 秒で生成。動画は Alibaba の HappyWan が 45 秒ワンパスで、同じプロンプトの比較でカメラアングル・遠近・変形が Seedance 2.5 より良いと評価されました。Tavus PAL Portal はカフェで常連の注文を覚えるリアルタイム AI 端末です。</p>
+</section>
+<section id="s8"><h2><span class="num">08</span>エージェント —— 記憶の苦い教訓とプロンプト不要の時代</h2>
+<p>エージェント記憶は苦い教訓に戻りました。モデルが十分賢くなれば、生のイベントログを SQL と全文検索で直接探るのが専用記憶システムと同等以上。ベクトル化も LLM ウィキも不要で、ウィキ整理は小型モデルには効いたが最強モデルには追加の利得がありませんでした。</p>
+<p>プロンプト技巧は不要という主張は 1000 万回近く再生されました。ネットで実車を探し、設計図を落とし、3D にして Blender に載せろという粗い指示がそのまま通ります。Hyperframe や Remotion のようなハーネスも、モデルが良くなれば吸収されると司会者は見ます。</p>
+<p>AI が運営する会社の実験も：Cofounder 3 は 7 社を 2 週間 AI に任せ、28% が売上を上げ、SNS で 33,000 回超の閲覧、サイトは 9,412 訪問。Free Social API は Reddit・TikTok・YouTube を無料で読めるようにし、Pixelcore はピクセルアートのゲーム用スキルです。</p>
+</section>
+<section id="s9"><h2><span class="num">09</span>ハッキング事案と Kimi K3.1 Pro</h2>
+<p>今週のハッキングは大きく、LG CNS と LG 工場が停止、金融大手、NHN クラウド、サイバー司令部まで被害。6 か国の国境システムから旅行記録 500 万件が漏れ、Vitalik Buterin、ビル・ゲイツ、Sam Altman の旅券情報も露出しました。</p>
+<p>原因としてオープンウェイトが挙げられます。Kimi K3.1 Pro は模擬企業攻撃の評価で Mythos 5 級の性能。Mythos 5 は Project Glasswing で承認企業に限られ Fable もサイバー用途は止められているが、オープンウェイトに無検閲版があれば誰でも攻撃に使えます。</p>
+<p>背景には 40 年分の脆弱性の負債があります。AI がない時代は 1 サイトずつ攻撃する効率が出ず放置された脆弱なコードが多く、今は一度に数十〜数百サイトを崩せます。結論は、攻撃にエージェントを使うなら防御にもエージェントを使うべき、というものです。</p>
+</section>
+<section id="s10"><h2><span class="num">10</span>ハードウェア、ロボット、法案、チャンネル</h2>
+<p>Starlink Mini 2 は内蔵バッテリーで最長 4.5 時間 —— 韓国は未発売、米国で一部開放。Subtle VoiceBuds は極端な雑音の中でささやき声を分離して文字起こし、Tacit のヘッドホンは口の形だけで無声の発話を読み取ります。</p>
+<p>ロボットはほぼゼロ遅延で動きを真似ます。Unitree RobotSkills はエージェントのスキルのようにロボットへ作業を付け、AnyShot のバスケ人型ロボットは複数位置から 50 本連続でシュートし 100% を記録しました。</p>
+<p>最後は法案。AI が作った音楽を制限する音楽法案が進められており、司会者は反対です —— AI ツールを使ったから収益を失うのはおかしく、ゲームも同じだという論理です。開発分野はまだ立法がなく AI 製アプリ・ゲームの収益化は可能だとし、3 日で作ったゲームが 8 億ウォン、1 週間で 18 億ウォンの例を挙げます。조코헌트 第 50 週 1 位は、iPhone・タブレット・PC の利用時間を約束で結ぶアプリ Guard Fact でした。</p>
+</section>
+<section id="s11"><h2><span class="num">11</span>全 42 チャプター</h2>
+<div class="tablewrap"><table class="plain"><tbody>
+<tr><td class="ts">0:00</td><td>GPT-6.3 Astra 출시</td></tr>
+<tr><td class="ts">7:55</td><td>OpenAI 수학 논문 12편 발표</td></tr>
+<tr><td class="ts">8:16</td><td>Dots Email</td></tr>
+<tr><td class="ts">8:28</td><td>OpenAI 학습 사이트 한국어 지원</td></tr>
+<tr><td class="ts">8:52</td><td>챗GPT 성수동 팝업 닷생본부</td></tr>
+<tr><td class="ts">9:02</td><td>Nano Banana 3</td></tr>
+<tr><td class="ts">10:47</td><td>Gemini Notebook 만화 생성</td></tr>
+<tr><td class="ts">11:16</td><td>앤트로픽 Model 7 공개와 Model 8 루머</td></tr>
+<tr><td class="ts">12:29</td><td>Claude Duet</td></tr>
+<tr><td class="ts">12:49</td><td>Claude 아티팩트 Explore</td></tr>
+<tr><td class="ts">13:10</td><td>Meta Muse 한국 출시</td></tr>
+<tr><td class="ts">13:48</td><td>뇌 지각 디코더</td></tr>
+<tr><td class="ts">14:26</td><td>Meta Universal Brain Model</td></tr>
+<tr><td class="ts">14:53</td><td>Muse Ember 1.1</td></tr>
+<tr><td class="ts">15:15</td><td>Gemini Transcribe 1 · Live 1</td></tr>
+<tr><td class="ts">16:25</td><td>MAI Transcribe 2.5</td></tr>
+<tr><td class="ts">17:06</td><td>Cohere Transcribe 2</td></tr>
+<tr><td class="ts">17:51</td><td>ACE Music v1 Flash</td></tr>
+<tr><td class="ts">18:45</td><td>YuE2-RS-FTW-4.6B</td></tr>
+<tr><td class="ts">19:03</td><td>Tavus PAL Portal</td></tr>
+<tr><td class="ts">19:43</td><td>Vidu S3</td></tr>
+<tr><td class="ts">20:25</td><td>Alibaba HappyWan</td></tr>
+<tr><td class="ts">21:31</td><td>Qwen-SVG</td></tr>
+<tr><td class="ts">21:53</td><td>에이전트 메모리의 쓰라린 교훈</td></tr>
+<tr><td class="ts">23:08</td><td>프롬프트 기법은 이제 필요 없다</td></tr>
+<tr><td class="ts">24:26</td><td>Cofounder 3 — AI가 운영하는 회사</td></tr>
+<tr><td class="ts">25:03</td><td>Free Social API</td></tr>
+<tr><td class="ts">25:55</td><td>Pixelcore</td></tr>
+<tr><td class="ts">26:14</td><td>GTA 속 TV·휴대폰 개조 모드</td></tr>
+<tr><td class="ts">26:40</td><td>잇따르는 해킹 사고</td></tr>
+<tr><td class="ts">27:25</td><td>DayHack</td></tr>
+<tr><td class="ts">27:48</td><td>Kimi K3.1 Pro</td></tr>
+<tr><td class="ts">29:11</td><td>Starlink Mini 2</td></tr>
+<tr><td class="ts">29:48</td><td>소리 없는 말로 타이핑 — Subtle VoiceBuds</td></tr>
+<tr><td class="ts">30:55</td><td>Tacit 헤드폰</td></tr>
+<tr><td class="ts">31:19</td><td>로봇 실시간 동작 따라하기</td></tr>
+<tr><td class="ts">31:41</td><td>Unitree RobotSkills</td></tr>
+<tr><td class="ts">32:05</td><td>농구하는 휴머노이드 AnyShot</td></tr>
+<tr><td class="ts">32:38</td><td>머무르법 입법 추진</td></tr>
+<tr><td class="ts">33:35</td><td>조코딩의 바이브코딩 1인 창업</td></tr>
+<tr><td class="ts">34:06</td><td>조코헌트 50주차 1등</td></tr>
+<tr><td class="ts">34:48</td><td>VVIP 감사 인사</td></tr>
+</tbody></table></div>
+<p class="small">動画説明欄のチャプター一覧。タイトルは公開時の表記（韓国語）のままです。</p>
+</section>
+<section id="script"><h2><span class="num">12</span>スクリプト</h2><p>自動字幕を整えた韓国語の原文。数値と固有名詞は本文と照合して読んでほしい。</p><details class="script"><summary>スクリプトを開く</summary><div id="scriptBody"></div></details><p class="small">原典とスクリプトは 조코딩 JoCoding のもの。本ページは数値と画面を引用したノートで、元の mp4 は配布しない。権利者の申し出があれば取り下げる。</p><p class="small"><a href="https://youtu.be/eQYWLvffDRY" target="_blank" rel="noopener">youtu.be/eQYWLvffDRY</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原典: 조코딩 JoCoding<br>영상 해부 · 정리 dogebi</div><div>数値はナレーションと画面字幕から直接読み取りました。<br>2026.12.15</div>
+</div></footer>
+<script>window.LANG="ja";</script>
+<script src="../transcript.js"></script>
+<script src="../theme.js" defer></script>
+<script>
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>
