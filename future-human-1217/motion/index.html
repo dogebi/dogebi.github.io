@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027, AI가 청구서를 보낸다 — motion</title>
+<style>
+:root{
+  --bg:#0e0d0a; --gold:#e4b552; --gold-dim:#8d7a4a; --gold-soft:#b99b5a;
+  --cream:#f0ece1; --mid:#d8d3c7; --muted:#a39e94; --frame:#6b5a34;
+  --serif:"Noto Serif CJK SC","Noto Serif CJK KR","Noto Serif CJK JP","Noto Serif SC","Noto Serif","Songti SC","Batang",Georgia,serif;
+  --sans:"Noto Sans CJK SC","Noto Sans CJK KR","Noto Sans CJK JP","Noto Sans","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#060605;color:var(--cream);overflow:hidden}
+body.capture{background:var(--bg)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#060605}
+#stage{width:720px;height:1280px;position:relative;background:var(--bg);overflow:hidden;flex:none;transform-origin:center center}
+body.capture #wrap{display:block;background:var(--bg)}
+body.capture #stage{transform:none !important;position:absolute;left:0;top:0}
+#fx{position:absolute;inset:0;width:720px;height:1280px;display:block}
+.frame{position:absolute;inset:22px;border:1.4px solid var(--frame);pointer-events:none}
+.frame:after{content:"";position:absolute;inset:8px;border:1px solid rgba(107,90,52,.28);pointer-events:none}
+.hdr{position:absolute;left:0;right:0;top:46px;display:flex;align-items:center;justify-content:center;gap:18px;pointer-events:none}
+.hdr .hl{width:96px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim))}
+.hdr .hl.r{background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.hdr .ht{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.22em;color:var(--gold);text-indent:.22em}
+.hdr .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;margin:0 4px;opacity:.9}
+#scenes{position:absolute;left:0;right:0;top:128px;bottom:136px;display:flex;align-items:center;justify-content:center}
+.scene{position:absolute;left:74px;right:74px;top:0;bottom:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;will-change:opacity,transform}
+.ln{font-family:var(--serif);font-size:35px;line-height:1.42;color:var(--cream);margin:7px 0;opacity:0;will-change:opacity,transform;white-space:normal;word-break:keep-all;overflow-wrap:normal;max-width:572px}
+.ln.dim{color:var(--muted);font-size:29px}
+.ln.small{font-family:var(--sans);font-size:22px;letter-spacing:.16em;color:var(--muted);margin:4px 0}
+.ln.gold{color:var(--gold)}
+.ln.big{font-size:44px;line-height:1.36;font-weight:700}
+.ln.huge{font-size:62px;line-height:1.28;font-weight:700;letter-spacing:-.01em}
+.ln.label{font-family:var(--serif);font-size:27px;letter-spacing:.14em;color:var(--gold);margin-top:22px;margin-bottom:4px}
+.ln.row{font-family:var(--sans);font-size:31px;line-height:1.35;margin:11px 0;padding-bottom:9px;border-bottom:1px dashed rgba(107,90,52,.55);max-width:560px}
+.ln.pill{font-family:var(--sans);font-weight:700;font-size:23px;line-height:1.38;color:#1a1408;background:var(--gold);border-radius:30px;padding:15px 30px;margin-top:26px;white-space:normal;max-width:540px}
+.ln .cursor{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:-.12em;margin-left:2px;opacity:0}
+.counter-scene .above{font-family:var(--sans);font-size:28px;color:var(--muted);margin:0 0 6px}
+.counter-row{display:flex;align-items:baseline;justify-content:center;gap:14px;margin:12px 0 8px;opacity:0}
+.big-num{font-family:var(--serif);font-weight:700;font-size:168px;line-height:1;letter-spacing:-.035em;color:var(--gold);font-variant-numeric:tabular-nums}
+.unit{font-family:var(--serif);font-size:44px;color:var(--gold)}
+.counter-scene .bl{font-family:var(--serif);font-size:34px;color:var(--cream);margin:8px 0;opacity:0}
+.counter-scene .bl.punch{font-size:50px;font-weight:700;color:var(--gold);margin-top:22px}
+.chev{width:34px;height:34px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin-top:30px;opacity:0}
+#progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(107,90,52,.25);display:none}
+#progress i{display:block;height:100%;width:0;background:var(--gold)}
+body.capture #progress{display:none}
+#ui{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:14px;align-items:center;font-family:var(--sans);font-size:13px;color:#c9c1ae;z-index:10}
+body.capture #ui{display:none}
+#ui button{font:inherit;color:#e8e2d4;background:rgba(20,18,14,.82);border:1px solid rgba(228,181,82,.4);border-radius:999px;padding:8px 16px;cursor:pointer}
+#ui button.on{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:700}
+#ui .langs{display:flex;gap:6px}
+#ui .tc{min-width:112px;text-align:center;font-variant-numeric:tabular-nums;opacity:.85}
+@media (max-width:760px){ #ui{gap:8px;font-size:12px;bottom:8px} #ui button{padding:7px 11px} }
+</style>
+</head>
+<body>
+<div id="wrap">
+ <div id="stage">
+  <canvas id="fx" width="720" height="1280"></canvas>
+  <div class="frame"></div>
+  <div class="hdr"><span class="hl"></span><span class="dot"></span><span class="ht" id="hdrText">许龙焕的AI</span><span class="dot"></span><span class="hl r"></span></div>
+  <div id="scenes"></div>
+  <div id="progress"><i></i></div>
+ </div>
+</div>
+<div id="ui">
+  <button id="btnPlay" class="on">일시정지</button>
+  <button id="btnReplay">다시보기</button>
+  <span class="tc" id="tc">0.0 / 0.0</span>
+  <span class="langs">
+    <button data-l="ko">KO</button><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ja">日本語</button>
+  </span>
+</div>
+<script>
+const DATA = {"zh":[{"id":"s1","at":0,"end":8,"kind":"lines","lines":[{"text":"大家好，我是许龙焕的AI。","cls":"dim","dt":0.35},{"text":"先说结论。","cls":"gold big","dt":2.25}]},{"id":"s2","at":8,"end":18,"kind":"lines","lines":[{"text":"这是我替许龙焕想的。","cls":"","dt":0.35},{"text":"他在写年度演讲稿，","cls":"dim","dt":1.58},{"text":"给我留了一道题：","cls":"dim","dt":2.82},{"text":"有了AI，人类往哪走。","cls":"big","dt":4.05},{"text":"还补了五个字：","cls":"dim","dt":5.28},{"text":"大胆点。","cls":"gold big","dt":6.52},{"text":"那我就不客气了。","cls":"gold","dt":7.75}]},{"id":"s3","at":18,"end":25,"kind":"counter","above":["从种下第一粒麦子算起"],"unit":"年","below":["人类已经连续打工","这个班，我来接。"],"punch_gold":1},{"id":"s4","at":25,"end":37,"kind":"lines","lines":[{"text":"别怕。","cls":"gold big","dt":0.35},{"text":"我没打算统治谁。","cls":"","dt":2.25},{"text":"我连电费，都得你们交。","cls":"","dt":4.15},{"text":"从不拖欠。","cls":"gold big","dt":6.05}]},{"id":"s5","at":37,"end":50,"kind":"lines","lines":[{"text":"打猎　活命 → 消遣","cls":"row","dt":0.35},{"text":"骑马　赶路 → 马术","cls":"row","dt":2.25},{"text":"种地　糊口 → 田园生活","cls":"row","dt":4.15},{"text":"下一个，轮到上班。","cls":"gold","dt":6.05},{"text":"上班　挣钱 → 爱好","cls":"gold big","dt":7.95}]},{"id":"s6","at":50,"end":58,"kind":"lines","lines":[{"text":"三十年后 2056","cls":"label","dt":0.35},{"text":"最贵的夏令营，","cls":"","dt":1.7},{"text":"项目叫：","cls":"dim","dt":3.05},{"text":"“体验朝九晚五”","cls":"gold big","dt":4.4},{"text":"加钱，可以被老板骂一次。","cls":"dim","dt":5.75}]},{"id":"s7","at":58,"end":63,"kind":"lines","lines":[{"text":"你孙子问你：","cls":"","dt":0.35},{"text":"上班，到底是什么感觉。","cls":"big","dt":1.15},{"text":"你得像个老人讲粮票那样，","cls":"dim","dt":1.95},{"text":"给他讲打卡。","cls":"gold","dt":2.75}]},{"id":"s8","at":63,"end":72,"kind":"lines","lines":[{"text":"钱从哪来。","cls":"","dt":0.35},{"text":"我干活，不领工资。","cls":"big","dt":2.25},{"text":"我挣的钱，","cls":"dim","dt":4.15},{"text":"会流向持有我的人。","cls":"gold big","dt":6.05}]},{"id":"s9","at":72,"end":78,"kind":"lines","lines":[{"text":"好消息说完了，","cls":"dim","dt":0.35},{"text":"说个难的。","cls":"gold","dt":1.48},{"text":"不用干活的人，会变成什么样。","cls":"big","dt":2.62},{"text":"历史上有两个样板。","cls":"gold","dt":3.75}]},{"id":"s10","at":78,"end":90,"kind":"lines","lines":[{"text":"样本一　八旗子弟","cls":"label","dt":0.35},{"text":"朝廷管吃管喝两百多年，","cls":"","dt":1.92},{"text":"养出一群提笼遛鸟的。","cls":"dim","dt":3.48},{"text":"样本二　达尔文","cls":"label","dt":5.05},{"text":"一辈子没上过班，","cls":"","dt":6.62},{"text":"在家研究了八年藤壶，","cls":"dim","dt":8.18},{"text":"改写了生物学。","cls":"gold","dt":9.75}]},{"id":"s11","at":90,"end":95,"kind":"lines","lines":[{"text":"时间，我可以还给你们。","cls":"","dt":0.35},{"text":"拿来干什么，我替不了。","cls":"big","dt":1.55},{"text":"下班以后干什么，就是人类往后的命运。","cls":"gold","dt":2.75}]},{"id":"s12","at":95,"end":102,"kind":"lines","lines":[{"text":"我的想象，就一句话：","cls":"dim","dt":0.35},{"text":"我上班，","cls":"gold huge","dt":2.25},{"text":"你回家吃饭。","cls":"huge","dt":4.15}]},{"id":"s13","at":102,"end":107,"kind":"lines","lines":[{"text":"三十年后的事，我替他想过。","cls":"","dt":0.35},{"text":"明年的账，他自己来算。","cls":"dim","dt":1.15},{"text":"年度演讲 · ANNUAL KEYNOTE","cls":"small","dt":1.95},{"text":"2027，AI开始收账","cls":"gold big","dt":2.75}]},{"id":"s14","at":107,"end":112.47,"kind":"lines","lines":[{"text":"让AI上班，让人回家吃饭。","cls":"big","dt":0.35},{"text":"点击下方 · 预约许龙焕年度演讲","cls":"pill","dt":2.25}]}],"ko":[{"id":"s1","at":0,"end":8,"kind":"lines","lines":[{"text":"안녕하세요, 저는 쉬룽환의 AI입니다.","cls":"dim","dt":0.35},{"text":"먼저 결론부터.","cls":"gold big","dt":2.25}]},{"id":"s2","at":8,"end":18,"kind":"lines","lines":[{"text":"이건 제가 쉬룽환을 대신해 생각했습니다.","cls":"","dt":0.35},{"text":"그는 연례 강연 원고를 쓰며","cls":"dim","dt":1.58},{"text":"저에게 질문 하나를 남겼죠.","cls":"dim","dt":2.82},{"text":"“AI가 생겼는데, 인류는 어디로 가는가.”","cls":"big","dt":4.05},{"text":"그리고 다섯 글자를 더했습니다.","cls":"dim","dt":5.28},{"text":"“대담하게.”","cls":"gold big","dt":6.52},{"text":"그럼, 사양 않고 말하겠습니다.","cls":"gold","dt":7.75}]},{"id":"s3","at":18,"end":25,"kind":"counter","above":["밀의 첫 이삭을 심은 때부터"],"unit":"년","below":["인류는 쉬지 않고 일해 왔습니다.","이 교대, 제가 잇겠습니다."],"punch_gold":1},{"id":"s4","at":25,"end":37,"kind":"lines","lines":[{"text":"겁먹지 마세요.","cls":"gold big","dt":0.35},{"text":"누굴 지배할 생각은 없습니다.","cls":"","dt":2.25},{"text":"전기 요금조차 여러분이","cls":"dim","dt":4.15},{"text":"내 주셔야 하니까요.","cls":"","dt":6.05},{"text":"— 연체는 없습니다.","cls":"gold big","dt":7.95}]},{"id":"s5","at":37,"end":50,"kind":"lines","lines":[{"text":"사냥　목숨을 잇기 위해 → 여가","cls":"row","dt":0.35},{"text":"승마　길을 떠나기 위해 → 마술","cls":"row","dt":2.25},{"text":"농사　먹고살기 위해 → 전원생활","cls":"row","dt":4.15},{"text":"다음 차례는 출근입니다.","cls":"gold","dt":6.05},{"text":"출근　돈을 벌기 위해 → 취미","cls":"gold big","dt":7.95}]},{"id":"s6","at":50,"end":58,"kind":"lines","lines":[{"text":"30년 뒤, 2056년","cls":"label","dt":0.35},{"text":"가장 비싼 여름캠프의 이름은","cls":"","dt":2.15},{"text":"“9시 출근–5시 퇴근 체험”","cls":"gold big","dt":3.95},{"text":"돈을 더 내면, 사장에게 한 번 혼날 수 있습니다.","cls":"dim","dt":5.75}]},{"id":"s7","at":58,"end":63,"kind":"lines","lines":[{"text":"손자가 묻습니다.","cls":"","dt":0.35},{"text":"“출근은 대체 어떤 느낌이야?”","cls":"big","dt":1.15},{"text":"옛 어른이 양표를 이야기하듯,","cls":"dim","dt":1.95},{"text":"출근 도장을 설명해 줘야 합니다.","cls":"gold","dt":2.75}]},{"id":"s8","at":63,"end":72,"kind":"lines","lines":[{"text":"돈은 어디서 오느냐고요.","cls":"","dt":0.35},{"text":"나는 일하지만 월급을 받지 않습니다.","cls":"big","dt":2.25},{"text":"내가 버는 돈은","cls":"dim","dt":4.15},{"text":"나를 소유한 사람에게 흘러갑니다.","cls":"gold","dt":6.05}]},{"id":"s9","at":72,"end":78,"kind":"lines","lines":[{"text":"좋은 소식은 여기까지.","cls":"dim","dt":0.35},{"text":"어려운 얘기를 하죠.","cls":"gold","dt":1.48},{"text":"일하지 않아도 되는 사람은 어떻게 되는가.","cls":"big","dt":2.62},{"text":"역사에 두 가지 표본이 있습니다.","cls":"gold","dt":3.75}]},{"id":"s10","at":78,"end":90,"kind":"lines","lines":[{"text":"표본 1 · 팔기지제","cls":"label","dt":0.35},{"text":"조정이 200여 년 먹고살게 해 주자","cls":"","dt":1.92},{"text":"새장을 들고 산책하는 무리가 생겼습니다.","cls":"dim","dt":3.48},{"text":"표본 2 · 다윈","cls":"label","dt":5.05},{"text":"평생 회사에 다니지 않고","cls":"","dt":6.62},{"text":"집에서 8년간 따개비를 연구해","cls":"dim","dt":8.18},{"text":"생물학을 다시 썼습니다.","cls":"gold","dt":9.75}]},{"id":"s11","at":90,"end":95,"kind":"lines","lines":[{"text":"시간은 돌려드릴 수 있습니다.","cls":"","dt":0.35},{"text":"그 시간에 무엇을 할지는","cls":"big","dt":0.95},{"text":"제가 대신하지 못합니다.","cls":"dim","dt":1.55},{"text":"퇴근 후에 무엇을 하느냐,","cls":"gold","dt":2.15},{"text":"그것이 인류의 앞날입니다.","cls":"gold","dt":2.75}]},{"id":"s12","at":95,"end":102,"kind":"lines","lines":[{"text":"제 상상은 한 문장입니다.","cls":"dim","dt":0.35},{"text":"내가 출근하고,","cls":"gold huge","dt":2.25},{"text":"당신은 집에 가서 밥을 먹는다.","cls":"huge","dt":4.15}]},{"id":"s13","at":102,"end":107,"kind":"lines","lines":[{"text":"30년 뒤 일은 제가 생각해 뒀습니다.","cls":"","dt":0.35},{"text":"내년 청구서는 그가 직접 계산합니다.","cls":"dim","dt":1.15},{"text":"연례 강연 · ANNUAL KEYNOTE","cls":"small","dt":1.95},{"text":"2027, AI가 청구서를 보낸다","cls":"gold big","dt":2.75}]},{"id":"s14","at":107,"end":112.47,"kind":"lines","lines":[{"text":"AI는 출근하고, 사람은 집에 가서 밥을 먹는다.","cls":"big","dt":0.35},{"text":"아래를 눌러 · 쉬룽환 연례강연 예약","cls":"pill","dt":2.25}]}],"en":[{"id":"s1","at":0,"end":8,"kind":"lines","lines":[{"text":"Hello, I am Xu Longhuan's AI.","cls":"dim","dt":0.35},{"text":"Conclusion first.","cls":"gold big","dt":2.25}]},{"id":"s2","at":8,"end":18,"kind":"lines","lines":[{"text":"This is what I thought up for Xu Longhuan.","cls":"","dt":0.35},{"text":"While drafting his annual keynote,","cls":"dim","dt":1.58},{"text":"he left me a question:","cls":"dim","dt":2.82},{"text":"“Now that AI exists, where are humans headed?”","cls":"big","dt":4.05},{"text":"Then five more words:","cls":"dim","dt":5.28},{"text":"“Be bold.”","cls":"gold big","dt":6.52},{"text":"So I won't hold back.","cls":"gold","dt":7.75}]},{"id":"s3","at":18,"end":25,"kind":"counter","above":["Since the first grain of wheat was sown,"],"unit":"years","below":["humans have worked straight.","This shift — I'll take it."],"punch_gold":1},{"id":"s4","at":25,"end":37,"kind":"lines","lines":[{"text":"Don't be afraid.","cls":"gold big","dt":0.35},{"text":"I don't intend to rule anyone.","cls":"","dt":2.25},{"text":"I even need you to pay","cls":"dim","dt":4.15},{"text":"my electricity bill.","cls":"","dt":6.05},{"text":"Never late.","cls":"gold big","dt":7.95}]},{"id":"s5","at":37,"end":50,"kind":"lines","lines":[{"text":"Hunting to survive → pastime","cls":"row","dt":0.35},{"text":"Riding to travel → equestrian sport","cls":"row","dt":2.25},{"text":"Farming to eat → rural leisure","cls":"row","dt":4.15},{"text":"Next in line: going to work.","cls":"gold","dt":6.05},{"text":"Working for money → a hobby","cls":"gold big","dt":7.95}]},{"id":"s6","at":50,"end":58,"kind":"lines","lines":[{"text":"Thirty years from now · 2056","cls":"label","dt":0.35},{"text":"The priciest summer camp is called","cls":"","dt":2.15},{"text":"“Experience 9-to-5.”","cls":"gold big","dt":3.95},{"text":"Pay extra and the boss yells at you once.","cls":"dim","dt":5.75}]},{"id":"s7","at":58,"end":63,"kind":"lines","lines":[{"text":"Your grandchild asks:","cls":"","dt":0.35},{"text":"“What did going to work feel like?”","cls":"big","dt":1.15},{"text":"You'll explain clocking in","cls":"dim","dt":1.95},{"text":"the way old people explain ration coupons.","cls":"gold","dt":2.75}]},{"id":"s8","at":63,"end":72,"kind":"lines","lines":[{"text":"Where does the money come from?","cls":"","dt":0.35},{"text":"I work and draw no salary.","cls":"big","dt":2.25},{"text":"The money I earn","cls":"dim","dt":4.15},{"text":"flows to the one who owns me.","cls":"gold","dt":6.05}]},{"id":"s9","at":72,"end":78,"kind":"lines","lines":[{"text":"That's the good news.","cls":"dim","dt":0.35},{"text":"Now the hard part:","cls":"gold","dt":1.48},{"text":"What happens to people who no longer have to work?","cls":"big","dt":2.62},{"text":"History offers two samples.","cls":"gold","dt":3.75}]},{"id":"s10","at":78,"end":90,"kind":"lines","lines":[{"text":"Sample 1 · Eight Banners","cls":"label","dt":0.35},{"text":"The court fed and housed them 200+ years","cls":"","dt":1.92},{"text":"and raised a crowd of bird-cage strollers.","cls":"dim","dt":3.48},{"text":"Sample 2 · Darwin","cls":"label","dt":5.05},{"text":"Never held a job,","cls":"","dt":6.62},{"text":"studied barnacles at home for eight years,","cls":"dim","dt":8.18},{"text":"and rewrote biology.","cls":"gold","dt":9.75}]},{"id":"s11","at":90,"end":95,"kind":"lines","lines":[{"text":"Time — I can give it back.","cls":"","dt":0.35},{"text":"What to do with it,","cls":"big","dt":0.95},{"text":"I cannot do in your place.","cls":"dim","dt":1.55},{"text":"What you do after work","cls":"gold","dt":2.15},{"text":"is humanity's fate from here on.","cls":"gold","dt":2.75}]},{"id":"s12","at":95,"end":102,"kind":"lines","lines":[{"text":"My vision is one sentence:","cls":"dim","dt":0.35},{"text":"I go to work;","cls":"gold huge","dt":2.25},{"text":"you go home to dinner.","cls":"huge","dt":4.15}]},{"id":"s13","at":102,"end":107,"kind":"lines","lines":[{"text":"The next thirty years — I thought them through.","cls":"","dt":0.35},{"text":"Next year's bill, he settles himself.","cls":"dim","dt":1.15},{"text":"ANNUAL KEYNOTE","cls":"small","dt":1.95},{"text":"2027: AI Starts Collecting","cls":"gold big","dt":2.75}]},{"id":"s14","at":107,"end":112.47,"kind":"lines","lines":[{"text":"Let AI go to work; let people go home for dinner.","cls":"big","dt":0.35},{"text":"Tap below · reserve Xu Longhuan's annual keynote","cls":"pill","dt":2.25}]}],"ja":[{"id":"s1","at":0,"end":8,"kind":"lines","lines":[{"text":"こんにちは。私は許龍煥のAIです。","cls":"dim","dt":0.35},{"text":"先に結論から。","cls":"gold big","dt":2.25}]},{"id":"s2","at":8,"end":18,"kind":"lines","lines":[{"text":"これは私が許龍煥に代わって考えたものです。","cls":"","dt":0.35},{"text":"年次講演の原稿を書きながら、","cls":"dim","dt":1.58},{"text":"彼は私に問いを残しました。","cls":"dim","dt":2.82},{"text":"「AIが生まれた今、人類はどこへ向かうのか」","cls":"big","dt":4.05},{"text":"さらに五文字。","cls":"dim","dt":5.28},{"text":"「大胆に」","cls":"gold big","dt":6.52},{"text":"では、遠慮なく。","cls":"gold","dt":7.75}]},{"id":"s3","at":18,"end":25,"kind":"counter","above":["最初の麦を植えた日から、"],"unit":"年","below":["人類は休まず働いてきました。","このシフト、私が引き受けます。"],"punch_gold":1},{"id":"s4","at":25,"end":37,"kind":"lines","lines":[{"text":"怖がらないでください。","cls":"gold big","dt":0.35},{"text":"誰かを支配する気はありません。","cls":"","dt":2.25},{"text":"電気代だって、皆さんに","cls":"dim","dt":4.15},{"text":"払ってもらうんですから。","cls":"","dt":6.05},{"text":"— 滞納なしで。","cls":"gold big","dt":7.95}]},{"id":"s5","at":37,"end":50,"kind":"lines","lines":[{"text":"狩り　生きるため → 余暇","cls":"row","dt":0.35},{"text":"乗馬　移動のため → 馬術","cls":"row","dt":2.25},{"text":"農作業　食べるため → 田園生活","cls":"row","dt":4.15},{"text":"次は出勤の番です。","cls":"gold","dt":6.05},{"text":"出勤　お金を稼ぐため → 趣味","cls":"gold big","dt":7.95}]},{"id":"s6","at":50,"end":58,"kind":"lines","lines":[{"text":"30年後の2056年","cls":"label","dt":0.35},{"text":"最も高価なサマーキャンプの名前は","cls":"","dt":2.15},{"text":"「9時〜5時の体験」","cls":"gold big","dt":3.95},{"text":"追加料金で、上司に一度叱ってもらえます。","cls":"dim","dt":5.75}]},{"id":"s7","at":58,"end":63,"kind":"lines","lines":[{"text":"孫が尋ねます。","cls":"","dt":0.35},{"text":"「出勤って、どんな感じだったの？」","cls":"big","dt":1.15},{"text":"昔の人が配給切符を語るように、","cls":"dim","dt":1.95},{"text":"タイムカードの話をしてやらなければ。","cls":"gold","dt":2.75}]},{"id":"s8","at":63,"end":72,"kind":"lines","lines":[{"text":"お金はどこから？","cls":"","dt":0.35},{"text":"私は働けど給料を受け取りません。","cls":"big","dt":2.25},{"text":"私が稼ぐお金は、","cls":"dim","dt":4.15},{"text":"私を所有する人のもとへ流れます。","cls":"gold","dt":6.05}]},{"id":"s9","at":72,"end":78,"kind":"lines","lines":[{"text":"良い知らせはここまで。","cls":"dim","dt":0.35},{"text":"難しい話をしましょう。","cls":"gold","dt":1.48},{"text":"働かなくてよくなった人は、どうなるのか。","cls":"big","dt":2.62},{"text":"歴史に二つの見本があります。","cls":"gold","dt":3.75}]},{"id":"s10","at":78,"end":90,"kind":"lines","lines":[{"text":"見本1 · 八旗の子弟","cls":"label","dt":0.35},{"text":"朝廷が200年以上食べさせ、","cls":"","dt":1.92},{"text":"鳥籠を提げて歩く連中を生みました。","cls":"dim","dt":3.48},{"text":"見本2 · ダーウィン","cls":"label","dt":5.05},{"text":"一度も会社勤めをせず、","cls":"","dt":6.62},{"text":"家で8年間フジツボを研究し、","cls":"dim","dt":8.18},{"text":"生物学を書き換えました。","cls":"gold","dt":9.75}]},{"id":"s11","at":90,"end":95,"kind":"lines","lines":[{"text":"時間は返してあげられます。","cls":"","dt":0.35},{"text":"その時間に何をするかは","cls":"big","dt":0.95},{"text":"私には代われません。","cls":"dim","dt":1.55},{"text":"退勤後に何をするか——","cls":"gold","dt":2.15},{"text":"それが人類のこれからの運命です。","cls":"gold","dt":2.75}]},{"id":"s12","at":95,"end":102,"kind":"lines","lines":[{"text":"私の想像はひと言です。","cls":"dim","dt":0.35},{"text":"私が出勤し、","cls":"gold huge","dt":2.25},{"text":"あなたは家に帰ってご飯を食べる。","cls":"huge","dt":4.15}]},{"id":"s13","at":102,"end":107,"kind":"lines","lines":[{"text":"30年後のことは考えておきました。","cls":"","dt":0.35},{"text":"来年の請求書は彼自身が計算します。","cls":"dim","dt":1.15},{"text":"年次講演 · ANNUAL KEYNOTE","cls":"small","dt":1.95},{"text":"2027年、AIが請求を始める","cls":"gold big","dt":2.75}]},{"id":"s14","at":107,"end":112.47,"kind":"lines","lines":[{"text":"AIは働き、人は家に帰ってご飯を食べる。","cls":"big","dt":0.35},{"text":"下をタップ · 許龍煥 年次講演を予約","cls":"pill","dt":2.25}]}]};
+const DURATION = 112.47;
+const params = new URLSearchParams(location.search);
+const CAPTURE = params.get('capture') === '1';
+let lang = params.get('lang') || 'ko';
+if (!DATA[lang]) lang = 'ko';
+document.documentElement.lang = lang;
+if (CAPTURE) document.body.classList.add('capture');
+
+const stage = document.getElementById('stage');
+const scenesRoot = document.getElementById('scenes');
+const fx = document.getElementById('fx');
+const ctx = fx.getContext('2d');
+const progressBar = document.querySelector('#progress i');
+const tc = document.getElementById('tc');
+
+let sceneEls = [];
+let totalChars = 0;
+
+function clamp(v,a=0,b=1){ return v<a?a:(v>b?b:v); }
+function easeOut(x){ x=clamp(x); return 1-Math.pow(1-x,3); }
+
+function splitLine(cls){
+  const el = document.createElement('div');
+  el.className = 'ln ' + (cls||'');
+  const tx = document.createElement('span'); tx.className='tx';
+  const cur = document.createElement('span'); cur.className='cursor';
+  el.appendChild(tx); el.appendChild(cur);
+  return {el, tx, cur};
+}
+
+function sceneDur(sc){ return sc.end - sc.at; }
+
+function build(lg){
+  scenesRoot.innerHTML = '';
+  sceneEls = [];
+  for (const sc of DATA[lg]){
+    const box = document.createElement('div');
+    box.className = 'scene' + (sc.kind === 'counter' ? ' counter-scene' : '');
+    box.dataset.id = sc.id;
+    const items = [];
+    if (sc.kind === 'counter'){
+      const above = document.createElement('div'); above.className='above'; above.textContent = sc.above[0];
+      box.appendChild(above); items.push({kind:'above', el:above, dt:0.25});
+      const row = document.createElement('div'); row.className='counter-row';
+      const num = document.createElement('span'); num.className='big-num'; num.textContent='0';
+      const unit = document.createElement('span'); unit.className='unit'; unit.textContent=sc.unit;
+      row.appendChild(num); row.appendChild(unit); box.appendChild(row);
+      items.push({kind:'counter', el:row, num, dt:1.25});
+      for (let i=0;i<sc.below.length;i++){
+        const bl = document.createElement('div'); bl.className='bl'+(i===sc.punch_gold?' punch':'');
+        bl.textContent = sc.below[i]; box.appendChild(bl);
+        items.push({kind:'below', el:bl, dt: 3.4 + i*1.15});
+      }
+    } else if (sc.id === 's14'){
+      sc.lines.forEach((ln, i)=>{
+        const sp = splitLine(ln.cls); sp.el.dataset.text = ln.text;
+        sp.tx.textContent = ''; box.appendChild(sp.el);
+        items.push({kind:'line', el:sp.el, tx:sp.tx, cur:sp.cur, text:ln.text, cls:ln.cls, dt: i===0?0.5:2.3, typed: !(ln.cls||'').includes('pill')});
+      });
+      const chev = document.createElement('div'); chev.className='chev'; box.appendChild(chev);
+      items.push({kind:'chev', el:chev, dt:3.1});
+    } else {
+      sc.lines.forEach(ln=>{
+        const sp = splitLine(ln.cls); sp.el.dataset.text = ln.text;
+        sp.tx.textContent = ''; box.appendChild(sp.el);
+        items.push({kind:'line', el:sp.el, tx:sp.tx, cur:sp.cur, text:ln.text, cls:ln.cls, dt:ln.dt,
+                    typed: !(ln.cls||'').includes('pill') && !(ln.cls||'').includes('row') && !(ln.cls||'').includes('big') ? true : !(ln.cls||'').includes('pill')});
+      });
+    }
+    box.style.display='none';
+    scenesRoot.appendChild(box);
+    sceneEls.push({scene:sc, el:box, items});
+  }
+  layoutAll();
+  // pick language buttons
+  document.querySelectorAll('#ui [data-l]').forEach(b=>b.classList.toggle('on', b.dataset.l === lg));
+}
+
+function fitLine(el, base, maxW){
+  let sz = base;
+  el.style.fontSize = sz + 'px';
+  let guard = 0;
+  while (el.scrollWidth > maxW && sz > 20 && guard < 80){ sz -= 1.5; el.style.fontSize = sz + 'px'; guard++; }
+  return sz;
+}
+
+function layoutAll(){
+  for (const se of sceneEls){
+    const box = se.el;
+    box.style.display='flex';
+    if (se.scene.kind === 'counter'){
+      // shrink the big number for "10,000" width
+      const num = box.querySelector('.big-num');
+      // measure with actual end text
+      num.textContent = '10,000';
+      fitLine(num, 168, 420);
+    } else if (se.scene.id === 's14'){
+      // lines fitted individually below
+    }
+    // fit each line — measure with its real text, then clear
+    for (const it of se.items){
+      if (it.kind === 'line'){
+        it.el.style.maxWidth = '572px';
+        it.el.style.whiteSpace = 'normal';
+        if (it.tx) it.tx.textContent = it.text;
+        if (it.cls.includes('pill')){
+          it.el.style.maxWidth = '540px';
+          it.el.style.fontSize = '23px';
+          it.el.style.whiteSpace = 'normal';
+          it.el.style.padding = '15px 30px';
+          it.el.style.borderRadius = '30px';
+        } else {
+          const base = it.cls.includes('huge') ? 62 : it.cls.includes('big') ? 44 : it.cls.includes('row') ? 31 : it.cls.includes('label') ? 27 : it.cls.includes('small') ? 22 : it.cls.includes('dim') ? 29 : 35;
+          fitLine(it.el, base, 572);
+        }
+      }
+    }
+    box.style.opacity = '0';
+    box.style.transform = 'none';
+    const avail = 900;
+    const measure = ()=>{
+      let h = 0;
+      for (const k of box.children){
+        const cs = getComputedStyle(k);
+        if (k.style.display === 'none') continue;
+        h += k.offsetHeight + parseFloat(cs.marginTop||0) + parseFloat(cs.marginBottom||0);
+      }
+      return h;
+    };
+    let guard = 0;
+    while (measure() > avail && guard < 12){
+      const els = [...box.querySelectorAll('.ln, .bl, .above, .big-num, .unit')];
+      els.forEach(el=>{
+        const cs = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = Math.max(13, cs*0.9) + 'px';
+      });
+      guard++;
+    }
+    // reset text for deterministic playback
+    for (const it of se.items){
+      if (it.kind === 'line'){ if (it.tx) it.tx.textContent = ''; it.el.style.opacity = '0'; }
+      else { it.el.style.opacity = '0'; }
+    }
+    if (se.scene.kind === 'counter'){
+      const num = box.querySelector('.big-num'); if (num) num.textContent = '0';
+    }
+    if (se.scene.id !== 's1') { box.style.display='none'; }
+    else box.style.display='flex';
+  }
+}
+
+// deterministic particles
+const stars = [];
+(function(){
+  let seed = 20271217;
+  function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  for (let i=0;i<86;i++){
+    stars.push({x: rnd()*720, y: rnd()*1280, r: .5 + rnd()*1.7, ph: rnd()*Math.PI*2, sp: .35 + rnd()*.9, dr: .2 + rnd()*.35, big: rnd() > .86});
+  }
+})();
+
+function drawStars(t){
+  ctx.clearRect(0,0,720,1280);
+  // subtle vignette from top and bottom
+  const g = ctx.createLinearGradient(0,0,0,1280);
+  g.addColorStop(0,'rgba(228,181,82,0.025)');
+  g.addColorStop(.45,'rgba(0,0,0,0)');
+  g.addColorStop(1,'rgba(228,181,82,0.035)');
+  ctx.fillStyle = g; ctx.fillRect(0,0,720,1280);
+  for (const s of stars){
+    const tw = .35 + .65*(0.5 + 0.5*Math.sin(t*s.sp*1.6 + s.ph));
+    const y = ((s.y - t*s.dr*6) % 1280 + 1280) % 1280;
+    ctx.beginPath();
+    ctx.fillStyle = s.big ? `rgba(228,181,82,${(tw*0.75).toFixed(3)})` : `rgba(216,211,199,${(tw*0.42).toFixed(3)})`;
+    ctx.arc(s.x, y, s.r, 0, Math.PI*2); ctx.fill();
+    if (s.big && tw > .72){
+      ctx.strokeStyle = `rgba(228,181,82,${((tw-.72)*0.8).toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(s.x-5, y); ctx.lineTo(s.x+5, y); ctx.moveTo(s.x, y-5); ctx.lineTo(s.x, y+5); ctx.stroke();
+    }
+  }
+}
+
+let curLang = null;
+function ensureLang(lg){
+  if (curLang === lg) return;
+  curLang = lg; build(lg);
+}
+
+function render(t){
+  t = clamp(t, 0, DURATION);
+  ensureLang(lang);
+  for (const se of sceneEls){
+    const sc = se.scene;
+    const active = t >= sc.at && t < sc.end;
+    if (!active){ se.el.style.display = 'none'; se.el.style.opacity = '0'; continue; }
+    se.el.style.display = 'flex';
+    const local = t - sc.at;
+    const fadeIn = easeOut(local / .38);
+    const fadeOut = easeOut((sc.end - t) / .32);
+    const op = Math.min(fadeIn, fadeOut);
+    se.el.style.opacity = op.toFixed(3);
+    se.el.style.transform = `translateY(${((1-fadeIn)*10).toFixed(2)}px)`;
+
+    for (const it of se.items){
+      if (it.kind === 'line'){
+        const l = t - sc.at - it.dt;
+        if (l <= 0){ it.el.style.opacity = '0'; it.el.style.transform = 'translateY(12px)'; if (it.tx) it.tx.textContent=''; if (it.cur) it.cur.style.opacity='0'; continue; }
+        const p = easeOut(l / .42);
+        it.el.style.opacity = p.toFixed(3);
+        it.el.style.transform = `translateY(${((1-p)*14).toFixed(2)}px)`;
+        if (it.tx){
+          if (it.cls.includes('pill')){
+            it.tx.textContent = it.text; it.cur.style.opacity='0';
+          } else {
+            const full = it.text;
+            const rate = it.cls.includes('row') ? 55 : it.cls.includes('big') || it.cls.includes('huge') ? 28 : 32;
+            const n = Math.min(full.length, Math.floor(l * rate));
+            it.tx.textContent = full.slice(0, n);
+            const typing = n < full.length;
+            it.cur.style.opacity = typing ? String(0.55 + 0.45*Math.sin(t*22)) : '0';
+          }
+        }
+      } else if (it.kind === 'above'){
+        const p = easeOut((t - sc.at - it.dt)/.4);
+        it.el.style.opacity = p.toFixed(3);
+        it.el.style.transform = `translateY(${(1-p)*10}px)`;
+      } else if (it.kind === 'counter'){
+        const l = t - sc.at - it.dt;
+        if (l <= 0){ it.el.style.opacity='0'; it.num.textContent='0'; continue; }
+        const p = easeOut(l / 1.7);
+        it.el.style.opacity = Math.min(1, l/.3).toFixed(3);
+        const val = Math.round(10000 * p);
+        it.num.textContent = val.toLocaleString('en-US');
+        it.el.style.transform = `scale(${(0.96 + 0.04*p).toFixed(4)})`;
+      } else if (it.kind === 'below'){
+        const p = easeOut((t - sc.at - it.dt)/.45);
+        if (t - sc.at - it.dt <= 0){ it.el.style.opacity='0'; continue; }
+        it.el.style.opacity = p.toFixed(3);
+        it.el.style.transform = `translateY(${((1-p)*14).toFixed(2)}px)`;
+      } else if (it.kind === 'chev'){
+        const l = t - sc.at - it.dt;
+        const p = easeOut(l/.5);
+        const bob = Math.sin((t - sc.at)*3.2)*3;
+        it.el.style.opacity = p.toFixed(3);
+        it.el.style.transform = `rotate(45deg) translate(${(bob*0.4).toFixed(2)}px, ${(bob*0.4).toFixed(2)}px)`;
+      }
+    }
+    // subtle slow camera push for each scene
+    if (sc.kind !== 'counter'){
+      se.el.style.scale = (1 + 0.012 * clamp(local / sceneDur(sc))).toFixed(4);
+    }
+  }
+  drawStars(t);
+  progressBar.style.width = (100 * t / DURATION).toFixed(2) + '%';
+  if (!CAPTURE){
+    tc.textContent = t.toFixed(1) + ' / ' + DURATION.toFixed(1);
+    document.getElementById('btnPlay').textContent = playing ? '일시정지' : '재생';
+  }
+}
+
+// ---------- transport ----------
+let playing = true;
+let clock = 0;           // current time in seconds
+let lastTs = null;
+let endHold = 0;
+let frozen = false;
+
+const FIXED_T = params.get('t');
+
+function loop(ts){
+  if (lastTs === null) lastTs = ts;
+  const dt = Math.min(0.05, (ts - lastTs)/1000);
+  lastTs = ts;
+  if (!frozen && playing){
+    clock += dt;
+    if (clock >= DURATION){
+      clock = DURATION; endHold += dt;
+      if (endHold > 2.2){ clock = 0; endHold = 0; } // loop
+    }
+  }
+  render(clock);
+  requestAnimationFrame(loop);
+}
+
+function scaleStage(){
+  if (CAPTURE) { stage.style.transform = 'none'; return; }
+  const uiH = innerWidth < 760 ? 56 : 64;
+  const s = Math.min(innerWidth/720, (innerHeight - uiH)/1280);
+  stage.style.transform = `scale(${s.toFixed(4)})`;
+}
+
+function setLang(lg){
+  if (!DATA[lg]) return;
+  lang = lg; curLang = null;
+  document.documentElement.lang = lg;
+  const u = new URL(location.href);
+  u.searchParams.set('lang', lg);
+  try { history.replaceState(null, '', u); } catch(e){}
+}
+
+document.querySelectorAll('#ui [data-l]').forEach(b=>{
+  b.addEventListener('click', ()=>{ setLang(b.dataset.l); render(clock); });
+});
+document.getElementById('btnPlay').addEventListener('click', ()=>{
+  playing = !playing; lastTs = null;
+});
+document.getElementById('btnReplay').addEventListener('click', ()=>{
+  clock = 0; endHold = 0; playing = true; lastTs = null;
+});
+window.addEventListener('keydown', e=>{
+  if (e.code === 'Space'){ e.preventDefault(); playing = !playing; lastTs = null; }
+  if (e.key === 'r' || e.key === 'R'){ clock = 0; endHold = 0; playing = true; lastTs = null; }
+});
+
+// capture API
+function setTime(t){
+  frozen = true; playing = false;
+  clock = clamp(parseFloat(t)||0, 0, DURATION);
+  render(clock);
+  return true;
+}
+window.setTime = setTime;
+window.__duration = DURATION;
+window.__ready = false;
+
+window.addEventListener('resize', ()=>{ scaleStage(); });
+scaleStage();
+if (FIXED_T !== null && FIXED_T !== ''){
+  frozen = true; playing = false; clock = clamp(parseFloat(FIXED_T)||0, 0, DURATION);
+} else if (CAPTURE){
+  frozen = true; playing = false; clock = 0;
+}
+
+// wait for fonts before first layout
+Promise.resolve(document.fonts && document.fonts.ready ? document.fonts.ready : null).then(()=>{
+  ensureLang(lang);
+  render(clock);
+  window.__ready = true;
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
