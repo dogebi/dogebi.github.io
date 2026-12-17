@@ -5,6 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="중국어·일본어·영어 WAV와 MP3를 PC에서 텍스트로 변환하는 Python 프로그램.">
+  <link rel="alternate" hreflang="ko" href="index.html">
+  <link rel="alternate" hreflang="zh-CN" href="cn.html">
+  <link rel="alternate" hreflang="en" href="en.html">
   <title>Audio to Text · 로컬 음성 변환기</title>
   <style>
     :root { color-scheme: light; font-family: system-ui, sans-serif; color: #182638; background: #f5f7fa; }
@@ -17,10 +20,13 @@
     pre { padding: 18px; border-radius: 8px; background: #182638; color: #f5f7fa; overflow-x: auto; line-height: 1.7; }
     code { font-family: Consolas, monospace; }
     aside { border-left: 4px solid #1759b0; padding: 8px 18px; background: #e8effa; }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+    nav [aria-current="page"] { font-weight: 700; color: #182638; text-decoration: none; }
     footer { margin-top: 48px; color: #526174; font-size: .9rem; }
   </style>
 </head>
 <body>
+  <nav aria-label="언어 선택"><a href="index.html" lang="ko" hreflang="ko" aria-current="page">한국어</a> <a href="cn.html" lang="zh-CN" hreflang="zh-CN">中文</a> <a href="en.html" lang="en" hreflang="en">English</a></nav>
   <header>
     <p>PYTHON · WHISPER SMALL · CPU INT8</p>
     <h1>음성을 텍스트로.<br>내 PC에서 바로.</h1>
