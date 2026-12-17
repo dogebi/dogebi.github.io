@@ -12,14 +12,22 @@
   --sans:"Noto Sans CJK SC","Noto Sans CJK KR","Noto Sans CJK JP","Noto Sans","Malgun Gothic",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#060605;color:var(--cream);overflow:hidden}
-body.capture{background:var(--bg)}
-#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#060605}
-#stage{width:720px;height:1280px;position:relative;background:var(--bg);overflow:hidden;flex:none;transform-origin:center center}
-body.capture #wrap{display:block;background:var(--bg)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);overflow:hidden}
+#wrap{position:fixed;inset:0;overflow:hidden;background:transparent}
+#wrap::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(60% 55% at 50% 42%, rgba(228,181,82,.075), rgba(228,181,82,0) 72%),
+ radial-gradient(42% 42% at 12% 86%, rgba(228,181,82,.04), rgba(228,181,82,0) 70%),
+ radial-gradient(42% 42% at 88% 14%, rgba(228,181,82,.035), rgba(228,181,82,0) 70%)}
+body.capture #wrap::before{display:none}
+#stage{width:720px;height:1280px;position:absolute;left:50%;top:50%;background:transparent;overflow:hidden;transform-origin:center center;will-change:transform;z-index:1}
+body.capture #wrap{display:block;background:transparent}
 body.capture #stage{transform:none !important;position:absolute;left:0;top:0}
-#fx{position:absolute;inset:0;width:720px;height:1280px;display:block}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;background:var(--bg)}
+body.capture #fx{position:absolute;width:720px;height:1280px}
 .frame{position:absolute;inset:22px;border:1.4px solid var(--frame);pointer-events:none}
+/* on tall phones the 9:16 stage is cropped slightly at the sides to fill the screen;
+   pull the decorative frame inward so it stays inside the visible crop */
+#stage.cover .frame{left:66px;right:66px}
 .frame:after{content:"";position:absolute;inset:8px;border:1px solid rgba(107,90,52,.28);pointer-events:none}
 .hdr{position:absolute;left:0;right:0;top:46px;display:flex;align-items:center;justify-content:center;gap:18px;pointer-events:none}
 .hdr .hl{width:96px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim))}
@@ -48,19 +56,20 @@ body.capture #stage{transform:none !important;position:absolute;left:0;top:0}
 #progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(107,90,52,.25);display:none}
 #progress i{display:block;height:100%;width:0;background:var(--gold)}
 body.capture #progress{display:none}
-#ui{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:14px;align-items:center;font-family:var(--sans);font-size:13px;color:#c9c1ae;z-index:10}
+#ui{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;justify-content:center;gap:7px;align-items:center;font-family:var(--sans);font-size:13px;color:#c9c1ae;z-index:20;max-width:calc(100vw - 14px);white-space:nowrap;padding:6px 10px;border-radius:999px;background:rgba(14,13,10,.74);border:1px solid rgba(228,181,82,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 body.capture #ui{display:none}
-#ui button{font:inherit;color:#e8e2d4;background:rgba(20,18,14,.82);border:1px solid rgba(228,181,82,.4);border-radius:999px;padding:8px 16px;cursor:pointer}
+#ui button{font:inherit;color:#e8e2d4;background:rgba(26,23,17,.75);border:1px solid rgba(228,181,82,.36);border-radius:999px;padding:0 10px;height:30px;min-width:32px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
 #ui button.on{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:700}
-#ui .langs{display:flex;gap:6px}
-#ui .tc{min-width:112px;text-align:center;font-variant-numeric:tabular-nums;opacity:.85}
-@media (max-width:760px){ #ui{gap:8px;font-size:12px;bottom:8px} #ui button{padding:7px 11px} }
+#ui .langs{display:flex;gap:4px}
+#ui .langs button{min-width:30px;padding:0 7px}
+#ui .tc{min-width:72px;text-align:center;font-variant-numeric:tabular-nums;opacity:.85;font-size:11.5px;letter-spacing:.01em}
+@media (max-width:520px){ #ui{gap:5px;bottom:8px;padding:5px 8px} #ui button{height:28px;min-width:28px;padding:0 8px;font-size:12px} #ui .langs button{min-width:27px;padding:0 6px} #ui .tc{min-width:64px;font-size:10.5px} }
 </style>
 </head>
 <body>
+<canvas id="fx" width="720" height="1280"></canvas>
 <div id="wrap">
  <div id="stage">
-  <canvas id="fx" width="720" height="1280"></canvas>
   <div class="frame"></div>
   <div class="hdr"><span class="hl"></span><span class="dot"></span><span class="ht" id="hdrText">许龙焕的AI</span><span class="dot"></span><span class="hl r"></span></div>
   <div id="scenes"></div>
@@ -68,11 +77,11 @@ body.capture #ui{display:none}
  </div>
 </div>
 <div id="ui">
-  <button id="btnPlay" class="on">일시정지</button>
-  <button id="btnReplay">다시보기</button>
+  <button id="btnPlay" class="on" aria-label="Pause / play" title="Space">❚❚</button>
+  <button id="btnReplay" aria-label="Replay" title="R">↻</button>
   <span class="tc" id="tc">0.0 / 0.0</span>
   <span class="langs">
-    <button data-l="ko">KO</button><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ja">日本語</button>
+    <button data-l="ko" title="한국어">KO</button><button data-l="en" title="English">EN</button><button data-l="zh" title="中文">中</button><button data-l="ja" title="日本語">日</button>
   </span>
 </div>
 <script>
@@ -255,24 +264,40 @@ const stars = [];
   }
 })();
 
+let fxW = 720, fxH = 1280, fxDpr = 1;
+function resizeFx(){
+  if (CAPTURE){
+    fxDpr = 1; fxW = 720; fxH = 1280;
+    fx.width = 720; fx.height = 1280;
+    return;
+  }
+  fxDpr = Math.min(window.devicePixelRatio || 1, 2);
+  fxW = window.innerWidth; fxH = window.innerHeight;
+  fx.width = Math.round(fxW * fxDpr);
+  fx.height = Math.round(fxH * fxDpr);
+}
 function drawStars(t){
-  ctx.clearRect(0,0,720,1280);
+  ctx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
+  ctx.clearRect(0, 0, fxW, fxH);
   // subtle vignette from top and bottom
-  const g = ctx.createLinearGradient(0,0,0,1280);
+  const g = ctx.createLinearGradient(0,0,0,fxH);
   g.addColorStop(0,'rgba(228,181,82,0.025)');
   g.addColorStop(.45,'rgba(0,0,0,0)');
   g.addColorStop(1,'rgba(228,181,82,0.035)');
-  ctx.fillStyle = g; ctx.fillRect(0,0,720,1280);
+  ctx.fillStyle = g; ctx.fillRect(0,0,fxW,fxH);
+  const kx = fxW / 720, ky = fxH / 1280;
+  const kr = Math.max(0.8, Math.min(1.9, kx));
   for (const s of stars){
     const tw = .35 + .65*(0.5 + 0.5*Math.sin(t*s.sp*1.6 + s.ph));
-    const y = ((s.y - t*s.dr*6) % 1280 + 1280) % 1280;
+    const yn = ((s.y - t*s.dr*6) % 1280 + 1280) % 1280;
+    const x = s.x * kx, y = yn * ky, r = s.r * kr;
     ctx.beginPath();
     ctx.fillStyle = s.big ? `rgba(228,181,82,${(tw*0.75).toFixed(3)})` : `rgba(216,211,199,${(tw*0.42).toFixed(3)})`;
-    ctx.arc(s.x, y, s.r, 0, Math.PI*2); ctx.fill();
+    ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
     if (s.big && tw > .72){
       ctx.strokeStyle = `rgba(228,181,82,${((tw-.72)*0.8).toFixed(3)})`;
       ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(s.x-5, y); ctx.lineTo(s.x+5, y); ctx.moveTo(s.x, y-5); ctx.lineTo(s.x, y+5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x-5*Math.min(kx,1.4), y); ctx.lineTo(x+5*Math.min(kx,1.4), y); ctx.moveTo(x, y-5*Math.min(ky,1.4)); ctx.lineTo(x, y+5*Math.min(ky,1.4)); ctx.stroke();
     }
   }
 }
@@ -385,7 +410,7 @@ function render(t){
   progressBar.style.width = (100 * t / DURATION).toFixed(2) + '%';
   if (!CAPTURE){
     tc.textContent = t.toFixed(1) + ' / ' + DURATION.toFixed(1);
-    document.getElementById('btnPlay').textContent = playing ? '일시정지' : '재생';
+    document.getElementById('btnPlay').textContent = playing ? '❚❚' : '▶';
   }
 }
 
@@ -414,10 +439,16 @@ function loop(ts){
 }
 
 function scaleStage(){
-  if (CAPTURE) { stage.style.transform = 'none'; return; }
-  const uiH = innerWidth < 760 ? 56 : 64;
-  const s = Math.min(innerWidth/720, (innerHeight - uiH)/1280);
-  stage.style.transform = `scale(${s.toFixed(4)})`;
+  if (CAPTURE) { stage.style.transform = 'none'; stage.classList.remove('cover'); return; }
+  const w = innerWidth, h = innerHeight;
+  const uiH = w < 520 ? 52 : 50;
+  const availH = Math.max(200, h - uiH);
+  // fill the available height edge-to-edge; tall phones crop the stage's side padding
+  const s = availH / 1280;
+  stage.style.left = '50%';
+  stage.style.top = (availH / 2) + 'px';
+  stage.style.transform = `translate(-50%,-50%) scale(${s.toFixed(4)})`;
+  stage.classList.toggle('cover', (720 * s) > w + 1);
 }
 
 function setLang(lg){
@@ -454,7 +485,10 @@ window.setTime = setTime;
 window.__duration = DURATION;
 window.__ready = false;
 
-window.addEventListener('resize', ()=>{ scaleStage(); });
+function onResize(){ scaleStage(); resizeFx(); render(clock); }
+window.addEventListener('resize', onResize);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
+resizeFx();
 scaleStage();
 if (FIXED_T !== null && FIXED_T !== ''){
   frozen = true; playing = false; clock = clamp(parseFloat(FIXED_T)||0, 0, DURATION);
