@@ -37,7 +37,7 @@ body.capture #stage{transform:none !important;position:absolute;left:0;top:0}
 .ln.label{font-family:var(--serif);font-size:27px;letter-spacing:.14em;color:var(--gold);margin-top:22px;margin-bottom:4px}
 .ln.row{font-family:var(--sans);font-size:31px;line-height:1.35;margin:11px 0;padding-bottom:9px;border-bottom:1px dashed rgba(107,90,52,.55);max-width:560px}
 .ln.pill{font-family:var(--sans);font-weight:700;font-size:23px;line-height:1.38;color:#1a1408;background:var(--gold);border-radius:30px;padding:15px 30px;margin-top:26px;white-space:normal;max-width:540px}
-.ln .cursor{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:-.12em;margin-left:2px;opacity:0}
+.ln .cursor{display:inline-block;width:3px;height:1.04em;background:var(--gold);vertical-align:-.14em;margin-left:3px;opacity:0;box-shadow:0 0 10px rgba(228,181,82,.85)}
 .counter-scene .above{font-family:var(--sans);font-size:28px;color:var(--muted);margin:0 0 6px}
 .counter-row{display:flex;align-items:baseline;justify-content:center;gap:14px;margin:12px 0 8px;opacity:0}
 .big-num{font-family:var(--serif);font-weight:700;font-size:168px;line-height:1;letter-spacing:-.035em;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -98,13 +98,22 @@ let totalChars = 0;
 function clamp(v,a=0,b=1){ return v<a?a:(v>b?b:v); }
 function easeOut(x){ x=clamp(x); return 1-Math.pow(1-x,3); }
 
-function splitLine(cls){
+function splitLine(cls, text, typed){
   const el = document.createElement('div');
   el.className = 'ln ' + (cls||'');
   const tx = document.createElement('span'); tx.className='tx';
   const cur = document.createElement('span'); cur.className='cursor';
   el.appendChild(tx); el.appendChild(cur);
-  return {el, tx, cur};
+  const chars = [];
+  if (typed){
+    for (const ch of text){
+      const c = document.createElement('span');
+      c.className = 'ch'; c.style.display = 'none';
+      c.textContent = ch === ' ' ? '\u00A0' : ch;
+      tx.appendChild(c); chars.push(c);
+    }
+  }
+  return {el, tx, cur, chars};
 }
 
 function sceneDur(sc){ return sc.end - sc.at; }
@@ -132,18 +141,21 @@ function build(lg){
       }
     } else if (sc.id === 's14'){
       sc.lines.forEach((ln, i)=>{
-        const sp = splitLine(ln.cls); sp.el.dataset.text = ln.text;
-        sp.tx.textContent = ''; box.appendChild(sp.el);
-        items.push({kind:'line', el:sp.el, tx:sp.tx, cur:sp.cur, text:ln.text, cls:ln.cls, dt: i===0?0.5:2.3, typed: !(ln.cls||'').includes('pill')});
+        const typed = !(ln.cls||'').includes('pill');
+        const sp = splitLine(ln.cls, ln.text, typed); sp.el.dataset.text = ln.text;
+        if (!typed) sp.tx.textContent = '';
+        box.appendChild(sp.el);
+        items.push({kind:'line', el:sp.el, tx:sp.tx, cur:sp.cur, chars:sp.chars, text:ln.text, cls:ln.cls, dt: i===0?0.5:2.3, typed});
       });
       const chev = document.createElement('div'); chev.className='chev'; box.appendChild(chev);
       items.push({kind:'chev', el:chev, dt:3.1});
     } else {
       sc.lines.forEach(ln=>{
-        const sp = splitLine(ln.cls); sp.el.dataset.text = ln.text;
-        sp.tx.textContent = ''; box.appendChild(sp.el);
-        items.push({kind:'line', el:sp.el, tx:sp.tx, cur:sp.cur, text:ln.text, cls:ln.cls, dt:ln.dt,
-                    typed: !(ln.cls||'').includes('pill') && !(ln.cls||'').includes('row') && !(ln.cls||'').includes('big') ? true : !(ln.cls||'').includes('pill')});
+        const typed = !(ln.cls||'').includes('pill');
+        const sp = splitLine(ln.cls, ln.text, typed); sp.el.dataset.text = ln.text;
+        if (!typed) sp.tx.textContent = '';
+        box.appendChild(sp.el);
+        items.push({kind:'line', el:sp.el, tx:sp.tx, cur:sp.cur, chars:sp.chars, text:ln.text, cls:ln.cls, dt:ln.dt, typed});
       });
     }
     box.style.display='none';
@@ -181,7 +193,8 @@ function layoutAll(){
       if (it.kind === 'line'){
         it.el.style.maxWidth = '572px';
         it.el.style.whiteSpace = 'normal';
-        if (it.tx) it.tx.textContent = it.text;
+        if (it.chars && it.chars.length){ it.chars.forEach(c=>c.style.display='inline'); }
+        else if (it.tx) it.tx.textContent = it.text;
         if (it.cls.includes('pill')){
           it.el.style.maxWidth = '540px';
           it.el.style.fontSize = '23px';
@@ -217,7 +230,11 @@ function layoutAll(){
     }
     // reset text for deterministic playback
     for (const it of se.items){
-      if (it.kind === 'line'){ if (it.tx) it.tx.textContent = ''; it.el.style.opacity = '0'; }
+      if (it.kind === 'line'){
+        if (it.chars && it.chars.length) it.chars.forEach(c=>c.style.display='none');
+        else if (it.tx) it.tx.textContent = '';
+        it.el.style.opacity = '0'; it.prevN = 0;
+      }
       else { it.el.style.opacity = '0'; }
     }
     if (se.scene.kind === 'counter'){
@@ -284,21 +301,41 @@ function render(t){
     for (const it of se.items){
       if (it.kind === 'line'){
         const l = t - sc.at - it.dt;
-        if (l <= 0){ it.el.style.opacity = '0'; it.el.style.transform = 'translateY(12px)'; if (it.tx) it.tx.textContent=''; if (it.cur) it.cur.style.opacity='0'; continue; }
+        if (l <= 0){
+          it.el.style.opacity = '0'; it.el.style.transform = 'translateY(12px)';
+          if (it.chars && it.chars.length){ it.chars.forEach(c=>c.style.display='none'); }
+          else if (it.tx) it.tx.textContent = '';
+          it.prevN = 0;
+          if (it.cur) it.cur.style.opacity = '0';
+          continue;
+        }
         const p = easeOut(l / .42);
         it.el.style.opacity = p.toFixed(3);
         it.el.style.transform = `translateY(${((1-p)*14).toFixed(2)}px)`;
-        if (it.tx){
-          if (it.cls.includes('pill')){
-            it.tx.textContent = it.text; it.cur.style.opacity='0';
-          } else {
-            const full = it.text;
-            const rate = it.cls.includes('row') ? 55 : it.cls.includes('big') || it.cls.includes('huge') ? 28 : 32;
-            const n = Math.min(full.length, Math.floor(l * rate));
-            it.tx.textContent = full.slice(0, n);
-            const typing = n < full.length;
-            it.cur.style.opacity = typing ? String(0.55 + 0.45*Math.sin(t*22)) : '0';
+        if (it.chars && it.chars.length){
+          const rate = it.cls.includes('row') ? 42 : (it.cls.includes('big') || it.cls.includes('huge')) ? 24 : 28;
+          const n = Math.min(it.chars.length, Math.floor(l * rate));
+          const prev = it.prevN || 0;
+          if (n < prev){
+            for (let k=n;k<prev;k++) it.chars[k].style.display = 'none';
+          } else if (n > prev){
+            for (let k=prev;k<n;k++) it.chars[k].style.display = 'inline';
           }
+          it.prevN = n;
+          // focus flash: freshly typed characters glow briefly, then settle
+          const from = Math.max(0, n - 12);
+          for (let k=from;k<n;k++){
+            const age = l - (k + 1) / rate;
+            if (age >= 0 && age < 0.16){
+              it.chars[k].style.color = '#fff8e2';
+              it.chars[k].style.textShadow = '0 0 10px rgba(240,196,96,.95), 0 0 2px rgba(255,250,230,.9)';
+            } else {
+              it.chars[k].style.color = '';
+              it.chars[k].style.textShadow = '';
+            }
+          }
+        } else if (it.tx){
+          it.tx.textContent = it.text;
         }
       } else if (it.kind === 'above'){
         const p = easeOut((t - sc.at - it.dt)/.4);
@@ -323,6 +360,20 @@ function render(t){
         const bob = Math.sin((t - sc.at)*3.2)*3;
         it.el.style.opacity = p.toFixed(3);
         it.el.style.transform = `rotate(45deg) translate(${(bob*0.4).toFixed(2)}px, ${(bob*0.4).toFixed(2)}px)`;
+      }
+    }
+    // one blinking focus cursor: attached to the newest started typed line
+    const blink = ((t * 2.4) % 1) < 0.62;
+    let curItem = null;
+    for (const it of se.items){
+      if (it.kind === 'line' && it.cur && it.chars && it.chars.length){
+        const l = t - sc.at - it.dt;
+        if (l > 0) curItem = it;
+      }
+    }
+    for (const it of se.items){
+      if (it.kind === 'line' && it.cur){
+        it.cur.style.opacity = (it === curItem && blink) ? '1' : '0';
       }
     }
     // subtle slow camera push for each scene
