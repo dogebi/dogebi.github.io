@@ -99,10 +99,127 @@ def table(headers, rows):
     return f'<div class="tablewrap"><table><thead><tr>{h}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def figure(prefix, name, w, h, alt, cap):
-    return (f'<figure><img src="{prefix}assets/frames/{name}" alt="{esc(alt)}" '
-            f'width="{w}" height="{h}" loading="eager"><figcaption>{cap}</figcaption></figure>')
 
+from redraw import scene
+
+RESUF = {
+    "ko": "— 사진 없이 SVG로 다시 그린 도면",
+    "en": "— redrawn as SVG, no photo",
+    "zh": "——无照片，改以 SVG 重绘",
+    "ja": "— 写真なしの SVG 再描写",
+}
+
+
+def redrawn(spec, cap, code):
+    return (f'<div class="chartwrap">{scene(spec, "A2UI vs OpenUI diagram")}'
+            f'<p class="chartcap">{cap} {RESUF[code]}</p></div>')
+
+
+SPECS = {
+    "problem": {"items": [
+        {"k": "phone", "head": "서울 → 부산 · 금요일", "lines": ["10:00   KTX 101", "10:30   KTX 103", "11:00   KTX 105", "인원 2   −  +"], "btn": "예매"},
+        {"k": "code", "head": "A2UI 1.0 형식 예시 — updateComponents", "lines": [
+            '{"version": "1.0", "updateComponents": { "components": [',
+            '  { "id": "times", "component": "ChoicePicker", … },',
+            '  { "id": "people", "component": "TextField", "label": "인원" },',
+            '  { "id": "book", "component": "Button", "child": "book_label",',
+            '    "action": { "event": { "name": "book" } } } ]}}'],
+         "hl": [3]},
+    ]},
+    "menu": {"items": [
+        {"k": "chips", "items": ["메뉴판 — 쓸 수 있는 부품 목록", "카드", "버튼", "입력칸"]},
+        {"k": "code", "head": "실제 메뉴판 · A2UI 기본 카탈로그 catalog.json 요약", "lines": [
+            "Card:      { required: [component, child] },",
+            "Button:    { required: [component, child, action] },",
+            "TextField: { required: [component, label, value] },",
+            "그 밖의 기본 부품 18개: Image · Row · Column · List · ChoicePicker …"]},
+    ]},
+    "order-sheet": {"items": [
+        {"k": "panel", "head": "주문서 · AI가 쓸 것", "lines": ["① 시간표 카드", "② 인원 칸", "③ 예매 버튼"]},
+        {"k": "code", "head": "실제 주문서 · A2UI 1.0 updateComponents (일부 예시)", "lines": [
+            '{"version": "1.0", "updateComponents": { "components": [',
+            '  { "id": "times", "component": "ChoicePicker", … },',
+            '  { "id": "people", "component": "TextField", … },',
+            '  { "id": "book", "component": "Button", … } ]}}']},
+    ]},
+    "filter": {"items": [
+        {"k": "panel", "head": "메뉴에 없으면?", "lines": ["메뉴판에 없는 부품(3D 지도)을 달라고 하면 —", "개발 도구: 메뉴판에 있나? → 없다 → 버린다"]},
+        {"k": "code", "head": "실제 문서 — OpenUI 문법 명세 · A2UI 개념", "lines": [
+            "OpenUI 오류 표:",
+            '  unknown-component "Component not in the library"',
+            '  → "Component dropped"',
+            "A2UI:",
+            '"Validates that each component exists in the catalog"']},
+    ]},
+    "loop": {"items": [
+        {"k": "phone", "head": "서울 → 부산 · 좌석 선택", "lines": ["10:00   KTX 101", "10:30   KTX 103  ✓", "11:00   KTX 105", "인원 2"], "btn": "예매"},
+        {"k": "code", "head": "AI의 새 주문서 · A2UI 1.0 updateComponents", "lines": [
+            '{ "version": "1.0", "updateComponents": { "components": [',
+            '  { "id": "seats", "component": "List", … },',
+            '  { "id": "ok", "component": "Button", … } ]}}']},
+        {"k": "chips", "items": ["선택 뒤의 화면", "AI 주문서 → 앱이 그림 → 선택값이 AI로"]},
+    ]},
+    "two-projects": {"items": [
+        {"k": "two",
+         "l": {"head": "A2UI", "sub": "구글 · 2025-12-15", "lines": ["“Introducing A2UI: agent-driven interfaces”", "정식 JSON 양식 메시지"]},
+         "r": {"head": "OpenUI", "sub": "Thesys", "lines": ["“The Open Standard for Generative UI”", "한 줄 메모(DSL) 문법"]}},
+        {"k": "chips", "items": ["정식 양식", "한 줄 메모"]},
+    ]},
+    "trending": {"items": [
+        {"k": "label", "t": "github.com/trending · 주간 (This week) · 2026-12-10 기준"},
+        {"k": "h", "lines": ["일주일 새 별 +6,157   누적 22,305"], "size": 30},
+        {"k": "panel", "head": "Trending", "lines": [
+            "Repositories · Spoken Language: Any · Language: Any · Date range: This week",
+            "thesysdev / openui — The Open Standard for Generative UI"]},
+    ]},
+    "a2ui-json": {"items": [
+        {"k": "label", "t": "A2UI · JSON — 주문서를 하나하나 적는다"},
+        {"k": "code", "lines": [
+            "{", '  "id": "book_btn",', '  "component": "Button",', '  "child": "book_label",',
+            '  "action": { … }', "},", "{", '  "id": "book_label",', '  "component": "Text",',
+            '  "text": "예매"', "}"], "hl": [1, 2]},
+    ]},
+    "openui-lang": {"items": [
+        {"k": "label", "t": "OpenUI · 메모 한 줄"},
+        {"k": "two",
+         "l": {"head": "A2UI · JSON", "lines": ["id / component / child / action / text", "줄줄이 적는다 (10줄 이상)"]},
+         "r": {"head": "OpenUI · 메모", "lines": ['Button("예매", …)', "한 줄이면 끝"]}},
+        {"k": "p", "size": 17, "lines": ["동작(action) 부분은 둘 다 …로 줄임 · 형식: a2ui.org 기본 카탈로그 · openui.com 문법"]},
+    ]},
+    "express": {"items": [
+        {"k": "label", "t": "Google Developers Blog · 2026-10-27 · Vishal Mohta, Google A2UI Team"},
+        {"k": "h", "lines": ["Fast, reliable A2UI,", "with swappable inference formats"], "size": 32},
+        {"k": "code", "head": "EXPRESS 메모", "lines": [
+            "root = Column([", '  Text("Bramble Air"),', "  Card([], Block([",
+            '    Button("SFO → JFK", Action({ … }))', "  ])),", "])"]},
+    ]},
+    "express-flow": {"items": [
+        {"k": "two",
+         "l": {"head": "Express 메모", "lines": ["ok = Button(…)"]},
+         "r": {"head": "정식 주문서 · A2UI JSON", "lines": ['{ "component": "Button", … }']}},
+        {"k": "chips", "items": ["개발 도구가 옮겨 적기", "AI 메시지 → 표준 A2UI"]},
+    ]},
+    "interop": {"items": [
+        {"k": "label", "t": "Google Cloud (2026) · 공식 예시"},
+        {"k": "panel", "head": "다른 식당도 읽는다", "lines": ["Gemini Enterprise 관리자에 등록 · A2A 연결", "CopilotKit 앱 · 다른 회사 에이전트도 같은 주문서를 읽는다"]},
+        {"k": "chips", "items": ["A2UI", "OpenUI", "CopilotKit", "Gemini Enterprise"]},
+    ]},
+    "openui-app": {"items": [
+        {"k": "two",
+         "l": {"head": "React 부품 묶음", "lines": ["npm install @openuidev/react-lang @openuidev/react-ui", "채팅 화면·레이아웃 두 패키지", "React 앱 안에 빨리 붙이기"]},
+         "r": {"head": "채팅 화면", "lines": ['Button("예매", …) → React 컴포넌트', "OpenUI 메모를 그대로 해석"]}},
+        {"k": "label", "t": "실제 설치 — OpenUI README"},
+    ]},
+    "decision": {"items": [
+        {"k": "label", "t": "고르는 기준"},
+        {"k": "two",
+         "l": {"head": "A2UI", "lines": ["여러 회사 에이전트·앱과 화면을 주고받을 때", '{ "version": "1.0", updateComponents: … }']},
+         "r": {"head": "OpenUI", "lines": ["React로 만드는 내 앱에 채팅 화면을 빨리 붙일 때", "npx @openuidev/cli@latest create"]}},
+    ]},
+    "end-card": {"items": [
+        {"k": "endterm", "t1": "$ solostack --next", "t2": "✓ 다음 실험 대기 중"},
+    ]},
+}
 
 # =============================== CONTENT ====================================
 CONFIG = {
@@ -145,7 +262,7 @@ CONFIG = {
             "도입부는 챗봇이 기차표를 알아봐 달라는 질문에 글로만 되묻는 장면과, 같은 질문에 화면으로 답하는 장면을 비교합니다. 오른쪽 검은 패널에는 “실제로는 챗봇이 받는 메시지”라는 제목으로 A2UI 1.0 형식 예시가 놓입니다: <code>ChoicePicker</code>(시간표), <code>TextField</code>(인원), <code>Button</code>(예매)가 배열로 나열됩니다.",
             "핵심 구분은 “AI가 화면 코드를 직접 짜서 보내는 걸까요?” → “아니고”로 시작합니다. AI가 보내는 것은 실행 코드가 아니라 <b>어떤 부품을 어디에 놓을지 적은 주문서</b>이고, 화면은 앱이 그립니다.",
         ],
-        "s2_fig_cap": "<b>0:08</b> 휴대폰 목업(서울→부산, 10:00·10:30·11:00, 인원 2, 예매 버튼)과 오른쪽 A2UI 1.0 형식 예시 패널. 하단 자막 상자는 잘라냈습니다.",
+        "s2_fig_cap": "<b>0:08</b> 휴대폰 목업(서울→부산, 10:00·10:30·11:00, 인원 2, 예매 버튼)과 오른쪽 A2UI 1.0 형식 예시 패널. 하단 자막 상자는 도판에 넣지 않았습니다.",
         # 03
         "s3_title": "식당 비유: 메뉴판 · 주문서 · 필터",
         "s3_p": [
@@ -225,7 +342,7 @@ CONFIG = {
             "원본 영상: <a href='https://www.youtube.com/shorts/RxOM2VisHJU' target='_blank' rel='noopener'>https://www.youtube.com/shorts/RxOM2VisHJU</a> — Solostack, 2026.12.13 공개, 176.7초.",
             "영상 설명에 적힌 출처: A2UI 소개(developers.googleblog.com/en/introducing-a2ui-an-open-project-for-agent-driven-interfaces/) · A2UI Express(developers.googleblog.com/en/fast-reliable-a2ui/) · A2UI 문서(a2ui.org/concepts/overview/ 외) · OpenUI(github.com/thesysdev/openui, openui.com/docs) · OpenUI 벤치마크(openui.com/benchmarks) · GitHub Trending 주간 · CopilotKit A2UI 1.0 글.",
             "이 페이지는 공부 목적의 비공식 해부이며 구글·Thesys·Solostack과 무관합니다. 토큰 수치는 OpenUI 팀 자체 측정(화면 46개·모델 6개, A2UI는 0.9 JSON)이고, 별 수·지원 버전·명령은 영상 화면 인용이며 이 페이지가 독립 검증하지 않았습니다.",
-            "프레임은 원본 영상에서 추출해 상단 헤드라인과 하단 자막 알약을 잘라낸 인용 이미지입니다. 원본 mp4는 이 사이트에 호스팅하지 않으며, 권리자의 요청이 있으면 프레임을 내리겠습니다.",
+            "화면은 원본 영상의 카드·도식·인용 화면을 사진이나 인물 없이 SVG로 다시 그린 것입니다(초상권). 원본 mp4는 이 사이트에 호스팅하지 않으며, 권리자의 요청이 있으면 게시를 중단하겠습니다.",
         ],
         "footer_left": "원본 영상: <a href='https://www.youtube.com/shorts/RxOM2VisHJU' target='_blank' rel='noopener'>Solostack</a><br>영상 해부: rea-video · 정리: dogebi",
         "footer_right": "수치는 영상 화면 표시 인용이며 독립 검증하지 않았습니다.<br>2026.12.18 · 스냅샷",
@@ -269,7 +386,7 @@ CONFIG = {
             "The opening contrasts a bot that answers a train-ticket question with more text against one that answers with a screen. The black panel on the right, headed “what the chatbot actually receives”, shows an A2UI 1.0 example: a <code>ChoicePicker</code> (times), a <code>TextField</code> (people) and a <code>Button</code> (book) in an array.",
             "The key question is “does the AI write the screen code and send it?” — “no”. What the AI sends is not runnable code but an <b>order sheet saying which parts go where</b>; the app renders it.",
         ],
-        "s2_fig_cap": "<b>0:08</b> The phone mock (Seoul→Busan, 10:00·10:30·11:00, 2 people, booking button) and the A2UI 1.0 message panel. The bottom caption box was cropped out.",
+        "s2_fig_cap": "<b>0:08</b> The phone mock (Seoul→Busan, 10:00·10:30·11:00, 2 people, booking button) and the A2UI 1.0 message panel. The bottom caption box is omitted from the drawing.",
         "s3_title": "The restaurant analogy: menu, order sheet, filter",
         "s3_p": [
             "The app defines the <b>menu</b> first: the parts it can show — cards, buttons, input fields. A card at the bottom shows the A2UI base catalog example (<code>Card</code>, <code>Button</code>, <code>TextField</code> … 18 base parts). The developer tool puts this list into the AI's instructions up front.",
@@ -343,7 +460,7 @@ CONFIG = {
             "Original video: <a href='https://www.youtube.com/shorts/RxOM2VisHJU' target='_blank' rel='noopener'>https://www.youtube.com/shorts/RxOM2VisHJU</a> — Solostack, published 2026.12.13, 176.7 s.",
             "Sources listed in the description: A2UI intro (developers.googleblog.com/en/introducing-a2ui-an-open-project-for-agent-driven-interfaces/) · A2UI Express (developers.googleblog.com/en/fast-reliable-a2ui/) · A2UI docs (a2ui.org/concepts/overview/ etc.) · OpenUI (github.com/thesysdev/openui, openui.com/docs) · OpenUI benchmarks (openui.com/benchmarks) · GitHub Trending weekly · CopilotKit A2UI 1.0 post.",
             "This page is an unofficial study teardown, unaffiliated with Google, Thesys or Solostack. Token counts are the OpenUI team's own benchmark (46 screens · 6 models, A2UI as 0.9 JSON); star counts, supported versions and commands are quoted from the video and were not independently verified here.",
-            "Frames are stills extracted from the source video with the top headline and bottom caption pill cropped away. The original mp4 is not hosted here; frames will be removed on a rights holder's request.",
+            "Every screen is an SVG redraw of the video's cards, diagrams and quoted screens, with no photo or person in it (portrait rights). The original mp4 is not hosted here; the page will be taken down on a rights holder's request.",
         ],
         "footer_left": "Source video: <a href='https://www.youtube.com/shorts/RxOM2VisHJU' target='_blank' rel='noopener'>Solostack</a><br>Teardown: rea-video · Notes: dogebi",
         "footer_right": "Figures are quoted from the video and not independently verified.<br>2026.12.18 · snapshot",
@@ -610,16 +727,16 @@ def build_page(code):
 <p class="kicker">02</p>
 <h2>{esc(d["s2_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s2_p"])}
-{figure(prefix, "problem.jpg", 1080, 930, "Phone mock of a train booking screen next to an A2UI 1.0 message example", d["s2_fig_cap"])}
+{redrawn(SPECS["problem"], d["s2_fig_cap"], code)}
 </section>'''
 
     s3 = f'''<section id="s3">
 <p class="kicker">03</p>
 <h2>{esc(d["s3_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s3_p"])}
-{figure(prefix, "menu.jpg", 1080, 930, "Menu card listing card, button and input parts, with A2UI base catalog summary", d["s3_fig1_cap"])}
-{figure(prefix, "order-sheet.jpg", 1080, 930, "The AI writes only an order sheet: notepad and A2UI updateComponents example", d["s3_fig2_cap"])}
-{figure(prefix, "filter.jpg", 1080, 930, "What if a part is not on the menu: validation drops it, quoting OpenUI docs", d["s3_fig3_cap"])}
+{redrawn(SPECS["menu"], d["s3_fig1_cap"], code)}
+{redrawn(SPECS["order-sheet"], d["s3_fig2_cap"], code)}
+{redrawn(SPECS["filter"], d["s3_fig3_cap"], code)}
 </section>'''
 
     s4 = f'''<section id="s4">
@@ -627,27 +744,27 @@ def build_page(code):
 <h2>{esc(d["s4_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s4_p"])}
 <div class="chartwrap">{loop_svg(d, d["s4_diag_aria"])}<p class="chartcap">{esc(d["s4_diag_cap"])}</p></div>
-{figure(prefix, "loop.jpg", 1080, 930, "Seat selection screen after choosing a train, with the AI's new order sheet below", d["s4_fig_cap"])}
+{redrawn(SPECS["loop"], d["s4_fig_cap"], code)}
 </section>'''
 
     s5 = f'''<section id="s5">
 <p class="kicker">05</p>
 <h2>{esc(d["s5_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s5_p"])}
-{figure(prefix, "two-projects.jpg", 1080, 930, "Left: A2UI announcement post; right: OpenUI README", d["s5_fig1_cap"])}
-{figure(prefix, "trending.jpg", 1080, 930, "GitHub Trending weekly card: thesysdev/openui, +6,157 stars this week, 22,305 total", d["s5_fig2_cap"])}
+{redrawn(SPECS["two-projects"], d["s5_fig1_cap"], code)}
+{redrawn(SPECS["trending"], d["s5_fig2_cap"], code)}
 </section>'''
 
     s6 = f'''<section id="s6">
 <p class="kicker">06</p>
 <h2>{esc(d["s6_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s6_p"])}
-{figure(prefix, "a2ui-json.jpg", 1080, 930, "A2UI JSON order sheet with id, component, child, action and text fields", d["s6_fig1_cap"])}
-{figure(prefix, "openui-lang.jpg", 1080, 930, "OpenUI one-line memo Button example beside the A2UI JSON card", d["s6_fig2_cap"])}
+{redrawn(SPECS["a2ui-json"], d["s6_fig1_cap"], code)}
+{redrawn(SPECS["openui-lang"], d["s6_fig2_cap"], code)}
 <div class="chartwrap">{token_svg(d, d["s6_chart_aria"])}<p class="chartcap">{esc(d["s6_chart_cap"])}</p></div>
-{figure(prefix, "token-chart.jpg", 1080, 930, "Token comparison card: OpenUI 1,362 vs A2UI 2,823 tokens per screen", d["s6_fig3_cap"])}
-{figure(prefix, "express.jpg", 1080, 930, "Google blog post: Fast, reliable A2UI, with swappable inference formats, Oct 27 2026", d["s6_fig4_cap"])}
-{figure(prefix, "express-flow.jpg", 1080, 930, "Express memo rewritten by the developer tool into standard A2UI JSON", d["s6_fig5_cap"])}
+
+{redrawn(SPECS["express"], d["s6_fig4_cap"], code)}
+{redrawn(SPECS["express-flow"], d["s6_fig5_cap"], code)}
 <p class="note">{d["s6_note"]}</p>
 </section>'''
 
@@ -656,16 +773,16 @@ def build_page(code):
 <h2>{esc(d["s7_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s7_p"])}
 {d["s7_tbl"]}
-{figure(prefix, "interop.jpg", 1080, 930, "Illustration: other restaurants can read it, with CopilotKit and Gemini Enterprise cards", d["s7_fig1_cap"])}
-{figure(prefix, "openui-app.jpg", 1080, 930, "OpenUI reads the memo as-is: React component bundle, chat screen, npm install line", d["s7_fig2_cap"])}
-{figure(prefix, "decision.jpg", 1080, 930, "Choosing rule: A2UI for cross-company agent screens, OpenUI for attaching chat to a React app", d["s7_fig3_cap"])}
+{redrawn(SPECS["interop"], d["s7_fig1_cap"], code)}
+{redrawn(SPECS["openui-app"], d["s7_fig2_cap"], code)}
+{redrawn(SPECS["decision"], d["s7_fig3_cap"], code)}
 </section>'''
 
     s8 = f'''<section id="s8">
 <p class="kicker">08</p>
 <h2>{esc(d["s8_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s8_p"])}
-{figure(prefix, "end-card.jpg", 1080, 470, "End card: terminal window with $ solostack --next", d["s8_end_cap"])}
+{redrawn(SPECS["end-card"], d["s8_end_cap"], code)}
 <h3>{esc(d["s8_metrics_title"])}</h3>
 {d["s8_metrics"]}
 {''.join(f'<p class="small">{p}</p>' for p in d["s8_sources"])}
