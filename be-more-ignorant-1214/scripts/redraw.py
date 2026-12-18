@@ -52,7 +52,7 @@ def scene(spec, aria, W=1080):
         if k == "phone":
             return 70 + 38 * len(it.get("lines", [])) + 70
         if k == "panel":
-            return 46 + 30 * len(it.get("lines", [])) + 28
+            return 46 + 30 * len(it.get("lines", [])) + 28 + (10 if it.get("head") else 0)
         if k == "sketch":
             return it.get("h", 250)
         if k == "cards3":
@@ -166,12 +166,13 @@ def scene(spec, aria, W=1080):
         elif k == "panel":
             hh = height(it)
             parts.append(f'<rect x="{P}" y="{y}" width="{CW}" height="{hh}" rx="8" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1.2"/>')
-            off = 0
             if it.get("head"):
                 parts.append(_wrap(P + 18, y + 36, it["head"], 20, "var(--ink)", weight="700"))
-                off = 30
+                base = y + 68
+            else:
+                base = y + 36
             for i, ln in enumerate(it.get("lines", [])):
-                parts.append(_wrap(P + 18, y + 36 + off - (8 if off else 0) + i * 30, ln, 18, "var(--ink-2)"))
+                parts.append(_wrap(P + 18, base + i * 30, ln, 18, "var(--ink-2)"))
         elif k == "sketch":
             hh = it.get("h", 250)
             kind = it.get("kind", "forest")
