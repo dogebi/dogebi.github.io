@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ElevenLabs を上回った Google の音声認識 — 34 秒ショートの解剖</title>
+<meta name="description" content="조코딩 の 34 秒縦型ショートをショットごとに解剖：Google の Gemini Transcribe Live 1・Gemini Transcribe 1、ノイズ耐性 WER 表、ライブ通話文字起こしと単語タイムスタンプのデモ。">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/google-stt-1217/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/google-stt-1217/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/google-stt-1217/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/google-stt-1217/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/google-stt-1217/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>動画解剖ノート / 2026.12.18</span>
+  <span class="right">
+    <span class="langs">
+      <a class="" href="../">KO</a>
+      <a class="" href="../en/">EN</a>
+      <a class="" href="../zh/">中文</a>
+      <a class="on" href="../ja/">日本語</a>
+    </span>
+    <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+  </span>
+</div></div>
+
+<header class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker">ショート解剖 · Gemini Transcribe · WER</p>
+      <h1>34 秒で<br>3 つの音声モデルを<br><em>1 つの表に</em></h1>
+      <p class="lede">조코딩 が 2026 年 12 月 17 日に公開した 34 秒の縦型ショートです。Google の <b>Gemini Transcribe Live 1</b> と <b>Gemini Transcribe 1</b> を紹介し、スライド 3 枚（タイトル、ノイズ耐性の表、8 時間・単語タイムスタンプ）と UI デモ 2 本（ライブ通話文字起こし、単語タイムスタンプ）を交互に見せます。本ページは動画に出てくる表・文言・画面をシーンごとに書き起こし、グラフを描き直しました。</p>
+    </div>
+    <dl class="hero-meta"><dt>元動画</dt><dd>조코딩 JoCoding<br>「일레븐랩스 잡아버린 구글 음성인식 ㄷㄷ」（Shorts）</dd><dt>公開</dt><dd>2026.12.17 · 5,679 回視聴（取得時点）</dd><dt>動画</dt><dd>0:34（33.5 秒）· 608×1080 30fps · 縦 9:16</dd><dt>画面クレジット</dt><dd>blog.google（動画下部に固定表示）</dd></dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">目次</div>
+  <a href="#s1">ひと目で</a><a href="#s2">スライド 3 枚とデモ 2 本</a><a href="#s3">ノイズ耐性の表</a><a href="#s4">ライブ通話デモ</a><a href="#s5">8 時間・単語タイムスタンプ</a><a href="#s6">単語タイムスタンプのデモ</a><a href="#s7">制作方法</a><a href="#s8">出典</a>
+</aside>
+<main>
+<section id="s1">
+<p class="kicker">01</p>
+<h2>ひと目で</h2>
+<p>動画の主張は 3 つです。第一に、Google が <b>Gemini Transcribe Live 1</b>（リアルタイム配信）と <b>Gemini Transcribe 1</b>（録音ファイルの文字起こし）を公開したこと。第二に、ナレーションによれば「性能がかなり良く、ElevenLabs のようなものより良く、単語誤り率も非常によく出た」こと。第三に、ライブ文字起こし・8 時間文字起こし・単語単位タイムスタンプを画面で見せることです。</p><p>表と文言のクレジットは、動画下部に固定表示される <code>blog.google</code> です。本ページは動画の数字と画面を写しただけで、モデルの性能と提供状況を独自に検証していません。</p>
+<div class="kpis"><div class="kpi"><span class="v">0:34</span><span class="k">尺（33.5 秒）</span></div><div class="kpi"><span class="v">608×1080</span><span class="k">縦 9:16 · 30fps</span></div><div class="kpi"><span class="v">4 ベンチマーク</span><span class="k">WER 表 — 低いほど良い</span></div><div class="kpi"><span class="v">8 時間</span><span class="k">連続音声の上限（スライドの主張）</span></div></div>
+<h3>動画の主張 · 本ページでの扱い</h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">主張</th><th scope="col">動画内の根拠</th><th scope="col">本ページの扱い</th></tr></thead><tbody><tr><td>2 モデルを公開</td><td>0:00–0:04 タイトルカード「Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1」</td><td>画面を引用</td></tr><tr><td>「ElevenLabs より良い」</td><td>0:06–0:08 ナレーション — 表の 3 列目は Scribe v3 Live</td><td>ナレーションを引用（比較対象は Scribe v3 Live）</td></tr><tr><td>ノイズ耐性 WER</td><td>0:04–0:10 表 4 行 × 3 列</td><td>数値をそのまま記載し SVG で再作成</td></tr><tr><td>8 時間文字起こし・約 30% 高速</td><td>0:27–0:29 スライドの段落</td><td>スライドの主張（未検証）</td></tr><tr><td>単語単位タイムスタンプ</td><td>0:29–0:33 デモ UI：単語に 00:00:03.80–00:00:05.08</td><td>画面を引用</td></tr></tbody></table></div>
+</section>
+<section id="s2">
+<p class="kicker">02</p>
+<h2>スライド 3 枚とデモ 2 本</h2>
+<p>ショートは上下 2 段で、上にスライド画面、下にマイク前の話者が座ります。33.5 秒のあいだに画面は 5 回切り替わります：タイトルカード → ノイズ耐性の表 → ライブ通話デモ → 8 時間スライド → 単語タイムスタンプのデモ。</p>
+<figure><img src="../assets/frames/title.jpg" alt="ElevenLabs を上回った Google の音声認識 — 34 秒ショートの解剖" width="608" height="434" loading="eager"><figcaption><b>0:01</b> タイトルカード — 上部 45px の黒帯・韓国語字幕・話者は切り落としました。</figcaption></figure>
+<h3>シーンの順序</h3>
+<div class="timeline"><div class="tl-row"><span class="tl-time">0:00–0:04</span><span class="tl-title">タイトルカード</span><span class="tl-desc">「Introducing Gemini Transcribe Live 1 &amp; Gemini Transcribe 1」— 紫と青のグラデーションに Gemini のスパークル。</span></div><div class="tl-row"><span class="tl-time">0:04–0:10</span><span class="tl-title">ノイズ耐性の表</span><span class="tl-desc">Clean Speech・Bg. Speech・Media Noise・Traffic Noise の 4 ベンチマークの WER 比較。</span></div><div class="tl-row"><span class="tl-time">0:10–0:27</span><span class="tl-title">ライブ通話デモ</span><span class="tl-desc">航空会社の優先デスク通話が、話者チップ・タイムコード・入力カーソル付きでリアルタイム文字起こし。</span></div><div class="tl-row"><span class="tl-time">0:27–0:29</span><span class="tl-title">8 時間スライド</span><span class="tl-desc">「Up to 8-hour transcription with word-level timestamps」の段落と小さなアプリ画面。</span></div><div class="tl-row"><span class="tl-time">0:29–0:33</span><span class="tl-title">単語タイムスタンプのデモ</span><span class="tl-desc">1 語（Somersetshire）に 00:00:03.80–00:00:05.08 の区間がハイライト表示。</span></div></div>
+</section>
+<section id="s3">
+<p class="kicker">03</p>
+<h2>ノイズ耐性の表：4 ベンチマークの WER</h2>
+<p>動画 0:04–0:10 の表です。見出しは <b>Noise Robustness</b>、副題は「Streaming · WER · Lower is better」— 配信条件での単語誤り率で、低いほど良い指標です。3 列は Gemini Transcribe Live 1、Gemini 3.5 Transcribe Live、Scribe v3 Live。</p><p>4 行すべてで <b>Gemini Transcribe Live 1</b> が最も低い数値です。Gemini 3.5 Transcribe Live との差は 0.48–2.51 ポイント、Scribe v3 Live との差は 5.94–18.65 ポイント。最大の差は背景音声（Bg. Speech）で、11.88 対 30.53 です。</p>
+<div class="chartwrap"><svg viewBox="0 0 920 452" role="img" aria-label="ノイズ耐性 WER のグループ棒グラフ：クリーン音声 10.34/10.82/19.09、背景音声 11.88/14.39/30.53、メディアノイズ 11.18/12.21/21.36、交通ノイズ 13.78/14.88/19.72" xmlns="http://www.w3.org/2000/svg"><rect x="54" y="20" width="12" height="12" rx="2" fill="var(--accent)"/><text x="72" y="31" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="13" fill="var(--ink-2)">Gemini Transcribe Live 1</text><rect x="275.6" y="20" width="12" height="12" rx="2" fill="var(--accent-2)"/><text x="293.6" y="31" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="13" fill="var(--ink-2)">Gemini 3.5 Transcribe Live</text><rect x="512.0" y="20" width="12" height="12" rx="2" fill="var(--ink-3)"/><text x="530.0" y="31" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="13" fill="var(--ink-2)">Scribe v3 Live</text><line x1="54" y1="352.0" x2="900" y2="352.0" stroke="var(--rule)" stroke-width="1" stroke-dasharray="0"/><text x="44" y="356.0" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">0</text><line x1="54" y1="270.3" x2="900" y2="270.3" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"/><text x="44" y="274.3" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">10</text><line x1="54" y1="188.6" x2="900" y2="188.6" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"/><text x="44" y="192.6" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">20</text><line x1="54" y1="106.9" x2="900" y2="106.9" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"/><text x="44" y="110.9" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">30</text><rect x="97.8" y="267.5" width="38" height="84.5" fill="var(--accent)"/><text x="116.8" y="261.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">10.34</text><rect x="140.8" y="263.6" width="38" height="88.4" fill="var(--accent-2)"/><text x="159.8" y="257.6" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">10.82</text><rect x="183.8" y="196.0" width="38" height="156.0" fill="var(--ink-3)"/><text x="202.8" y="190.0" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">19.09</text><text x="159.8" y="376" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="var(--ink)">クリーン</text><text x="159.8" y="395" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="var(--ink)">音声</text><rect x="309.2" y="254.9" width="38" height="97.1" fill="var(--accent)"/><text x="328.2" y="248.9" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">11.88</text><rect x="352.2" y="234.4" width="38" height="117.6" fill="var(--accent-2)"/><text x="371.2" y="228.4" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">14.39</text><rect x="395.2" y="102.5" width="38" height="249.5" fill="var(--ink-3)"/><text x="414.2" y="96.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">30.53</text><text x="371.2" y="376" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="var(--ink)">背景</text><text x="371.2" y="395" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="var(--ink)">音声</text><rect x="520.8" y="260.6" width="38" height="91.4" fill="var(--accent)"/><text x="539.8" y="254.60000000000002" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">11.18</text><rect x="563.8" y="252.2" width="38" height="99.8" fill="var(--accent-2)"/><text x="582.8" y="246.2" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">12.21</text><rect x="606.8" y="177.5" width="38" height="174.5" fill="var(--ink-3)"/><text x="625.8" y="171.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">21.36</text><text x="582.8" y="376" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="var(--ink)">メディア</text><text x="582.8" y="395" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="var(--ink)">ノイズ</text><rect x="732.2" y="239.4" width="38" height="112.6" fill="var(--accent)"/><text x="751.2" y="233.4" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">13.78</text><rect x="775.2" y="230.4" width="38" height="121.6" fill="var(--accent-2)"/><text x="794.2" y="224.4" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">14.88</text><rect x="818.2" y="190.9" width="38" height="161.1" fill="var(--ink-3)"/><text x="837.2" y="184.9" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink)">19.72</text><text x="794.2" y="376" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="var(--ink)">交通</text><text x="794.2" y="395" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="var(--ink)">ノイズ</text></svg><p class="chartcap">動画の表を描き直したもの — WER、低いほど良い。数値は画面どおり、枠線と強調列は再構成。</p></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">ベンチマーク</th><th scope="col">Gemini Transcribe Live 1</th><th scope="col">Gemini 3.5 Transcribe Live</th><th scope="col">Scribe v3 Live</th></tr></thead><tbody><tr><td>Clean Speech</td><td>10.34</td><td>10.82</td><td>19.09</td></tr><tr><td>Bg. Speech</td><td>11.88</td><td>14.39</td><td>30.53</td></tr><tr><td>Media Noise</td><td>11.18</td><td>12.21</td><td>21.36</td></tr><tr><td>Traffic Noise</td><td>13.78</td><td>14.88</td><td>19.72</td></tr></tbody></table></div>
+<p class="note">数値は 0:05・0:08 の画面表示どおりです。<b>動画はベンチマーク名と測定条件を示していない</b>ため再現できず、本ページも別途測定していません。ナレーションは「ElevenLabs のようなものより良い」と言いますが、表の 3 列目の名前は <b>Scribe v3 Live</b> で、両者の対応は画面に書かれていません。</p>
+<figure><img src="../assets/frames/noise-table.jpg" alt="Noise Robustness table shown at 0:05" width="608" height="374" loading="eager"><figcaption><b>0:05</b> 動画のノイズ耐性の表画面 — 上部の黒帯・字幕・話者は切り落としています。</figcaption></figure>
+</section>
+<section id="s4">
+<p class="kicker">04</p>
+<h2>ライブ通話文字起こしのデモ（0:10–0:27）</h2>
+<p>動画で最も長いシーンです。航空会社の優先デスクの通話を、話者ごとに分けてリアルタイム文字起こしする UI を見せます。各発話には左にタイムコード（0:00 · 0:03 · 0:09 · 0:14）、話者チップ（<b>Maya · Priority Desk</b> は青緑、<b>Caller · Mobile PSTN</b> は青）、最後の発話には入力カーソル（|）が付きます。</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">タイムコード</th><th scope="col">話者チップ</th><th scope="col">画面の文字起こし</th></tr></thead><tbody><tr><td>0:00</td><td>Maya · Priority Desk</td><td>Bramble Air priority desk, Maya speaking. How can I help?</td></tr><tr><td>0:03</td><td>Caller · Mobile PSTN</td><td>Hi, Maya. My flight to Chicago just got canceled. Is there anything else leaving tonight?</td></tr><tr><td>0:09</td><td>Maya · Priority Desk</td><td>Oh, sorry to hear that. Which flight were you on and have you got your booking reference?</td></tr><tr><td>0:14</td><td>Caller · Mobile PSTN</td><td>It was flight 719.</td></tr></tbody></table></div>
+<figure><img src="../assets/frames/dialog.jpg" alt="Live call transcription UI with four timestamped turns and speaker chips" width="608" height="530" loading="eager"><figcaption><b>0:25</b> ライブ文字起こし UI — 4 ターン分が蓄積された画面。黄色のデモ翻訳字幕と話者は切り落としています。タイムコードから見て、0:14 の時点で約 15 秒の通話が文字起こし済みです。</figcaption></figure>
+<p class="note">通話はデモ用の英語シナリオで、韓国語のナレーションに別レイヤーの黄色字幕が翻訳を付けます（例：「시카고행 비행기가 방금 취소됐어요」「예약 번호도 갖고 계세요?」）。自動字幕は最後の行を「781편」と聞き取りますが、画面は <b>flight 719</b> と表示します — 画面の文字が優先です。</p>
+</section>
+<section id="s5">
+<p class="kicker">05</p>
+<h2>8 時間文字起こし · 単語単位タイムスタンプ（0:27–0:29）</h2>
+<p>スライドの見出しは <b>「Up to 8-hour transcription with word-level timestamps」</b>。段落は、会議・決算説明会・ポッドキャストは数時間に及ぶことが多く、Gemini Transcribe 1 は最大 8 時間の連続音声を記録の流れを失わずに処理し、事前録音の音声を Gemini 3.5 Transcribe より約 30% 速く処理すると述べます。単語単位タイムスタンプで同期字幕・字幕整列・コンプライアンス確認ツールをそのまま作れる、としています。</p><p>段落の下には小さなアプリ画面のスクリーンショットがあります（再生ボタンが重なって見えます）。このスライドの数字と文言は <code>blog.google</code> の資料を写したものに見え、動画自体は測定を示していません。</p>
+<figure><img src="../assets/frames/eight-hour.jpg" alt="Slide: Up to 8-hour transcription with word-level timestamps" width="608" height="590" loading="eager"><figcaption><b>0:27.8</b> 8 時間スライド — 段落と下部の UI スクリーンショット。青いナレーション字幕と話者は切り落としています。</figcaption></figure>
+<p class="note"><b>未検証の主張：</b>「8 時間」「約 30% 高速」はスライド記載の値そのままで、本ページでは測定していません。比較モデル名はスライドでは <b>Gemini 3.5 Transcribe</b>、表では <b>Gemini 3.5 Transcribe Live</b> と表記されています。</p>
+</section>
+<section id="s6">
+<p class="kicker">06</p>
+<h2>単語単位タイムスタンプのデモ（0:29–0:33）</h2>
+<p>最後のシーンは、文字起こし文中の単語を指すと開始・終了時刻が表示される UI です。上部の緑のピルには <b>「Somersetshire」· 00:00:03.80 - 00:00:05.08</b>、本文ではその単語が緑の下線で強調され、上に <b>00:00:03.80</b> のチップが付きます。1 行目には <b>00:00:01</b> のチップもあり、行の時刻も示します。</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">画面要素</th><th scope="col">表示値</th><th scope="col">読み方</th></tr></thead><tbody><tr><td>上部の緑のピル</td><td>「Somersetshire」· 00:00:03.80 – 00:00:05.08</td><td>選択した単語の開始・終了時刻</td></tr><tr><td>単語上のチップ</td><td>00:00:03.80</td><td>その単語が始まる位置</td></tr><tr><td>1 行目のチップ</td><td>00:00:01</td><td>1 行目（文頭）の時刻</td></tr><tr><td>ハイライト</td><td>Somersetshire の下線</td><td>単語単位で揃えた区間</td></tr><tr><td>本文</td><td>Sir Walter Elliot of Kellynch Hall in Somersetshire, was a man who for his own amusement never took up any book but the Baronetage. …</td><td>デモ用の英語文章（小説の冒頭）</td></tr></tbody></table></div>
+<figure><img src="../assets/frames/word-timestamps.jpg" alt="Word-level timestamp demo: Somersetshire highlighted with 00:00:03.80 to 00:00:05.08" width="608" height="590" loading="eager"><figcaption><b>0:32.5</b> 単語タイムスタンプのデモ — Somersetshire に 00:00:03.80–00:00:05.08 を表示。青い字幕と話者は切り落としています。</figcaption></figure>
+<p class="note">下部の字幕は「딱딱 정확하게 맞춰 가지고」（ぴたりと正確に合わせて）と言います。画面に出る時刻は 00:00:03.80–00:00:05.08 の 2 値だけで、他の単語のタイムスタンプは動画にありません。</p>
+</section>
+<section id="s7">
+<p class="kicker">07</p>
+<h2>制作方法とスペック</h2>
+<p>形式は 9:16 の縦型ショート（608×1080、30fps）。上部約 60% がスライド/デモ、下部に本棚を背景にマイク前の話者が座ります。字幕は 2 層です — <b>青い字幕</b>はナレーション、<b>黄色い字幕</b>はデモ通話の翻訳。最下部には <code>출처 : blog.google</code> が固定表示されます。</p>
+<div class="chartwrap"><svg viewBox="0 0 920 420" role="img" aria-label="9:16 縦型ショートのレイアウト図：上部にスライド帯、その下に青いナレーション字幕、下部に話者、最下部にクレジット" xmlns="http://www.w3.org/2000/svg"><rect x="70" y="18" width="190" height="380" rx="14" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><rect x="82" y="38" width="166" height="170" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/><rect x="100" y="72" width="130" height="16" fill="var(--rule)"/><rect x="100" y="104" width="96" height="24" fill="var(--track)"/><rect x="100" y="146" width="118" height="8" fill="var(--track)"/><rect x="100" y="162" width="84" height="8" fill="var(--track)"/><rect x="96" y="214" width="138" height="22" rx="11" fill="var(--accent)"/><rect x="112" y="223" width="106" height="4" rx="2" fill="var(--paper)"/><rect x="82" y="246" width="166" height="118" fill="var(--track)"/><circle cx="165" cy="290" r="22" fill="var(--ink-3)"/><path d="M118 364 Q165 312 212 364 Z" fill="var(--ink-3)"/><rect x="82" y="372" width="166" height="16" fill="var(--paper-2)"/><rect x="132" y="378" width="66" height="4" rx="2" fill="var(--accent)"/><line x1="262" y1="72" x2="312" y2="72" stroke="var(--rule)" stroke-width="1.2"/><circle cx="262" cy="72" r="3.5" fill="var(--paper-2)"/><text x="330" y="76" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">slide band</text><text x="330" y="96" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="14" fill="var(--ink)">スライド / UI デモ（上部、約 60%）</text><line x1="262" y1="152" x2="312" y2="152" stroke="var(--rule)" stroke-width="1.2"/><circle cx="262" cy="152" r="3.5" fill="var(--accent)"/><text x="330" y="156" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">caption</text><text x="330" y="176" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="14" fill="var(--ink)">青 = ナレーション、黄 = デモ翻訳</text><line x1="262" y1="234" x2="312" y2="234" stroke="var(--rule)" stroke-width="1.2"/><circle cx="262" cy="234" r="3.5" fill="var(--ink-3)"/><text x="330" y="238" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">presenter</text><text x="330" y="258" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="14" fill="var(--ink)">話者 + マイク（下部）</text><line x1="262" y1="302" x2="312" y2="302" stroke="var(--rule)" stroke-width="1.2"/><circle cx="262" cy="302" r="3.5" fill="var(--accent-2)"/><text x="330" y="306" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">credit</text><text x="330" y="326" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="14" fill="var(--ink)">固定表示「출처 : blog.google」</text><line x1="262" y1="364" x2="312" y2="364" stroke="var(--rule)" stroke-width="1.2"/><circle cx="262" cy="364" r="3.5" fill="var(--rule)"/><text x="330" y="368" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">caption bottom</text><text x="330" y="388" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="14" fill="var(--ink)">切り抜き規則：人物・字幕は入れない</text></svg><p class="chartcap">縦型ショートの画面構成 — 上からスライド帯、青いナレーション字幕、話者帯、クレジット表示。</p></div>
+<h3>rea-video の自動分解結果</h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">項目</th><th scope="col">値</th></tr></thead><tbody><tr><td>尺 · 解像度 · fps</td><td>33.53 秒 · 608×1080 · 30fps（9:16）</td></tr><tr><td>ショット数</td><td>5（0.0–4.2 / 4.2–10.0 / 10.0–27.1 / 27.1–29.5 / 29.5–33.5 秒）</td></tr><tr><td>制作方法の自動推定</td><td>CG/3D 83% · コード/テンプレート 17% — 信頼度 0.412（画素統計のみ、VLM 未使用）</td></tr><tr><td>検出したオーバーレイ</td><td>字幕 · タイトル · テキストラベル</td></tr><tr><td>音声</td><td>音声 64% の区間 · 持続的な音楽なし · SFX 候補 4 件（すべて低信頼の信号候補）· ラウドネス -14.9 dBFS</td></tr><tr><td>声の推定</td><td>ピッチ約 212Hz（女性寄り）· TTS かどうかは未確定</td></tr></tbody></table></div>
+<p class="small"><b>自動分類はあくまで参考です。</b>5 シーンは実際にはスライド画面＋話者のトーキングヘッドですが、画素統計ベースの分類器はスライドカードを 3D/コードレンダーと判定しました（信頼度 0.412）。話者のカットには人物が出るため、フレームは上部のスライド帯だけを切り出しています。</p>
+</section>
+<section id="s8">
+<p class="kicker">08</p>
+<h2>出典・免責</h2>
+<p>元動画：<a href='https://www.youtube.com/shorts/aNhTmFN3EiY' target='_blank' rel='noopener'>https://www.youtube.com/shorts/aNhTmFN3EiY</a> — 조코딩 JoCoding、「일레븐랩스 잡아버린 구글 음성인식 ㄷㄷ」、2026.12.17 公開、33.5 秒。</p><p>動画内のクレジット：<code>blog.google</code>（下部に固定表示）。説明欄には 조코딩 の書籍・AX コンサル・JoCoHunt のリンクと #Gemini #음성인식 #구글 のハッシュタグがあります。</p><p>本ページは学習目的の非公式な解剖で、Google や 조코딩 とは関係ありません。表の数値・画面文言・ナレーションは動画からの転記で、モデルの性能・提供状況・ベンチマーク条件は独自に検証していません。</p><p>フレームは元動画から切り出し、上部の黒帯・下部の字幕・話者を除いた引用画像です。元の mp4 は本サイトでホストしていません。権利者の要請があればフレームを削除します。</p>
+</section>
+</main>
+</div>
+</div>
+
+<footer><div class="wrap">
+  <div>元動画：<a href='https://www.youtube.com/shorts/aNhTmFN3EiY' target='_blank' rel='noopener'>조코딩 JoCoding</a><br>解剖：rea-video · 整理：dogebi</div>
+  <div>数値は動画の画面表示を引用したもので、独自検証はしていません。<br>2026.12.18 · スナップショット</div>
+</div></footer>
+<script>window.LANG='ja';</script>
+<script src="../assets/theme.js" defer></script>
+</body>
+</html>
