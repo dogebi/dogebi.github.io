@@ -133,15 +133,198 @@ def layout_svg(lang, aria, labels):
     return ''.join(parts)
 
 
+
+MONO = "ui-monospace,Consolas,monospace"
+SANS = "system-ui,'Malgun Gothic',sans-serif"
+
+
+def _panel(W, H):
+    return [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{{ARIA}}" xmlns="http://www.w3.org/2000/svg">',
+            f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="8" fill="var(--card)" stroke="var(--rule)" stroke-width="1"/>']
+
+
+def title_svg(aria):
+    W, H = 608, 434
+    q = _panel(W, H); q[0] = q[0].replace('{ARIA}', esc(aria))
+    q.append(f'<text x="{W/2}" y="168" text-anchor="middle" font-family="{SANS}" font-size="19" fill="var(--ink-2)">Introducing</text>')
+    q.append(f'<rect x="62" y="196" width="484" height="44" rx="3" fill="var(--accent)" opacity="0.18"/>')
+    q.append(f'<text x="{W/2}" y="228" text-anchor="middle" font-family="{SANS}" font-size="31" font-weight="700" fill="var(--ink)">Gemini Transcribe Live 1</text>')
+    q.append(f'<rect x="104" y="246" width="400" height="42" rx="3" fill="var(--accent)" opacity="0.18"/>')
+    q.append(f'<text x="{W/2}" y="277" text-anchor="middle" font-family="{SANS}" font-size="29" font-weight="700" fill="var(--ink)">&amp; Gemini Transcribe 1</text>')
+    # four-point sparkle
+    q.append(f'<path d="M304 344 q4 18 20 22 q-16 4 -20 22 q-4 -18 -20 -22 q16 -4 20 -22 z" fill="var(--accent-2)"/>')
+    q.append('</svg>')
+    return ''.join(q)
+
+
+NOISE_ROWS = [("Clean Speech", "10.34", "10.82", "19.09"),
+              ("Bg. Speech", "11.88", "14.39", "30.53"),
+              ("Media Noise", "11.18", "12.21", "21.36"),
+              ("Traffic Noise", "13.78", "14.88", "19.72")]
+
+
+def noise_svg(aria):
+    W, H = 608, 374
+    q = _panel(W, H); q[0] = q[0].replace('{ARIA}', esc(aria))
+    q.append(f'<text x="30" y="42" font-family="{SANS}" font-size="19" font-weight="700" fill="var(--ink)">Noise Robustness</text>')
+    q.append(f'<text x="232" y="42" font-family="{SANS}" font-size="12.5" fill="var(--ink-3)">Streaming · WER · Lower is better</text>')
+    x0, y0 = 30, 62
+    cw = [172, 134, 134, 134]
+    xs = [x0]
+    for w in cw:
+        xs.append(xs[-1] + w)
+    # header
+    hh = 50
+    q.append(f'<rect x="{x0}" y="{y0}" width="{xs[-1]-x0}" height="{hh}" fill="var(--thead)"/>')
+    q.append(f'<text x="{x0+10}" y="{y0+30}" font-family="{SANS}" font-size="12.5" font-weight="600" fill="var(--ink-2)">Benchmark</text>')
+    heads = [("Gemini", "Transcribe", "Live 1"), ("Gemini 3.5", "Transcribe", "Live"), ("Scribe", "v3 Live", "")]
+    for i, (h1, h2, h3) in enumerate(heads):
+        cx = (xs[i+1] + xs[i+2]) / 2
+        col = "var(--ink)" if i == 0 else "var(--ink-2)"
+        q.append(f'<text x="{cx}" y="{y0+19}" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="600" fill="{col}">{esc(h1)}</text>')
+        q.append(f'<text x="{cx}" y="{y0+34}" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="600" fill="{col}">{esc(h2)}</text>')
+        if h3:
+            q.append(f'<text x="{cx}" y="{y0+48}" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="600" fill="{col}">{esc(h3)}</text>')
+    # rows
+    rh = 52
+    for r, row in enumerate(NOISE_ROWS):
+        ry = y0 + hh + r * rh
+        q.append(f'<line x1="{x0}" y1="{ry}" x2="{xs[-1]}" y2="{ry}" stroke="var(--rule)" stroke-width="1"/>')
+        q.append(f'<text x="{x0+10}" y="{ry+31}" font-family="{SANS}" font-size="12.5" fill="var(--ink)">{esc(row[0])}</text>')
+        for c in range(3):
+            cx = (xs[c+1] + xs[c+2]) / 2
+            val = row[c+1]
+            col = "var(--ink)" if c == 0 else "var(--ink-2)"
+            wt = "700" if c == 0 else "400"
+            q.append(f'<text x="{cx}" y="{ry+31}" text-anchor="middle" font-family="{SANS}" font-size="13.5" font-weight="{wt}" fill="{col}">{esc(val)}</text>')
+    # grid + highlighted column (Gemini Transcribe Live 1)
+    by = y0 + hh + len(NOISE_ROWS) * rh
+    for i, x in enumerate(xs):
+        q.append(f'<line x1="{x}" y1="{y0}" x2="{x}" y2="{by}" stroke="var(--rule)" stroke-width="1"/>')
+    q.append(f'<rect x="{xs[1]}" y="{y0}" width="{xs[2]-xs[1]}" height="{by-y0}" fill="var(--accent)" opacity="0.10"/>')
+    q.append(f'<rect x="{xs[1]}" y="{y0}" width="{xs[2]-xs[1]}" height="{by-y0}" fill="none" stroke="var(--accent)" stroke-width="2"/>')
+    q.append(f'<rect x="{x0}" y="{y0}" width="{xs[-1]-x0}" height="{by-y0}" fill="none" stroke="var(--rule)" stroke-width="1"/>')
+    q.append(f'<line x1="{xs[-1]}" y1="{y0+hh}" x2="{xs[-1]}" y2="{by}" stroke="var(--rule)" stroke-width="1"/>')
+    q.append('</svg>')
+    return ''.join(q)
+
+
+DIALOG = [
+    ("0:00", "Maya · Priority Desk", "accent", ["Bramble Air priority desk, Maya", "speaking. How can I help?"]),
+    ("0:03", "Caller · Mobile PSTN", "accent-2", ["Hi. Maya. My flight to Chicago just got canceled.", "Is there anything else leaving tonight?"]),
+    ("0:09", "Maya · Priority Desk", "accent", ["Oh, sorry to hear that. Which flight were you", "on and have you got your booking reference?"]),
+    ("0:14", "Caller · Mobile PSTN", "accent-2", ["It was flight 719."]),
+]
+
+
+def dialog_svg(aria):
+    W, H = 608, 470
+    q = _panel(W, H); q[0] = q[0].replace('{ARIA}', esc(aria))
+    y = 26
+    for t, spk, col, lines in DIALOG:
+        q.append(f'<text x="26" y="{y+14}" font-family="{MONO}" font-size="10.5" fill="var(--ink-3)">{esc(t)}</text>')
+        chipw = 10 + len(spk) * 6.6
+        q.append(f'<rect x="66" y="{y-2}" width="{chipw:.0f}" height="22" rx="11" fill="var(--{col})" opacity="0.16"/>')
+        q.append(f'<circle cx="80" cy="{y+9}" r="3.4" fill="var(--{col})"/>')
+        q.append(f'<text x="89" y="{y+13}" font-family="{SANS}" font-size="11" font-weight="600" fill="var(--{col})">{esc(spk)}</text>')
+        q.append(f'<rect x="66" y="{y+28}" width="{W-66-26}" height="{len(lines)*25+18}" rx="8" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/>')
+        for i, ln in enumerate(lines):
+            q.append(f'<text x="82" y="{y+50+i*25}" font-family="{SANS}" font-size="14.5" fill="var(--ink)">{esc(ln)}</text>')
+        if len(lines) == 1:
+            q.append(f'<line x1="{82 + len(lines[0])*7.6 + 6:.0f}" y1="{y+38}" x2="{82 + len(lines[0])*7.6 + 6:.0f}" y2="{y+56}" stroke="var(--accent)" stroke-width="2"/>')
+        y += 28 + len(lines) * 25 + 18 + 16
+    q.append('</svg>')
+    return ''.join(q)
+
+
+EIGHT_LINES = [
+    "Meetings, earnings calls, and podcasts often",
+    "run for hours. Gemini Transcribe 1 can handle",
+    "continuous audio up to 8 hours long without",
+    "losing track of the recording, processing pre-",
+    "recorded audio ~30% faster than Gemini 3.5",
+    "Transcribe. Word-level timestamps let teams",
+    "build synced captions, subtitle alignment,",
+    "and compliance review tools out of the box.",
+]
+
+
+def eight_svg(aria):
+    W, H = 608, 590
+    q = _panel(W, H); q[0] = q[0].replace('{ARIA}', esc(aria))
+    q.append(f'<text x="30" y="52" font-family="{SANS}" font-size="24" font-weight="700" fill="var(--ink)">Up to</text>')
+    q.append(f'<rect x="100" y="28" width="98" height="34" rx="4" fill="var(--accent)" opacity="0.22"/>')
+    q.append(f'<text x="108" y="52" font-family="{SANS}" font-size="24" font-weight="700" fill="var(--ink)" textLength="82" lengthAdjust="spacingAndGlyphs">8-hour</text>')
+    q.append(f'<text x="214" y="52" font-family="{SANS}" font-size="24" font-weight="700" fill="var(--ink)">transcription with</text>')
+    q.append(f'<text x="30" y="86" font-family="{SANS}" font-size="24" font-weight="700" fill="var(--ink)">word-level timestamps</text>')
+    y = 136
+    for ln in EIGHT_LINES:
+        q.append(f'<text x="30" y="{y}" font-family="{SANS}" font-size="15.5" fill="var(--ink-2)">{esc(ln)}</text>')
+        y += 29
+    # abstract app UI mock (no screenshot)
+    mx, my, mw, mh = 128, 392, 352, 168
+    q.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh}" rx="10" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1.2"/>')
+    q.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="30" rx="10" fill="var(--thead)"/>')
+    q.append(f'<text x="{mx+14}" y="{my+20}" font-family="{SANS}" font-size="11.5" font-weight="600" fill="var(--ink-2)">Gemini Transcribe 1</text>')
+    q.append(f'<rect x="{mx+mw-70}" y="{my+9}" width="56" height="12" rx="6" fill="var(--accent)" opacity="0.5"/>')
+    # waveform bars
+    import math
+    for i in range(44):
+        bx = mx + 16 + i * 7
+        hgt = 8 + int(26 * abs(math.sin(i * 0.55) * math.cos(i * 0.21)) + 6 * ((i * 37) % 5) / 5)
+        q.append(f'<rect x="{bx}" y="{my+58 + (34-hgt)//2}" width="4" height="{hgt}" rx="1.5" fill="var(--accent)" opacity="{0.45 if i % 9 else 0.9}"/>')
+    q.append(f'<rect x="{mx+16}" y="{my+104}" width="{mw-32}" height="6" rx="3" fill="var(--track)"/>')
+    q.append(f'<rect x="{mx+16}" y="{my+104}" width="{(mw-32)*0.46:.0f}" height="6" rx="3" fill="var(--accent)"/>')
+    q.append(f'<circle cx="{mx+16 + (mw-32)*0.46:.0f}" cy="{my+107}" r="7" fill="var(--accent)"/>')
+    q.append(f'<text x="{mx+16}" y="{my+136}" font-family="{MONO}" font-size="10.5" fill="var(--ink-3)">00:00:00</text>')
+    q.append(f'<text x="{mx+mw-16}" y="{my+136}" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="var(--ink-3)">08:00:00</text>')
+    q.append('</svg>')
+    return ''.join(q)
+
+
+WORD_LINES = [
+    ("Sir Walter Elliot of Kellynch Hall in", None, None),
+    ("Somersetshire, was a man who for his", "Somersetshire", "00:00:03.80"),
+    ("own amusement never took up any", None, None),
+    ("book but the Baronetage. There he", None, None),
+    ("found occupation for an idle hour, and", None, None),
+    ("consolation in a distressed one. There", None, None),
+]
+
+
+def word_svg(aria):
+    W, H = 608, 590
+    q = _panel(W, H); q[0] = q[0].replace('{ARIA}', esc(aria))
+    # top range pill
+    q.append(f'<rect x="30" y="24" width="380" height="32" rx="16" fill="var(--accent)"/>')
+    q.append(f'<text x="48" y="45" font-family="{SANS}" font-size="14" font-weight="700" fill="var(--paper)">“Somersetshire”</text>')
+    q.append(f'<text x="196" y="45" font-family="{MONO}" font-size="13" fill="var(--paper)">00:00:03.80 – 00:00:05.08</text>')
+    # first-line chip
+    q.append(f'<rect x="30" y="80" width="84" height="24" rx="5" fill="var(--accent)" opacity="0.14"/>')
+    q.append(f'<text x="42" y="97" font-family="{MONO}" font-size="12.5" font-weight="700" fill="var(--accent)">00:00:01</text>')
+    y = 170
+    for ln, hi, chip in WORD_LINES:
+        if hi:
+            # word-start chip sits between the previous line and this one
+            q.append(f'<rect x="28" y="{y-54}" width="104" height="22" rx="5" fill="var(--accent)" opacity="0.18"/>')
+            q.append(f'<text x="40" y="{y-38}" font-family="{MONO}" font-size="12" font-weight="700" fill="var(--accent)">{esc(chip)}</text>')
+            q.append(f'<rect x="28" y="{y-25}" width="164" height="33" rx="4" fill="var(--accent)" opacity="0.20"/>')
+            q.append(f'<text x="32" y="{y}" font-family="{SANS}" font-size="18" font-weight="700" fill="var(--ink)" textLength="154" lengthAdjust="spacingAndGlyphs">{esc(hi)}</text>')
+            rest = ln[len(hi):]
+            q.append(f'<text x="194" y="{y}" font-family="{SANS}" font-size="18" fill="var(--ink)">{esc(rest)}</text>')
+        else:
+            q.append(f'<text x="30" y="{y}" font-family="{SANS}" font-size="18" fill="var(--ink)">{esc(ln)}</text>')
+        y += 62
+    q.append('</svg>')
+    return ''.join(q)
+
+
 def table(headers, rows):
     h = ''.join(f'<th scope="col">{x}</th>' for x in headers)
     body = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows)
     return f'<div class="tablewrap"><table><thead><tr>{h}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def figure(prefix, name, w, h, alt, cap):
-    return (f'<figure><img src="{prefix}assets/frames/{name}" alt="{esc(alt)}" '
-            f'width="{w}" height="{h}" loading="eager"><figcaption>{cap}</figcaption></figure>')
 
 
 # =============================== CONTENT ====================================
@@ -184,7 +367,7 @@ CONFIG = {
         ],
         "s2_tl_title": "장면 순서",
         "s2_tl": [
-            ("0:00–0:04", "타이틀 카드", "“Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1” — 보라·파랑 그라디언트 배경에 제미나이 스파클."),
+            ("0:00–0:04", "타이틀 카드", "“Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1” — 원본은 보라·파랑 그라디언트 배경에 제미나이 스파클(이 페이지 도판은 SVG 재현)."),
             ("0:04–0:10", "노이즈 강건성 표", "Clean Speech · Bg. Speech · Media Noise · Traffic Noise 4개 벤치마크 WER 비교."),
             ("0:10–0:27", "라이브 통화 전사 데모", "항공사 우선 창구 통화가 화자 칩·타임코드·타이핑 커서와 함께 실시간 전사."),
             ("0:27–0:29", "8시간 슬라이드", "“Up to 8-hour transcription with word-level timestamps” 문단 + 앱 UI 스크린샷."),
@@ -263,17 +446,27 @@ CONFIG = {
              ["오디오", "음성 64% 구간 · 지속 음악 없음 · SFX 후보 4개(모두 저신뢰 신호 후보) · 라우드니스 -14.9 dBFS"],
              ["음성 추정", "피치 약 212Hz(여성 쪽) · TTS 여부 미확정"]]
         ),
-        "s7_note": "<b>자동 분류는 참고용입니다.</b> 5개 장면은 실제로는 슬라이드 화면 + 발표자 토킹헤드 구성인데, 픽셀 통계 기반 분류기가 슬라이드 카드를 3D/코드 렌더로 읽었습니다(신뢰도 0.412). 발표자 컷은 인물이 나오므로 프레임에서는 상단 슬라이드 밴드만 잘라 썼습니다.",
+        "s7_note": "<b>자동 분류는 참고용입니다.</b> 5개 장면은 실제로는 슬라이드 화면 + 발표자 토킹헤드 구성인데, 픽셀 통계 기반 분류기가 슬라이드 카드를 3D/코드 렌더로 읽었습니다(신뢰도 0.412). 발표자 컷은 인물이 나오므로 프레임을 쓰지 않고, 모든 화면을 사진·인물 없이 SVG로 다시 그렸습니다(초상권).",
         # 08
         "s8_title": "출처·면책",
         "s8_p": [
             "원본 영상: <a href='https://www.youtube.com/shorts/aNhTmFN3EiY' target='_blank' rel='noopener'>https://www.youtube.com/shorts/aNhTmFN3EiY</a> — 조코딩 JoCoding, 「일레븐랩스 잡아버린 구글 음성인식 ㄷㄷ」, 2026.12.17 공개, 33.5초.",
             "영상에 표시된 자료 출처: <code>blog.google</code> (화면 하단 고정 표기). 영상 설명란에는 조코딩의 책·AX 컨설팅·조코헌트 링크와 해시태그 #Gemini #음성인식 #구글 이 있습니다.",
             "이 페이지는 공부 목적의 비공식 해부이며 구글·조코딩과 무관합니다. 표 수치·화면 문구·나레이션은 영상에서 옮긴 것이고, 모델 성능·가용성·벤치마크 조건을 독립 검증하지 않았습니다.",
-            "프레임은 원본 영상에서 추출해 상단 검은 띠·하단 자막·발표자를 잘라낸 인용 이미지입니다. 원본 mp4는 이 사이트에 호스팅하지 않으며, 권리자의 요청이 있으면 프레임을 내리겠습니다.",
+            "영상 화면은 슬라이드·UI를 사진이나 인물 없이 SVG로 다시 그린 것입니다(초상권). 원본 mp4는 이 사이트에 호스팅하지 않으며, 권리자의 요청이 있으면 게시를 중단하겠습니다.",
         ],
         "footer_left": "원본 영상: <a href='https://www.youtube.com/shorts/aNhTmFN3EiY' target='_blank' rel='noopener'>조코딩 JoCoding</a><br>영상 해부: rea-video · 정리: dogebi",
         "footer_right": "수치는 영상 화면 표시 인용이며 독립 검증하지 않았습니다.<br>2026.12.18 · 스냅샷",
+        's2_fig_cap': '<b>0:01</b> 타이틀 카드 — 영상 화면을 사진 없이 SVG로 다시 그린 것. 상단 검은 띠·한글 자막·발표자는 넣지 않았습니다.',
+        's2_fig_alt': '타이틀 카드 재현: Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1',
+        's3_fig_cap': '<b>0:05</b> 노이즈 강건성 표 화면 — 영상 화면을 SVG로 다시 그린 것(사진·인물 없음).',
+        's3_fig_alt': 'Noise Robustness 표 재현: 4개 벤치마크 × 3개 시스템 WER 값',
+        's4_fig_cap': '<b>0:25</b> 라이브 전사 UI — 4턴이 누적된 화면을 SVG로 다시 그린 것. 타임코드로 추정하면 ~15초 분량 통화가 0:14 시점에 전사되어 있습니다.',
+        's4_fig_alt': '라이브 통화 전사 UI 재현: 4개 턴의 타임코드·화자 칩·영문 발화',
+        's5_fig_cap': '<b>0:27.8</b> 8시간 슬라이드 — 문단과 하단 UI를 SVG로 다시 그린 것. 슬라이드 아래 자막·발표자는 넣지 않았습니다.',
+        's5_fig_alt': '8시간 슬라이드 재현: Up to 8-hour transcription with word-level timestamps 문단과 추상 UI 카드',
+        's6_fig_cap': '<b>0:32.5</b> 단어 타임스탬프 데모 — Somersetshire에 00:00:03.80–00:00:05.08 구간 표시. 하단 자막·발표자 없이 SVG로 다시 그렸습니다.',
+        's6_fig_alt': '단어 타임스탬프 데모 재현: Somersetshire 00:00:03.80–00:00:05.08 하이라이트',
     },
     "en": {
         "lang": "en", "name": "English", "home": "../", "prefix": "../",
@@ -311,7 +504,7 @@ CONFIG = {
         ],
         "s2_tl_title": "Scene order",
         "s2_tl": [
-            ("0:00–0:04", "Title card", "“Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1” — Gemini sparkle on a purple-blue gradient."),
+            ("0:00–0:04", "Title card", "“Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1” — original: Gemini sparkle on a purple-blue gradient (redrawn as SVG here)."),
             ("0:04–0:10", "Noise-robustness table", "Word error rate across four benchmarks: Clean Speech, Bg. Speech, Media Noise, Traffic Noise."),
             ("0:10–0:27", "Live call demo", "An airline priority-desk call transcribed live, with speaker chips, timestamps and a typing cursor."),
             ("0:27–0:29", "8-hour slide", "“Up to 8-hour transcription with word-level timestamps” paragraph plus a small app screenshot."),
@@ -385,16 +578,26 @@ CONFIG = {
              ["Audio", "Voice 64% of duration · no sustained music bed · 4 SFX candidates (all low-confidence signal candidates) · loudness -14.9 dBFS"],
              ["Voice guess", "Pitch ~212 Hz (female-leaning) · TTS or human unconfirmed"]]
         ),
-        "s7_note": "<b>The automatic classification is only a hint.</b> The five scenes are actually slide screens plus a presenter talking head, but the pixel-statistics classifier read the slide cards as 3D/code renders (confidence 0.412). Because the presenter cuts show a person, the frames here use only the cropped slide band.",
+        "s7_note": "<b>The automatic classification is only a hint.</b> The five scenes are actually slide screens plus a presenter talking head, but the pixel-statistics classifier read the slide cards as 3D/code renders (confidence 0.412). Because the presenter cuts show a person, the page ships no video frames at all — every screen is an SVG redraw with no photo or person (portrait rights).",
         "s8_title": "Sources and caveats",
         "s8_p": [
             "Original video: <a href='https://www.youtube.com/shorts/aNhTmFN3EiY' target='_blank' rel='noopener'>https://www.youtube.com/shorts/aNhTmFN3EiY</a> — 조코딩 JoCoding, “일레븐랩스 잡아버린 구글 음성인식 ㄷㄷ”, published 2026.12.17, 33.5 s.",
             "Source credited in the video: <code>blog.google</code> (pinned at the bottom). The description links JoCoding's book, AX consulting and JoCoHunt, and carries #Gemini #음성인식 #구글.",
             "This page is an unofficial study teardown, unaffiliated with Google or JoCoding. Table values, on-screen copy and narration are transcribed from the video; model performance, availability and benchmark conditions were not independently verified.",
-            "Frames are stills extracted from the source video with the top black bar, bottom captions and presenter cropped away. The original mp4 is not hosted here; frames will be removed on a rights holder's request.",
+            "Every screen is an SVG redraw of the video's slides and UI, with no photo or person in it (portrait rights). The original mp4 is not hosted here; the page will be taken down on a rights holder's request.",
         ],
         "footer_left": "Source video: <a href='https://www.youtube.com/shorts/aNhTmFN3EiY' target='_blank' rel='noopener'>조코딩 JoCoding</a><br>Teardown: rea-video · Notes: dogebi",
         "footer_right": "Figures are quoted from the video and not independently verified.<br>2026.12.18 · snapshot",
+        's2_fig_cap': '<b>0:01</b> Title card — the screen redrawn as SVG, no photo. Top bar, Korean caption and presenter omitted.',
+        's2_fig_alt': 'Redrawn title card: Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1',
+        's3_fig_cap': '<b>0:05</b> The noise-robustness table screen — redrawn as SVG, no photo or person.',
+        's3_fig_alt': 'Redrawn Noise Robustness table: four benchmarks × three systems WER',
+        's4_fig_cap': '<b>0:25</b> Live transcription UI with four turns accumulated, redrawn as SVG. By the timestamps, roughly 15 seconds of call are transcribed by the 0:14 mark.',
+        's4_fig_alt': 'Redrawn live call transcription UI: four turns with timecodes, speaker chips and English speech',
+        's5_fig_cap': '<b>0:27.8</b> 8-hour slide — paragraph and bottom UI redrawn as SVG; the caption and presenter below are omitted.',
+        's5_fig_alt': 'Redrawn 8-hour slide: Up to 8-hour transcription with word-level timestamps paragraph and abstract UI card',
+        's6_fig_cap': '<b>0:32.5</b> Word-timestamp demo — Somersetshire marked 00:00:03.80–00:00:05.08, redrawn as SVG without caption or presenter.',
+        's6_fig_alt': 'Redrawn word-timestamp demo: Somersetshire 00:00:03.80–00:00:05.08 highlight',
     },
     "zh": {
         "lang": "zh", "name": "中文", "home": "../", "prefix": "../",
@@ -432,7 +635,7 @@ CONFIG = {
         ],
         "s2_tl_title": "镜头顺序",
         "s2_tl": [
-            ("0:00–0:04", "标题卡", "“Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1”——紫蓝渐变底上的 Gemini 星标。"),
+            ("0:00–0:04", "标题卡", "“Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1”——原画面为紫蓝渐变底上的 Gemini 星标（本页为 SVG 重绘）。"),
             ("0:04–0:10", "噪声鲁棒性表", "Clean Speech、Bg. Speech、Media Noise、Traffic Noise 四项基准的 WER 对比。"),
             ("0:10–0:27", "实时通话转写演示", "航空公司优先服务台通话实时转写，带说话人标签、时间码与打字光标。"),
             ("0:27–0:29", "8 小时幻灯片", "“Up to 8-hour transcription with word-level timestamps”段落配一张小型应用界面截图。"),
@@ -506,16 +709,26 @@ CONFIG = {
              ["音频", "人声占 64% 时长 · 无持续背景音乐 · 4 个音效候选（均为低置信信号候选）· 响度 -14.9 dBFS"],
              ["人声推断", "音高约 212Hz（偏女声）· 是否 TTS 未确定"]]
         ),
-        "s7_note": "<b>自动分类仅供参考。</b>五个镜头实际是幻灯片画面加讲述者上下分屏，但像素统计分类器把幻灯片卡片判成了 3D/代码渲染（置信度 0.412）。讲述者镜头含人物，因此本页帧图只裁取上方幻灯片带。",
+        "s7_note": "<b>自动分类仅供参考。</b>五个镜头实际是幻灯片画面加讲述者上下分屏，但像素统计分类器把幻灯片卡片判成了 3D/代码渲染（置信度 0.412）。讲述者镜头含人物，因此本页不放入任何视频帧，所有画面都重绘为无照片、无人物的 SVG（肖像权）。",
         "s8_title": "来源与免责",
         "s8_p": [
             "原视频：<a href='https://www.youtube.com/shorts/aNhTmFN3EiY' target='_blank' rel='noopener'>https://www.youtube.com/shorts/aNhTmFN3EiY</a>——조코딩 JoCoding，「일레븐랩스 잡아버린 구글 음성인식 ㄷㄷ」，2026.12.17 发布，33.5 秒。",
             "片中标注来源：<code>blog.google</code>（画面底部固定显示）。视频简介含 조코딩 的书籍、AX 咨询与 JoCoHunt 链接，以及话题标签 #Gemini #음성인식 #구글。",
             "本页为学习目的的非官方拆解，与谷歌及 조코딩 无关。表格数值、画面文案与旁白均转述自视频，未独立验证模型性能、可用性与基准条件。",
-            "帧图取自原视频，已裁掉顶部黑边、底部字幕与讲述者。本网站不托管原 mp4；如权利方提出要求，将撤下帧图。",
+            "所有画面都是将视频中的幻灯片与界面重绘的无照片、无人物 SVG（肖像权）。本网站不托管原 mp4；如权利方提出要求，将停止发布本页。",
         ],
         "footer_left": "原视频：<a href='https://www.youtube.com/shorts/aNhTmFN3EiY' target='_blank' rel='noopener'>조코딩 JoCoding</a><br>拆解：rea-video · 整理：dogebi",
         "footer_right": "数值引用自视频画面，未经独立验证。<br>2026.12.18 · 快照",
+        's2_fig_cap': '<b>0:01</b> 标题卡——以 SVG 重画画面，无照片。未放入顶部黑边、韩文字幕与讲述者。',
+        's2_fig_alt': '标题卡重绘：Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1',
+        's3_fig_cap': '<b>0:05</b> 片中的噪声鲁棒性表画面——以 SVG 重画，无照片、无人物。',
+        's3_fig_alt': 'Noise Robustness 表重绘：四个基准 × 三个系统的 WER',
+        's4_fig_cap': '<b>0:25</b> 实时转写界面，已累积四轮发言，以 SVG 重画。按时间码估算，到 0:14 时约 15 秒通话已完成转写。',
+        's4_fig_alt': '实时通话转写界面重绘：四轮发言的时间码、说话人标签与英文台词',
+        's5_fig_cap': '<b>0:27.8</b> 8 小时幻灯片——段落与底部界面以 SVG 重画；未放入字幕与讲述者。',
+        's5_fig_alt': '8 小时幻灯片重绘：Up to 8-hour transcription with word-level timestamps 段落与抽象界面卡',
+        's6_fig_cap': '<b>0:32.5</b> 词级时间戳演示——Somersetshire 标注 00:00:03.80–00:00:05.08，以 SVG 重画，无字幕与讲述者。',
+        's6_fig_alt': '词级时间戳演示重绘：Somersetshire 00:00:03.80–00:00:05.08 高亮',
     },
     "ja": {
         "lang": "ja", "name": "日本語", "home": "../", "prefix": "../",
@@ -553,7 +766,7 @@ CONFIG = {
         ],
         "s2_tl_title": "シーンの順序",
         "s2_tl": [
-            ("0:00–0:04", "タイトルカード", "「Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1」— 紫と青のグラデーションに Gemini のスパークル。"),
+            ("0:00–0:04", "タイトルカード", "「Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1」— 元は紫と青のグラデーションに Gemini のスパークル（本ページは SVG 再現）。"),
             ("0:04–0:10", "ノイズ耐性の表", "Clean Speech・Bg. Speech・Media Noise・Traffic Noise の 4 ベンチマークの WER 比較。"),
             ("0:10–0:27", "ライブ通話デモ", "航空会社の優先デスク通話が、話者チップ・タイムコード・入力カーソル付きでリアルタイム文字起こし。"),
             ("0:27–0:29", "8 時間スライド", "「Up to 8-hour transcription with word-level timestamps」の段落と小さなアプリ画面。" ),
@@ -627,16 +840,26 @@ CONFIG = {
              ["音声", "音声 64% の区間 · 持続的な音楽なし · SFX 候補 4 件（すべて低信頼の信号候補）· ラウドネス -14.9 dBFS"],
              ["声の推定", "ピッチ約 212Hz（女性寄り）· TTS かどうかは未確定"]]
         ),
-        "s7_note": "<b>自動分類はあくまで参考です。</b>5 シーンは実際にはスライド画面＋話者のトーキングヘッドですが、画素統計ベースの分類器はスライドカードを 3D/コードレンダーと判定しました（信頼度 0.412）。話者のカットには人物が出るため、フレームは上部のスライド帯だけを切り出しています。",
+        "s7_note": "<b>自動分類はあくまで参考です。</b>5 シーンは実際にはスライド画面＋話者のトーキングヘッドですが、画素統計ベースの分類器はスライドカードを 3D/コードレンダーと判定しました（信頼度 0.412）。話者のカットには人物が出るため、本ページは動画フレームを一切使わず、すべての画面を写真・人物なしの SVG で描き直しています（肖像権）。",
         "s8_title": "出典・免責",
         "s8_p": [
             "元動画：<a href='https://www.youtube.com/shorts/aNhTmFN3EiY' target='_blank' rel='noopener'>https://www.youtube.com/shorts/aNhTmFN3EiY</a> — 조코딩 JoCoding、「일레븐랩스 잡아버린 구글 음성인식 ㄷㄷ」、2026.12.17 公開、33.5 秒。",
             "動画内のクレジット：<code>blog.google</code>（下部に固定表示）。説明欄には 조코딩 の書籍・AX コンサル・JoCoHunt のリンクと #Gemini #음성인식 #구글 のハッシュタグがあります。",
             "本ページは学習目的の非公式な解剖で、Google や 조코딩 とは関係ありません。表の数値・画面文言・ナレーションは動画からの転記で、モデルの性能・提供状況・ベンチマーク条件は独自に検証していません。",
-            "フレームは元動画から切り出し、上部の黒帯・下部の字幕・話者を除いた引用画像です。元の mp4 は本サイトでホストしていません。権利者の要請があればフレームを削除します。",
+            "すべての画面は動画のスライド・UI を写真・人物なしで SVG に描き直したものです（肖像権）。元の mp4 は本サイトでホストしていません。権利者の要請があれば公開を停止します。",
         ],
         "footer_left": "元動画：<a href='https://www.youtube.com/shorts/aNhTmFN3EiY' target='_blank' rel='noopener'>조코딩 JoCoding</a><br>解剖：rea-video · 整理：dogebi",
         "footer_right": "数値は動画の画面表示を引用したもので、独自検証はしていません。<br>2026.12.18 · スナップショット",
+        's2_fig_cap': '<b>0:01</b> タイトルカード — 画面を SVG で描き直したもの（写真なし）。黒帯・韓国語字幕・話者は入れていません。',
+        's2_fig_alt': 'タイトルカード再現：Introducing Gemini Transcribe Live 1 & Gemini Transcribe 1',
+        's3_fig_cap': '<b>0:05</b> ノイズ耐性の表画面 — 画面を SVG で描き直したもの（写真・人物なし）。',
+        's3_fig_alt': 'Noise Robustness 表の再現：4 ベンチマーク × 3 システムの WER',
+        's4_fig_cap': '<b>0:25</b> ライブ文字起こし UI — 4 ターン蓄積した画面を SVG で描き直したもの。タイムコードから見て、0:14 時点で約 15 秒の通話が文字起こし済みです。',
+        's4_fig_alt': 'ライブ通話文字起こし UI の再現：4 ターンのタイムコード・話者チップ・英語発話',
+        's5_fig_cap': '<b>0:27.8</b> 8 時間スライド — 段落と下部 UI を SVG で描き直したもの。字幕と話者は入れていません。',
+        's5_fig_alt': '8 時間スライドの再現：Up to 8-hour transcription with word-level timestamps の段落と抽象 UI カード',
+        's6_fig_cap': '<b>0:32.5</b> 単語タイムスタンプのデモ — Somersetshire に 00:00:03.80–00:00:05.08 を表示。字幕・話者なしで SVG に描き直しました。',
+        's6_fig_alt': '単語タイムスタンプのデモ再現：Somersetshire 00:00:03.80–00:00:05.08 ハイライト',
     },
 }
 
@@ -669,7 +892,7 @@ def build_page(code):
 <p class="kicker">02</p>
 <h2>{esc(d["s2_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s2_p"])}
-<figure><img src="{prefix}assets/frames/title.jpg" alt="{esc(d["title"][:80])}" width="608" height="434" loading="eager"><figcaption>{d["s2_fig_cap"]}</figcaption></figure>
+<div class="chartwrap">{title_svg(d["s2_fig_alt"])}<p class="chartcap">{d["s2_fig_cap"]}</p></div>
 <h3>{esc(d["s2_tl_title"])}</h3>
 <div class="timeline">{tl_rows}</div>
 </section>'''
@@ -683,7 +906,7 @@ def build_page(code):
 <div class="chartwrap">{wer_svg(code, d["s3_svg_aria"], legend)}<p class="chartcap">{esc(d["s3_svg_cap"])}</p></div>
 {d["s3_table"]}
 <p class="note">{d["s3_note"]}</p>
-<figure><img src="{prefix}assets/frames/noise-table.jpg" alt="Noise Robustness table shown at 0:05" width="608" height="374" loading="eager"><figcaption>{d["s3_fig_cap"]}</figcaption></figure>
+<div class="chartwrap">{noise_svg(d["s3_fig_alt"])}<p class="chartcap">{d["s3_fig_cap"]}</p></div>
 </section>'''
 
     # section 4
@@ -692,7 +915,7 @@ def build_page(code):
 <h2>{esc(d["s4_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s4_p"])}
 {d["s4_tbl"]}
-<figure><img src="{prefix}assets/frames/dialog.jpg" alt="Live call transcription UI with four timestamped turns and speaker chips" width="608" height="530" loading="eager"><figcaption>{d["s4_fig_cap"]}</figcaption></figure>
+<div class="chartwrap">{dialog_svg(d["s4_fig_alt"])}<p class="chartcap">{d["s4_fig_cap"]}</p></div>
 <p class="note">{d["s4_note"]}</p>
 </section>'''
 
@@ -701,7 +924,7 @@ def build_page(code):
 <p class="kicker">05</p>
 <h2>{esc(d["s5_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s5_p"])}
-<figure><img src="{prefix}assets/frames/eight-hour.jpg" alt="Slide: Up to 8-hour transcription with word-level timestamps" width="608" height="590" loading="eager"><figcaption>{d["s5_fig_cap"]}</figcaption></figure>
+<div class="chartwrap">{eight_svg(d["s5_fig_alt"])}<p class="chartcap">{d["s5_fig_cap"]}</p></div>
 <p class="note">{d["s5_note"]}</p>
 </section>'''
 
@@ -711,7 +934,7 @@ def build_page(code):
 <h2>{esc(d["s6_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s6_p"])}
 {d["s6_tbl"]}
-<figure><img src="{prefix}assets/frames/word-timestamps.jpg" alt="Word-level timestamp demo: Somersetshire highlighted with 00:00:03.80 to 00:00:05.08" width="608" height="590" loading="eager"><figcaption>{d["s6_fig_cap"]}</figcaption></figure>
+<div class="chartwrap">{word_svg(d["s6_fig_alt"])}<p class="chartcap">{d["s6_fig_cap"]}</p></div>
 <p class="note">{d["s6_note"]}</p>
 </section>'''
 
