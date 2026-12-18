@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI가 글 대신 화면으로 답하는 법 — A2UI vs OpenUI 해부</title>
+<meta name="description" content="Solostack의 2분 57초 세로 쇼츠 해부: 구글 A2UI와 Thesys OpenUI가 챗봇 답을 화면으로 보내는 구조(메뉴판·주문서), JSON vs 한줄 문법, 토큰 1,362 vs 2,823 비교, 고르는 기준.">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/a2ui-openui-1213/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/a2ui-openui-1213/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/a2ui-openui-1213/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/a2ui-openui-1213/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/a2ui-openui-1213/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>영상 해부 노트 / 2026.12.18</span>
+  <span class="right">
+    <span class="langs">
+      <a class="on" href="">KO</a>
+      <a class="" href="en/">EN</a>
+      <a class="" href="zh/">中文</a>
+      <a class="" href="ja/">日本語</a>
+    </span>
+    <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+  </span>
+</div></div>
+
+<header class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker">쇼츠 해부 · A2UI · OpenUI · Generative UI</p>
+      <h1>글로 되묻지 말고<br><em>화면으로</em> 답하게<br>하는 법</h1>
+      <p class="lede">Solostack이 2026년 12월 13일 올린 2분 57초 세로 쇼츠입니다. 챗봇이 “몇 시요? 몇 명이요?”라고 글로 되묻는 대신 시간표·인원 칸·예매 버튼이 달린 화면으로 답하게 하는 두 방법 — 구글의 <b>A2UI</b>와 Thesys의 <b>OpenUI</b> — 를 식당 주문서에 빗대어 정리합니다.</p>
+    </div>
+    <dl class="hero-meta"><dt>원본</dt><dd>Solostack<br>「AI가 글 대신 화면으로 답하는 법, A2UI vs OpenUI」 (Shorts)</dd><dt>공개</dt><dd>2026.12.13 · 조회 7,872 (캡처 시점)</dd><dt>영상</dt><dd>2:57 (176.7초) · 1080×1920 30fps · 세로 9:16</dd><dt>한 줄 요약</dt><dd>앱이 정한 부품 목록 + AI의 주문서 → 앱이 그리는 화면</dd></dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">목차</div>
+  <a href="#s1">한눈에</a><a href="#s2">글 대신 화면으로</a><a href="#s3">식당 비유: 메뉴판·주문서·필터</a><a href="#s4">왕복하는 화면</a><a href="#s5">A2UI vs OpenUI</a><a href="#s6">문법과 토큰</a><a href="#s7">남은 차이와 고르는 기준</a><a href="#s8">제작 방식·출처</a>
+</aside>
+<main>
+<section id="s1">
+<p class="kicker">01</p>
+<h2>한눈에</h2>
+<p>영상의 주장은 이렇습니다. 챗봇이 답할 때 “몇 시요? 몇 명이요?”처럼 글로 되묻는 대신, <b>시간표·인원 칸·예매 버튼이 달린 화면</b>으로 바로 답하게 할 수 있고, 이때 AI가 화면 코드를 직접 짜서 보내는 것이 아니라 <b>앱이 미리 정해 둔 부품 목록(메뉴판)</b>에서 골라 <b>주문서</b>만 쓴다는 것. 화면은 앱이 자기 부품으로 그리고, 버튼으로 고른 값은 다시 AI에게 돌아가 다음 화면의 주문서가 됩니다.</p><p>그 주문서를 쓰는 방법이 두 가지입니다. 구글의 <b>A2UI</b>는 표준 JSON 메시지로 쓰고(10월 27일 공개한 짧은 문법 <b>Express</b>가 지금 개발 도구 기본 형식), Thesys의 <b>OpenUI</b>는 한 줄에 부품 하나를 적는 <b>OpenUI Lang</b>을 앱이 그대로 읽습니다. 영상은 깃허브 트렌딩 1위, 토큰 수 비교, 호환성, 설치 명령까지 짚으며 둘을 고르는 기준을 제시합니다.</p>
+<div class="kpis"><div class="kpi"><span class="v">2:57</span><span class="k">영상 길이 (176.7초)</span></div><div class="kpi"><span class="v">1,362 vs 2,823</span><span class="k">화면 하나당 토큰 (OpenUI 팀 자체 측정)</span></div><div class="kpi"><span class="v">+6,157</span><span class="k">OpenUI 일주일 별 (누적 22,305)</span></div><div class="kpi"><span class="v">20샷</span><span class="k">rea-video 자동 분해</span></div></div>
+<h3>영상이 주장하는 것 · 확인 방법</h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">주장</th><th scope="col">영상에서 확인되는 근거</th><th scope="col">이 페이지의 태도</th></tr></thead><tbody><tr><td>글 대신 화면으로 답한다</td><td>0:00–0:11 휴대폰 목업 — 서울→부산 시간표, 인원 칸, 예매 버튼</td><td>화면 인용</td></tr><tr><td>AI는 코드가 아니라 주문서만 쓴다</td><td>0:14–0:44 메뉴판·주문서 카드 + A2UI 1.0 updateComponents 예시</td><td>나레이션·화면 인용</td></tr><tr><td>메뉴에 없는 부품은 걸러진다</td><td>0:52 메뉴에 없으면? 카드 — OpenUI 문서 “Component dropped”</td><td>화면 인용</td></tr><tr><td>A2UI = JSON / OpenUI = 한 줄 메모</td><td>1:12–1:40 정식 양식 vs 한 줄 메모 — 코드 카드</td><td>화면 인용</td></tr><tr><td>OpenUI 깃허브 주간 1위</td><td>1:17–1:20 Trending 카드: 2026-12-10 기준 +6,157 · 누적 22,305</td><td>화면 인용</td></tr><tr><td>토큰 1,362 vs 2,823</td><td>1:44–1:54 OUTPUT 막대 — OpenUI 팀 자체 측정, 화면 46개·모델 6개</td><td>자체 측정 수치로 표시</td></tr><tr><td>구글도 Express 공개 (2026-10-27)</td><td>1:55–2:10 blog.google 카드 — Fast, reliable A2UI…</td><td>화면 인용</td></tr><tr><td>호환: CopilotKit 1.0 · Gemini Enterprise 0.8·0.9</td><td>2:20–2:31 다른 식당도 읽는다 일러스트 + 문서 카드</td><td>화면 인용</td></tr><tr><td>두 짧은 문법의 동일 조건 비교는 아직 없음</td><td>설명란 명시</td><td>그대로 표시</td></tr></tbody></table></div>
+</section>
+<section id="s2">
+<p class="kicker">02</p>
+<h2>글 대신 화면으로: 기차표 예매 목업</h2>
+<p>도입부는 챗봇이 기차표를 알아봐 달라는 질문에 글로만 되묻는 장면과, 같은 질문에 화면으로 답하는 장면을 비교합니다. 오른쪽 검은 패널에는 “실제로는 챗봇이 받는 메시지”라는 제목으로 A2UI 1.0 형식 예시가 놓입니다: <code>ChoicePicker</code>(시간표), <code>TextField</code>(인원), <code>Button</code>(예매)가 배열로 나열됩니다.</p><p>핵심 구분은 “AI가 화면 코드를 직접 짜서 보내는 걸까요?” → “아니고”로 시작합니다. AI가 보내는 것은 실행 코드가 아니라 <b>어떤 부품을 어디에 놓을지 적은 주문서</b>이고, 화면은 앱이 그립니다.</p>
+<figure><img src="assets/frames/problem.jpg" alt="Phone mock of a train booking screen next to an A2UI 1.0 message example" width="1080" height="930" loading="eager"><figcaption><b>0:08</b> 휴대폰 목업(서울→부산, 10:00·10:30·11:00, 인원 2, 예매 버튼)과 오른쪽 A2UI 1.0 형식 예시 패널. 하단 자막 상자는 잘라냈습니다.</figcaption></figure>
+</section>
+<section id="s3">
+<p class="kicker">03</p>
+<h2>식당 비유: 메뉴판 · 주문서 · 필터</h2>
+<p>앱은 먼저 <b>메뉴판</b>을 정해 둡니다. 카드·버튼·입력 칸처럼 쓸 수 있는 부품 목록이고, 화면 아래 A2UI 기본 카탈로그 예시(<code>Card</code>, <code>Button</code>, <code>TextField</code> … 기본 부품 18개)가 붙습니다. 개발 도구가 이 목록을 AI 지시문에 미리 넣어 줍니다.</p><p>AI는 그 목록에서 골라 <b>주문서</b>만 씁니다. 기차표라면 “시간표 카드 하나, 그 밑에 인원 칸, 맨 아래 예매 버튼” 식입니다. 예전 챗봇의 버튼은 만든 사람이 미리 정해 둔 하나였지만, 여기서는 질문마다 AI가 부품과 배치를 그때그때 고릅니다. AI가 메뉴에 없는 부품을 적으면 개발 도구가 걸러 내 앱에 그리지 않습니다.</p>
+<figure><img src="assets/frames/menu.jpg" alt="Menu card listing card, button and input parts, with A2UI base catalog summary" width="1080" height="930" loading="eager"><figcaption><b>0:22</b> 메뉴판 카드(카드·버튼·입력칸)와 아래 A2UI 기본 카탈로그 catalog.json 요약.</figcaption></figure>
+<figure><img src="assets/frames/order-sheet.jpg" alt="The AI writes only an order sheet: notepad and A2UI updateComponents example" width="1080" height="930" loading="eager"><figcaption><b>0:28</b> AI는 주문서만 쓴다 — 주문서 메모와 A2UI 1.0 updateComponents 예시.</figcaption></figure>
+<figure><img src="assets/frames/filter.jpg" alt="What if a part is not on the menu: validation drops it, quoting OpenUI docs" width="1080" height="930" loading="eager"><figcaption><b>0:52</b> 메뉴에 없으면? — 목록에 없는 부품은 버려진다(OpenUI 문서의 Component dropped / validates that each component exists in the catalog 인용).</figcaption></figure>
+</section>
+<section id="s4">
+<p class="kicker">04</p>
+<h2>왕복하는 화면: 버튼 → 값 → 다음 주문서</h2>
+<p>예매 버튼을 누르면 고른 시간(10:30)과 인원(2)이 다시 AI에게 넘어가고, AI는 그 값을 보고 다음 화면의 주문서를 씁니다. 기차표라면 좌석 고르는 화면(좌석 표 · 확인 버튼)이 됩니다. 실제로 표를 사는 일은 앱에 연결해 둔 예매 서비스가 합니다.</p><p>즉 화면은 한 번 그리고 끝나는 카드가 아니라 <b>주문서 → 화면 → 선택값 → AI → 새 주문서</b>의 왕복입니다. AI는 “어떤 부품을 어디에 놓을지”만 정하고, 실행·결제·발권은 앱과 그 뒤의 서비스가 맡습니다.</p>
+<div class="chartwrap"><svg viewBox="0 0 920 250" role="img" aria-label="4단계 왕복 도식: AI 주문서 → 앱이 화면을 그림 → 사용자가 선택 → 선택값이 AI로 돌아가 새 주문서" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="46" cy="66" r="11" fill="var(--accent)"/><text x="46" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">1</text><text x="108.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">주문서</text><text x="108.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">AI가 부품·배치만 지정</text><path d="M198 87 H216" stroke="var(--accent)" stroke-width="1.8"/><path d="M220 87 l-6 -4 v8 z" fill="var(--accent)"/><rect x="226" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="248" cy="66" r="11" fill="var(--accent)"/><text x="248" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">2</text><text x="310.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">화면</text><text x="310.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">앱이 자기 부품으로 그림</text><path d="M400 87 H418" stroke="var(--accent)" stroke-width="1.8"/><path d="M422 87 l-6 -4 v8 z" fill="var(--accent)"/><rect x="428" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="450" cy="66" r="11" fill="var(--accent)"/><text x="450" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">3</text><text x="512.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">선택</text><text x="512.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">시간·인원·버튼 누름</text><path d="M602 87 H620" stroke="var(--accent)" stroke-width="1.8"/><path d="M624 87 l-6 -4 v8 z" fill="var(--accent)"/><rect x="630" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="652" cy="66" r="11" fill="var(--accent)"/><text x="652" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">4</text><text x="714.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">새 주문서</text><text x="714.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">AI가 다음 화면을 씀</text><path d="M790 140 V180 H48 V140" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 4"/><text x="460.0" y="202" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">선택값이 다시 AI에게 → 다음 화면 주문서</text><text x="460.0" y="232" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" fill="var(--ink-2)">실제 결제·발권은 앱에 연결된 서비스가 처리</text></svg><p class="chartcap">왕복 구조를 다시 그린 도식 — AI가 주문서를 쓰면 앱이 화면을 그리고, 선택값이 AI에게 돌아가 새 주문서가 됩니다. 결제·발권은 앱의 서비스가 합니다.</p></div>
+<figure><img src="assets/frames/loop.jpg" alt="Seat selection screen after choosing a train, with the AI&#x27;s new order sheet below" width="1080" height="930" loading="eager"><figcaption><b>1:04</b> 선택 뒤의 화면 — 왼쪽 좌석/확인 화면, 오른쪽 AI의 새 주문서(A2UI 1.0 updateComponents: seats · ok).</figcaption></figure>
+</section>
+<section id="s5">
+<p class="kicker">05</p>
+<h2>두 오픈소스: 구글 A2UI vs Thesys OpenUI</h2>
+<p>영상이 비교하는 두 프로젝트는 구글의 <b>A2UI</b>(2025년 12월 15일 소개 글, 화면 인용)와 Thesys의 <b>OpenUI</b>(“The Open Standard for Generative UI”, GitHub 주간 트렌딩 1위)입니다. OpenUI는 2026년 12월 10일 기준 주간 트렌딩에서 1위였고, 화면 카운터는 일주일 새 별 <b>+6,157</b>(누적 <b>22,305</b>)까지 올라갑니다.</p><p>영상 설명란은 “AI가 쓰는 문법이 둘은 다르다 — A2UI는 원래 표준 JSON, OpenUI는 한 줄 메모”로 요약합니다.</p>
+<figure><img src="assets/frames/two-projects.jpg" alt="Left: A2UI announcement post; right: OpenUI README" width="1080" height="930" loading="eager"><figcaption><b>1:12</b> 정식 양식 vs 한 줄 메모 — 왼쪽 A2UI 소개 글(2025-12-15), 오른쪽 OpenUI README.</figcaption></figure>
+<figure><img src="assets/frames/trending.jpg" alt="GitHub Trending weekly card: thesysdev/openui, +6,157 stars this week, 22,305 total" width="1080" height="930" loading="eager"><figcaption><b>1:19</b> Trending 카드 — github.com/trending 주간 · 2026-12-10 기준, 일주일 새 별 +6,157 · 누적 22,305 (화면 카운터 애니메이션의 최종값).</figcaption></figure>
+</section>
+<section id="s6">
+<p class="kicker">06</p>
+<h2>문법과 토큰: JSON vs 한 줄 메모</h2>
+<p>A2UI 주문서는 표준 JSON입니다. 버튼 하나를 적어도 <code>id</code>, <code>component</code>, <code>child</code>, <code>action</code>, 그리고 라벨용 <code>Text</code> 노드까지 칸 이름을 하나하나 붙입니다. OpenUI는 <code>Button("예매", …)</code>처럼 한 줄에 부품 하나를 적고, 앱이 그 메모를 그대로 읽습니다.</p><p>짧은 게 중요한 이유는 AI가 답을 조금씩 이어서 쓰기 때문입니다. 같은 AI라면 쓸 것이 적을수록 화면이 빨리 완성되고, 쓴 만큼 비용을 내는 경우 비용도 줄어듭니다. 영상은 OpenUI 팀 자체 측정(화면 46개·모델 6개)으로 화면 하나당 평균 토큰이 <b>OpenUI 1,362 · A2UI 0.9 JSON 2,823</b>(2.1배)이라고 소개합니다.</p><p>그런데 구글도 2026년 10월 27일 <b>Express</b> 문법을 내놨고, 지금은 개발 도구 기본이 Express입니다. AI가 메모를 쓰면 개발 도구가 그것을 표준 JSON 주문서로 옮겨 적어 앱에 보냅니다. 설명란에 따르면 구글 자체 평가로는 Express가 JSON을 바로 쓸 때보다 토큰이 최대 약 3분의 1이며, <b>두 짧은 문법을 같은 조건에서 잰 결과는 아직 없습니다</b>.</p>
+<figure><img src="assets/frames/a2ui-json.jpg" alt="A2UI JSON order sheet with id, component, child, action and text fields" width="1080" height="930" loading="eager"><figcaption><b>1:28</b> A2UI·JSON — id·component·child·action·text를 하나하나 적는 주문서.</figcaption></figure>
+<figure><img src="assets/frames/openui-lang.jpg" alt="OpenUI one-line memo Button example beside the A2UI JSON card" width="1080" height="930" loading="eager"><figcaption><b>1:37</b> OpenUI·메모 — Button("예매", …) 한 줄. 아래 각주는 “동작(action) 부분은 둘 다 …로 줄임, 형식: a2ui.org 기본 카탈로그 · openui.com 문법”.</figcaption></figure>
+<div class="chartwrap"><svg viewBox="0 0 920 300" role="img" aria-label="화면 하나당 토큰 막대 비교: OpenUI 1,362토큰, A2UI 0.9 JSON 2,823토큰(2.1배)" xmlns="http://www.w3.org/2000/svg"><text x="10" y="34" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="var(--ink-3)">OUTPUT tokens per screen · OpenUI team&#x27;s own benchmark</text><text x="10" y="108" font-family="system-ui,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="var(--ink)">OpenUI</text><rect x="220" y="78" width="540" height="40" fill="var(--track)" opacity="0.35"/><rect x="220" y="78" width="245.2" height="40" fill="var(--accent)" opacity="0.85"/><rect x="774" y="82" width="66" height="32" rx="5" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/><text x="807" y="104" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13.5" font-weight="700" fill="var(--ink)">1,362</text><text x="10" y="200" font-family="system-ui,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="var(--ink)">A2UI 0.9 JSON</text><rect x="220" y="170" width="540" height="40" fill="var(--track)" opacity="0.35"/><rect x="220" y="170" width="508.1" height="40" fill="var(--accent-2)" opacity="0.85"/><rect x="774" y="174" width="66" height="32" rx="5" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/><text x="807" y="196" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13.5" font-weight="700" fill="var(--ink)">2,823</text><text x="846" y="196" font-family="ui-monospace,Consolas,monospace" font-size="13.5" fill="var(--accent-2)">↑ 2.1×</text><text x="10" y="272" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink-3)">OpenUI team&#x27;s own test · 46 screen requests · 6 models · A2UI measured as 0.9 JSON</text></svg><p class="chartcap">영상 1:44–1:47의 비교를 다시 그린 것 — 화면 하나에 AI가 써 낸 토큰 평균(OUTPUT). OpenUI 팀 자체 측정, 화면 46개·모델 6개, A2UI는 0.9 JSON 기준.</p></div>
+<figure><img src="assets/frames/token-chart.jpg" alt="Token comparison card: OpenUI 1,362 vs A2UI 2,823 tokens per screen" width="1080" height="930" loading="eager"><figcaption><b>1:47</b> 결과 화면 — OpenUI 1,362 vs A2UI 2,823(↑2.1×), “메모 주문서가 절반 길이”.</figcaption></figure>
+<figure><img src="assets/frames/express.jpg" alt="Google blog post: Fast, reliable A2UI, with swappable inference formats, Oct 27 2026" width="1080" height="930" loading="eager"><figcaption><b>2:02</b> 구글도 메모식으로 — blog.google “Fast, reliable A2UI, with swappable inference formats” (2026-10-27).</figcaption></figure>
+<figure><img src="assets/frames/express-flow.jpg" alt="Express memo rewritten by the developer tool into standard A2UI JSON" width="1080" height="930" loading="eager"><figcaption><b>2:14</b> Express 메모 → 개발 도구가 표준 JSON으로 옮겨 적기 → A2UI JSON.</figcaption></figure>
+<p class="note"><b>비교의 한계:</b> 1,362 vs 2,823은 OpenUI 팀이 자기 벤치마크에서 잰 값(openui.com/benchmarks)이고, A2UI 쪽은 Express가 아닌 0.9 JSON 기준입니다. Express와 OpenUI Lang을 같은 조건에서 비교한 수치는 영상 설명란도 “아직 없다”고 적고 있습니다.</p>
+</section>
+<section id="s7">
+<p class="kicker">07</p>
+<h2>남은 차이와 고르는 기준</h2>
+<p>둘 다 짧게 쓸 수 있게 된 뒤 남은 차이는 <b>구글이 굳이 표준 JSON으로 옮겨 적는 이유</b>입니다. 정식 주문서는 버전과 메뉴판(카탈로그)만 맞으면 <b>다른 회사 앱도 읽습니다</b>. 화면에 CopilotKit은 A2UI 1.0을, Gemini Enterprise는 0.8·0.9를 지원한다고 나오며(A2A 연결·관리자 등록 필요), 관리자가 등록한 회사 AI 에이전트가 화면으로 답할 수 있다고 설명합니다.</p><p>반대로 OpenUI는 앱이 자기 메모를 그대로 읽는 대신 <b>React용 부품 묶음과 채팅 화면</b>을 함께 줍니다. <code>npx @openuidev/cli@latest create</code> 한 줄이면 채팅 화면이 달린 새 Next.js 앱이 생기고, 설치 패키지는 <code>@openuidev/react-lang</code>·<code>@openuidev/react-ui</code>입니다(화면 인용).</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">상황</th><th scope="col">고르는 쪽</th><th scope="col">이유 (영상 설명)</th></tr></thead><tbody><tr><td>여러 회사의 AI 에이전트·앱이 화면을 주고받아야 한다</td><td>A2UI</td><td>표준 JSON 주문서 — 버전·카탈로그가 맞으면 다른 앱도 읽음 (CopilotKit 1.0, Gemini Enterprise 0.8·0.9)</td></tr><tr><td>React로 만드는 내 앱에 채팅 화면을 빨리 붙인다</td><td>OpenUI</td><td>메모를 앱이 바로 읽고, React 부품 묶음 + 채팅 화면 + CLI로 새 Next.js 앱 생성</td></tr><tr><td>어느 쪽이 토큰을 더 아끼나</td><td>판단 보류</td><td>OpenUI 1,362 vs A2UI 0.9 JSON 2,823(OpenUI 팀 자체 측정). Express와 동일 조건 비교는 아직 없음</td></tr></tbody></table></div>
+<figure><img src="assets/frames/interop.jpg" alt="Illustration: other restaurants can read it, with CopilotKit and Gemini Enterprise cards" width="1080" height="930" loading="eager"><figcaption><b>2:26</b> 다른 식당도 읽는다 — Gemini Enterprise 관리자 등록·A2A 연결, CopilotKit 카드와 함께 나오는 장면.</figcaption></figure>
+<figure><img src="assets/frames/openui-app.jpg" alt="OpenUI reads the memo as-is: React component bundle, chat screen, npm install line" width="1080" height="930" loading="eager"><figcaption><b>2:36</b> OpenUI는 메모 그대로 — React 부품 묶음·채팅 화면과 README 설치 명령(npm install @openuidev/react-lang @openuidev/react-ui).</figcaption></figure>
+<figure><img src="assets/frames/decision.jpg" alt="Choosing rule: A2UI for cross-company agent screens, OpenUI for attaching chat to a React app" width="1080" height="930" loading="eager"><figcaption><b>2:50</b> 고르는 기준 — A2UI(여러 회사 에이전트·앱과 화면 주고받기) vs OpenUI(React 내 앱에 채팅 화면 빨리 붙이기).</figcaption></figure>
+</section>
+<section id="s8">
+<p class="kicker">08</p>
+<h2>제작 방식·출처</h2>
+<p>영상은 9:16 한 화면 전체를 카드처럼 씁니다. 위에 작은 주제 라벨과 큰 헤드라인(핵심 단어는 노란 형광펜), 가운데 흰 카드/검은 코드 카드/아이소메트릭 식당 일러스트, 맨 아래 검은 알약 모양 자막이 놓입니다. 일러스트 장면(식당 카운터, 로봇 점원, 집·간판)은 설명용 그림이고, 실제 제품 화면은 기차표 목업·GitHub Trending·blog.google 카드 등에 인용 형태로 들어갑니다.</p><p>영상 설명란은 내용을 “식당 주문서에 빗대어 정리”라고 소개하고, 출처로 A2UI 소개·Express 글, a2ui.org 문서, OpenUI GitHub·문서·벤치마크, GitHub Trending(주간), CopilotKit 블로그를 나열합니다. 마지막에는 터미널 창 모양의 <code>solostack --next</code> 엔드카드가 나옵니다.</p>
+<figure><img src="assets/frames/end-card.jpg" alt="End card: terminal window with $ solostack --next" width="1080" height="470" loading="eager"><figcaption><b>2:54</b> 엔드카드 — 터미널 모양: “$ solostack --next / ✓ 다음 실험 대기 중”.</figcaption></figure>
+<h3>rea-video 자동 분해 결과</h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">항목</th><th scope="col">값</th></tr></thead><tbody><tr><td>길이 · 해상도 · fps</td><td>176.68초 · 1080×1920 · 30fps (9:16)</td></tr><tr><td>샷 수</td><td>20개</td></tr><tr><td>자동 추정 제작 방식</td><td>코드/템플릿 99% · CG/3D 1% — 신뢰도 0.716 (픽셀 통계만 사용, VLM 미사용)</td></tr><tr><td>실제 소재</td><td>UI 스크린샷 43.7초 · 화면 녹화 41.4초 (자동 추정)</td></tr><tr><td>오버레이 검출</td><td>자막 · 텍스트 라벨 · 정적 그래픽</td></tr><tr><td>오디오</td><td>라우드니스 -19.2 dBFS · 피크 -1.3 dBFS · 음성 46% 구간(피치 약 111.9Hz, 남성 쪽, TTS 추정 미확정)</td></tr><tr><td>음악·효과음</td><td>117.5 BPM · F장조(신뢰도 0.853) · 47% 구간(2.5–168.5초) · 스톡 라이브러리 추정 · SFX 후보 35개(모두 미확정) · 컷-비트 일치 16%(우연 13%)</td></tr></tbody></table></div>
+<p class="small">원본 영상: <a href='https://www.youtube.com/shorts/RxOM2VisHJU' target='_blank' rel='noopener'>https://www.youtube.com/shorts/RxOM2VisHJU</a> — Solostack, 2026.12.13 공개, 176.7초.</p><p class="small">영상 설명에 적힌 출처: A2UI 소개(developers.googleblog.com/en/introducing-a2ui-an-open-project-for-agent-driven-interfaces/) · A2UI Express(developers.googleblog.com/en/fast-reliable-a2ui/) · A2UI 문서(a2ui.org/concepts/overview/ 외) · OpenUI(github.com/thesysdev/openui, openui.com/docs) · OpenUI 벤치마크(openui.com/benchmarks) · GitHub Trending 주간 · CopilotKit A2UI 1.0 글.</p><p class="small">이 페이지는 공부 목적의 비공식 해부이며 구글·Thesys·Solostack과 무관합니다. 토큰 수치는 OpenUI 팀 자체 측정(화면 46개·모델 6개, A2UI는 0.9 JSON)이고, 별 수·지원 버전·명령은 영상 화면 인용이며 이 페이지가 독립 검증하지 않았습니다.</p><p class="small">프레임은 원본 영상에서 추출해 상단 헤드라인과 하단 자막 알약을 잘라낸 인용 이미지입니다. 원본 mp4는 이 사이트에 호스팅하지 않으며, 권리자의 요청이 있으면 프레임을 내리겠습니다.</p>
+</section>
+</main>
+</div>
+</div>
+
+<footer><div class="wrap">
+  <div>원본 영상: <a href='https://www.youtube.com/shorts/RxOM2VisHJU' target='_blank' rel='noopener'>Solostack</a><br>영상 해부: rea-video · 정리: dogebi</div>
+  <div>수치는 영상 화면 표시 인용이며 독립 검증하지 않았습니다.<br>2026.12.18 · 스냅샷</div>
+</div></footer>
+<script>window.LANG='ko';</script>
+<script src="assets/theme.js" defer></script>
+</body>
+</html>

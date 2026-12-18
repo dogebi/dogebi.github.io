@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI に文字ではなく画面で答えさせる — A2UI vs OpenUI の解剖</title>
+<meta name="description" content="Solostack の 2 分 57 秒縦型ショートを解剖：Google A2UI と Thesys OpenUI がチャットの返答を画面にする仕組み（メニュー・注文票）、JSON 対 一行メモ、1,362 対 2,823 トークン比較、選び方。">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/a2ui-openui-1213/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/a2ui-openui-1213/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/a2ui-openui-1213/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/a2ui-openui-1213/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/a2ui-openui-1213/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>動画解剖ノート / 2026.12.18</span>
+  <span class="right">
+    <span class="langs">
+      <a class="" href="../">KO</a>
+      <a class="" href="../en/">EN</a>
+      <a class="" href="../zh/">中文</a>
+      <a class="on" href="../ja/">日本語</a>
+    </span>
+    <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+  </span>
+</div></div>
+
+<header class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker">ショート解剖 · A2UI · OpenUI · Generative UI</p>
+      <h1>文字で聞き返さず、<br><em>画面で</em>答えさせる<br>方法</h1>
+      <p class="lede">Solostack が 2026 年 12 月 13 日に公開した 2 分 57 秒の縦型ショートです。チャットボットが「何時ですか、何名ですか」と文字で聞き返す代わりに、時刻表・人数欄・予約ボタンの付いた画面で答える方法を、レストランの注文票にたとえて整理します。二つのアプローチ——Google の <b>A2UI</b> と Thesys の <b>OpenUI</b>——を扱います。</p>
+    </div>
+    <dl class="hero-meta"><dt>元動画</dt><dd>Solostack<br>「AI가 글 대신 화면으로 답하는 법, A2UI vs OpenUI」（Shorts）</dd><dt>公開</dt><dd>2026.12.13 · 7,872 回視聴（取得時点）</dd><dt>動画</dt><dd>2:57（176.7 秒）· 1080×1920 30fps · 縦 9:16</dd><dt>一言で</dt><dd>アプリが決めた部品メニュー + AI の注文票 → アプリが描く画面</dd></dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">目次</div>
+  <a href="#s1">ひと目で</a><a href="#s2">画面で答える</a><a href="#s3">レストランのたとえ：メニュー・注文票・フィルタ</a><a href="#s4">往復する画面</a><a href="#s5">A2UI vs OpenUI</a><a href="#s6">文法とトークン</a><a href="#s7">残る違いと選び方</a><a href="#s8">制作方法・出典</a>
+</aside>
+<main>
+<section id="s1">
+<p class="kicker">01</p>
+<h2>ひと目で</h2>
+<p>動画の主張はこうです。チャットボットは「何時ですか、何名ですか」と文字で聞き返す代わりに、<b>時刻表・人数欄・予約ボタンの付いた画面</b>でそのまま答えられる。ただし AI は画面コードを書いて送るのではなく、<b>アプリがあらかじめ決めた部品メニュー</b>から選び、<b>注文票</b>だけを書く。画面はアプリが自分の部品で描き、画面で選んだ値は AI に戻って次の画面の注文票になる、というものです。</p><p>注文票の書き方に二つあります。Google の <b>A2UI</b> は標準 JSON メッセージで書き（10 月 27 日に公開した短い文法 <b>Express</b> が今の開発ツールの既定）、Thesys の <b>OpenUI</b> は 1 行に 1 部品を書く <b>OpenUI Lang</b> で、アプリがそのまま読みます。動画は GitHub トレンド、トークン比較、互換性、インストールコマンドを押さえ、最後に選び方の基準を示します。</p>
+<div class="kpis"><div class="kpi"><span class="v">2:57</span><span class="k">尺（176.7 秒）</span></div><div class="kpi"><span class="v">1,362 vs 2,823</span><span class="k">画面 1 枚あたりのトークン（OpenUI チームの自社計測）</span></div><div class="kpi"><span class="v">+6,157</span><span class="k">OpenUI の 1 週間の star（累計 22,305）</span></div><div class="kpi"><span class="v">20 ショット</span><span class="k">rea-video の自動分解</span></div></div>
+<h3>動画の主張 · 本ページでの扱い</h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">主張</th><th scope="col">動画内の根拠</th><th scope="col">本ページの扱い</th></tr></thead><tbody><tr><td>文字ではなく画面で答える</td><td>0:00–0:11 スマホ模型——ソウル→プサンの時刻表、人数欄、予約ボタン</td><td>画面を引用</td></tr><tr><td>AI はコードではなく注文票だけ書く</td><td>0:14–0:44 メニュー・注文票カード + A2UI 1.0 updateComponents 例</td><td>ナレーションと画面を引用</td></tr><tr><td>メニューにない部品は弾かれる</td><td>0:52「メニューになければ？」カード——OpenUI 文書 “Component dropped”</td><td>画面を引用</td></tr><tr><td>A2UI = JSON / OpenUI = 一行メモ</td><td>1:12–1:40 正式形式対一行メモ——コードカード</td><td>画面を引用</td></tr><tr><td>OpenUI は GitHub 週間トレンド 1 位</td><td>1:17–1:20 Trending カード：2026-12-10 基準、1 週間 +6,157・累計 22,305</td><td>画面を引用</td></tr><tr><td>トークン 1,362 対 2,823</td><td>1:44–1:54 OUTPUT バー——OpenUI チームの自社計測、画面 46 枚・モデル 6 種</td><td>ベンダー自測と明記</td></tr><tr><td>Google も Express を公開（2026-10-27）</td><td>1:55–2:10 blog.google カード——Fast, reliable A2UI…</td><td>画面を引用</td></tr><tr><td>互換：CopilotKit 1.0 · Gemini Enterprise 0.8・0.9</td><td>2:20–2:31「他の店も読める」イラスト + 文書カード</td><td>画面を引用</td></tr><tr><td>二つの短い文法の同一条件比較はまだない</td><td>説明欄に明記</td><td>そのまま表示</td></tr></tbody></table></div>
+</section>
+<section id="s2">
+<p class="kicker">02</p>
+<h2>文字ではなく画面で：列車チケットのモック</h2>
+<p>冒頭は、列車チケットを聞かれて文字で聞き返すボットと、画面で答える例を対比します。右の黒いパネルには「実際にチャットボットが受け取るメッセージ」という見出しで A2UI 1.0 の例が並びます：<code>ChoicePicker</code>（時刻）、<code>TextField</code>（人数）、<code>Button</code>（予約）です。</p><p>要点は「AI が画面コードを直接書いて送るのか？」→「そうではない」にあります。AI が送るのは実行コードではなく、<b>どの部品をどこに置くかを書いた注文票</b>で、画面はアプリが描きます。</p>
+<figure><img src="../assets/frames/problem.jpg" alt="Phone mock of a train booking screen next to an A2UI 1.0 message example" width="1080" height="930" loading="eager"><figcaption><b>0:08</b> スマホ模型（ソウル→プサン、10:00・10:30・11:00、人数 2、予約ボタン）と右の A2UI 1.0 メッセージパネル。下部の字幕ボックスは切り落としています。</figcaption></figure>
+</section>
+<section id="s3">
+<p class="kicker">03</p>
+<h2>レストランのたとえ：メニュー・注文票・フィルタ</h2>
+<p>アプリはまず<b>メニュー</b>を決めます。表示できる部品——カード、ボタン、入力欄——の一覧で、下のカードには A2UI 基本カタログの例（<code>Card</code>、<code>Button</code>、<code>TextField</code> … 基本部品 18 個）が付きます。開発ツールがこの一覧を AI の指示に先に入れます。</p><p>AI はその中から選び、<b>注文票</b>だけを書きます。列車チケットなら「時刻表カード、その下に人数欄、一番下に予約ボタン」。昔のチャットボットにもボタンはありましたが、作り手が決めた固定のボタンでした。ここでは質問ごとに AI が部品と配置をその場で選びます。メニューにない部品を書いた場合は、開発ツールが弾いて画面には出しません。</p>
+<figure><img src="../assets/frames/menu.jpg" alt="Menu card listing card, button and input parts, with A2UI base catalog summary" width="1080" height="930" loading="eager"><figcaption><b>0:22</b> メニューカード（カード・ボタン・入力欄）と下の A2UI 基本カタログ catalog.json の要約。</figcaption></figure>
+<figure><img src="../assets/frames/order-sheet.jpg" alt="The AI writes only an order sheet: notepad and A2UI updateComponents example" width="1080" height="930" loading="eager"><figcaption><b>0:28</b> AI は注文票だけ書く——メモ帳と A2UI 1.0 updateComponents の例。</figcaption></figure>
+<figure><img src="../assets/frames/filter.jpg" alt="What if a part is not on the menu: validation drops it, quoting OpenUI docs" width="1080" height="930" loading="eager"><figcaption><b>0:52</b> メニューになければ？——未知の部品は捨てられる（OpenUI 文書の Component dropped / validates that each component exists in the catalog を引用）。</figcaption></figure>
+</section>
+<section id="s4">
+<p class="kicker">04</p>
+<h2>往復する画面：ボタン → 値 → 次の注文票</h2>
+<p>予約ボタンを押すと、選んだ時刻（10:30）と人数（2）が AI に戻り、AI はそれを見て次の画面の注文票を書きます。列車チケットなら座席選択の画面（座席表・確認ボタン）です。実際の購入はアプリにつないだ予約サービスが行います。</p><p>つまり画面は一度描いて終わりのカードではなく、<b>注文票 → 画面 → 選んだ値 → AI → 新しい注文票</b>の往復です。AI は部品と配置だけを決め、実行・決済・発券はアプリとその先のサービスが担います。</p>
+<div class="chartwrap"><svg viewBox="0 0 920 250" role="img" aria-label="4 段階の往復図：AI の注文票 → アプリが画面を描く → ユーザーが選ぶ → 選んだ値が AI に戻り新しい注文票" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="46" cy="66" r="11" fill="var(--accent)"/><text x="46" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">1</text><text x="108.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">注文票</text><text x="108.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">AI が部品と配置だけ指定</text><path d="M198 87 H216" stroke="var(--accent)" stroke-width="1.8"/><path d="M220 87 l-6 -4 v8 z" fill="var(--accent)"/><rect x="226" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="248" cy="66" r="11" fill="var(--accent)"/><text x="248" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">2</text><text x="310.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">画面</text><text x="310.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">アプリが自前の部品で描く</text><path d="M400 87 H418" stroke="var(--accent)" stroke-width="1.8"/><path d="M422 87 l-6 -4 v8 z" fill="var(--accent)"/><rect x="428" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="450" cy="66" r="11" fill="var(--accent)"/><text x="450" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">3</text><text x="512.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">選択</text><text x="512.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">時刻・人数・ボタン押下</text><path d="M602 87 H620" stroke="var(--accent)" stroke-width="1.8"/><path d="M624 87 l-6 -4 v8 z" fill="var(--accent)"/><rect x="630" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="652" cy="66" r="11" fill="var(--accent)"/><text x="652" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">4</text><text x="714.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">新しい注文票</text><text x="714.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">AI が次の画面を書く</text><path d="M790 140 V180 H48 V140" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 4"/><text x="460.0" y="202" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">選んだ値が AI に戻る → 次の画面の注文票</text><text x="460.0" y="232" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" fill="var(--ink-2)">実際の決済・発券はアプリにつないだサービスが処理</text></svg><p class="chartcap">往復構造を描き直した図——AI が注文票を書き、アプリが画面を描き、選んだ値が AI に戻って新しい注文票になる。決済・発券はアプリのサービスが担当。</p></div>
+<figure><img src="../assets/frames/loop.jpg" alt="Seat selection screen after choosing a train, with the AI&#x27;s new order sheet below" width="1080" height="930" loading="eager"><figcaption><b>1:04</b> 選択後の画面——左が座席/確認画面、右が AI の新しい注文票（A2UI 1.0 updateComponents：seats・ok）。</figcaption></figure>
+</section>
+<section id="s5">
+<p class="kicker">05</p>
+<h2>二つのオープンソース：Google A2UI vs Thesys OpenUI</h2>
+<p>動画が比べるのは Google の <b>A2UI</b>（引用記事は 2025 年 12 月 15 日）と Thesys の <b>OpenUI</b>（“The Open Standard for Generative UI”、GitHub 週間トレンド 1 位）です。2026 年 12 月 10 日基準の週間トレンドで OpenUI が 1 位、画面のカウンターは 1 週間で <b>+6,157</b> star（累計 <b>22,305</b>）まで上がります。</p><p>説明欄は違いを「AI が書く文法が二つは違う——A2UI はもともと標準 JSON、OpenUI は一行メモ」とまとめます。</p>
+<figure><img src="../assets/frames/two-projects.jpg" alt="Left: A2UI announcement post; right: OpenUI README" width="1080" height="930" loading="eager"><figcaption><b>1:12</b> 正式形式対一行メモ——左が A2UI 紹介記事（2025-12-15）、右が OpenUI の README。</figcaption></figure>
+<figure><img src="../assets/frames/trending.jpg" alt="GitHub Trending weekly card: thesysdev/openui, +6,157 stars this week, 22,305 total" width="1080" height="930" loading="eager"><figcaption><b>1:19</b> Trending カード——github.com/trending 週間・2026-12-10 基準、1 週間の star +6,157・累計 22,305（カウンターアニメーションの最終値）。</figcaption></figure>
+</section>
+<section id="s6">
+<p class="kicker">06</p>
+<h2>文法とトークン：JSON 対 一行メモ</h2>
+<p>A2UI の注文票は標準 JSON です。ボタン 1 個でも <code>id</code>、<code>component</code>、<code>child</code>、<code>action</code>、さらにラベル用の <code>Text</code> ノードまで、欄の名前を一つずつ書きます。OpenUI は <code>Button("예매", …)</code> と 1 行で書き、アプリがそのメモをそのまま読みます。</p><p>短いことが大事なのは、AI が答えを少しずつ書き継ぐからです。同じモデルなら書く量が少ないほど画面は早く完成し、書いた分だけ課金される場合はコストも下がります。動画は OpenUI チームの自社計測（画面 46 枚・モデル 6 種）として、画面 1 枚あたり平均トークン <b>OpenUI 1,362・A2UI 0.9 JSON 2,823</b>（2.1 倍）を紹介します。</p><p>ところが Google も 2026 年 10 月 27 日に <b>Express</b> 文法を出し、今は開発ツールの既定です。AI がメモを書くと、開発ツールが標準 JSON の注文票に書き直してアプリへ送ります。説明欄によれば Google の自社評価では Express は JSON を直接書くよりトークンが最大で約 3 分の 1、そして<b>二つの短い文法を同じ条件で測った結果はまだありません</b>。</p>
+<figure><img src="../assets/frames/a2ui-json.jpg" alt="A2UI JSON order sheet with id, component, child, action and text fields" width="1080" height="930" loading="eager"><figcaption><b>1:28</b> A2UI・JSON——id・component・child・action・text を一つずつ書く注文票。</figcaption></figure>
+<figure><img src="../assets/frames/openui-lang.jpg" alt="OpenUI one-line memo Button example beside the A2UI JSON card" width="1080" height="930" loading="eager"><figcaption><b>1:37</b> OpenUI・メモ——Button("예매", …) の 1 行。脚注は動作部分を両方とも … に省略、形式：a2ui.org 基本カタログ・openui.com 文法。</figcaption></figure>
+<div class="chartwrap"><svg viewBox="0 0 920 300" role="img" aria-label="画面 1 枚あたりのトークン棒グラフ：OpenUI 1,362 トークン、A2UI 0.9 JSON 2,823 トークン（2.1 倍）" xmlns="http://www.w3.org/2000/svg"><text x="10" y="34" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="var(--ink-3)">OUTPUT tokens per screen · OpenUI team&#x27;s own benchmark</text><text x="10" y="108" font-family="system-ui,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="var(--ink)">OpenUI</text><rect x="220" y="78" width="540" height="40" fill="var(--track)" opacity="0.35"/><rect x="220" y="78" width="245.2" height="40" fill="var(--accent)" opacity="0.85"/><rect x="774" y="82" width="66" height="32" rx="5" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/><text x="807" y="104" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13.5" font-weight="700" fill="var(--ink)">1,362</text><text x="10" y="200" font-family="system-ui,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="var(--ink)">A2UI 0.9 JSON</text><rect x="220" y="170" width="540" height="40" fill="var(--track)" opacity="0.35"/><rect x="220" y="170" width="508.1" height="40" fill="var(--accent-2)" opacity="0.85"/><rect x="774" y="174" width="66" height="32" rx="5" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/><text x="807" y="196" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13.5" font-weight="700" fill="var(--ink)">2,823</text><text x="846" y="196" font-family="ui-monospace,Consolas,monospace" font-size="13.5" fill="var(--accent-2)">↑ 2.1×</text><text x="10" y="272" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink-3)">OpenUI team&#x27;s own test · 46 screen requests · 6 models · A2UI measured as 0.9 JSON</text></svg><p class="chartcap">1:44–1:47 の比較を描き直したもの——画面 1 枚に AI が書く平均トークン（OUTPUT）。OpenUI チームの自社計測、画面 46 枚・モデル 6 種、A2UI は 0.9 JSON。</p></div>
+<figure><img src="../assets/frames/token-chart.jpg" alt="Token comparison card: OpenUI 1,362 vs A2UI 2,823 tokens per screen" width="1080" height="930" loading="eager"><figcaption><b>1:47</b> 結果画面——OpenUI 1,362 対 A2UI 2,823（↑2.1×）、「メモの注文票は半分の長さ」。</figcaption></figure>
+<figure><img src="../assets/frames/express.jpg" alt="Google blog post: Fast, reliable A2UI, with swappable inference formats, Oct 27 2026" width="1080" height="930" loading="eager"><figcaption><b>2:02</b> Google もメモ式に——blog.google “Fast, reliable A2UI, with swappable inference formats”（2026-10-27）。</figcaption></figure>
+<figure><img src="../assets/frames/express-flow.jpg" alt="Express memo rewritten by the developer tool into standard A2UI JSON" width="1080" height="930" loading="eager"><figcaption><b>2:14</b> Express メモ → 開発ツールが標準 JSON に書き直す → A2UI JSON。</figcaption></figure>
+<p class="note"><b>比較の限界：</b>1,362 と 2,823 は OpenUI チームが自社ベンチマーク（openui.com/benchmarks）で測った値で、A2UI 側は Express ではなく 0.9 JSON です。Express と OpenUI Lang を同一条件で比べた数値は、説明欄も「まだない」と書いています。</p>
+</section>
+<section id="s7">
+<p class="kicker">07</p>
+<h2>残る違いと選び方</h2>
+<p>両方が短く書けるようになった後で残る違いは、<b>Google がなぜ標準 JSON に書き直すのか</b>です。正式な注文票はバージョンとメニュー（カタログ）が合えば<b>他社のアプリでも読めます</b>。画面には CopilotKit が A2UI 1.0、Gemini Enterprise が 0.8・0.9 に対応（A2A 接続と管理者登録が必要）と出ており、管理者が登録した会社の AI エージェントが画面で答えられると説明します。</p><p>逆に OpenUI はアプリが自分のメモをそのまま読む代わりに、<b>React 用の部品セットとチャット画面</b>を一緒に渡します。<code>npx @openuidev/cli@latest create</code> の 1 行でチャット画面付きの新しい Next.js アプリができ、画面に出る README のインストールは <code>@openuidev/react-lang</code>・<code>@openuidev/react-ui</code> です。</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">状況</th><th scope="col">選ぶ側</th><th scope="col">理由（動画より）</th></tr></thead><tbody><tr><td>複数企業の AI エージェントとアプリが画面をやり取りする</td><td>A2UI</td><td>標準 JSON の注文票——バージョンとカタログが合えば他社アプリでも読める（CopilotKit 1.0、Gemini Enterprise 0.8・0.9）</td></tr><tr><td>自分の React アプリにチャット画面を早く付けたい</td><td>OpenUI</td><td>メモをアプリが直接読む。React 部品セット + チャット画面 + CLI で新規 Next.js アプリ生成</td></tr><tr><td>どちらがトークンを節約するか</td><td>保留</td><td>OpenUI 1,362 対 A2UI 0.9 JSON 2,823（OpenUI チームの自社計測）。Express との同一条件比較はまだない</td></tr></tbody></table></div>
+<figure><img src="../assets/frames/interop.jpg" alt="Illustration: other restaurants can read it, with CopilotKit and Gemini Enterprise cards" width="1080" height="930" loading="eager"><figcaption><b>2:26</b> 他の店も読める——Gemini Enterprise の管理者登録・A2A 接続と CopilotKit のカードが並ぶ場面。</figcaption></figure>
+<figure><img src="../assets/frames/openui-app.jpg" alt="OpenUI reads the memo as-is: React component bundle, chat screen, npm install line" width="1080" height="930" loading="eager"><figcaption><b>2:36</b> OpenUI はメモそのまま——React 部品セット・チャット画面と README のインストール（npm install @openuidev/react-lang @openuidev/react-ui）。</figcaption></figure>
+<figure><img src="../assets/frames/decision.jpg" alt="Choosing rule: A2UI for cross-company agent screens, OpenUI for attaching chat to a React app" width="1080" height="930" loading="eager"><figcaption><b>2:50</b> 選び方——A2UI（複数企業のエージェント・アプリで画面をやり取り）対 OpenUI（React の自社アプリにチャット画面を早く付ける）。</figcaption></figure>
+</section>
+<section id="s8">
+<p class="kicker">08</p>
+<h2>制作方法・出典</h2>
+<p>9:16 の縦画面全体がカードのように使われます。上に小さなラベルと大きな見出し（キーワードは黄色のハイライト）、中央に白いカード・黒いコードカード・等角のレストランイラスト、下に黒いピル型の字幕が置かれます。イラストの場面（レストランのカウンター、ロボット店員、家と道しるべ）は説明用の絵で、実際の製品画面は列車チケットのモック・GitHub Trending・blog.google カードなど引用の形で入ります。</p><p>説明欄は内容を「レストランの注文票にたとえて整理」と紹介し、出典に A2UI 紹介・Express 記事、a2ui.org 文書、OpenUI の GitHub・文書・ベンチマーク、GitHub Trending 週間、CopilotKit ブログを挙げます。最後はターミナル風の <code>solostack --next</code> エンドカードで終わります。</p>
+<figure><img src="../assets/frames/end-card.jpg" alt="End card: terminal window with $ solostack --next" width="1080" height="470" loading="eager"><figcaption><b>2:54</b> エンドカード——ターミナル風：「$ solostack --next / ✓ 次の実験を待機中」。</figcaption></figure>
+<h3>rea-video の自動分解結果</h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">項目</th><th scope="col">値</th></tr></thead><tbody><tr><td>尺 · 解像度 · fps</td><td>176.68 秒 · 1080×1920 · 30fps（9:16）</td></tr><tr><td>ショット数</td><td>20</td></tr><tr><td>制作方法の自動推定</td><td>コード/テンプレート 99% · CG/3D 1% — 信頼度 0.716（画素統計のみ、VLM 未使用）</td></tr><tr><td>実際の素材</td><td>UI スクリーンショット 43.7 秒 · 画面録画 41.4 秒（自動推定）</td></tr><tr><td>検出したオーバーレイ</td><td>字幕 · テキストラベル · 静的グラフィック</td></tr><tr><td>音声</td><td>ラウドネス -19.2 dBFS · ピーク -1.3 dBFS · 音声 46% の区間（ピッチ約 111.9Hz、男性寄り、TTS 推定は未確定）</td></tr><tr><td>音楽・効果音</td><td>117.5 BPM · ヘ長調（信頼度 0.853）· 47% の区間（2.5–168.5 秒）· ストック音楽の推定 · SFX 候補 35 件（すべて未確定）· カットと拍の一致 16%（偶然 13%）</td></tr></tbody></table></div>
+<p class="small">元動画：<a href='https://www.youtube.com/shorts/RxOM2VisHJU' target='_blank' rel='noopener'>https://www.youtube.com/shorts/RxOM2VisHJU</a> — Solostack、2026.12.13 公開、176.7 秒。</p><p class="small">説明欄に書かれた出典：A2UI 紹介（developers.googleblog.com/en/introducing-a2ui-an-open-project-for-agent-driven-interfaces/）· A2UI Express（developers.googleblog.com/en/fast-reliable-a2ui/）· A2UI 文書（a2ui.org/concepts/overview/ ほか）· OpenUI（github.com/thesysdev/openui、openui.com/docs）· OpenUI ベンチマーク（openui.com/benchmarks）· GitHub Trending 週間 · CopilotKit A2UI 1.0 の記事。</p><p class="small">本ページは学習目的の非公式な解剖で、Google・Thesys・Solostack とは関係ありません。トークン数は OpenUI チームの自社計測（画面 46 枚・モデル 6 種、A2UI は 0.9 JSON）、star 数・対応バージョン・コマンドは動画画面からの引用で、独自検証はしていません。</p><p class="small">フレームは元動画から切り出し、上部の見出しと下部の字幕ピルを除いた引用画像です。元の mp4 は本サイトでホストしていません。権利者の要請があればフレームを削除します。</p>
+</section>
+</main>
+</div>
+</div>
+
+<footer><div class="wrap">
+  <div>元動画：<a href='https://www.youtube.com/shorts/RxOM2VisHJU' target='_blank' rel='noopener'>Solostack</a><br>解剖：rea-video · 整理：dogebi</div>
+  <div>数値は動画の画面表示を引用したもので、独自検証はしていません。<br>2026.12.18 · スナップショット</div>
+</div></footer>
+<script>window.LANG='ja';</script>
+<script src="../assets/theme.js" defer></script>
+</body>
+</html>

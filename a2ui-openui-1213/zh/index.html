@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让 AI 用界面而不是文字回答——A2UI vs OpenUI 拆解</title>
+<meta name="description" content="拆解 Solostack 的 2 分 57 秒竖屏短视频：Google A2UI 与 Thesys OpenUI 如何把聊天回复变成界面（菜单·点单纸）、JSON 对一行备忘录、1,362 对 2,823 token 对比，以及选择标准。">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/a2ui-openui-1213/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/a2ui-openui-1213/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/a2ui-openui-1213/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/a2ui-openui-1213/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/a2ui-openui-1213/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>视频拆解笔记 / 2026.12.18</span>
+  <span class="right">
+    <span class="langs">
+      <a class="" href="../">KO</a>
+      <a class="" href="../en/">EN</a>
+      <a class="on" href="../zh/">中文</a>
+      <a class="" href="../ja/">日本語</a>
+    </span>
+    <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+  </span>
+</div></div>
+
+<header class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker">短视频拆解 · A2UI · OpenUI · Generative UI</p>
+      <h1>别再用文字追问，<br>让 AI <em>用界面</em><br>回答</h1>
+      <p class="lede">这是 Solostack 于 2026 年 12 月 13 日发布的 2 分 57 秒竖屏短视频。它用餐厅点单纸作比喻，讲清如何让聊天机器人不再用文字反问“几点？几位？”，而是回一张带时刻表、人数输入框和预订按钮的界面——两条路线：Google 的 <b>A2UI</b> 与 Thesys 的 <b>OpenUI</b>。</p>
+    </div>
+    <dl class="hero-meta"><dt>原视频</dt><dd>Solostack<br>「AI가 글 대신 화면으로 답하는 법, A2UI vs OpenUI」（Shorts）</dd><dt>发布</dt><dd>2026.12.13 · 7,872 次观看（抓取时）</dd><dt>视频</dt><dd>2:57（176.7 秒）· 1080×1920 30fps · 竖屏 9:16</dd><dt>一句话</dt><dd>应用定好的零件菜单 + AI 的点单纸 → 应用自己画的界面</dd></dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">目录</div>
+  <a href="#s1">速览</a><a href="#s2">用界面回答</a><a href="#s3">餐厅比喻：菜单、点单纸、过滤</a><a href="#s4">往返的界面</a><a href="#s5">A2UI vs OpenUI</a><a href="#s6">语法与 token</a><a href="#s7">剩余差异与选择标准</a><a href="#s8">制作方式与来源</a>
+</aside>
+<main>
+<section id="s1">
+<p class="kicker">01</p>
+<h2>速览</h2>
+<p>视频的主张是：聊天机器人不必用“几点？几位？”这类文字反问，而可以直接用<b>带时刻表、人数输入框和预订按钮的界面</b>回答。AI 不写界面代码，而是从<b>应用预先定好的零件菜单</b>里挑选，只写<b>点单纸</b>；界面由应用用自己的零件绘制。界面里选中的值再回到 AI，成为下一个界面的点单纸。</p><p>写点单纸有两套方式。Google 的 <b>A2UI</b> 使用标准 JSON 消息（2026 年 10 月 27 日推出的简短语法 <b>Express</b> 如今是 SDK 里 AI 的默认格式）；Thesys 的 <b>OpenUI</b> 则是每行一个组件的 <b>OpenUI Lang</b>，由应用直接读取。视频还讲了 GitHub 趋势榜、token 对比、兼容性与安装命令，最后给出选择标准。</p>
+<div class="kpis"><div class="kpi"><span class="v">2:57</span><span class="k">片长（176.7 秒）</span></div><div class="kpi"><span class="v">1,362 vs 2,823</span><span class="k">每个界面的 token（OpenUI 团队自测）</span></div><div class="kpi"><span class="v">+6,157</span><span class="k">OpenUI 一周新增 star（累计 22,305）</span></div><div class="kpi"><span class="v">20 个镜头</span><span class="k">rea-video 自动分解</span></div></div>
+<h3>视频主张 · 本页处理方式</h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">主张</th><th scope="col">片中依据</th><th scope="col">本页处理</th></tr></thead><tbody><tr><td>用界面而不是文字回答</td><td>0:00–0:11 手机模型——首尔→釜山时刻表、人数框、预订按钮</td><td>引用画面</td></tr><tr><td>AI 只写点单纸，不写代码</td><td>0:14–0:44 菜单·点单纸卡片 + A2UI 1.0 updateComponents 示例</td><td>引用旁白与画面</td></tr><tr><td>菜单里没有的零件会被过滤</td><td>0:52 “不在菜单里呢？”卡片——OpenUI 文档 “Component dropped”</td><td>引用画面</td></tr><tr><td>A2UI = JSON / OpenUI = 一行备忘录</td><td>1:12–1:40 正式格式 vs 一行备忘录——代码卡</td><td>引用画面</td></tr><tr><td>OpenUI GitHub 周榜第一</td><td>1:17–1:20 Trending 卡：2026-12-10 基准，一周 +6,157 · 累计 22,305</td><td>引用画面</td></tr><tr><td>1,362 对 2,823 token</td><td>1:44–1:54 OUTPUT 柱——OpenUI 团队自测，46 个界面·6 个模型</td><td>标注为厂商自测</td></tr><tr><td>Google 也推出 Express（2026-10-27）</td><td>1:55–2:10 blog.google 卡片——Fast, reliable A2UI…</td><td>引用画面</td></tr><tr><td>兼容：CopilotKit 1.0 · Gemini Enterprise 0.8·0.9</td><td>2:20–2:31 “其他餐厅也能读”插图 + 文档卡</td><td>引用画面</td></tr><tr><td>两种简短语法的同等条件对比尚无</td><td>简介中注明</td><td>照录</td></tr></tbody></table></div>
+</section>
+<section id="s2">
+<p class="kicker">02</p>
+<h2>用界面回答：火车票预订模型</h2>
+<p>开头对比了只会用文字反问的聊天机器人和用界面回答的样子。右侧黑色面板标题为“聊天机器人实际收到的消息”，里面是 A2UI 1.0 示例：数组中的 <code>ChoicePicker</code>（时刻）、<code>TextField</code>（人数）、<code>Button</code>（预订）。</p><p>关键问题是“AI 会直接写界面代码发过去吗？”——答案是不会。AI 发送的不是可执行代码，而是<b>写清哪个零件放在哪里</b>的点单纸，界面由应用绘制。</p>
+<figure><img src="../assets/frames/problem.jpg" alt="Phone mock of a train booking screen next to an A2UI 1.0 message example" width="1080" height="930" loading="eager"><figcaption><b>0:08</b> 手机模型（首尔→釜山，10:00·10:30·11:00，人数 2，预订按钮）与右侧 A2UI 1.0 消息面板。底部字幕框已裁掉。</figcaption></figure>
+</section>
+<section id="s3">
+<p class="kicker">03</p>
+<h2>餐厅比喻：菜单 · 点单纸 · 过滤</h2>
+<p>应用先定好<b>菜单</b>：它能显示的零件——卡片、按钮、输入框。下方卡片给出 A2UI 基础目录示例（<code>Card</code>、<code>Button</code>、<code>TextField</code> … 共 18 个基础零件）。开发工具会把这份清单预先放进 AI 的指令里。</p><p>AI 从中挑选，只写<b>点单纸</b>：火车票就是“一张时刻表卡片、下面人数框、最下面预订按钮”。旧聊天机器人也有按钮，但那是开发者预先固定的；这里每次提问都由 AI 当场决定用哪些零件、放在哪里。如果 AI 写了菜单里没有的零件，开发工具会把它过滤掉，不会出现在界面上。</p>
+<figure><img src="../assets/frames/menu.jpg" alt="Menu card listing card, button and input parts, with A2UI base catalog summary" width="1080" height="930" loading="eager"><figcaption><b>0:22</b> 菜单卡（卡片·按钮·输入框）与下方 A2UI 基础目录 catalog.json 摘要。</figcaption></figure>
+<figure><img src="../assets/frames/order-sheet.jpg" alt="The AI writes only an order sheet: notepad and A2UI updateComponents example" width="1080" height="930" loading="eager"><figcaption><b>0:28</b> AI 只写点单纸——记事本与 A2UI 1.0 updateComponents 示例。</figcaption></figure>
+<figure><img src="../assets/frames/filter.jpg" alt="What if a part is not on the menu: validation drops it, quoting OpenUI docs" width="1080" height="930" loading="eager"><figcaption><b>0:52</b> 不在菜单里呢？——未知零件被丢弃（引用 OpenUI 文档：Component dropped / validates that each component exists in the catalog）。</figcaption></figure>
+</section>
+<section id="s4">
+<p class="kicker">04</p>
+<h2>往返的界面：按钮 → 值 → 下一张点单纸</h2>
+<p>按下预订按钮后，所选的时刻（10:30）与人数（2）回到 AI，AI 据此写下一个界面的点单纸——火车票就是选座界面（座位表·确认按钮）。真正的购买由接入应用的预订服务完成。</p><p>所以界面不是一次性的卡片，而是<b>点单纸 → 界面 → 选中值 → AI → 新点单纸</b>的往返。AI 只决定零件与布局，执行、支付、出票由应用及其后端服务负责。</p>
+<div class="chartwrap"><svg viewBox="0 0 920 250" role="img" aria-label="四步往返示意图：AI 点单纸 → 应用绘制界面 → 用户选择 → 选中值回到 AI 生成新点单纸" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="46" cy="66" r="11" fill="var(--accent)"/><text x="46" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">1</text><text x="108.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">点单纸</text><text x="108.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">AI 只指定零件与位置</text><path d="M198 87 H216" stroke="var(--accent)" stroke-width="1.8"/><path d="M220 87 l-6 -4 v8 z" fill="var(--accent)"/><rect x="226" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="248" cy="66" r="11" fill="var(--accent)"/><text x="248" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">2</text><text x="310.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">界面</text><text x="310.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">应用用自己的零件绘制</text><path d="M400 87 H418" stroke="var(--accent)" stroke-width="1.8"/><path d="M422 87 l-6 -4 v8 z" fill="var(--accent)"/><rect x="428" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="450" cy="66" r="11" fill="var(--accent)"/><text x="450" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">3</text><text x="512.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">选择</text><text x="512.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">选时刻、人数、按按钮</text><path d="M602 87 H620" stroke="var(--accent)" stroke-width="1.8"/><path d="M624 87 l-6 -4 v8 z" fill="var(--accent)"/><rect x="630" y="44" width="168" height="86" rx="6" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="652" cy="66" r="11" fill="var(--accent)"/><text x="652" y="70.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--paper)">4</text><text x="714.0" y="94" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">新点单纸</text><text x="714.0" y="115" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="12.5" fill="var(--ink-2)">AI 写下个界面</text><path d="M790 140 V180 H48 V140" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 4"/><text x="460.0" y="202" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="var(--ink-3)">选中值回到 AI → 下一个界面的点单纸</text><text x="460.0" y="232" text-anchor="middle" font-family="system-ui,Malgun Gothic,sans-serif" font-size="13.5" fill="var(--ink-2)">真正的支付与出票由应用接入的服务完成</text></svg><p class="chartcap">重绘的往返结构——AI 写点单纸，应用绘制界面，选中值回到 AI 生成新点单纸。支付与出票由应用服务处理。</p></div>
+<figure><img src="../assets/frames/loop.jpg" alt="Seat selection screen after choosing a train, with the AI&#x27;s new order sheet below" width="1080" height="930" loading="eager"><figcaption><b>1:04</b> 选择之后的界面——左侧选座/确认界面，右侧 AI 的新点单纸（A2UI 1.0 updateComponents：seats · ok）。</figcaption></figure>
+</section>
+<section id="s5">
+<p class="kicker">05</p>
+<h2>两个开源项目：Google A2UI vs Thesys OpenUI</h2>
+<p>视频比较的两个项目是 Google 的 <b>A2UI</b>（引用文章为 2025 年 12 月 15 日）与 Thesys 的 <b>OpenUI</b>（“The Open Standard for Generative UI”，GitHub 周趋势第一）。以 2026 年 12 月 10 日为基准，OpenUI 位列周榜第一，画面计数器最终升到一周新增 <b>+6,157</b> star（累计 <b>22,305</b>）。</p><p>简介这样概括差异：“AI 写点单纸的语法不同——A2UI 原本用标准 JSON，OpenUI 用一行备忘录。”</p>
+<figure><img src="../assets/frames/two-projects.jpg" alt="Left: A2UI announcement post; right: OpenUI README" width="1080" height="930" loading="eager"><figcaption><b>1:12</b> 正式格式 vs 一行备忘录——左侧 A2UI 介绍文章（2025-12-15），右侧 OpenUI README。</figcaption></figure>
+<figure><img src="../assets/frames/trending.jpg" alt="GitHub Trending weekly card: thesysdev/openui, +6,157 stars this week, 22,305 total" width="1080" height="930" loading="eager"><figcaption><b>1:19</b> Trending 卡——github.com/trending 周榜 · 2026-12-10 基准，一周新增 +6,157 · 累计 22,305（计数器动画的终值）。</figcaption></figure>
+</section>
+<section id="s6">
+<p class="kicker">06</p>
+<h2>语法与 token：JSON vs 一行备忘录</h2>
+<p>A2UI 的点单纸是标准 JSON：哪怕一个按钮也要逐个写 <code>id</code>、<code>component</code>、<code>child</code>、<code>action</code>，再加一个 <code>Text</code> 节点做标签。OpenUI 则写 <code>Button("예매", …)</code> 一行，应用直接读取这条备忘录。</p><p>短为什么重要：AI 的回复是边算边写的流式输出。同一个模型，写得越少，界面越早完成；按 token 计费时成本也更低。视频引用 OpenUI 团队自测（46 个界面·6 个模型）：每个界面平均 token 为 <b>OpenUI 1,362 · A2UI 0.9 JSON 2,823</b>（2.1 倍）。</p><p>但 Google 也在 2026 年 10 月 27 日推出了 <b>Express</b> 语法，如今是开发工具的默认：AI 写备忘录，开发工具把它改写成标准 JSON 点单纸再发给应用。据简介，Google 自评 Express 相比直接写 JSON 可把 token 降到最多约三分之一，而<b>两种简短语法在相同条件下的对比还没有</b>。</p>
+<figure><img src="../assets/frames/a2ui-json.jpg" alt="A2UI JSON order sheet with id, component, child, action and text fields" width="1080" height="930" loading="eager"><figcaption><b>1:28</b> A2UI·JSON——逐个写出 id、component、child、action、text 的点单纸。</figcaption></figure>
+<figure><img src="../assets/frames/openui-lang.jpg" alt="OpenUI one-line memo Button example beside the A2UI JSON card" width="1080" height="930" loading="eager"><figcaption><b>1:37</b> OpenUI·备忘录——Button("예매", …) 一行。脚注：两边都把动作部分缩写成 …；格式来源：a2ui.org 基础目录 · openui.com 语法。</figcaption></figure>
+<div class="chartwrap"><svg viewBox="0 0 920 300" role="img" aria-label="每界面 token 柱状对比：OpenUI 1,362 token，A2UI 0.9 JSON 2,823 token（2.1 倍）" xmlns="http://www.w3.org/2000/svg"><text x="10" y="34" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="var(--ink-3)">OUTPUT tokens per screen · OpenUI team&#x27;s own benchmark</text><text x="10" y="108" font-family="system-ui,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="var(--ink)">OpenUI</text><rect x="220" y="78" width="540" height="40" fill="var(--track)" opacity="0.35"/><rect x="220" y="78" width="245.2" height="40" fill="var(--accent)" opacity="0.85"/><rect x="774" y="82" width="66" height="32" rx="5" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/><text x="807" y="104" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13.5" font-weight="700" fill="var(--ink)">1,362</text><text x="10" y="200" font-family="system-ui,Malgun Gothic,sans-serif" font-size="16" font-weight="700" fill="var(--ink)">A2UI 0.9 JSON</text><rect x="220" y="170" width="540" height="40" fill="var(--track)" opacity="0.35"/><rect x="220" y="170" width="508.1" height="40" fill="var(--accent-2)" opacity="0.85"/><rect x="774" y="174" width="66" height="32" rx="5" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/><text x="807" y="196" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13.5" font-weight="700" fill="var(--ink)">2,823</text><text x="846" y="196" font-family="ui-monospace,Consolas,monospace" font-size="13.5" fill="var(--accent-2)">↑ 2.1×</text><text x="10" y="272" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="var(--ink-3)">OpenUI team&#x27;s own test · 46 screen requests · 6 models · A2UI measured as 0.9 JSON</text></svg><p class="chartcap">按片中 1:44–1:47 的对比重绘——AI 为每个界面写出的平均 token（OUTPUT）。OpenUI 团队自测，46 个界面·6 个模型，A2UI 为 0.9 JSON。</p></div>
+<figure><img src="../assets/frames/token-chart.jpg" alt="Token comparison card: OpenUI 1,362 vs A2UI 2,823 tokens per screen" width="1080" height="930" loading="eager"><figcaption><b>1:47</b> 结果界面——OpenUI 1,362 vs A2UI 2,823（↑2.1×），“备忘录点单纸只有一半长”。</figcaption></figure>
+<figure><img src="../assets/frames/express.jpg" alt="Google blog post: Fast, reliable A2UI, with swappable inference formats, Oct 27 2026" width="1080" height="930" loading="eager"><figcaption><b>2:02</b> 谷歌也用备忘录式——blog.google “Fast, reliable A2UI, with swappable inference formats”（2026-10-27）。</figcaption></figure>
+<figure><img src="../assets/frames/express-flow.jpg" alt="Express memo rewritten by the developer tool into standard A2UI JSON" width="1080" height="930" loading="eager"><figcaption><b>2:14</b> Express 备忘录 → 开发工具改写成标准 JSON → A2UI JSON。</figcaption></figure>
+<p class="note"><b>比较的局限：</b>1,362 与 2,823 是 OpenUI 团队在自家基准（openui.com/benchmarks）测得的，A2UI 一项是 0.9 JSON 而非 Express。简介也明确写到，Express 与 OpenUI Lang 在同等条件下的对比“还没有”。</p>
+</section>
+<section id="s7">
+<p class="kicker">07</p>
+<h2>剩余差异与选择标准</h2>
+<p>两边都能写短之后，剩下的差异是<b>谷歌为何仍要改写成标准 JSON</b>：正式点单纸只要版本与菜单（目录）对得上，<b>其他公司的应用也能读</b>。画面显示 CopilotKit 支持 A2UI 1.0，Gemini Enterprise 支持 0.8·0.9（需要 A2A 连接和管理员登记），管理员登记的公司 AI 智能体也能用界面回答。</p><p>相反，OpenUI 让应用直接读取自己的备忘录，但同时提供 <b>React 组件包与聊天界面</b>。一行 <code>npx @openuidev/cli@latest create</code> 就能生成带聊天界面的新 Next.js 应用；画面里 README 的安装命令是 <code>@openuidev/react-lang</code> 与 <code>@openuidev/react-ui</code>。</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">情况</th><th scope="col">选择</th><th scope="col">理由（来自视频）</th></tr></thead><tbody><tr><td>多家公司的 AI 智能体与应用要互相交换界面</td><td>A2UI</td><td>标准 JSON 点单纸——版本与目录一致时别的应用也能读（CopilotKit 1.0、Gemini Enterprise 0.8·0.9）</td></tr><tr><td>想在自家 React 应用里快速接上聊天界面</td><td>OpenUI</td><td>应用直接读备忘录；React 组件包 + 聊天界面 + CLI 生成新 Next.js 应用</td></tr><tr><td>谁更省 token</td><td>暂不下结论</td><td>OpenUI 1,362 vs A2UI 0.9 JSON 2,823（OpenUI 团队自测）。与 Express 的同等条件对比尚无</td></tr></tbody></table></div>
+<figure><img src="../assets/frames/interop.jpg" alt="Illustration: other restaurants can read it, with CopilotKit and Gemini Enterprise cards" width="1080" height="930" loading="eager"><figcaption><b>2:26</b> 其他餐厅也能读——Gemini Enterprise 管理员登记·A2A 连接与 CopilotKit 卡片同框。</figcaption></figure>
+<figure><img src="../assets/frames/openui-app.jpg" alt="OpenUI reads the memo as-is: React component bundle, chat screen, npm install line" width="1080" height="930" loading="eager"><figcaption><b>2:36</b> OpenUI 直接读备忘录——React 组件包、聊天界面与 README 安装命令（npm install @openuidev/react-lang @openuidev/react-ui）。</figcaption></figure>
+<figure><img src="../assets/frames/decision.jpg" alt="Choosing rule: A2UI for cross-company agent screens, OpenUI for attaching chat to a React app" width="1080" height="930" loading="eager"><figcaption><b>2:50</b> 选择标准——A2UI（多家公司智能体·应用交换界面）vs OpenUI（在 React 自家应用里快速加聊天界面）。</figcaption></figure>
+</section>
+<section id="s8">
+<p class="kicker">08</p>
+<h2>制作方式与来源</h2>
+<p>9:16 每一帧都像一张卡：上方小标签与大字标题（关键词用黄色荧光笔），中间是白色卡片、黑色代码卡或等距视角的餐厅插图，底部是黑色药丸形字幕。插图场景（餐厅柜台、机器人店员、房屋与路牌）是说明用绘画；真实产品画面以引用卡片形式出现（火车票模型、GitHub Trending、blog.google）。</p><p>简介称内容“用餐厅点单纸作比喻整理”，并列出来源：A2UI 介绍与 Express 文章、a2ui.org 文档、OpenUI GitHub 与文档、OpenUI 基准、GitHub Trending 周榜、CopilotKit 博客。结尾是终端窗口式的 <code>solostack --next</code> 结束卡。</p>
+<figure><img src="../assets/frames/end-card.jpg" alt="End card: terminal window with $ solostack --next" width="1080" height="470" loading="eager"><figcaption><b>2:54</b> 结束卡——终端样式：“$ solostack --next / ✓ 等待下一个实验”。</figcaption></figure>
+<h3>rea-video 自动分解结果</h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">项目</th><th scope="col">数值</th></tr></thead><tbody><tr><td>时长 · 分辨率 · 帧率</td><td>176.68 秒 · 1080×1920 · 30fps（9:16）</td></tr><tr><td>镜头数</td><td>20 个</td></tr><tr><td>自动推断制作方式</td><td>代码/模板 99% · CG/3D 1%——置信度 0.716（仅像素统计，未用 VLM）</td></tr><tr><td>实际素材</td><td>UI 截图 43.7 秒 · 屏幕录制 41.4 秒（自动估计）</td></tr><tr><td>检测到的叠加层</td><td>字幕 · 文字标签 · 静态图形</td></tr><tr><td>音频</td><td>响度 -19.2 dBFS · 峰值 -1.3 dBFS · 人声占 46% 时长（音高约 111.9Hz，偏男声，TTS 推断未确定）</td></tr><tr><td>音乐与音效</td><td>117.5 BPM · F 大调（置信度 0.853）· 占 47% 时长（2.5–168.5 秒）· 推测为曲库音乐 · 音效候选 35 个（均未确定）· 切点踩拍 16%（随机 13%）</td></tr></tbody></table></div>
+<p class="small">原视频：<a href='https://www.youtube.com/shorts/RxOM2VisHJU' target='_blank' rel='noopener'>https://www.youtube.com/shorts/RxOM2VisHJU</a>——Solostack，2026.12.13 发布，176.7 秒。</p><p class="small">简介列出的来源：A2UI 介绍（developers.googleblog.com/en/introducing-a2ui-an-open-project-for-agent-driven-interfaces/）· A2UI Express（developers.googleblog.com/en/fast-reliable-a2ui/）· A2UI 文档（a2ui.org/concepts/overview/ 等）· OpenUI（github.com/thesysdev/openui、openui.com/docs）· OpenUI 基准（openui.com/benchmarks）· GitHub Trending 周榜 · CopilotKit A2UI 1.0 文章。</p><p class="small">本页为学习目的的非官方拆解，与谷歌、Thesys、Solostack 无关。token 数为 OpenUI 团队自测（46 个界面·6 个模型，A2UI 为 0.9 JSON）；star 数、支持版本与命令引用自视频画面，本页未独立验证。</p><p class="small">帧图取自原视频，已裁掉顶部标题与底部字幕药丸。本网站不托管原 mp4；如权利方提出要求，将撤下帧图。</p>
+</section>
+</main>
+</div>
+</div>
+
+<footer><div class="wrap">
+  <div>原视频：<a href='https://www.youtube.com/shorts/RxOM2VisHJU' target='_blank' rel='noopener'>Solostack</a><br>拆解：rea-video · 整理：dogebi</div>
+  <div>数值引用自视频画面，未经独立验证。<br>2026.12.18 · 快照</div>
+</div></footer>
+<script>window.LANG='zh';</script>
+<script src="../assets/theme.js" defer></script>
+</body>
+</html>
