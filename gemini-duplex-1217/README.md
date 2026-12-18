@@ -6,7 +6,9 @@ covering Gemini Live Duplex 1 vs Gemini Live 1, Full-Duplex-Bench v1.5, and Chat
 
 - Live: https://dogebi.github.io/gemini-duplex-1217/ (ko / en / zh / ja, light + dark, down to 320 px)
 - One builder: `scripts/build.py` → `index.html`, `en/`, `zh/`, `ja/` (paper editorial sheet)
-- Frames: stills cropped to the centre card only (top pill/headline and bottom caption box removed)
+- Frames: every visual is an inline SVG redrawn by the builder (title card, UI mocks, three-card
+  icons, official-diagram schematic, whiteboard sketch, table, end card) — no video stills, no
+  photos, no person drawn (portrait rights).
 - `out/` and `src/` are local working files (rea-video breakdown, downloaded mp4); the source mp4 is
   not hosted here. Rights holders may request removal of the quoted frames.
 - Unofficial study note; figures (incl. company-reported benchmark scores) are quoted from the

@@ -140,10 +140,90 @@ def table(headers, rows):
     return f'<div class="tablewrap"><table><thead><tr>{h}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def figure(prefix, name, w, h, alt, cap):
-    return (f'<figure><img src="{prefix}assets/frames/{name}" alt="{esc(alt)}" '
-            f'width="{w}" height="{h}" loading="eager"><figcaption>{cap}</figcaption></figure>')
 
+from redraw import scene
+
+RESUF = {
+    "ko": "— 사진 없이 SVG로 다시 그린 도면",
+    "en": "— redrawn as SVG, no photo",
+    "zh": "——无照片，改以 SVG 重绘",
+    "ja": "— 写真なしの SVG 再描写",
+}
+
+SPECS = {
+    "title": {"items": [
+        {"k": "label", "t": "Introducing · Google · 2026-12-16"},
+        {"k": "h", "lines": ["Gemini Live 1", "& Gemini Live Duplex 1"], "size": 42, "color": "var(--accent)"},
+        {"k": "quote", "size": 24, "lines": [
+            "“Today, we're announcing Gemini Live 1 and",
+            "Gemini Live Duplex 1.”"], "by": "Google blog"},
+    ]},
+    "ptt-ui": {"items": [
+        {"k": "label", "t": "WALKIE-TALKIE · PUSH TO TALK"},
+        {"k": "panel", "lines": [
+            "나   ▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮  말 끝 → 조용해질 때까지 대기",
+            "AI   ▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮  답하기"]},
+        {"k": "chips", "items": ["내 말 끝", "조용해지길 기다린 뒤", "AI 답"]},
+    ]},
+    "interrupt-ui": {"items": [
+        {"k": "label", "t": "세 경우"},
+        {"k": "panel", "lines": [
+            "① 내가 맞장구 — 계속 말함 ✓",
+            "② 내가 진짜로 끼어들면 — AI 멈춤 ■",
+            "③ AI가 맞장구·끼어들기 — “음”"]},
+    ]},
+    "three-cards": {"items": [
+        {"k": "cards3", "items": [
+            {"t": "보기", "s": "1초에 1장"},
+            {"t": "듣기", "s": "0.2초 조각"},
+            {"t": "말하기", "s": "연속"}]},
+    ]},
+    "three-tracks": {"items": [
+        {"k": "label", "t": "OFFICIAL DIAGRAM · Google · 0:44–0:55"},
+        {"k": "panel", "head": "같은 타임라인 위의 세 줄", "lines": [
+            "보는 줄 — 카메라 프레임 1초에 1장",
+            "듣는 줄 — 오디오 0.2초 조각 (끊김 없음)",
+            "말하는 줄 — Gemini 연속 생성",
+            "세 줄이 동시에 흐른다"]},
+    ]},
+    "interrupt-cards": {"items": [
+        {"k": "two",
+         "l": {"head": "맞장구", "lines": ["“네, 네”", "→ 계속 말하기"]},
+         "r": {"head": "진짜 끼어들기", "lines": ["“아니, 잠깐만”", "→ 멈추기"]}},
+    ]},
+    "whiteboard-1": {"items": [
+        {"k": "sketch", "kind": "whiteboard", "draw": "banana", "h": 240},
+        {"k": "chips", "items": ["Gemini: “바나나?”", "그리는 중간"]},
+    ]},
+    "whiteboard-2": {"items": [
+        {"k": "sketch", "kind": "whiteboard", "draw": "ship", "h": 240},
+        {"k": "chips", "items": ["Gemini: “동근 창이 있는 증기선?”", "화면 같이 보며 일하기"]},
+    ]},
+    "english-card": {"items": [
+        {"k": "label", "t": "AI STUDIO · MODEL CARD · 2026-12-16"},
+        {"k": "h", "lines": ["Gemini Live Duplex 1"], "size": 32},
+        {"k": "panel", "lines": [
+            "gemini-live-duplex-1 · v1beta · Free and Paid tiers",
+            "지원 국가: South Korea, South Sudan, Spain …",
+            "“Optimized for English; performance … in other languages may vary”"]},
+    ]},
+    "live1-table": {"items": [
+        {"k": "table", "head": ["Duplex 1", "Gemini Live 1"], "colw": [500, 500], "rows": [
+            ["Google AI Studio", "Gemini 앱"],
+            ["동시에 말하기", "차례를 지키는 방식"],
+            ["영어 위주", "차례 지키기"],
+            ["무료 등급 동시 대화 1개", "—"]], "hlcol": 0},
+    ]},
+    "skydive-two": {"items": [
+        {"k": "two",
+         "l": {"head": "OpenAI · ChatGPT SkyDive", "sub": "12월 14일", "lines": ["공식 영상"]},
+         "r": {"head": "Google · Gemini Live Duplex 1", "sub": "12월 16일", "lines": ["공식 영상"]}},
+        {"k": "label", "t": "영상: OpenAI · 영상: Google"},
+    ]},
+    "end-card": {"items": [
+        {"k": "endterm", "t1": "$ solostack", "t2": ""},
+    ]},
+}
 
 # =============================== CONTENT ====================================
 CONFIG = {
@@ -252,7 +332,7 @@ CONFIG = {
             "영상은 9:16 세로 한 화면 전체가 카드입니다. 위에서부터 <b>주제 알약</b> · <b>헤드라인</b> · <b>가운데 카드</b>(공식 영상·그래프·UI 목업) · <b>하얀 자막 상자</b> 순서이고, 카드 아래에 노란 손글씨 메모가 붙기도 합니다. 공식 영상에는 <code>영상: Google</code> / <code>영상: OpenAI</code>, 그래프에는 <code>그래프: Google</code> 출처 표기가 들어갑니다.",
             "영상 설명란은 “화면은 구글 공식 시연 영상과 발표 글의 그래프, OpenAI 공식 영상을 썼고, 비유 그림 두 장은 이미지 생성으로 만든 예시”라고 밝힙니다. 마지막에는 터미널 창 모양의 <code>solostack</code> 엔드카드가 나옵니다.",
         ],
-        "s8_layout_cap": "화면 템플릿 — 주제 알약 · 헤드라인 · 가운데 카드 · 하얀 자막 상자 · 노란 메모 · 출처 칩.",
+        "s8_layout_cap": "화면 템플릿 — 주제 알약 · 헤드라인 · 가운데 카드 · 흰 자막 상자 · 노란 메모 · 출처 칩.",
         "s8_layout_aria": "세로 9:16 카드 템플릿 도식: 위에서부터 주제 알약, 헤드라인, 가운데 카드, 하얀 자막 상자, 노란 메모, 출처 칩",
         "lay_labels": [
             ["pill", "주제 알약 — Google · 2026년 12월 16일 공개", "var(--track)"],
@@ -275,7 +355,7 @@ CONFIG = {
             "원본 영상: <a href='https://www.youtube.com/shorts/8lliFk3Syu0' target='_blank' rel='noopener'>https://www.youtube.com/shorts/8lliFk3Syu0</a> — Solostack, 2026.12.17 공개, 146.7초.",
             "영상 설명에 적힌 출처: Google 「Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1」(2026-12-16) · Gemini Live API 문서 (aistudio.google.com/docs/live-api) · OpenAI 「GPT-Live-1 in the API」(2026-09-10). 영상 설명에는 체험 주소로 <code>ai.studio/live-duplex</code>가 적혀 있습니다.",
             "이 페이지는 공부 목적의 비공식 해부이며 구글·OpenAI·Solostack과 무관합니다. 벤치마크 수치·모델 카드 문구·요금·지원 국가는 영상 인용이며 독립 검증하지 않았습니다.",
-            "프레임은 원본 영상에서 추출해 상단 알약·헤드라인과 하단 자막 상자를 잘라낸 인용 이미지입니다. 원본 mp4는 이 사이트에 호스팅하지 않으며, 권리자의 요청이 있으면 프레임을 내리겠습니다.",
+            "화면은 원본 영상의 카드·도식·인용 화면을 사진이나 인물 없이 SVG로 다시 그린 것입니다(초상권). 원본 mp4는 이 사이트에 호스팅하지 않으며, 권리자의 요청이 있으면 게시를 중단하겠습니다.",
         ],
         "footer_left": "원본 영상: <a href='https://www.youtube.com/shorts/8lliFk3Syu0' target='_blank' rel='noopener'>Solostack</a><br>영상 해부: rea-video · 정리: dogebi",
         "footer_right": "수치는 영상 화면 표시 인용이며 독립 검증하지 않았습니다.<br>2026.12.18 · 스냅샷",
@@ -408,7 +488,7 @@ CONFIG = {
             "Original video: <a href='https://www.youtube.com/shorts/8lliFk3Syu0' target='_blank' rel='noopener'>https://www.youtube.com/shorts/8lliFk3Syu0</a> — Solostack, published 2026.12.17, 146.7 s.",
             "Sources listed in the description: Google, “Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1” (2026-12-16) · Gemini Live API docs (aistudio.google.com/docs/live-api) · OpenAI, “GPT-Live-1 in the API” (2026-09-10). The description lists <code>ai.studio/live-duplex</code> as the try-it URL.",
             "This page is an unofficial study teardown, unaffiliated with Google, OpenAI or Solostack. Benchmark figures, model-card wording, pricing and country availability are quoted from the video and not independently verified.",
-            "Frames are stills extracted from the source video with the top pill/headline and bottom caption box cropped away. The original mp4 is not hosted here; frames will be removed on a rights holder's request.",
+            "Every screen is an SVG redraw of the video's cards, diagrams and quoted screens, with no photo or person in it (portrait rights). The original mp4 is not hosted here; the page will be taken down on a rights holder's request.",
         ],
         "footer_left": "Source video: <a href='https://www.youtube.com/shorts/8lliFk3Syu0' target='_blank' rel='noopener'>Solostack</a><br>Teardown: rea-video · Notes: dogebi",
         "footer_right": "Figures are quoted from the video and not independently verified.<br>2026.12.18 · snapshot",
@@ -701,6 +781,12 @@ CAPS = {
     },
 }
 
+
+def redrawn(spec, cap, code):
+    return (f'<div class="chartwrap">{scene(spec, "Gemini Live Duplex diagram")}'
+            f'<p class="chartcap">{cap} {RESUF[code]}</p></div>')
+
+
 ORDER = ["ko", "en", "zh", "ja"]
 DIRS = {"ko": "", "en": "en/", "zh": "zh/", "ja": "ja/"}
 
@@ -719,15 +805,15 @@ def build_page(code):
 <div class="kpis">{kpis}</div>
 <h3>{esc(d["s1_claims_title"])}</h3>
 {d["s1_claims"]}
-{figure(prefix, "title.jpg", 1080, 834, "Title card: Introducing Gemini Live 1 and Gemini Live Duplex 1, Google blog quote", CAPS[code]["s1_fig_cap"])}
+{redrawn(SPECS["title"], CAPS[code]["s1_fig_cap"], code)}
 </section>'''
 
     s2 = f'''<section id="s2">
 <p class="kicker">02</p>
 <h2>{esc(d["s2_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s2_p"])}
-{figure(prefix, "ptt-ui.jpg", 1080, 530, "Walkie-talkie push-to-talk UI mock: me lane, AI lane, wait for silence then AI replies", d["s2_fig1_cap"])}
-{figure(prefix, "interrupt-ui.jpg", 1080, 760, "Three cases UI mock: backchannel keeps talking, real interruption stops the AI, AI backchannels", d["s2_fig2_cap"])}
+{redrawn(SPECS["ptt-ui"], d["s2_fig1_cap"], code)}
+{redrawn(SPECS["interrupt-ui"], d["s2_fig2_cap"], code)}
 <p class="note">{d["s2_note"]}</p>
 </section>'''
 
@@ -735,9 +821,9 @@ def build_page(code):
 <p class="kicker">03</p>
 <h2>{esc(d["s3_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s3_p"])}
-{figure(prefix, "three-cards.jpg", 1080, 500, "Three cards: see, listen, speak", CAPS[code]["s3_cards_cap"])}
+{redrawn(SPECS["three-cards"], CAPS[code]["s3_cards_cap"], code)}
 <div class="chartwrap">{lanes_svg(d, d["s3_diag_aria"])}<p class="chartcap">{esc(d["s3_diag_cap"])}</p></div>
-{figure(prefix, "three-tracks.jpg", 1080, 600, "Official diagram: see lane with camera frames, hear lane waveform, speak lane with Gemini, on one timeline", d["s3_fig_cap"])}
+{redrawn(SPECS["three-tracks"], d["s3_fig_cap"], code)}
 <p class="note">{d["s3_note"]}</p>
 </section>'''
 
@@ -745,10 +831,10 @@ def build_page(code):
 <p class="kicker">04</p>
 <h2>{esc(d["s4_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s4_p"])}
-{figure(prefix, "interrupt-cards.jpg", 1080, 365, "Two cards: backchannel keeps talking, real interruption stops", d["s4_fig1_cap"])}
+{redrawn(SPECS["interrupt-cards"], d["s4_fig1_cap"], code)}
 <div class="chartwrap">{bench_svg(d, d["s4_chart_aria"])}<p class="chartcap">{esc(d["s4_chart_cap"])}</p></div>
 {d["s4_table"]}
-{figure(prefix, "bench-chart.jpg", 1080, 600, "Full-Duplex-Bench v1.5 chart: Gemini Live Duplex 1 88.4% vs GPT-Live-1 80.1%", d["s4_fig2_cap"])}
+
 <p class="note">{d["s4_note"]}</p>
 </section>'''
 
@@ -756,8 +842,8 @@ def build_page(code):
 <p class="kicker">05</p>
 <h2>{esc(d["s5_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s5_p"])}
-{figure(prefix, "whiteboard-1.jpg", 1080, 540, "Whiteboard demo: Gemini guesses banana while the drawing is in progress", d["s5_fig1_cap"])}
-{figure(prefix, "whiteboard-2.jpg", 1080, 540, "Whiteboard demo: Gemini guesses a steamship with round windows near completion", d["s5_fig2_cap"])}
+{redrawn(SPECS["whiteboard-1"], d["s5_fig1_cap"], code)}
+{redrawn(SPECS["whiteboard-2"], d["s5_fig2_cap"], code)}
 <p class="note">{d["s5_note"]}</p>
 </section>'''
 
@@ -765,8 +851,8 @@ def build_page(code):
 <p class="kicker">06</p>
 <h2>{esc(d["s6_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s6_p"])}
-{figure(prefix, "english-card.jpg", 1080, 610, "AI Studio model card quote: gemini-live-duplex-1 released on v1beta, Free and Paid tiers, South Korea in supported countries", d["s6_fig1_cap"])}
-{figure(prefix, "live1-table.jpg", 1080, 740, "Comparison: Duplex 1 on Google AI Studio vs Gemini Live 1 in the Gemini app", d["s6_fig2_cap"])}
+{redrawn(SPECS["english-card"], d["s6_fig1_cap"], code)}
+{redrawn(SPECS["live1-table"], d["s6_fig2_cap"], code)}
 <p class="note">{d["s6_note"]}</p>
 </section>'''
 
@@ -775,7 +861,7 @@ def build_page(code):
 <h2>{esc(d["s7_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s7_p"])}
 {d["s7_tbl"]}
-{figure(prefix, "skydive-two.jpg", 1080, 700, "Two official videos: OpenAI ChatGPT SkyDive (14 Dec) and Google Gemini Live Duplex 1 (16 Dec)", d["s7_fig_cap"])}
+{redrawn(SPECS["skydive-two"], d["s7_fig_cap"], code)}
 <p class="note">{d["s7_note"]}</p>
 </section>'''
 
@@ -784,7 +870,7 @@ def build_page(code):
 <h2>{esc(d["s8_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s8_p"])}
 <div class="chartwrap">{layout_svg(d, d["s8_layout_aria"])}<p class="chartcap">{esc(d["s8_layout_cap"])}</p></div>
-{figure(prefix, "end-card.jpg", 1080, 430, "End card: terminal window with solostack wordmark", d["s8_end_cap"])}
+{redrawn(SPECS["end-card"], d["s8_end_cap"], code)}
 <h3>{esc(d["s8_metrics_title"])}</h3>
 {d["s8_metrics"]}
 {''.join(f'<p class="small">{p}</p>' for p in d["s8_sources"])}
