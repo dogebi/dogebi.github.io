@@ -108,10 +108,68 @@ def table(headers, rows):
     return f'<div class="tablewrap"><table><thead><tr>{h}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def figure(prefix, name, w, h, alt, cap):
-    return (f'<figure><img src="{prefix}assets/frames/{name}" alt="{esc(alt)}" '
-            f'width="{w}" height="{h}" loading="eager"><figcaption>{cap}</figcaption></figure>')
 
+from redraw import scene
+
+RESUF = {
+    "ko": "— 사진 없이 SVG로 다시 그린 도면",
+    "en": "— redrawn as SVG, no photo",
+    "zh": "——无照片，改以 SVG 重绘",
+    "ja": "— 写真なしの SVG 再描写",
+}
+
+SPECS = {
+    "thesis": lambda code: {"items": [
+        {"k": "label", "t": "OVERLAY · 0:16"},
+        {"k": "h", "lines": ["사업 ="], "size": 46},
+        {"k": "h", "lines": ["나를 알려야 된다", "나를 팔아야 된다"], "size": 54, "color": "var(--accent)"},
+    ]},
+    "pg-intro": lambda code: {"items": [
+        {"k": "label", "t": "Y Combinator — A Conversation with Paul Graham (2018)"},
+        {"k": "quote", "size": 30, "lines": [
+            "“It turns out it's not that important to be smart.",
+            "It's much more important to be determined.”"]},
+    ]},
+    "pg-brilliant": lambda code: {"items": [
+        {"k": "label", "t": "PAUL GRAHAM · 0:52"},
+        {"k": "quote", "size": 30, "lines": [
+            "“It doesn't take very long before you have",
+            "this sort of ineffectual but",
+            "brilliant person.”"]},
+    ]},
+    "pg-rich": lambda code: {"items": [
+        {"k": "label", "t": "PAUL GRAHAM · 1:00"},
+        {"k": "quote", "size": 30, "lines": [
+            "“You get to some guy who owns a lot of",
+            "taxi medallions, but he's still rich.”"]},
+    ]},
+    "instagram": lambda code: {"items": [
+        {"k": "label", "t": "BURBN · LOCATION CHECK-IN APP"},
+        {"k": "panel", "head": "Burbn", "lines": [
+            "Check in to a place  •  Coffee shop  •  Restaurant",
+            "Photos  •  Comments  •  Friends nearby"]},
+        {"k": "chips", "items": ["위치체크인 앱", "people used only the photo tab"]},
+    ]},
+    "youtube": lambda code: {"items": [
+        {"k": "two",
+         "l": {"head": "2005 · YouTube", "sub": "dating site", "lines": ["“Post a video about yourself”", "nobody uploaded any videos", "→ pivot"]},
+         "r": {"head": "any video", "sub": "“Broadcast Yourself”", "lines": ["whatever you want goes up", "→ what YouTube became", "video sharing site"]}},
+        {"k": "chips", "items": ["데이팅 사이트", "아무 영상"]},
+    ]},
+    "prehistoric": lambda code: {"items": [
+        {"k": "label", "t": "PREHISTORIC FOREST"},
+        {"k": "sketch", "kind": "forest", "h": 250},
+    ]},
+    "prehistoric2": lambda code: {"items": [
+        {"k": "label", "t": "PREHISTORIC VILLAGE"},
+        {"k": "sketch", "kind": "village", "h": 250},
+    ]},
+}
+
+
+def redrawn(name, cap, code):
+    return (f'<div class="chartwrap">{scene(SPECS[name](code), name)}'
+            f'<p class="chartcap">{cap} {RESUF[code]}</p></div>')
 
 # =============================== CONTENT ====================================
 CONFIG = {
@@ -170,7 +228,7 @@ CONFIG = {
             "“유튜브를 하든 결국 정확한 답을 아는 건 불가능합니다. 무식하게 실행을 하면서 시장의 반응을 보고 내 서비스나 영상을 개선하는 거 말고는 없죠.” 근거로 두 가지를 듭니다.",
             "인스타그램은 원래 <b>위치 기반 체크인 앱(Burbn)</b>이었는데 사람들이 <b>사진 기능만</b> 쓰니까 사진을 남긴 것입니다. 유튜브는 원래 <b>데이팅 사이트</b>로 시작했다가 사람들이 영상을 아무도 안 올리니까 <b>아무 영상이나 올리는 곳</b>으로 피벗했습니다.",
         ],
-        "s3_fig1_cap": "<b>1:17</b> Burbn 체크인 화면 — “위치체크인 앱” 캡션. 화면은 2010년대 초 Burbn 앱 스크린샷입니다.",
+        "s3_fig1_cap": "<b>1:17</b> Burbn 체크인 화면 — “위치체크인 앱” 캡션. 당시 Burbn 앱 화면을 사진 없이 도식으로 재현했습니다.",
         "s3_fig2_cap": "<b>1:26</b> 데이팅 사이트 → 아무 영상 — 로그인 화면과 2005년 유튜브 홈 화면을 나란히 비교.",
         "s4_title": "정답은 올려 보기 전엔 모른다",
         "s4_p": [
@@ -196,9 +254,9 @@ CONFIG = {
             "그런데도 많은 사람이 새로운 시도를 못 합니다. 유튜브나 사업에 따르는 불확실성이 무섭기 때문입니다. “근데 사실 그 불확실성이 무서운 게 당연하긴 합니다. 왜냐하면 <b>선사 시대</b>를 가보면 우리가 괜히 막 불확실한 숲을 들어갔다가 <b>호랑이</b>를 만나면 바로 죽는 거였단 말이에요.”",
             "그래서 생존한 대부분의 선조는 불확실성을 싫어하고 무서워하는 DNA를 각인했고, 우리가 그걸 그대로 이어받았습니다. “그래서 우리가 현대 사회에서 뭐 <b>실패해도 아무 일도 안 일어나는데</b> 이 불확실성에 막 겁을 벌벌 떠는 거죠.”",
         ],
-        "s7_fig1_cap": "<b>2:54</b> 선사시대 애니메이션 — 불확실한 숲으로 들어가는 사람의 실루엣(스캔라인 흑백 화풍).",
-        "s7_fig2_cap": "<b>3:10</b> 마을 장면 — “실패해도 아무 일도 안 일어나는데” — 실패의 대가가 없다는 현대 사회와의 대비.",
-        "s7_note": "선사시대 장면은 애니메이션 스타일의 삽입 영상입니다. rea-video 자동 분류는 이 구간을 CG/3D로 읽었고(신뢰도 0.496), 실제 제작 도구는 영상에 표기되지 않습니다.",
+        "s7_fig1_cap": "<b>2:54</b> 선사시대 장면 — 불확실한 숲(스캔라인 흑백 화풍)을 인물 없이 도식으로 재현.",
+        "s7_fig2_cap": "<b>3:10</b> 마을 장면 — “실패해도 아무 일도 안 일어나는데” — 실패의 대가가 없다는 현대 사회와의 대비(인물 없이 도식으로 재현).",
+        "s7_note": "선사시대 장면은 원본에서 애니메이션 스타일의 삽입 영상입니다. rea-video 자동 분류는 이 구간을 CG/3D로 읽었고(신뢰도 0.496), 실제 제작 도구는 영상에 표기되지 않습니다. 이 페이지의 도판은 프레임 대신 사진·인물 없는 SVG로 다시 그렸습니다.",
         "s8_title": "큰 돈의 대가, 그리고 실행",
         "s8_p": [
             "“그래서 저는 개인적으로 사업에서 성공하신 분들이 어마어마한 금액을 버는 이유가 이런 <b>불확실성을 견뎌낸 대가</b>라고 생각을 해요. 왜냐하면 대부분의 사람들은 이런 불확실성을 못 견뎌내니까.”",
@@ -227,7 +285,7 @@ CONFIG = {
             "원본 영상: <a href='https://youtu.be/RQTlSnYSmKY' target='_blank' rel='noopener'>https://youtu.be/RQTlSnYSmKY</a> — 애드(ED) 「더 무식해 지세요」, 2026.12.14 공개, 3:52.",
             "인용 클립: 화면 라벨 “Y Combinator — A Conversation with Paul Graham (2018)”. 인용문은 영상 클립의 영어 발화와 화면 한국어 자막을 옮긴 것입니다.",
             "이 페이지는 공부 목적의 비공식 해부이며 애드(ED)·Y Combinator·폴 그레이엄과 무관합니다. 수치·인용은 영상 발화와 화면에서 옮겼고 독립 검증하지 않았습니다.",
-            "프레임은 원본 영상에서 추출해 하단 검은 자막 바를 잘라낸 인용 이미지입니다. 원본 mp4는 이 사이트에 호스팅하지 않으며, 권리자의 요청이 있으면 프레임을 내리겠습니다.",
+            "화면은 원본 영상의 슬라이드·자막·도식을 사진이나 인물 없이 SVG로 다시 그린 것입니다(초상권). 원본 mp4는 이 사이트에 호스팅하지 않으며, 권리자의 요청이 있으면 게시를 중단하겠습니다.",
         ],
         "transcript_title": "원문 자막 (한국어)",
         "transcript_note": "영상의 한국어 자동 자막을 문단 단위로 정리한 원문입니다. 폴 그레이엄 클립의 영어 구간은 자동 자막이 영어로 받아쓴 부분이 섞여 있을 수 있습니다.",
@@ -289,7 +347,7 @@ CONFIG = {
             "“Whether it's YouTube or anything, knowing the right answer is impossible. There's no way other than executing ignorantly, watching the market's response and improving your service or videos.” Two examples:",
             "Instagram started as a <b>location-based check-in app (Burbn)</b>; when people only used the <b>photo</b> feature, it kept photos. YouTube started as a <b>dating site</b>; when nobody uploaded videos, it pivoted to <b>a place to upload any video</b>.",
         ],
-        "s3_fig1_cap": "<b>1:17</b> The Burbn check-in screen — caption reads “location check-in app”. The screenshot is the early-2010s Burbn app.",
+        "s3_fig1_cap": "<b>1:17</b> The Burbn check-in screen — caption reads “location check-in app”. The early-2010s Burbn app is redrawn schematically; no screenshot.",
         "s3_fig2_cap": "<b>1:26</b> Dating site → any video — a login screen next to the 2005 YouTube home page.",
         "s4_title": "Nobody knows until you post it",
         "s4_p": [
@@ -315,8 +373,8 @@ CONFIG = {
             "Yet many people still don't try, because the uncertainty of YouTube or business is frightening. “It's natural that uncertainty is scary. Go back to <b>prehistoric times</b>: you walk into an uncertain forest for no reason, meet a <b>tiger</b>, and you die on the spot.”",
             "So most surviving ancestors carried DNA that hated and feared uncertainty, and we inherited it. “In modern society <b>nothing happens if you fail</b>, yet we tremble at uncertainty.”",
         ],
-        "s7_fig1_cap": "<b>2:54</b> Prehistoric animation — a figure walking into an uncertain forest (scanline monochrome style).",
-        "s7_fig2_cap": "<b>3:10</b> The village scene — “nothing happens if you fail” — set against modern society where failure costs nothing.",
+        "s7_fig1_cap": "<b>2:54</b> Prehistoric scene — an uncertain forest (scanline monochrome style), drawn schematically with no figure.",
+        "s7_fig2_cap": "<b>3:10</b> The village scene — “nothing happens if you fail” — against modern society where failure costs nothing (redrawn with no figures).",
         "s7_note": "The prehistoric scenes are animated inserts. The rea-video automatic classifier read them as CG/3D (confidence 0.496); the actual tool used is not credited on screen.",
         "s8_title": "The price of big money, and execution",
         "s8_p": [
@@ -346,7 +404,7 @@ CONFIG = {
             "Original video: <a href='https://youtu.be/RQTlSnYSmKY' target='_blank' rel='noopener'>https://youtu.be/RQTlSnYSmKY</a> — 애드(ED), “더 무식해 지세요”, published 2026.12.14, 3:52.",
             "Quoted clip: on-screen label “Y Combinator — A Conversation with Paul Graham (2018)”. The quotes are taken from the clip's English speech and the on-screen Korean subtitles.",
             "This page is an unofficial study teardown, unaffiliated with ED, Y Combinator or Paul Graham. Figures and quotes come from the video's speech and screen and were not independently verified.",
-            "Frames are stills extracted from the source video with the bottom black caption bar cropped away. The original mp4 is not hosted here; frames will be removed on a rights holder's request.",
+            "Every screen is an SVG redraw of the video's slides, captions and diagrams, with no photo or person in it (portrait rights). The original mp4 is not hosted here; the page will be taken down on a rights holder's request.",
         ],
         "transcript_title": "Original transcript (Korean)",
         "transcript_note": "The Korean auto-caption, split into paragraphs as the original text. The Paul Graham clip's English section may appear as auto-transcribed English lines.",
@@ -408,7 +466,7 @@ CONFIG = {
             "“做 YouTube 也好，最终都不可能知道正确答案。只能无知地执行，看市场反应，改进自己的服务或视频。”他举了两个例子。",
             "Instagram 原先是<b>基于位置的签到应用（Burbn）</b>，因为人们只用<b>照片功能</b>，就保留了照片。YouTube 原先是<b>约会网站</b>，因为没人上传视频，就转型成<b>什么视频都能上传的地方</b>。",
         ],
-        "s3_fig1_cap": "<b>1:17</b> Burbn 签到界面——“位置签到应用”字幕。截图是 2010 年代初的 Burbn 应用。",
+        "s3_fig1_cap": "<b>1:17</b> Burbn 签到界面——“位置签到应用”字幕。2010 年代初的 Burbn 应用以无照片示意图重绘。",
         "s3_fig2_cap": "<b>1:26</b> 约会网站 → 任何视频——登录界面与 2005 年 YouTube 首页并列对比。",
         "s4_title": "发出去之前没人知道",
         "s4_p": [
@@ -434,8 +492,8 @@ CONFIG = {
             "但很多人还是不敢尝试，因为做 YouTube 或做生意的<b>不确定性</b>很可怕。“其实害怕是正常的。回到<b>史前时代</b>看看，随便走进一片不确定的森林，遇到<b>老虎</b>就当场死了。”",
             "所以活下来的祖先大多带着讨厌、害怕不确定性的 DNA，我们原封不动地继承了。“所以在现代社会，<b>失败了什么事都不会发生</b>，我们却对不确定性怕得发抖。”",
         ],
-        "s7_fig1_cap": "<b>2:54</b> 史前动画——走进不确定森林的人影（扫描线黑白画风）。",
-        "s7_fig2_cap": "<b>3:10</b> 村庄场景——“失败了什么事都不会发生”——与现代社会失败的零代价对照。",
+        "s7_fig1_cap": "<b>2:54</b> 史前场景——不确定的森林（扫描线黑白画风），以无人物示意图重绘。",
+        "s7_fig2_cap": "<b>3:10</b> 村庄场景——“失败了什么事都不会发生”——与现代社会失败的零代价对照（无人物示意图重绘）。",
         "s7_note": "史前场景是动画风格的插入视频。rea-video 自动分类把它读成 CG/3D（置信度 0.496），片中并未标注实际制作工具。",
         "s8_title": "大钱的代价与执行",
         "s8_p": [
@@ -465,7 +523,7 @@ CONFIG = {
             "原视频：<a href='https://youtu.be/RQTlSnYSmKY' target='_blank' rel='noopener'>https://youtu.be/RQTlSnYSmKY</a>——애드(ED)「더 무식해 지세요」，2026.12.14 发布，3:52。",
             "引用片段：画面标签 “Y Combinator — A Conversation with Paul Graham (2018)”。引语转述自片段中的英文发言与画面韩文字幕。",
             "本页为学习目的的非官方拆解，与 ED、Y Combinator、保罗·格雷厄姆无关。数值与引语转述自视频的发言与画面，未独立验证。",
-            "帧图取自原视频，已裁掉底部黑色字幕条。本网站不托管原 mp4；如权利方提出要求，将撤下帧图。",
+            "所有画面都是将视频中的幻灯片、字幕与图示重绘的无照片、无人物 SVG（肖像权）。本网站不托管原 mp4；如权利方提出要求，将停止发布本页。",
         ],
         "transcript_title": "原文字幕（韩语）",
         "transcript_note": "视频的韩语自动字幕按段落整理的原文。保罗·格雷厄姆片段的英文部分可能以自动听写的英文行混在其中。",
@@ -527,7 +585,7 @@ CONFIG = {
             "「YouTube でも結局、正しい答えを知ることは不可能です。無知に実行しながら市場の反応を見て、自分のサービスや動画を改善するしかない。」根拠として二つを挙げます。",
             "Instagram は元々<b>位置ベースのチェックインアプリ（Burbn）</b>でしたが、人々が<b>写真機能だけ</b>を使うので写真を残しました。YouTube は元々<b>デーティングサイト</b>として始まり、誰も動画を上げないので<b>どんな動画でも上げられる場所</b>にピボットしました。",
         ],
-        "s3_fig1_cap": "<b>1:17</b> Burbn のチェックイン画面——「位置チェックインアプリ」のキャプション。スクリーンショットは 2010 年代初頭の Burbn。",
+        "s3_fig1_cap": "<b>1:17</b> Burbn のチェックイン画面——「位置チェックインアプリ」のキャプション。2010 年代初頭の Burbn を写真なしの模式図で再現。",
         "s3_fig2_cap": "<b>1:26</b> デーティングサイト → どんな動画でも——ログイン画面と 2005 年の YouTube ホームを並べて比較。",
         "s4_title": "投稿するまで誰も知らない",
         "s4_p": [
@@ -553,8 +611,8 @@ CONFIG = {
             "それでも多くの人が新しい試みをしません。YouTube やビジネスに伴う<b>不確実性</b>が怖いからです。「でも実は不確実性が怖いのは当然です。<b>先史時代</b>を思い出すと、何となく不確実な森に入って<b>虎</b>に会ったら即死でした。」",
             "だから生き残った祖先のほとんどは不確実性を嫌い恐れる DNA を持ち、私たちはそれをそのまま受け継ぎました。「だから現代社会では<b>失敗しても何も起きないのに</b>、不確実性に震え上がるのです。」",
         ],
-        "s7_fig1_cap": "<b>2:54</b> 先史時代のアニメーション——不確実な森へ入っていく人影（スキャンラインのモノクロ画風）。",
-        "s7_fig2_cap": "<b>3:10</b> 村の場面——「失敗しても何も起きないのに」——失敗の代償がゼロの現代社会との対比。",
+        "s7_fig1_cap": "<b>2:54</b> 先史時代の場面——不確実な森（スキャンラインのモノクロ画風）、人物なしの模式図で再現。",
+        "s7_fig2_cap": "<b>3:10</b> 村の場面——「失敗しても何も起きないのに」——失敗の代償がゼロの現代社会との対比（人物なしの模式図）。",
         "s7_note": "先史時代の場面はアニメーション風の挿入映像です。rea-video の自動分類は CG/3D と読み（信頼度 0.496）、実際の制作ツールは画面に表示されていません。",
         "s8_title": "大金の対価、そして実行",
         "s8_p": [
@@ -584,7 +642,7 @@ CONFIG = {
             "元動画：<a href='https://youtu.be/RQTlSnYSmKY' target='_blank' rel='noopener'>https://youtu.be/RQTlSnYSmKY</a> — 애드(ED)「더 무식해 지세요」、2026.12.14 公開、3:52。",
             "引用クリップ：画面ラベル “Y Combinator — A Conversation with Paul Graham (2018)”。引用は映像の英語発話と画面の韓国語字幕からの転記です。",
             "本ページは学習目的の非公式な解剖で、ED・Y Combinator・ポール・グレアムとは関係ありません。数値・引用は動画の発話と画面からの転記で、独自検証はしていません。",
-            "フレームは元動画から切り出し、下部の黒い字幕バーを除いた引用画像です。元の mp4 は本サイトでホストしていません。権利者の要請があればフレームを削除します。",
+            "すべての画面は動画のスライド・字幕・図を写真・人物なしで SVG に描き直したものです（肖像権）。元の mp4 は本サイトでホストしていません。権利者の要請があれば公開を停止します。",
         ],
         "transcript_title": "原文字幕（韓国語）",
         "transcript_note": "動画の韓国語自動字幕を段落に分けた原文です。ポール・グレアムのクリップ部分は英語の自動文字起こし行が混ざっている場合があります。",
@@ -627,7 +685,7 @@ def build_page(code):
 <div class="kpis">{kpis}</div>
 <h3>{esc(d["s1_claims_title"])}</h3>
 {d["s1_claims"]}
-{figure(prefix, "thesis.jpg", 1920, 915, "Presenter with overlay text: business equals promote yourself and sell yourself", CAPS[code]["thesis_cap"])}
+{redrawn("thesis", CAPS[code]["thesis_cap"], code)}
 </section>'''
 
     s2 = f'''<section id="s2">
@@ -635,17 +693,17 @@ def build_page(code):
 <h2>{esc(d["s2_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s2_p"])}
 <div class="chartwrap">{pg_svg(d, d["s2_diag_aria"])}<p class="chartcap">{esc(d["s2_diag_cap"])}</p></div>
-{figure(prefix, "pg-intro.jpg", 1920, 915, "Interview clip: Y Combinator - A Conversation with Paul Graham (2018), Korean subtitle about smartness", d["s2_fig1_cap"])}
-{figure(prefix, "pg-brilliant.jpg", 1920, 915, "Paul Graham clip: ineffectual but brilliant person", d["s2_fig2_cap"])}
-{figure(prefix, "pg-rich.jpg", 1920, 915, "Paul Graham clip: a guy who owns a lot of taxi medallions, still rich", d["s2_fig3_cap"])}
+{redrawn("pg-intro", d["s2_fig1_cap"], code)}
+{redrawn("pg-brilliant", d["s2_fig2_cap"], code)}
+{redrawn("pg-rich", d["s2_fig3_cap"], code)}
 </section>'''
 
     s3 = f'''<section id="s3">
 <p class="kicker">03</p>
 <h2>{esc(d["s3_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s3_p"])}
-{figure(prefix, "instagram.jpg", 1920, 915, "Burbn check-in screen, captioned as a location check-in app", d["s3_fig1_cap"])}
-{figure(prefix, "youtube.jpg", 1920, 915, "YouTube login screen next to the 2005 YouTube home page", d["s3_fig2_cap"])}
+{redrawn("instagram", d["s3_fig1_cap"], code)}
+{redrawn("youtube", d["s3_fig2_cap"], code)}
 </section>'''
 
     s4 = f'''<section id="s4">
@@ -659,7 +717,7 @@ def build_page(code):
 <h2>{esc(d["s5_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s5_p"])}
 <div class="chartwrap">{ab_svg(d, d["s5_diag_aria"])}<p class="chartcap">{esc(d["s5_diag_cap"])}</p></div>
-{figure(prefix, "ab-test.jpg", 1920, 915, "A/B test bracket diagram over A B C D E with winner chips", d["s5_fig_cap"])}
+
 </section>'''
 
     s6 = f'''<section id="s6">
@@ -672,8 +730,8 @@ def build_page(code):
 <p class="kicker">07</p>
 <h2>{esc(d["s7_title"])}</h2>
 {''.join(f'<p>{p}</p>' for p in d["s7_p"])}
-{figure(prefix, "prehistoric.jpg", 1920, 915, "Prehistoric animation: a figure walking into a forest, scanline monochrome style", d["s7_fig1_cap"])}
-{figure(prefix, "prehistoric2.jpg", 1920, 915, "Village scene in the prehistoric animation, barter at a table", d["s7_fig2_cap"])}
+{redrawn("prehistoric", d["s7_fig1_cap"], code)}
+{redrawn("prehistoric2", d["s7_fig2_cap"], code)}
 <p class="note">{d["s7_note"]}</p>
 </section>'''
 
