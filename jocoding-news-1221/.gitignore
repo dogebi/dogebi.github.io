@@ -1,0 +1,6 @@
+src/
+out/
+out_decompose.log
+__pycache__/
+*.pyc
+_preview.html
