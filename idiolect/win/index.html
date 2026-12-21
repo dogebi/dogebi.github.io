@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Idiolect Win — Windows 포트 (Qwen3-ASR + idiolect-core)</title>
+  <meta name="description" content="Idiolect의 Windows 포트. Rust + Win32 + Qwen3-ASR 0.6B GGUF(llama.cpp) / whisper.cpp 로컬 STT와 zero-dependency Rust idiolect-core 개인화 엔진." />
+  <link rel="canonical" href="https://dogebi.github.io/idiolect/win/" />
+  <style>
+    :root { --bg:#0b0d10; --panel:#14171c; --line:#262b33; --text:#e8eaed; --muted:#9aa4b2; --accent:#7dd3fc; --ok:#86efac; --warn:#fcd34d; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height:1.65; }
+    main { max-width: 960px; margin: 0 auto; padding: 36px 22px 72px; }
+    h1 { font-size: 30px; margin: 0 0 6px; }
+    h2 { font-size: 20px; margin: 34px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+    p.lead { color: var(--muted); margin: 0 0 22px; }
+    .btn { display:inline-block; background:var(--accent); color:#08121a; font-weight:700; text-decoration:none; padding:11px 18px; border-radius:10px; margin:4px 8px 4px 0; }
+    .btn.ghost { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; }
+    pre { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size: 13.5px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:var(--panel); color:var(--muted); font-weight:600; }
+    .ok { color: var(--ok); } .warn { color: var(--warn); }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+    .card h3 { margin:0 0 6px; font-size:16px; }
+    .card p { margin:0; color:var(--muted); font-size:14px; }
+    footer { margin-top:44px; color:var(--muted); font-size:13px; }
+    a { color: var(--accent); }
+    kbd { background:#1d222a; border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-size:12.5px; }
+  </style>
+</head>
+<body>
+<main>
+  <p style="margin:0 0 14px"><a href="../">← Idiolect</a></p>
+  <h1>Idiolect Win <span style="font-size:15px;color:var(--muted)">v0.1.0-win</span></h1>
+  <p class="lead">macOS 전용 Idiolect를 Windows에서 돌아가게 다시 구현했습니다 — <strong>Rust + Win32 + 로컬 STT(Qwen3-ASR 0.6B GGUF / whisper.cpp)</strong>, 그리고 원본의 <strong>zero-dependency Rust 개인화 엔진 <code>idiolect-core</code></strong> 그대로.</p>
+
+  <p>
+    <a class="btn" href="https://github.com/dogebi/idiolect-win/releases/latest/download/idiolect-win.exe">idiolect-win.exe 다운로드 (1.0 MB)</a>
+    <a class="btn ghost" href="https://github.com/dogebi/idiolect-win">GitHub 소스</a>
+  </p>
+  <p style="color:var(--muted);font-size:13px">SHA-256: <code>ec4191a56d7c550c6b9a414540850e8c2612d0397069d93457cde2a251130e6d</code> · <a href="https://github.com/dogebi/idiolect-win/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> · 미서명 빌드(스마트스크린 경고 가능)</p>
+
+  <h2>빠른 시작</h2>
+<pre># 런타임 + 모델 내려받기 (llama.cpp b13563 CPU x64 + Qwen3-ASR-0.6B Q8_0 + mmproj, 약 1.0 GB)
+.\idiolect-win.exe setup
+
+# 상태 확인 → 엔진/모델 경로
+.\idiolect-win.exe doctor
+
+# 데몬 시작 (트레이 + Right Ctrl 홀드-투-토크)
+.\idiolect-win.exe daemon
+
+# CLI 테스트
+.\idiolect-win.exe transcribe test.wav --json
+.\idiolect-win.exe polish --text "어... 배포할게요"</pre>
+
+  <h2>사용법</h2>
+  <table>
+    <tr><th>동작</th><th>키</th></tr>
+    <tr><td>말하는 동안 녹음 (홀드-투-토크)</td><td><kbd>Right Ctrl</kbd> 누르고 있기</td></tr>
+    <tr><td>떼면 정리된 텍스트를 현재 커서에 붙여넣기</td><td>키 떼기</td></tr>
+    <tr><td>수정 학습 — 수정한 문장 복사 후 비교·사전 등록</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd></td></tr>
+    <tr><td>종료</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Q</kbd> / 트레이 우클릭</td></tr>
+  </table>
+  <p style="color:var(--muted);font-size:13.5px">데이터: <code>%LOCALAPPDATA%\IdiolectWin\</code> (<code>runtime\</code>, <code>logs\</code>, <code>idiolect.db</code>) · 환경변수: <code>IDIOLECT_HOTKEY=rctrl|rshift|ralt|lctrl|f9|f10|x&lt;vk&gt;</code>, <code>IDIOLECT_ENGINE=auto|llamacpp|whisper</code>, <code>IDIOLECT_WIN_HOME</code></p>
+
+  <h2>무엇이 동작하나 (실측)</h2>
+  <table>
+    <tr><th>기능</th><th>상태</th><th>검증</th></tr>
+    <tr><td>로컬 STT — Qwen3-ASR 0.6B (GGUF Q8_0 + mmproj) via llama.cpp</td><td class="ok">✅</td><td>영어 <code>"Hello. Let's deploy five twelve megabytes to Superbase on Thursday."</code> (로드 포함 2.1 s, 추론 ~0.6 s) · 한국어 <code>"안녕하세요. 오늘 회의는 세시에 시작합니다."</code></td></tr>
+    <tr><td>대체 엔진 — whisper.cpp (ggml-small-q5_1)</td><td class="ok">✅</td><td><code>--engine whisper</code>, 한/영 인식</td></tr>
+    <tr><td>idiolect-core 정리 — 필러 제거·사전 치환·앱 프로파일</td><td class="ok">✅</td><td>whisper의 <code>"어,"</code> 제거, <code>Supabaase → Supabase</code> 치환</td></tr>
+    <tr><td>교정 학습 (<code>analyze_correction</code>)</td><td class="ok">✅</td><td>1회 교정 <code>Supabaase → Supabase (auto_applied)</code> 후 다음 인식부터 자동 교정</td></tr>
+    <tr><td>데몬 — 트레이·저수준 키보드 훅·전역 핫키·클립보드 주입·종료 정리</td><td class="ok">✅</td><td>Ctrl+Alt+L → learning event 기록 · Ctrl+Alt+Q → llama-server 포함 완전 종료</td></tr>
+    <tr><td>마이크 녹음 (<code>winmm</code> waveIn 16 kHz mono)</td><td class="warn">⚠️</td><td>검증 머신에 캡처 장치 0개라 실녹음 미검증 (마이크 있는 PC에서 확인 필요)</td></tr>
+  </table>
+
+  <h2>구조</h2>
+  <div class="cards">
+    <div class="card"><h3>idiolect-core (복사)</h3><p>업스트림 zero-dep Rust 코어: denoise/aec/cadence, codeswitch, polish, learning, SQLite storage, profiles — 33 unit tests 그대로 통과.</p></div>
+    <div class="card"><h3>idiolect-win (앱)</h3><p>외부 크레이트 0개. <code>winapi.rs</code> raw Win32 FFI, <code>audio.rs</code> waveIn 캡처, <code>stt.rs</code> llama-server/whisper-cli, <code>pipeline.rs</code> 정리·주입·학습, <code>daemon.rs</code> 트레이+훅.</p></div>
+    <div class="card"><h3>REA 정적 분석</h3><p><code>inspect-pe-imports</code>·<code>inspect-binary-hardening</code> 산출물을 저장소 <code>rea/</code>에 보관: 15 DLL, imphash <code>cc774071…</code>, ASLR/DEP/NX on, 미서명.</p></div>
+  </div>
+
+  <h2>macOS 대비 차이</h2>
+  <ul>
+    <li>Apple 온디바이스 엔진(<code>SpeechAnalyzer</code>), C++20 MLX GPU 추론, LoRA/Dreaming 적응은 Apple 전용이라 미이식.</li>
+    <li>Windows는 같은 <strong>Qwen3-ASR 0.6B</strong> 계열(공식 GGUF, 파인튜닝 전)로 인식하고, 정리·어휘 치환·학습은 <code>idiolect-core</code>가 담당.</li>
+    <li>Idiolect 파인튜닝 모델 전용 <code>mode=clean | vocab=</code> 프롬프트 규약은 사용하지 않음 (whisper 엔진은 <code>--prompt</code>에 어휘 힌트 전달).</li>
+  </ul>
+
+  <footer>
+    Idiolect Win · MIT · 업스트림 <a href="https://github.com/CREE1116/idiolect">CREE1116/idiolect</a> (MIT, © CREE1116) ·
+    <a href="https://github.com/dogebi/idiolect-win">github.com/dogebi/idiolect-win</a> · <a href="https://github.com/dogebi/idiolect-win/releases">릴리즈</a>
+  </footer>
+</main>
+</body>
+</html>
