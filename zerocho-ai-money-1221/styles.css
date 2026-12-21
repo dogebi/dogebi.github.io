@@ -361,3 +361,47 @@ code.inline, code { font-family: var(--mono); font-size: .88em; background: var(
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ===== presentation mode (발표 모드) ===== */
+body.presenting{overflow:hidden}
+.presbtn{width:auto;height:30px;padding:0 13px;border-radius:999px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase}
+#deck{position:fixed;inset:0;z-index:900;background:var(--paper)}
+#deck[hidden]{display:none}
+#dviewport{position:absolute;inset:0 0 52px 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#dstage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.dslide{position:absolute;inset:0;padding:66px 92px 88px;display:none;flex-direction:column;justify-content:center;background:var(--paper);color:var(--ink);overflow:hidden}
+.dslide.on{display:flex}
+.debrow{font-family:var(--mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.dtitle{margin:0 0 24px}
+.dtitle h2{font-family:var(--serif);font-weight:800;font-size:54px;line-height:1.15;letter-spacing:-.02em;margin:0;padding:0;border:0;max-width:1400px}
+.dtitle h2 .num{display:inline-block;margin-right:16px;font-family:var(--mono);font-size:18px;font-weight:400;letter-spacing:.06em;color:var(--accent);vertical-align:middle}
+.dtitle h1{font-family:var(--serif);font-weight:800;font-size:98px;line-height:1.04;letter-spacing:-.03em;margin:0;color:var(--ink)}
+.dtitle h1 em{font-style:normal;color:var(--accent-2)}
+.dbody{display:grid;gap:24px}
+.dblock p{font-size:25px;line-height:1.5;max-width:1410px;margin:0}
+.dblock .small{display:none}
+.dblock .chartwrap{margin:0;padding:0;border:0;background:transparent;border-radius:0}
+.dblock .chartwrap .chartcap{display:none}
+.dblock .chartwrap svg{width:100%;height:auto;max-height:420px}
+.dblock .kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0}
+.dblock .kpi{padding:22px 20px 22px 0}
+.dblock .kpi .v{font-family:var(--serif);font-size:60px;line-height:1.1}
+.dblock .kpi .k{font-size:15px}
+.dblock .chapters{grid-template-columns:1fr 1fr;gap:0 44px;margin:0;font-size:20px}
+.dblock .chapters a{border-bottom:1px solid var(--rule);padding:9px 0}
+.dcover{padding:88px 104px}
+.dcover .debrow{margin-bottom:22px}
+.dcover .lede{font-size:28px;line-height:1.5;max-width:1280px;color:var(--ink-2);margin:0}
+.dcloser .bignum{font-family:var(--serif);font-weight:800;font-size:250px;line-height:.92;letter-spacing:-.03em;color:var(--accent-2);margin:0 0 22px}
+.dpageno{position:absolute;right:54px;bottom:34px;font-family:var(--mono);font-size:16px;color:var(--ink-3);letter-spacing:.06em}
+#dhud{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--card);border-top:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--ink-3);z-index:2}
+#dhud .dcount{font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+#dhud .dbar{flex:1 1 auto;min-width:60px;height:2px;background:var(--rule);position:relative}
+#dhud .dbar i{position:absolute;left:0;top:0;height:2px;width:0;background:var(--accent);transition:width .25s}
+#dhud button{background:none;border:1px solid var(--rule);border-radius:999px;color:var(--ink);padding:6px 14px;font:inherit;font-size:11.5px;letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+#dhud button:hover{border-color:var(--accent);color:var(--accent)}
+#dhud button.on{background:var(--paper-2);border-color:var(--accent);color:var(--accent)}
+#dhud .hints{color:var(--ink-3);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:1000px){#dhud .hints{display:none}}
+@media (max-width:560px){.presbtn{display:none}}
+@media print{#deck,.presbtn{display:none!important}}
