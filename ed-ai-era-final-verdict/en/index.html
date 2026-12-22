@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A genius developer's final verdict on the AI era — teardown</title>
+<meta name="description" content="Feng Ji, the CEO of Game Science (Black Myth: Wukong), wrote that learning to use AI is pointless — just sleep. YouTuber ED agrees with half of it and">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var d=r.getAttribute('data-theme-default')==='dark';var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'dark':(o?'dark':'light');}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/ed-ai-era-final-verdict/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/ed-ai-era-final-verdict/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/ed-ai-era-final-verdict/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/ed-ai-era-final-verdict/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/ed-ai-era-final-verdict/">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Video teardown notes · ED (애드) · 2026-12-21</span>
+    <span class="right">
+      <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+      <span class="langs"><a href="../">KO</a><a href="../en/" class="on">EN</a><a href="../zh/">中文</a><a href="../ja/">日本語</a></span>
+    </span>
+  </div>
+</div>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">Video teardown notes · ED (애드) · 2026-12-21</p>
+      <h1>A genius developer's<br>final verdict<br><em>on the AI era</em></h1>
+      <p class="lede">Feng Ji, the CEO of Game Science (Black Myth: Wukong), wrote that learning to use AI is pointless — just sleep. YouTuber ED agrees with half of it and argues with the other half. Here is the 4:58 video, broken down claim by claim.</p>
+    </div>
+    <dl class="hero-meta">
+      <dt>Source</dt><dd>ED (애드)<br>“천재 개발자의 AI 시대 최종 결론”</dd>
+      <dt>Published</dt><dd>2026-12-21 · 4:58 (1920×1080, 30 fps)</dd>
+      <dt>Quoted in the video</dt><dd>Feng Ji (Weibo post) · Jack Clark (interview clip) · Naval Ravikant (quote)<br>4 on-screen inserts — all redrawn as SVG</dd>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+
+<aside class="toc">
+  <div class="toc-title">Contents</div>
+  <a href="#s1">One-line verdict</a><a href="#s2">The sleep theory</a><a href="#s3">A 3-month shelf life</a><a href="#s4">The objection — it may not ship</a><a href="#s5">The fix — find the work, amplify</a><a href="#s6">In practice — two layers</a><a href="#s7">Fine either way</a><a href="#s8">Reading notes</a><a href="#anatom">Anatomy</a><a href="#script">Transcript</a><a href="#refs">Sources</a>
+</aside>
+
+<main>
+
+<section id="s1">
+  <h2><span class="num">01</span>One-line verdict</h2>
+  <p>The video introduces the “great sleep theory” (AI will do everything, so go to sleep), accepts its premise — models keep getting faster — and rejects its conclusion — do nothing. It ends with the opposite proposal: find the work that is play for you and work for others, then amplify it with AI.</p>
+  <div class="kpis"><div class="kpi"><span class="v">4:58</span><span class="k">runtime · 297.9 s</span></div><div class="kpi"><span class="v">9</span><span class="k">auto-detected shots · 33.1 s avg</span></div><div class="kpi"><span class="v">4</span><span class="k">graphics/clips inserted on screen</span></div><div class="kpi"><span class="v">307</span><span class="k">caption cues · ≈1,590 words</span></div></div>
+  <p class="small">Figures are measured from the video file, the caption file and the automatic breakdown. The shot-type classifier is unreliable on talking heads and is listed only as a hint.</p>
+  <p>The structure has three steps. ① Quote — Feng Ji's post and Jack Clark's clip. ② The objection — Anthropic is restricting its own models from AI-development work. ③ The method — hunt your calling, delegate the chores.</p>
+  <h3>Chapters (analyst reconstruction — the source video has none)</h3>
+  <div id="chapterList" class="chapters"></div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>The sleep theory — Feng Ji's post</h2>
+  <p>The video opens on a Weibo post by Feng Ji (冯骥, Yocar) — CEO of Game Science, the studio behind Black Myth: Wukong. What is on screen is not the Chinese original but a Korean translation, and the scroll stops mid-post (items 3–6).</p>
+  <p>There are two claims. ① Any hope of gaining long-term competitive advantage by leaning on SOTA AI is, basically, a fantasy. ② If AI saves you time, spend that time sleeping, playing, walking, dating, staring into space.</p>
+  <div class="chartwrap"><svg viewBox="0 0 980 519" role="img" aria-label="Redrawn as SVG from the Weibo post shown at 00:06–00:16. Only the visible span is copied; the yellow highlight on item 3 is the video's. Text is translated from the Korean version on screen." xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans);width:100%;height:auto"><rect x="0.5" y="0.5" width="979" height="518" rx="10" fill="var(--card)" stroke="var(--rule)"/><line x1="0" y1="66" x2="980" y2="66" stroke="var(--rule)"/><text x="26" y="43" font-size="24" fill="var(--ink-2)">‹</text><text x="490.0" y="43" font-size="19" font-weight="650" fill="var(--ink)" text-anchor="middle">微博正文</text><text x="952" y="43" font-size="22" fill="var(--ink-2)" text-anchor="end">···</text><circle cx="64" cy="108" r="21" fill="var(--paper-2)"/><text x="64" y="115" font-size="18" font-weight="650" fill="var(--ink-2)" text-anchor="middle">冯</text><text x="98" y="102" font-size="17" font-weight="650" fill="var(--ink)">Yocar-冯骥</text><circle cx="228" cy="96" r="8" fill="var(--accent)"/><path d="M224 96 l3 3 l6 -7" fill="none" stroke="var(--card)" stroke-width="2"/><text x="98" y="124" font-size="12.5" fill="var(--ink-3)">12-12 16:47 · 来自 微博视频号</text><text x="44" y="158" font-size="15.5" font-weight="400" fill="var(--ink-2)" text-anchor="start"><tspan x="44" dy="0">I thought my feelings about AI had settled down, but seeing the flood of GPT-6.3 Astra test results today, my</tspan><tspan x="44" dy="27">heart still sinks.</tspan></text><text x="44" y="222" font-size="15.5" font-weight="400" fill="var(--ink-2)" text-anchor="start"><tspan x="44" dy="0">If I had to put this feeling into one word, the first that comes to mind is 惨绝人寰 (unbearably brutal).</tspan></text><text x="44" y="259" font-size="15.5" font-weight="400" fill="var(--ink-2)" text-anchor="start"><tspan x="44" dy="0">The impressive one is the AI — not me, praying and pressing enter.</tspan></text><rect x="36" y="282.5" width="908" height="56" fill="var(--accent)" opacity="0.2"/><text x="44" y="296" font-size="15.5" font-weight="400" fill="var(--ink)" text-anchor="start"><tspan x="44" dy="0">3. Anyone hoping to gain long-term market advantage they never had by leaning on SOTA AI is betting on a low</tspan><tspan x="44" dy="27">probability — basically a fantasy.</tspan></text><text x="44" y="360" font-size="15.5" font-weight="400" fill="var(--ink-2)" text-anchor="start"><tspan x="44" dy="0">4. If AI really does save you a little time, spend that time resting, playing, walking, dating, spacing out.</tspan><tspan x="44" dy="27">Letting it just flow by is fine too — that is the proper use of “using AI”.</tspan></text><text x="44" y="424" font-size="15.5" font-weight="400" fill="var(--ink-2)" text-anchor="start"><tspan x="44" dy="0">5. If someone spreads AI anxiety again, at least don't buy a lecture out of anger. Every trick for using AI goes</tspan><tspan x="44" dy="27">stale fast. The best way to use AI well is to ask the AI directly how to use it well.</tspan></text><text x="44" y="488" font-size="15.5" font-weight="400" fill="var(--ink-2)" text-anchor="start"><tspan x="44" dy="0">6. In the post-AI era, sleep well, eat well, well …</tspan></text><rect x="34" y="480" width="912" height="34" fill="var(--card)" opacity="0.72"/></svg><p class="chartcap">Redrawn as SVG from the Weibo post shown at 00:06–00:16. Only the visible span is copied; the yellow highlight on item 3 is the video's. Text is translated from the Korean version on screen.</p></div>
+  <p class="big-quote">“Have you heard of the great sleep theory? … don't study AI, don't worry, just get a good night's sleep.”<br><span class="small" style="font-family:var(--mono);font-size:12px">Captions, 00:00–00:33 (translated)</span></p>
+  <p>Then an interview clip of Anthropic co-founder Jack Clark is dropped in: “Next year is going to feel like 10 times this year. So get some sleep over Christmas. I'm going to do the same.”</p>
+  <div class="chartwrap"><svg viewBox="0 0 980 186" role="img" aria-label="The line spoken in the interview clip inserted at 00:45–00:53, redrawn as a quote card with no portrait." xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans);width:100%;height:auto"><rect x="0.5" y="0.5" width="979" height="185" rx="10" fill="var(--card)" stroke="var(--rule)"/><rect x="44" y="34" width="118" height="26" rx="3" fill="var(--ink)"/><text x="103" y="52" font-size="12" font-weight="700" letter-spacing="1" fill="var(--paper)" text-anchor="middle">SKY NEWS</text><text x="44" y="78" font-size="20" font-weight="500" fill="var(--ink)" text-anchor="start"><tspan x="44" dy="0">“Yeah, next year it's going to feel like 10 times this year. So get some sleep over</tspan><tspan x="44" dy="30">Christmas. I'm going to do the same.”</tspan></text><text x="936" y="160" font-size="13" fill="var(--accent)" text-anchor="end">Jack Clark — co-founder, Anthropic</text></svg><p class="chartcap">The line spoken in the interview clip inserted at 00:45–00:53, redrawn as a quote card with no portrait.</p></div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>Why it sounds frightening — the 3-month shelf life</h2>
+  <p>ED's first reaction is not excitement but fear. This year already felt dizzying; ten times that is a lot.</p>
+  <p>His evidence is personal. Until a year ago he taught “how to use AI well” on his channel; as models advanced, what he had learned went stale within three months. And what improves is not only capability but convenience — the official docs (Anthropic, ChatGPT) boil the whole craft down to one line: state clearly and specifically what you want.</p>
+  <div class="chartwrap"><svg viewBox="0 0 980 300" role="img" aria-label="Diagram of the timeline ED gives from his own experience (01:10–02:03)." xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans);width:100%;height:auto"><rect x="0.5" y="34.5" width="289" height="170" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="20" y="70" font-size="13" font-weight="700" letter-spacing=".06em" fill="var(--accent)">LAST YEAR</text><text x="20" y="104" font-size="15" font-weight="500" fill="var(--ink)" text-anchor="start"><tspan x="20" dy="0">Taught “how to use AI well”</tspan><tspan x="20" dy="24">and made videos about it</tspan></text><path d="M300 120 h30" stroke="var(--rule)" stroke-width="2"/><path d="M330 114 l10 6 l-10 6 z" fill="var(--rule)"/><rect x="345.5" y="34.5" width="289" height="170" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="365" y="70" font-size="13" font-weight="700" letter-spacing=".06em" fill="var(--accent)">3 MONTHS</text><text x="365" y="104" font-size="15" font-weight="500" fill="var(--ink)" text-anchor="start"><tspan x="365" dy="0">What he learned and taught</tspan><tspan x="365" dy="24">stopped being useful</tspan></text><path d="M645 120 h30" stroke="var(--rule)" stroke-width="2"/><path d="M675 114 l10 6 l-10 6 z" fill="var(--rule)"/><rect x="690.5" y="34.5" width="289" height="170" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="710" y="70" font-size="13" font-weight="700" letter-spacing=".06em" fill="var(--accent)">NOW</text><text x="710" y="104" font-size="15" font-weight="500" fill="var(--ink)" text-anchor="start"><tspan x="710" dy="0">The docs' whole advice:</tspan><tspan x="710" dy="24">“state what you want</tspan><tspan x="710" dy="24">clearly and specifically”</tspan></text><text x="0" y="238" font-size="13.5" fill="var(--ink-3)">Convenience improves along with capability — the tricks expire even faster</text><line x1="0" y1="262" x2="980" y2="262" stroke="var(--rule)"/><text x="0" y="284" font-size="12" fill="var(--ink-3)">00:55 → 02:03</text></svg><p class="chartcap">Diagram of the timeline ED gives from his own experience (01:10–02:03).</p></div>
+  <div class="note"><b>Paraphrase, not a quote.</b> ED renders that advice as “AI is smarter than you, so stop being clever and just say what you want properly.” That is his paraphrase, not the document's sentence.</div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>The objection — speed is promised, access is not</h2>
+  <p>What ED disagrees with is the second claim — “do nothing, sleep well”. He accepts that the day AI does everything will come; he objects that nobody knows when, and that the gap may last far longer than we assume.</p>
+  <p>His example is Anthropic. It already auto-downgraded bio and security questions from its top model “Fable” to “Opus”, and recently extended that limit to AI development itself. Model names are quoted exactly as spoken in the video.</p>
+  <div class="chartwrap"><svg viewBox="0 0 980 264" role="img" aria-label="Diagram of ED's explanation of Anthropic's usage limits (02:18–02:38). Model names are as spoken." xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans);width:100%;height:auto"><rect x="0.5" y="0.5" width="979" height="263" rx="10" fill="var(--card)" stroke="var(--rule)"/><text x="44" y="48" font-size="13" font-weight="700" letter-spacing=".06em" fill="var(--accent)">ANTHROPIC · 02:18</text><rect x="44" y="54" width="76" height="26" rx="13" fill="none" stroke="var(--rule)"/><text x="82" y="72" font-size="12.5" fill="var(--ink-2)" text-anchor="middle">Already</text><text x="140" y="73" font-size="16" font-weight="650" fill="var(--ink)">bio · security questions</text><text x="140" y="102" font-size="14.5" font-weight="400" fill="var(--ink-3)" text-anchor="start"><tspan x="140" dy="0">top model “Fable” → auto-downgraded to “Opus”</tspan></text><line x1="44" y1="123" x2="936" y2="123" stroke="var(--rule)"/><rect x="44" y="129" width="76" height="26" rx="13" fill="none" stroke="var(--rule)"/><text x="82" y="147" font-size="12.5" fill="var(--ink-2)" text-anchor="middle">New</text><text x="140" y="148" font-size="16" font-weight="650" fill="var(--ink)">AI development questions</text><text x="140" y="177" font-size="14.5" font-weight="400" fill="var(--ink-3)" text-anchor="start"><tspan x="140" dy="0">the same limit is now applied to AI-R&amp;D work</tspan></text><line x1="44" y1="198" x2="936" y2="198" stroke="var(--rule)"/><text x="44" y="232" font-size="14.5" font-weight="600" fill="var(--accent-2)">Progress is exponential — but frontier labs may not ship it</text></svg><p class="chartcap">Diagram of ED's explanation of Anthropic's usage limits (02:18–02:38). Model names are as spoken.</p></div>
+  <p>So his conclusion: model progress really is exponential, but the frontier labs may simply not release it. Assuming that models keep improving and that we get to use them at full strength is, in his words, naive.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>The fix — find the work, amplify it</h2>
+  <p>What he proposes is not exploration but amplification: find your own work and grow it with AI. More precisely, borrow Naval Ravikant's line — find the work that is play to you and work to others.</p>
+  <p class="big-quote">“Find your own work and amplify it through AI … find the work that is play to you and work to someone else.”<br><span class="small" style="font-family:var(--mono);font-size:12px">Captions, 03:04–03:20 (translated) · quoting Naval Ravikant</span></p>
+  <p>In other words, find your calling. Then explore that calling with AI, widen your knowledge, play with it. ED's own calling is “how to do YouTube well”.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>In practice — two layers</h2>
+  <p>Execution splits in two. Hand the annoying parts to automation, and spend what is left on the part that plays.</p>
+  <div class="chartwrap"><svg viewBox="0 0 980 304" role="img" aria-label="The practical structure (03:46–04:20) as two layers." xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans);width:100%;height:auto"><rect x="0.5" y="26.5" width="979" height="118" rx="10" fill="var(--paper-2)" stroke="var(--rule)"/><rect x="0" y="26" width="5" height="118" rx="2" fill="var(--accent)"/><text x="26" y="64" font-size="17" font-weight="650" fill="var(--ink)">Delegate — automation</text><text x="954" y="64" font-size="12.5" fill="var(--ink-3)" text-anchor="end">a weekend's work · no course needed</text><rect x="26" y="84" width="146.69" height="34" rx="17" fill="var(--card)" stroke="var(--rule)"/><text x="99.345" y="106" font-size="13.5" fill="var(--ink-2)" text-anchor="middle">money management</text><rect x="182.69" y="84" width="113.48" height="34" rx="17" fill="var(--card)" stroke="var(--rule)"/><text x="239.43" y="106" font-size="13.5" fill="var(--ink-2)" text-anchor="middle">email triage</text><rect x="306.17" y="84" width="144.935" height="34" rx="17" fill="var(--card)" stroke="var(--rule)"/><text x="378.63750000000005" y="106" font-size="13.5" fill="var(--ink-2)" text-anchor="middle">simple documents</text><rect x="0.5" y="170.5" width="979" height="118" rx="10" fill="var(--paper-2)" stroke="var(--rule)"/><rect x="0" y="170" width="5" height="118" rx="2" fill="var(--accent-2)"/><text x="26" y="208" font-size="17" font-weight="650" fill="var(--ink)">Play — calling · craft</text><text x="954" y="208" font-size="12.5" fill="var(--ink-3)" text-anchor="end">done by hand, with AI</text><rect x="26" y="228" width="132.38" height="34" rx="17" fill="var(--card)" stroke="var(--rule)"/><text x="92.19" y="250" font-size="13.5" fill="var(--ink-2)" text-anchor="middle">more fun videos</text><rect x="168.38" y="228" width="106.055" height="34" rx="17" fill="var(--card)" stroke="var(--rule)"/><text x="221.4075" y="250" font-size="13.5" fill="var(--ink-2)" text-anchor="middle">new editing</text><rect x="284.435" y="228" width="163.835" height="34" rx="17" fill="var(--card)" stroke="var(--rule)"/><text x="366.3525" y="250" font-size="13.5" fill="var(--ink-2)" text-anchor="middle">new motion graphics</text><rect x="458.27" y="228" width="145.47500000000002" height="34" rx="17" fill="var(--card)" stroke="var(--rule)"/><text x="531.0074999999999" y="250" font-size="13.5" fill="var(--ink-2)" text-anchor="middle">studying the best</text></svg><p class="chartcap">The practical structure (03:46–04:20) as two layers.</p></div>
+  <p>The automation list: money management, email triage, simple documents — a weekend's work, no course needed, he says. The play list: making videos more fun, new editing methods, new motion graphics, studying people who are better than him.</p>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>Fine either way</h2>
+  <p>The ending is not a pivot but a symmetry. If AI replaces everyone he gets to say “well, I had a good time”; if replacement takes longer he earns money doing what he loves, with AI.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Case</th><th>What ED says in the video</th></tr></thead>
+    <tbody><tr><td>AI really does replace everyone</td><td>“From my side, I just had a good time and that's that.” (04:25)</td></tr><tr><td>Replacement takes a long time</td><td>“I earn money doing what I love, using AI — so that's good too.” (04:28)</td></tr></tbody>
+  </table></div>
+  <div class="note"><b>Analyst's note.</b> The structure does not remove the risk; it makes both outcomes work for him. How profitable “that work” is per person is not addressed in the video.</div>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>Reading notes — what is measured, what is spoken</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Item</th><th>What the video shows</th><th>Check</th></tr></thead>
+    <tbody><tr><td>Auto-caption “Entropy”</td><td>Around 00:55 the caption reads “co-founder of Entropy”</td><td>The 02:18 caption and the context say Anthropic. Automatic mishearing.</td></tr><tr><td>Model name “Fable”</td><td>“from the top model Fable to Opus”, auto-downgrade</td><td>Transcribed as spoken. Not verified externally.</td></tr><tr><td>Feng Ji's original post</td><td>The screen shows a Korean translation; items 1–2 never appear</td><td>The Chinese original was not checked; only the on-screen text is quoted.</td></tr><tr><td>Shot classifier</td><td>9 shots · 3D 97% / AI 3% (confidence 0.44)</td><td>Unreliable on talking heads. Real screen: one presenter + 4 inserted panels.</td></tr><tr><td>Description & chapters</td><td>Empty description, no chapters</td><td>The chapter list is reconstructed from caption timestamps.</td></tr><tr><td>Jack Clark clip</td><td>Sky News watermark, 00:45–00:53</td><td>A short insert; the full interview was not checked.</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="anatom">
+  <h2><span class="num">09</span>Anatomy</h2>
+  <p>Measured directly from the video and caption files. The chapter list was rebuilt from caption timestamps; the source video has no chapters.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Measurement</th><th>Value</th><th>Method / note</th></tr></thead>
+    <tbody><tr><td>Length</td><td class="num">297.9 s (4:58)</td><td>container metadata</td></tr><tr><td>Resolution · frame rate</td><td class="num">1920×1080 · 30 fps</td><td>video stream (constant frame rate)</td></tr><tr><td>Shots</td><td class="num">9 · 33.1 s average</td><td>automatic breakdown · cut 3 / jump cut 5 / start 1</td></tr><tr><td>Screen type (auto estimate)</td><td class="num">3D 97% · AI 3% · confidence 0.44</td><td>pixel statistics — unreliable for a talking head</td></tr><tr><td>Inserted graphics</td><td class="num">4 (00:06 post · 00:45 interview clip · 01:13 channel card · 03:14 quote card)</td><td>frame inspection</td></tr><tr><td>Voice</td><td class="num">present · RMS −17.9 dBFS · silence 4.6%</td><td>audio analysis</td></tr><tr><td>Music</td><td class="num">5% detected (effectively no bed)</td><td>audio analysis</td></tr><tr><td>SFX candidates</td><td class="num">150 · low confidence</td><td>transients between speech — not confirmed</td></tr><tr><td>Captions</td><td class="num">307 cues · Korean automatic captions</td><td>caption file</td></tr></tbody>
+  </table></div>
+  <h3>Chapters (analyst reconstruction — the source video has none)</h3>
+  <div id="chapterList2" class="timeline"><div class="tl-row"><span class="tl-time">00:00</span><span class="tl-title">Introducing the sleep theory</span><span class="tl-desc">Opens by quoting Feng Ji's post</span></div><div class="tl-row"><span class="tl-time">00:06</span><span class="tl-title">Feng Ji's post — two claims</span><span class="tl-desc">A translated Weibo post appears on screen</span></div><div class="tl-row"><span class="tl-time">00:41</span><span class="tl-title">“Next year is 10× this year”</span><span class="tl-desc">Jack Clark's clip is cut in (00:45–00:53)</span></div><div class="tl-row"><span class="tl-time">00:55</span><span class="tl-title">ED's reaction — fear, not excitement</span><span class="tl-desc">This year was dizzying; ten times is a lot</span></div><div class="tl-row"><span class="tl-time">01:10</span><span class="tl-title">Studying AI is pointless? — 3 months</span><span class="tl-desc">What he taught went stale in three months</span></div><div class="tl-row"><span class="tl-time">02:03</span><span class="tl-title">He disagrees with the second claim</span><span class="tl-desc">He rejects the “just sleep” conclusion</span></div><div class="tl-row"><span class="tl-time">02:18</span><span class="tl-title">Anthropic — limits on AI development</span><span class="tl-desc">Top model Fable auto-downgrades to Opus</span></div><div class="tl-row"><span class="tl-time">02:38</span><span class="tl-title">Speed is promised, access is not</span><span class="tl-desc">Frontier labs may simply not release it</span></div><div class="tl-row"><span class="tl-time">03:04</span><span class="tl-title">The fix — find the work, amplify it</span><span class="tl-desc">“Find your work and amplify it with AI”</span></div><div class="tl-row"><span class="tl-time">03:12</span><span class="tl-title">Naval Ravikant — play and work</span><span class="tl-desc">“Play for me, work for others”</span></div><div class="tl-row"><span class="tl-time">03:46</span><span class="tl-title">Automate the chores, spend the rest on art</span><span class="tl-desc">money, email, docs → automation / editing, motion → by hand</span></div><div class="tl-row"><span class="tl-time">04:25</span><span class="tl-title">Fine either way</span><span class="tl-desc">Replaced: he played well. Not replaced: he earns from what he loves</span></div></div>
+</section>
+
+<section id="script">
+  <h2><span class="num">10</span>Transcript</h2>
+  <p>The automatic Korean captions, grouped into paragraphs. It contains mishearings — read it against the body text.</p>
+  <details class="script">
+    <summary>Open the transcript</summary>
+    <div id="scriptBody"></div>
+  </details>
+</section>
+
+<section id="refs">
+  <h2><span class="num">11</span>Sources and rights</h2>
+  <p>The source video belongs to ED. This page is a commentary that quotes the video's claims, figures and screen layout; it hosts no video file, no screenshot and no photograph of any person. Every drawing is an SVG redrawn here, with no portrait of any person in it. Takedown on request.</p>
+  <p><a href="https://youtu.be/WmpKhHJ1OBo" target="_blank" rel="noopener">https://youtu.be/WmpKhHJ1OBo</a></p>
+  <ul><li>Source video — ED, “천재 개발자의 AI 시대 최종 결론” (2026-12-21, 4:58)</li><li>Quoted inside — Feng Ji (冯骥) Weibo post (12-12 16:47), Jack Clark Sky News interview clip, Naval Ravikant quote</li><li>Captions — Korean automatic captions, grouped into paragraphs</li></ul>
+  <p class="small">Please keep the credit when quoting.</p>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Source video: <a href="https://youtu.be/WmpKhHJ1OBo" target="_blank" rel="noopener">ED (애드)</a><br>
+      Teardown · notes: dogebi</div>
+    <div>Figures measured from the video and caption files; interpretation and quotation are marked in the text.<br>2026.12.22</div>
+  </div>
+</footer>
+
+<script>window.LANG='en';window.ASSET_BASE='../';</script>
+<script src="../content.js"></script>
+<script src="../transcript.js"></script>
+<script src="../app.js"></script>
+<script src="../theme.js" defer></script>
+</body>
+</html>
