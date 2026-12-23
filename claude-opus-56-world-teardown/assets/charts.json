@@ -1,0 +1,57 @@
+{
+  "tag": "CHANNEL / TOPIC",
+  "charts": [
+    {
+      "id": "ref01",
+      "type": "stack",
+      "title": { "ko": "33GB의 정체", "en": "What the 33GB is", "zh": "33GB 的构成", "ja": "33GB の中身" },
+      "sub": { "ko": "Q4_K_M · 4비트 양자화", "en": "Q4_K_M · 4-bit quantization", "zh": "Q4_K_M · 4 位量化", "ja": "Q4_K_M · 4bit 量子化" },
+      "items": [
+        { "label": { "ko": "모델 본체", "en": "Model body", "zh": "模型本体", "ja": "モデル本体" }, "value": "35B", "size": 150, "color": "teal" },
+        { "label": { "ko": "N-gram 참조표", "en": "N-gram table", "zh": "N-gram 参考表", "ja": "N-gram 参照表" }, "value": "20B", "size": 96, "color": "violet" },
+        { "label": { "ko": "MTP", "en": "MTP", "zh": "MTP", "ja": "MTP" }, "value": "aux", "size": 64, "color": "amber" }
+      ],
+      "badge": { "big": "33GB", "small": "Q4_K_M", "note": { "ko": "합계 ≈ 570억 파라미터급", "en": "Total ≈ 57B parameters", "zh": "合计约 570 亿", "ja": "合計 ≈ 570 億" } },
+      "foot": { "ko": "토큰 1개 생성 시 참조표는 16줄만 읽는다", "en": "One token reads only 16 rows of the table", "zh": "生成一个 token 只读表中 16 行", "ja": "トークン 1 個で表は 16 行だけ読む" }
+    },
+    {
+      "id": "ref03",
+      "type": "bars",
+      "title": { "ko": "같은 대역폭, 다른 속도", "en": "Same bandwidth, different speed", "zh": "同样带宽，不同速度", "ja": "同じ帯域、違う速度" },
+      "sub": { "ko": "300GB/s 기기 기준 이론 상한", "en": "Theoretical ceiling on a 300GB/s machine", "zh": "300GB/s 机器的理论上限", "ja": "300GB/s 機での理論上限" },
+      "rows": [
+        { "label": "Qwen4-35B-A3B", "value": 136, "display": "136", "unit": "tok/s", "color": "teal" },
+        { "label": "Dense 27B", "value": 18.1, "display": "15.5–18.1", "unit": "tok/s", "color": "red" }
+      ],
+      "scale": 160,
+      "chip": { "ko": "약 8배 차이", "en": "≈8× difference", "zh": "约 8 倍差距", "ja": "約 8 倍の差" },
+      "foot": { "ko": "토큰당 읽는 양이 다르면 속도가 갈린다", "en": "Different bytes per token → different speed", "zh": "每 token 读取量不同，速度就分开", "ja": "トークンあたりの読む量が違えば速度も分かれる" }
+    },
+    {
+      "id": "ref06",
+      "type": "rows",
+      "title": { "ko": "데스크톱 · 노트북", "en": "Desktop · laptop", "zh": "台式机 · 笔记本", "ja": "デスクトップ · ノート" },
+      "sub": { "ko": "GB/s", "en": "GB/s", "zh": "GB/s", "ja": "GB/s" },
+      "columns": { "value": { "ko": "대역폭", "en": "Bandwidth", "zh": "带宽", "ja": "帯域" }, "cap": { "ko": "메모리 용량", "en": "Memory capacity", "zh": "内存容量", "ja": "メモリ容量" } },
+      "rows": [
+        { "label": "DDR5-5600 · 2ch", "value": 89.6, "cap": "256GB", "color": "teal" },
+        { "label": "DDR5-6400 · 2ch", "value": 102.4, "cap": "256GB", "color": "teal" },
+        { "label": "LPDDR5X-8533", "value": 136.5, "cap": "32GB", "color": "teal" },
+        { "label": "Snapdragon X2 Elite", "value": 152, "cap": "—", "color": "teal" }
+      ],
+      "foot": { "ko": "DDR5-6400 기준 102.4 GB/s", "en": "DDR5-6400 baseline 102.4 GB/s", "zh": "以 DDR5-6400 为基准 102.4 GB/s", "ja": "DDR5-6400 基準 102.4 GB/s" }
+    },
+    {
+      "id": "ref05",
+      "type": "cards",
+      "title": { "ko": "대역폭 2배 → 속도 2배", "en": "2× bandwidth → 2× speed", "zh": "带宽两倍 → 速度两倍", "ja": "帯域 2 倍 → 速度 2 倍" },
+      "sub": { "ko": "같은 모델 · 커뮤니티 실측", "en": "Same model · community runs", "zh": "同一模型 · 社区实测", "ja": "同じモデル · コミュニティ実測" },
+      "cards": [
+        { "name": "M4 Max Mac Studio", "big": 546, "unit": "GB/s", "value": 170.7, "vunit": "tok/s", "color": "blue" },
+        { "name": "DGX Spark", "big": 273, "unit": "GB/s", "value": 88.7, "vunit": "tok/s", "color": "violet" }
+      ],
+      "ratio": "×2",
+      "foot": { "ko": "실행기·양자화가 달라 완전한 통제 비교는 아님", "en": "Runtime and quantization differ, so not fully controlled", "zh": "运行器与量化不同，并非完全受控对比", "ja": "ランタイムと量子化が異なり完全な統制比較ではない" }
+    }
+  ]
+}
