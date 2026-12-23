@@ -1,0 +1,87 @@
+<!-- Herdr와 Rust 개발 방향을 정리하는 중국어 소개 페이지 -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herdr × Rust | AI 开发工具方向</title>
+  <style>
+    :root { color-scheme: light; --paper: #f7f3e9; --ink: #1d2b26; --muted: #465a50; --line: #c6cabe; --panel: #172921; --lime: #cff49b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 "Microsoft YaHei", "PingFang SC", sans-serif; }
+    a { color: inherit; text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid #59812c; outline-offset: 4px; }
+    .shell { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+    .mark, .command { font-family: Consolas, monospace; }
+    .mark { font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9rem; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font: 500 clamp(3.1rem, 8vw, 7rem)/.97 Georgia, serif; letter-spacing: -.07em; margin-bottom: .28em; }
+    h2 { font-size: clamp(1.55rem, 3.5vw, 2.15rem); margin-bottom: 16px; line-height: 1.35; }
+    h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    p { margin-bottom: 0; }
+    .hero { display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; gap: clamp(24px, 6vw, 86px); padding-block: clamp(46px, 9vw, 115px); }
+    .lead { font-size: clamp(1.15rem, 2.5vw, 1.55rem); line-height: 1.55; font-weight: 700; max-width: 19em; }
+    .sub { color: var(--muted); margin-top: 16px; max-width: 33em; }
+    .terminal { color: #f0f7ed; background: var(--panel); padding: clamp(16px, 3vw, 30px); border-radius: 15px; box-shadow: 8px 8px 0 #d9dfcb; }
+    .terminal h2 { color: var(--lime); font-size: 1.18rem; }
+    .terminal p { font-size: .91rem; color: #d9e6dc; }
+    details { border-top: 1px solid #4a6055; padding-block: 10px; }
+    details:last-child { padding-bottom: 0; }
+    summary { cursor: pointer; color: var(--lime); font-weight: 700; }
+    details p { padding: 8px 0 4px 16px; }
+    .section { border-top: 1px solid var(--line); padding-block: 34px 43px; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 52px; }
+    .columns p, .section > p { color: var(--muted); max-width: 48em; }
+    ol { padding-left: 1.45em; margin: 0; }
+    li + li { margin-top: 10px; }
+    footer { padding-block: 20px 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    @media (max-width: 720px) {
+      .hero, .columns { grid-template-columns: 1fr; }
+      header { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <span class="mark">Herdr / Rust</span>
+    <nav aria-label="页面导航"><a href="#evidence">实践依据</a><a href="#project">首个项目</a><a href="#business">商业验证</a></nav>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Herdr × Rust</h1>
+        <p class="lead">管理 AI 编码任务，交付可核验的开发结果。</p>
+        <p class="sub">Herdr 管理会话和 worktree。Rust CLI 运行检查，记录退出码、日志和产物位置。</p>
+      </div>
+      <aside class="terminal" aria-labelledby="cases">
+        <h2 id="cases">三种验收情况</h2>
+        <details open><summary>任务完成</summary><p>退出码为 0。核对测试摘要和产物位置后交接。</p></details>
+        <details><summary>测试失败</summary><p>保留失败命令、退出码和日志，定位问题后只重跑受影响的任务。</p></details>
+        <details><summary>等待人工确认</summary><p>例如代理停在仓库信任提示。记录待确认事项，等待操作者决定。</p></details>
+      </aside>
+    </section>
+    <section class="section" id="evidence">
+      <h2>已有实践</h2>
+      <div class="columns">
+        <article><h3>Herdr · 会话管理</h3><p>已用于 Windows／WSL 面板、模型指定和 Git worktree 分配。一次面板显示空闲时，代理正在等待仓库信任确认。</p></article>
+        <article><h3>Rust · 自动化执行</h3><p>Git 批处理已在 45 个仓库上运行并记录逐仓结果。其中两个连接失败的仓库在单独重试后均返回成功。</p></article>
+      </div>
+    </section>
+    <section class="section" id="project">
+      <h2>首个项目：AI 编码任务验收工具</h2>
+      <ol>
+        <li>选两个自有仓库，在 Herdr 中为每项任务分配面板和独立 worktree。</li>
+        <li>让 Rust CLI 执行已有检查命令，并将结果写成可交接的摘要。</li>
+        <li>分别跑通完成、失败和等待人工确认三种情况，检查接手的人能否据此继续工作。</li>
+      </ol>
+    </section>
+    <section class="section" id="business">
+      <h2>商业验证：为一个研发团队接入流程</h2>
+      <p>面向已经在用多个编码代理、仍需逐个核对结果的小型团队。用一个真实仓库做试点，记录接入前后的交接耗时和人工核对次数。团队复用情况与付费意愿仍待验证。</p>
+    </section>
+  </main>
+  <footer class="shell"><a href="/">?? Dogebi ??</a></footer>
+</body>
+</html>
