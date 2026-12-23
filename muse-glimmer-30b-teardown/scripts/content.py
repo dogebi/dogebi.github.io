@@ -138,7 +138,7 @@ T["ko"] = {
         "title": "Coder393이 한 번에 만든 세 프로그램",
         "p1": "영상 끝에 HTML5/JS 작품 세 개가 나오고, 셋 다 Coder393이 한 번에 만들었다고 한다. 첫째는 Canvas 2D 펠리컨 자전거(Pelican Peddler), 둘째는 벽돌 깨기 아케이드(Neon Breaker), 셋째는 3D 케플러 태양계(Solar System)다.",
         "p2": "셋째는 단일 프롬프트로 나온 3D 태양계 관찰기다. 행성 8개가 케플러 궤도로 돌고, 5배·20배 배속이 있으며, 토성을 누르면 파라미터 카드가 뜨고, 지구를 누르면 카메라가 부드럽게 밀리며 따라간다.",
-        "p3": "세 작품은 영상의 마지막 71초에 들어 있다. 자동 분해에서는 이 구간이 화면 녹화물로 분류됐다. 즉 이 세 장면은 영상 밖에서 따로 검증하지 못했다.",
+        "p3": "세 작품은 영상의 마지막 74초(09:53~11:07)에 들어 있다. 자동 분해는 이 구간의 앞 두 컷(016~017, 24초)을 AI 영상으로, 나머지 세 컷(018~020)을 코드 렌더로 나눴다. 분류가 엇갈려 있으니 이 장면들의 실제 생성 경로는 이 페이지에서 확인하지 못했다.",
     },
     "refs": {
         "title": "기법·출처·캐비엇",
@@ -310,7 +310,7 @@ T["en"] = {
         "title": "Three programs Coder393 wrote in one pass",
         "p1": "The video ends with three HTML5/JS pieces, all claimed to come from a single pass by Coder393: a Canvas 2D pelican bicycle (Pelican Peddler), a neon brick-breaker arcade (Neon Breaker) and a 3D Kepler orrery (Solar System).",
         "p2": "The third is a single-prompt 3D solar system: eight planets on Kepler orbits, 5× and 20× time controls, a parameter card when Saturn is selected, and a camera that eases in when Earth is picked.",
-        "p3": "All three sit in the last 71 seconds of the video. The automatic breakdown classifies that stretch as screen capture, so these three scenes are not independently verified here.",
+        "p3": "All three sit in the last 74 seconds (09:53–11:07). The automatic breakdown calls the first two shots of that stretch (016–017, 24 s) AI video and the remaining three (018–020) code render, so the real generation path of these scenes is left unverified here.",
     },
     "refs": {
         "title": "Method, sources, caveats",
@@ -482,7 +482,7 @@ T["zh"] = {
         "title": "Coder393 一次生成的三个程序",
         "p1": "片尾出现三个 HTML5/JS 作品，都声称由 Coder393 一次生成：Canvas 2D 的鹈鹕骑单车（Pelican Peddler）、霓虹打砖块街机（Neon Breaker），以及 3D 开普勒太阳系仪（Solar System）。",
         "p2": "第三个是单次直出的 3D 太阳系仪：八大行星按开普勒轨道运转，可切 5 倍与 20 倍速，点土星弹出参数卡，点地球镜头平滑推近。",
-        "p3": "三段都在视频最后 71 秒内。自动分解把这一段判为屏幕录制，所以这三个场景在本页未经独立验证。",
+        "p3": "三段都在视频最后 74 秒（09:53~11:07）内。自动分解把其中前两个镜头（016~017，24 秒）判为 AI 视频，其余三个镜头（018~020）判为代码渲染，分类本身并不一致，因此这三个场景的生成方式本页未做确认。",
     },
     "refs": {
         "title": "方法、来源与说明",
@@ -654,7 +654,7 @@ T["ja"] = {
         "title": "Coder393 が一度に作った3つのプログラム",
         "p1": "終盤に HTML5/JS の作品が3つ出てきて、いずれも Coder393 が一度に生成したとされる。Canvas 2D のペリカン自転車（Pelican Peddler）、ネオンのブロック崩し（Neon Breaker）、3D ケプラー太陽系儀（Solar System）だ。",
         "p2": "3つ目は単一プロンプトの3D 太陽系観測器で、8惑星がケプラー軌道を回り、5倍・20倍の速度切替、土星を選ぶとパラメータカード、地球を選ぶとカメラが滑らかに寄る。",
-        "p3": "3本とも動画の最後71秒に入っている。自動分解はその区間を画面録画と判定したので、この3シーンは本ページで独自検証していない。",
+        "p3": "3本とも動画の最後74秒（09:53〜11:07）に収まる。自動分解はその前半2カット（016〜017、24秒）を AI 動画、残る3カット（018〜020）をコード描画と判定しており、分類が割れているので生成経路は本ページでは確認していない。",
     },
     "refs": {
         "title": "手法・出典・注意",
