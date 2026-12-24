@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구현이 기획을 앞지른다 — AI 에이전트 운영이라는 기회 · HN 2026.12.24</title>
+<meta name="description" content="2026년 12월 24일 Hacker News의 주요 게시물과 토론을 Rust·Herdr·AI 에이전트·개발 자동화·수익화 다섯 관점에서 정리했다. 결론은 하나다. AI가 개발을 많이 할수록, 그 AI가 제대로 일하는지 확인하고 관리하는 기술의 값이 커진다.">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/hn-insights-20261224/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/hn-insights-20261224/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/hn-insights-20261224/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/hn-insights-20261224/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/hn-insights-20261224/">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>아침 브리핑 노트 / 2026.12.24</span>
+    <span class="right">
+      <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+      <span class="langs"><a class="on" href="">KO</a><a class="" href="en/">EN</a><a class="" href="zh/">中文</a><a class="" href="ja/">日本語</a></span>
+    </span>
+  </div>
+</div>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">Hacker News 인사이트 · 매일 노트</p>
+      <h1>구현이 기획을 앞지른다<br>오늘 HN에서 읽은 여섯 가지와<br><em>AI 에이전트 운영이라는 기회</em></h1>
+      <p class="lede">2026년 12월 24일 Hacker News의 주요 게시물과 토론을 Rust·Herdr·AI 에이전트·개발 자동화·수익화 다섯 관점에서 정리했다. 결론은 하나다. AI가 개발을 많이 할수록, 그 AI가 제대로 일하는지 확인하고 관리하는 기술의 값이 커진다.</p>
+    </div>
+    <dl class="hero-meta">
+      <dt>정리일</dt><dd>2026.12.24</dd>
+      <dt>범위</dt><dd>주요 게시물 6건 · 토론 · 개인 메모</dd>
+      <dt>관점</dt><dd>Rust · Herdr · AI 에이전트 · 자동화 · 수익화</dd>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+
+<aside class="toc">
+  <div class="toc-title">목차</div>
+  <a href="#s1">한눈에</a><a href="#s2">오늘의 트렌드</a><a href="#s3">소프트웨어 특이점</a><a href="#s4">Rust로 CUDA에 도전</a><a href="#s5">에이전트 샌드박스</a><a href="#s6">Neon vs Opus</a><a href="#s7">사용자 감성 분석</a><a href="#s8">사업 기회</a><a href="#s9">추천 프로젝트</a><a href="#s10">최종 인사이트</a><a href="#s11">출처와 한계</a>
+</aside>
+
+<main>
+
+<section id="s1">
+  <h2><span class="num">01</span>한눈에</h2>
+  <p>오늘 가장 실질적인 신호는 ‘모델이 얼마나 똑똑한가’보다 ‘모델이 실제 업무에서 어떻게 일하고, 그 일을 누가 감시하는가’로 옮겨갔다는 점이다. 네 숫자가 그 이동을 보여준다.</p>
+  <div class="kpis"><div class="kpi"><span class="v">6</span><span class="k">다룬 주요 이슈 (특이점 · Rust GPU · 샌드박스 · 모델 평가 · 감성 · 품질 논쟁)</span></div><div class="kpi"><span class="v">3.3×</span><span class="k">BLAKE3 처리량 GPU/CPU 비율 (31.3 → 103.3 GB/s, 업체 측정)</span></div><div class="kpi"><span class="v">22,066</span><span class="k">AI 기업·모델 평가로 분류된 HN 댓글 수</span></div><div class="kpi"><span class="v">20 / 32</span><span class="k">출시 당시보다 최근 평가가 하락한 모델 수</span></div></div>
+  <p class="small">각 항목은 원 게시물·토론·사이트의 수치를 인용한 정리이며, 별도 재현 실험이나 구매 수요 검증은 하지 않았다.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>오늘의 핵심 트렌드</h2>
+  <p>여섯 이슈를 ‘핵심 인사이트’와 ‘나와의 관련성’ 두 축으로 정리했다. 별점은 필자의 주관적 평가다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>주요 이슈</th><th>핵심 인사이트</th><th>관련성</th></tr></thead>
+    <tbody><tr><td>소프트웨어 특이점</td><td>구현 속도가 기획 속도를 앞지르기 시작함</td><td class="num">★★★★★</td></tr><tr><td>Rust의 GPU 활용</td><td>고성능 컴퓨팅으로 Rust 활용 영역 확대</td><td class="num">★★★★★</td></tr><tr><td>AI 에이전트 샌드박스</td><td>독립적인 실행 환경의 중요성 증가</td><td class="num">★★★★★</td></tr><tr><td>Neon vs Opus</td><td>실제 업무 성과 중심의 모델 평가</td><td class="num">★★★★★</td></tr><tr><td>AI 모델 사용자 감성 분석</td><td>사용자 경험과 모델 성능의 괴리</td><td class="num">★★★★☆</td></tr><tr><td>AI 모델 성능 저하 논쟁</td><td>지속적인 품질 측정의 필요성</td><td class="num">★★★★☆</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>소프트웨어 특이점이 다가오고 있다</h2>
+  <p class="small">We are entering the software singularity — 원문 · HN 토론</p>
+  <p>저자는 소프트웨어를 구현하는 속도가 무엇을 만들지 결정하는 속도를 앞지르는 시점을 ‘소프트웨어 특이점’으로 정의한다. 개발 추상화 단계가 그 이동을 보여준다.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 330" role="img" aria-label="개발 추상화 단계 — 위로 갈수록 사람의 일이 결정으로 옮겨간다" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><text x="24" y="28" font-size="15" fill="var(--ink-3)">개발 추상화 단계 — 위로 갈수록 사람의 일이 결정으로 옮겨간다</text><rect x="24" y="260" width="92" height="40" rx="5" fill="var(--track)"/><text x="70" y="282" font-size="11" text-anchor="middle" fill="var(--ink)">Machine Code</text><rect x="128" y="226" width="92" height="74" rx="5" fill="var(--track)"/><text x="174" y="248" font-size="11" text-anchor="middle" fill="var(--ink)">Assembly</text><rect x="232" y="192" width="92" height="108" rx="5" fill="var(--track)"/><text x="278" y="214" font-size="11" text-anchor="middle" fill="var(--ink)">C / C++</text><rect x="336" y="158" width="92" height="142" rx="5" fill="var(--track)"/><text x="382" y="180" font-size="11" text-anchor="middle" fill="var(--ink)">Python / JS</text><rect x="440" y="124" width="92" height="176" rx="5" fill="var(--accent)"/><text x="486" y="146" font-size="11" text-anchor="middle" fill="var(--paper)">Prompt</text><rect x="544" y="90" width="92" height="210" rx="5" fill="var(--accent-2)"/><text x="590" y="112" font-size="11" text-anchor="middle" fill="var(--paper)">AI Agent</text><rect x="648" y="56" width="92" height="244" rx="5" fill="var(--accent-2)"/><text x="694" y="78" font-size="11" text-anchor="middle" fill="var(--paper)">Multi-Agent</text><path d="M40 52 L700 52" stroke="var(--rule)" stroke-dasharray="4 5"/><path d="M700 52 l-8 -4 v8 z" fill="var(--rule)"/></svg></div>
+  <p>그래서 가치가 커지는 능력도 바뀐다. “만드는 법”보다 “무엇을 왜 만들지 정하고, 여러 에이전트에 나눠 맡기고, 결과를 검증하는 일”이 중요해진다. Herdr로 여러 AI 에이전트를 운영해 본 경험을 계속 발전시킬 이유가 여기 있다.</p>
+  <h3>커질 능력 다섯 가지</h3>
+  <ul><li>어떤 문제를 해결할지 결정하는 능력</li><li>AI에 업무를 정확하게 분배하는 능력</li><li>여러 에이전트를 동시에 운영하는 능력</li><li>결과물의 품질을 검증하는 능력</li><li>고객의 문제를 제품으로 전환하는 능력</li></ul>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>일반적인 Rust 코드로 최적화된 CUDA에 도전하다</h2>
+  <p class="small">Beating optimized CUDA with ordinary Rust — 원문 · HN 토론</p>
+  <p>VectorWare가 일반적인 Rust 코드를 GPU에서 실행하는 기술과 성능 측정 결과를 공개했다. NVIDIA DGX Spark에서 진행한 BLAKE3 처리량 실험이다.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 300" role="img" aria-label="BLAKE3 처리량 (GB/s, NVIDIA DGX Spark · VectorWare 측정)" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><text x="24" y="32" font-size="15" fill="var(--ink-3)">BLAKE3 처리량 (GB/s, NVIDIA DGX Spark · VectorWare 측정)</text><text x="736" y="32" font-size="15" text-anchor="end" fill="var(--accent)">CPU 대비 3.3×</text><text x="188" y="91" font-size="14" text-anchor="end" fill="var(--ink)">CPU</text><rect x="200" y="70" width="440" height="26" rx="4" fill="var(--track)"/><rect x="200" y="70" width="133.3" height="26" rx="4" fill="var(--accent)"/><text x="343.3" y="89" font-size="15" font-weight="700" fill="var(--ink)">31.3</text><text x="188" y="143" font-size="14" text-anchor="end" fill="var(--ink)">GPU 최적화 1</text><rect x="200" y="122" width="440" height="26" rx="4" fill="var(--track)"/><rect x="200" y="122" width="327.1" height="26" rx="4" fill="var(--accent)"/><text x="537.1" y="141" font-size="15" font-weight="700" fill="var(--ink)">76.8</text><text x="188" y="195" font-size="14" text-anchor="end" fill="var(--ink)">GPU 최적화 2</text><rect x="200" y="174" width="440" height="26" rx="4" fill="var(--track)"/><rect x="200" y="174" width="404.6" height="26" rx="4" fill="var(--accent)"/><text x="614.6" y="193" font-size="15" font-weight="700" fill="var(--ink)">95</text><text x="188" y="247" font-size="14" text-anchor="end" fill="var(--ink)">GPU 최적화 3</text><rect x="200" y="226" width="440" height="26" rx="4" fill="var(--track)"/><rect x="200" y="226" width="440.0" height="26" rx="4" fill="var(--accent-2)"/><text x="650.0" y="245" font-size="15" font-weight="700" fill="var(--ink)">103.3</text></svg><p class="chartcap">BLAKE3 처리량 (GB/s) — 영상이 아니라 게시물 표의 수치</p></div>
+  <p>GPU는 CPU 대비 약 3.3배를 기록했다. 단 이는 특정 환경과 작업에 대한 업체 측 측정이며, Rust가 모든 CUDA 프로그램보다 빠르다는 뜻은 아니다. Rust로 공부를 이어갈 때 확장할 수 있는 영역은 넓다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Rust 기술</th><th>응용 분야</th></tr></thead>
+    <tbody><tr><td>Tokio</td><td>비동기 에이전트 운영</td></tr><tr><td>Rayon</td><td>병렬 데이터 처리</td></tr><tr><td>Tauri</td><td>데스크톱 애플리케이션</td></tr><tr><td>Axum</td><td>AI Gateway 및 API 서버</td></tr><tr><td>Serde</td><td>설정 및 로그 처리</td></tr><tr><td>GPU 컴퓨팅</td><td>고성능 데이터 처리</td></tr><tr><td>시스템 프로그래밍</td><td>에이전트 실행 환경 관리</td></tr></tbody>
+  </table></div>
+  <p class="note">현재 방향에서 추천하는 학습 순서: Tokio → Serde → 프로세스 관리 → Tauri → GPU 컴퓨팅.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>AI 에이전트 샌드박스가 인프라로 부상한다</h2>
+  <p class="small">Firecracker vs. gVisor for AI Agent Sandboxes — 원문 · HN 토론</p>
+  <p>AI 에이전트가 직접 프로그램을 설치하고 코드를 실행하고 데이터베이스를 시작하면서 실행 환경의 격리가 중요한 문제로 떠올랐다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>항목</th><th>Firecracker</th><th>gVisor</th></tr></thead>
+    <tbody><tr><td>실행 구조</td><td>MicroVM</td><td>사용자 공간 커널</td></tr><tr><td>Linux 커널</td><td>독립 커널</td><td>시스템 호출 중개</td></tr><tr><td>적합한 환경</td><td>복잡한 개발 환경</td><td>검증된 도구 실행 환경</td></tr><tr><td>KVM</td><td>필요</td><td>일반 구성에서 불필요</td></tr><tr><td>활용 방향</td><td>독립적인 AI 개발 환경</td><td>경량 에이전트 실행</td></tr></tbody>
+  </table></div>
+  <p class="note">Firecracker를 쓰는 E2B의 기술 비교 글이라는 점도 함께 읽어야 한다. 비교가 완전히 중립적이지 않을 수 있다.</p>
+  <p>지금의 개발 환경을 발전시키면 이런 구조를 그릴 수 있다. 직접 구현하면서 프로세스 관리·작업 격리·장애 복구·에이전트 관리에 대한 전문성이 쌓이고, 이는 기업용 AI 개발 환경 구축 서비스로 발전시킬 수 있는 분야다.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 320" role="img" aria-label="구상 아키텍처" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect x="290" y="16" width="180" height="40" rx="6" fill="var(--accent)" stroke="var(--rule)"/><text x="380.0" y="41.0" font-size="15" text-anchor="middle" fill="var(--paper)">Herdr</text><path d="M380 56 L380 84" stroke="var(--rule)" stroke-width="2"/><rect x="250" y="84" width="260" height="42" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="380.0" y="110.0" font-size="14" text-anchor="middle" fill="var(--ink)">Rust Agent Manager</text><path d="M380 126 L380 148" stroke="var(--rule)" stroke-width="2"/><path d="M130 148 L630 148" stroke="var(--rule)" stroke-width="2"/><path d="M230 148 L230 168" stroke="var(--rule)" stroke-width="2"/><rect x="168" y="168" width="124" height="34" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="230.0" y="190.0" font-size="14" text-anchor="middle" fill="var(--ink)">Claude</text><rect x="168" y="210" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="230.0" y="230.0" font-size="12" text-anchor="middle" fill="var(--ink)">Worktree</text><rect x="168" y="248" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="230.0" y="268.0" font-size="12" text-anchor="middle" fill="var(--ink)">Sandbox</text><path d="M380 148 L380 168" stroke="var(--rule)" stroke-width="2"/><rect x="318" y="168" width="124" height="34" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="380.0" y="190.0" font-size="14" text-anchor="middle" fill="var(--ink)">Codex</text><rect x="318" y="210" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="380.0" y="230.0" font-size="12" text-anchor="middle" fill="var(--ink)">Worktree</text><rect x="318" y="248" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="380.0" y="268.0" font-size="12" text-anchor="middle" fill="var(--ink)">Sandbox</text><path d="M530 148 L530 168" stroke="var(--rule)" stroke-width="2"/><rect x="468" y="168" width="124" height="34" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="530.0" y="190.0" font-size="14" text-anchor="middle" fill="var(--ink)">Hermes</text><rect x="468" y="210" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="530.0" y="230.0" font-size="12" text-anchor="middle" fill="var(--ink)">Worktree</text><rect x="468" y="248" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="530.0" y="268.0" font-size="12" text-anchor="middle" fill="var(--ink)">Sandbox</text><rect x="130" y="292" width="500" height="22" rx="6" fill="var(--track)" stroke="var(--rule)"/><text x="380.0" y="308.0" font-size="12" text-anchor="middle" fill="var(--ink)">Monitoring · Logs · Recovery</text><path d="M230 278 L230 292" stroke="var(--rule)" stroke-width="2"/><path d="M380 278 L380 292" stroke="var(--rule)" stroke-width="2"/><path d="M530 278 L530 292" stroke="var(--rule)" stroke-width="2"/></svg><p class="chartcap">구상도 — Herdr 아래 Rust 에이전트 매니저, 에이전트별 워크트리·샌드박스, 모니터링·로그·복구</p></div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>AI 모델을 실제 업무 성과로 평가하기 시작했다</h2>
+  <p class="small">Neon vs. Opus: We measured what benchmarks can’t tell you — 원문 · HN 토론</p>
+  <p>Devin 개발팀이 Gemini 4 Neon과 Opus 5.5를 실제 에이전트 작업 환경에서 비교했다. Devin 측이 발표한 Neon의 상대적 개선 결과는 다음과 같다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>평가 항목</th><th>결과</th></tr></thead>
+    <tbody><tr><td>작업 완료율</td><td class="num">4.8% 증가</td></tr><tr><td>PR 병합 세션</td><td class="num">4.4% 증가</td></tr><tr><td>요청 범위 초과 불만</td><td class="num">22.1% 감소</td></tr><tr><td>외부 요인에 의한 중단 세션</td><td class="num">10.3% 감소</td></tr><tr><td>작업 미완성 관련 불만</td><td class="num">17.3% 감소</td></tr></tbody>
+  </table></div>
+  <p>더 흥미로운 건 모델의 작업 습관이다. Opus는 주변 코드와 규칙까지 폭넓게 확인하는 경향이 있었고, Neon은 요청 범위를 더 좁게 유지했다. 단, 이는 Devin 환경의 자체 실험이므로 다른 환경에 그대로 적용된다고 단정할 수 없다.</p>
+  <p>그래서 직접 평가 체계를 만들 수 있다. 최근 겪은 LiteLLM 오류, Hermes Gateway 중단, Herdr 작업 상태 확인 문제가 그대로 측정 항목이 된다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>평가 지표</th><th>측정 내용</th></tr></thead>
+    <tbody><tr><td>Task Success Rate</td><td>실제 작업 성공률</td></tr><tr><td>Human Intervention</td><td>사람이 개입한 횟수</td></tr><tr><td>Retry Count</td><td>재시도 횟수</td></tr><tr><td>Recovery Time</td><td>장애 복구 시간</td></tr><tr><td>Cost per Success</td><td>성공한 작업당 비용</td></tr><tr><td>Scope Violation</td><td>요청 범위 초과 횟수</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>AI에 대한 사용자 평가가 데이터 자산이 된다</h2>
+  <p class="small">Show HN: Tracking HN sentiment on AI labs and their models — 분석 사이트 · HN 토론</p>
+  <p>한 개발자가 Hacker News 댓글을 수집·분류해 AI 기업과 모델에 대한 사용자 평가를 시각화했다.</p>
+  <ul><li>모델 평가에 해당하는 댓글 22,066개 분석</li><li>분석 대상 32개 모델 중 20개는 출시 당시보다 최근 평가가 하락</li><li>AI 기업 평가와 개별 모델 평가 사이에 차이가 관찰됨</li></ul>
+  <p>HN 이용자에 한정된 데이터이므로 전체 시장 만족도로 해석하면 안 된다. 그렇지만 이미 운영 중인 개인 Wiki에 수집 파이프라인을 붙이면 매일 기술 뉴스를 축적하며 사업 기회를 묻는 시스템이 된다.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 120" role="img" aria-label="수집 → 지식 → 기회" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect x="20" y="34" width="108" height="52" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="74" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">HN · GitHub ·</text><text x="74" y="71" font-size="11" text-anchor="middle" fill="var(--ink)">Reddit · 블로그</text><path d="M132 60 L138 60" stroke="var(--rule)" stroke-width="2"/><path d="M138 60 l-7 -4 v8 z" fill="var(--rule)"/><rect x="142" y="34" width="108" height="52" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="196" y="65" font-size="11" text-anchor="middle" fill="var(--ink)">Rust Collector</text><path d="M254 60 L261 60" stroke="var(--rule)" stroke-width="2"/><path d="M261 60 l-7 -4 v8 z" fill="var(--rule)"/><rect x="265" y="34" width="108" height="52" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="319" y="65" font-size="11" text-anchor="middle" fill="var(--ink)">중복 제거 · 분류</text><path d="M377 60 L383 60" stroke="var(--rule)" stroke-width="2"/><path d="M383 60 l-7 -4 v8 z" fill="var(--rule)"/><rect x="387" y="34" width="108" height="52" rx="6" fill="var(--accent-2)" stroke="var(--rule)"/><text x="441" y="65" font-size="11" text-anchor="middle" fill="var(--paper)">LLM 분석</text><path d="M499 60 L506 60" stroke="var(--rule)" stroke-width="2"/><path d="M506 60 l-7 -4 v8 z" fill="var(--rule)"/><rect x="510" y="34" width="108" height="52" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="564" y="65" font-size="11" text-anchor="middle" fill="var(--ink)">Personal Wiki</text><path d="M622 60 L628 60" stroke="var(--rule)" stroke-width="2"/><path d="M628 60 l-7 -4 v8 z" fill="var(--rule)"/><rect x="632" y="34" width="108" height="52" rx="6" fill="var(--accent)" stroke="var(--rule)"/><text x="686" y="65" font-size="11" text-anchor="middle" fill="var(--paper)">사업 기회</text></svg><p class="chartcap">구상 파이프라인 — HN·GitHub·Reddit·기술 블로그 → 수집 → 중복 제거·분류 → LLM 분석 → Personal Wiki → 사업 기회 발굴</p></div>
+  <h3>매일 던질 질문</h3>
+  <ul><li>어떤 기술이 성장하고 있는가?</li><li>개발자들이 반복해서 겪는 불편은 무엇인가?</li><li>현재 내 기술로 해결할 수 있는 문제인가?</li><li>고객이 돈을 지불할 가능성이 있는가?</li></ul>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>오늘 발견한 사업 기회</h2>
+  <p>오늘의 HN과 기존 경험을 연결해 개인적 우선순위로 매긴 표다. 수익화 가능성은 현재 역량과 예상 고객 문제에 근거한 가설이며, 실제 구매 수요는 검증이 필요하다.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 300" role="img" aria-label="오늘의 사업 기회 — 기술 적합도 (필자 평가)" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><text x="24" y="30" font-size="15" fill="var(--ink-3)">오늘의 사업 기회 — 기술 적합도 (필자 평가)</text><text x="30" y="72" font-size="13" fill="var(--ink)">#1</text><text x="62" y="72" font-size="13" fill="var(--ink)">AI Agent Monitoring &amp; Recovery</text><rect x="560" y="56" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="56" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="56" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="56" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="696" y="56" width="26" height="18" rx="3" fill="var(--accent)"/><text x="30" y="112" font-size="13" fill="var(--ink)">#2</text><text x="62" y="112" font-size="13" fill="var(--ink)">Rust 개발 자동화 도구</text><rect x="560" y="96" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="96" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="96" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="96" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="696" y="96" width="26" height="18" rx="3" fill="var(--accent)"/><text x="30" y="152" font-size="13" fill="var(--ink)">#3</text><text x="62" y="152" font-size="13" fill="var(--ink)">AI 모델 성능·비용 분석</text><rect x="560" y="136" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="136" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="136" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="136" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="696" y="136" width="26" height="18" rx="3" fill="var(--accent)"/><text x="30" y="192" font-size="13" fill="var(--ink)">#4</text><text x="62" y="192" font-size="13" fill="var(--ink)">Multi-Agent 개발 환경</text><rect x="560" y="176" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="176" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="176" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="176" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="696" y="176" width="26" height="18" rx="3" fill="var(--accent)"/><text x="30" y="232" font-size="13" fill="var(--ink)">#5</text><text x="62" y="232" font-size="13" fill="var(--ink)">기술 트렌드 자동 분석 Wiki</text><rect x="560" y="216" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="216" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="216" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="216" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="696" y="216" width="26" height="18" rx="3" fill="var(--track)"/><text x="30" y="272" font-size="13" fill="var(--ink)">#6</text><text x="62" y="272" font-size="13" fill="var(--ink)">GPU 기반 고성능 처리</text><rect x="560" y="256" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="256" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="256" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="256" width="26" height="18" rx="3" fill="var(--track)"/><rect x="696" y="256" width="26" height="18" rx="3" fill="var(--track)"/></svg></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>순위</th><th>사업 아이디어</th><th>기술 적합성</th><th>수익화 가능성</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td>AI Agent Monitoring &amp; Recovery</td><td class="num">★★★★★</td><td>높음</td></tr><tr><td class="num">2</td><td>Rust 기반 개발 자동화 도구</td><td class="num">★★★★★</td><td>높음</td></tr><tr><td class="num">3</td><td>AI 모델 성능 및 비용 분석</td><td class="num">★★★★★</td><td>높음</td></tr><tr><td class="num">4</td><td>Multi-Agent 개발 환경 구축</td><td class="num">★★★★★</td><td>높음</td></tr><tr><td class="num">5</td><td>기술 트렌드 자동 분석 Wiki</td><td class="num">★★★★☆</td><td>중간</td></tr><tr><td class="num">6</td><td>GPU 기반 고성능 처리</td><td class="num">★★★☆☆</td><td>장기적</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="s9">
+  <h2><span class="num">09</span>가장 추천하는 프로젝트: Rust 기반 AI Agent Monitor</h2>
+  <p>현재 직접 겪고 있는 문제에서 출발하는 프로젝트다. 경험 하나하나가 기능 항목으로 바뀐다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>실제 경험</th><th>개발할 기능</th></tr></thead>
+    <tbody><tr><td>Hermes Gateway deadline</td><td>Gateway 상태 감시</td></tr><tr><td>WSL 무응답</td><td>시스템 응답 상태 확인</td></tr><tr><td>LiteLLM num_retries 오류</td><td>최초 오류 및 재시도 분석</td></tr><tr><td>Git Pull 실패</td><td>실패 작업 선별 및 재처리</td></tr><tr><td>Wi-Fi 연결 중단</td><td>네트워크 상태 감시</td></tr><tr><td>프록시 노드 선택</td><td>지연 시간 및 연결 품질 측정</td></tr><tr><td>Herdr 작업 관리</td><td>에이전트별 작업 상태 통합</td></tr></tbody>
+  </table></div>
+  <div class="twocol">
+    <div><h3>기술 스택</h3><ul><li>Rust — 핵심 엔진</li><li>Tokio — 비동기 처리</li><li>SQLite — 실행 기록과 통계</li><li>Tauri — 데스크톱 UI</li><li>Herdr — 멀티 에이전트 작업 관리</li><li>LiteLLM — 모델 연결 및 사용량 분석</li></ul></div>
+    <div><h3>30일 실행 계획</h3><div class="timeline"><div class="tl-row"><span class="tl-time">1주차</span><div><div class="tl-title">Rust로 프로세스와 Gateway 상태 확인</div></div></div><div class="tl-row"><span class="tl-time">2주차</span><div><div class="tl-title">장애 로그 수집 및 원인 분류</div></div></div><div class="tl-row"><span class="tl-time">3주차</span><div><div class="tl-title">Herdr 작업 상태 연동 가능성 검증 및 복구 안내</div></div></div><div class="tl-row"><span class="tl-time">4주차</span><div><div class="tl-title">Tauri 대시보드 제작 및 실제 사용자 테스트</div></div></div></div></div>
+  </div>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>최종 인사이트</h2>
+  <p>오늘 HN에서 가장 주목할 부분은 이것이다. AI가 개발 업무를 더 많이 수행할수록, 그 AI가 제대로 일하고 있는지 확인하고 관리하는 기술의 가치도 커진다. 최근 겪은 문제들이 그대로 학습 과제이자 제품 아이디어가 될 수 있다.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 130" role="img" aria-label="경험에서 가치까지" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect x="20" y="38" width="92" height="50" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="66" y="68" font-size="11" text-anchor="middle" fill="var(--ink)">문제</text><path d="M116 63 L121 63" stroke="var(--rule)" stroke-width="2"/><path d="M121 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="125" y="38" width="92" height="50" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="171" y="58" font-size="11" text-anchor="middle" fill="var(--ink)">원인</text><text x="171" y="73" font-size="11" text-anchor="middle" fill="var(--ink)">분석</text><path d="M221 63 L225 63" stroke="var(--rule)" stroke-width="2"/><path d="M225 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="229" y="38" width="92" height="50" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="275" y="58" font-size="11" text-anchor="middle" fill="var(--ink)">지식</text><text x="275" y="73" font-size="11" text-anchor="middle" fill="var(--ink)">축적</text><path d="M325 63 L330 63" stroke="var(--rule)" stroke-width="2"/><path d="M330 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="334" y="38" width="92" height="50" rx="6" fill="var(--accent)" stroke="var(--rule)"/><text x="380" y="58" font-size="11" text-anchor="middle" fill="var(--paper)">Rust</text><text x="380" y="73" font-size="11" text-anchor="middle" fill="var(--paper)">자동화</text><path d="M430 63 L435 63" stroke="var(--rule)" stroke-width="2"/><path d="M435 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="439" y="38" width="92" height="50" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="485" y="58" font-size="11" text-anchor="middle" fill="var(--ink)">개발</text><text x="485" y="73" font-size="11" text-anchor="middle" fill="var(--ink)">도구</text><path d="M535 63 L539 63" stroke="var(--rule)" stroke-width="2"/><path d="M539 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="543" y="38" width="92" height="50" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="589" y="58" font-size="11" text-anchor="middle" fill="var(--ink)">다른</text><text x="589" y="73" font-size="11" text-anchor="middle" fill="var(--ink)">개발자</text><path d="M639 63 L644 63" stroke="var(--rule)" stroke-width="2"/><path d="M644 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="648" y="38" width="92" height="50" rx="6" fill="var(--accent-2)" stroke="var(--rule)"/><text x="694" y="58" font-size="11" text-anchor="middle" fill="var(--paper)">경제적</text><text x="694" y="73" font-size="11" text-anchor="middle" fill="var(--paper)">가치</text></svg><p class="chartcap">경험에서 경제적 가치까지 — 문제 → 원인 분석 → 지식 축적 → Rust 자동화 → 개발 도구 → 제공 → 가치</p></div>
+  <p>그래서 방향은 이렇게 잡는다. Rust를 기술적 기반으로, Herdr를 작업 관리 환경으로, AI 에이전트 운영 안정성을 전문 분야로 삼는다. 오늘의 HN은 이 방향을 더 깊이 탐색할 만한 근거를 보여줬다.</p>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>출처와 한계</h2>
+  <p>이 페이지는 오늘의 HN 게시물·토론과 개인 메모를 정리한 것이다. 게시물의 수치는 인용이며 재현하지 않았다.</p>
+  <ul><li><b>We are entering the software singularity</b> — HN 게시물 · 토론</li><li><b>Beating optimized CUDA with ordinary Rust (VectorWare)</b> — 게시물 (NVIDIA DGX Spark 측정)</li><li><b>Firecracker vs. gVisor for AI Agent Sandboxes (E2B)</b> — 게시물 (업체 기술 비교)</li><li><b>Neon vs. Opus: We measured what benchmarks can’t tell you (Devin)</b> — 게시물 (자체 실험)</li><li><b>Show HN: Tracking HN sentiment on AI labs and their models</b> — 분석 사이트 · 토론</li></ul>
+  <p class="small">별점·우선순위·수익화 가능성은 필자의 주관적 평가다. 모델 비교·GPU 처리량은 각 발표 주체의 측정이며, 독립 검증되지 않았다.</p>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>브리핑 정리: dogebi · 2026.12.24<br>출처: Hacker News posts &amp; threads, 2026.12.24</div>
+    <div>수치는 인용이며 재현·검증하지 않았습니다. 별점과 우선순위는 개인 평가입니다.</div>
+  </div>
+</footer>
+
+<script src="theme.js" defer></script>
+</body>
+</html>

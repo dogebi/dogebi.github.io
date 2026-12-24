@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building outruns planning — the agent-operations opening · HN 2026.12.24</title>
+<meta name="description" content="A 24 December 2026 pass over the top Hacker News posts and threads, read through five lenses: Rust, Herdr, AI agents, developer automation and monetisation. The conclusion is one line: the more work AI does, the more the tooling that checks and manages it is worth.">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/hn-insights-20261224/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/hn-insights-20261224/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/hn-insights-20261224/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/hn-insights-20261224/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/hn-insights-20261224/">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Morning briefing note / 2026.12.24</span>
+    <span class="right">
+      <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+      <span class="langs"><a class="" href="../">KO</a><a class="on" href="">EN</a><a class="" href="../zh/">中文</a><a class="" href="../ja/">日本語</a></span>
+    </span>
+  </div>
+</div>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">Hacker News insights · daily note</p>
+      <h1>Building outruns planning<br>Six things from today's HN and<br><em>the agent-operations opening</em></h1>
+      <p class="lede">A 24 December 2026 pass over the top Hacker News posts and threads, read through five lenses: Rust, Herdr, AI agents, developer automation and monetisation. The conclusion is one line: the more work AI does, the more the tooling that checks and manages it is worth.</p>
+    </div>
+    <dl class="hero-meta">
+      <dt>Compiled</dt><dd>2026.12.24</dd>
+      <dt>Scope</dt><dd>6 posts · threads · personal notes</dd>
+      <dt>Lenses</dt><dd>Rust · Herdr · AI agents · automation · monetisation</dd>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+
+<aside class="toc">
+  <div class="toc-title">Contents</div>
+  <a href="#s1">At a glance</a><a href="#s2">Today's trends</a><a href="#s3">Software singularity</a><a href="#s4">Rust vs CUDA</a><a href="#s5">Agent sandboxes</a><a href="#s6">Neon vs Opus</a><a href="#s7">Sentiment data</a><a href="#s8">Business ideas</a><a href="#s9">Recommended project</a><a href="#s10">Closing note</a><a href="#s11">Sources and limits</a>
+</aside>
+
+<main>
+
+<section id="s1">
+  <h2><span class="num">01</span>At a glance</h2>
+  <p>Today's most practical signal is a shift of attention: away from how smart the model is, toward how it actually behaves at work and who watches it. Four numbers show the move.</p>
+  <div class="kpis"><div class="kpi"><span class="v">6</span><span class="k">Issues covered (singularity · Rust GPU · sandbox · model eval · sentiment · quality debate)</span></div><div class="kpi"><span class="v">3.3×</span><span class="k">BLAKE3 throughput GPU/CPU ratio (31.3 → 103.3 GB/s, vendor measurement)</span></div><div class="kpi"><span class="v">22,066</span><span class="k">HN comments classified as AI lab/model evaluations</span></div><div class="kpi"><span class="v">20 / 32</span><span class="k">Models whose recent sentiment dropped below launch</span></div></div>
+  <p class="small">Each item quotes numbers from the original post, thread or site. No independent replication or demand validation was done.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>Today's key trends</h2>
+  <p>Six issues, each with a core insight and a relevance score. The stars are the author's own judgement.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Issue</th><th>Core insight</th><th>Relevance</th></tr></thead>
+    <tbody><tr><td>Software singularity</td><td>Implementation speed now outruns the pace of deciding what to build</td><td class="num">★★★★★</td></tr><tr><td>Rust on the GPU</td><td>High-performance computing widens what Rust is used for</td><td class="num">★★★★★</td></tr><tr><td>AI agent sandboxes</td><td>Independent execution environments are becoming critical</td><td class="num">★★★★★</td></tr><tr><td>Neon vs Opus</td><td>Model evaluation moves to real work outcomes</td><td class="num">★★★★★</td></tr><tr><td>AI model sentiment analysis</td><td>Gap between user experience and benchmark performance</td><td class="num">★★★★☆</td></tr><tr><td>AI model quality-degradation debate</td><td>Ongoing quality measurement is necessary</td><td class="num">★★★★☆</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>The software singularity is approaching</h2>
+  <p class="small">We are entering the software singularity — post · HN thread</p>
+  <p>The author defines the software singularity as the moment when the speed of implementing software exceeds the speed of deciding what to make. The abstraction ladder shows the shift.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 330" role="img" aria-label="Abstraction ladder — human work moves up to deciding" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><text x="24" y="28" font-size="15" fill="var(--ink-3)">Abstraction ladder — human work moves up to deciding</text><rect x="24" y="260" width="92" height="40" rx="5" fill="var(--track)"/><text x="70" y="282" font-size="11" text-anchor="middle" fill="var(--ink)">Machine Code</text><rect x="128" y="226" width="92" height="74" rx="5" fill="var(--track)"/><text x="174" y="248" font-size="11" text-anchor="middle" fill="var(--ink)">Assembly</text><rect x="232" y="192" width="92" height="108" rx="5" fill="var(--track)"/><text x="278" y="214" font-size="11" text-anchor="middle" fill="var(--ink)">C / C++</text><rect x="336" y="158" width="92" height="142" rx="5" fill="var(--track)"/><text x="382" y="180" font-size="11" text-anchor="middle" fill="var(--ink)">Python / JS</text><rect x="440" y="124" width="92" height="176" rx="5" fill="var(--accent)"/><text x="486" y="146" font-size="11" text-anchor="middle" fill="var(--paper)">Prompt</text><rect x="544" y="90" width="92" height="210" rx="5" fill="var(--accent-2)"/><text x="590" y="112" font-size="11" text-anchor="middle" fill="var(--paper)">AI Agent</text><rect x="648" y="56" width="92" height="244" rx="5" fill="var(--accent-2)"/><text x="694" y="78" font-size="11" text-anchor="middle" fill="var(--paper)">Multi-Agent</text><path d="M40 52 L700 52" stroke="var(--rule)" stroke-dasharray="4 5"/><path d="M700 52 l-8 -4 v8 z" fill="var(--rule)"/></svg></div>
+  <p>So the skills that gain value change too. Deciding what to build and why, handing work to several agents, and verifying the output matter more than knowing how to build by hand. That is the reason to keep developing the experience of running several AI agents through Herdr.</p>
+  <h3>Five skills that grow</h3>
+  <ul><li>Deciding which problem to solve</li><li>Distributing work to AI accurately</li><li>Operating several agents at once</li><li>Verifying the quality of the output</li><li>Turning a customer's problem into a product</li></ul>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>Beating optimized CUDA with ordinary Rust</h2>
+  <p class="small">Beating optimized CUDA with ordinary Rust — post · HN thread</p>
+  <p>VectorWare published a technique for running ordinary Rust code on the GPU, with measurements: a BLAKE3 throughput experiment on an NVIDIA DGX Spark.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 300" role="img" aria-label="BLAKE3 throughput (GB/s, NVIDIA DGX Spark · VectorWare)" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><text x="24" y="32" font-size="15" fill="var(--ink-3)">BLAKE3 throughput (GB/s, NVIDIA DGX Spark · VectorWare)</text><text x="736" y="32" font-size="15" text-anchor="end" fill="var(--accent)">3.3× CPU</text><text x="188" y="91" font-size="14" text-anchor="end" fill="var(--ink)">CPU</text><rect x="200" y="70" width="440" height="26" rx="4" fill="var(--track)"/><rect x="200" y="70" width="133.3" height="26" rx="4" fill="var(--accent)"/><text x="343.3" y="89" font-size="15" font-weight="700" fill="var(--ink)">31.3</text><text x="188" y="143" font-size="14" text-anchor="end" fill="var(--ink)">GPU pass 1</text><rect x="200" y="122" width="440" height="26" rx="4" fill="var(--track)"/><rect x="200" y="122" width="327.1" height="26" rx="4" fill="var(--accent)"/><text x="537.1" y="141" font-size="15" font-weight="700" fill="var(--ink)">76.8</text><text x="188" y="195" font-size="14" text-anchor="end" fill="var(--ink)">GPU pass 2</text><rect x="200" y="174" width="440" height="26" rx="4" fill="var(--track)"/><rect x="200" y="174" width="404.6" height="26" rx="4" fill="var(--accent)"/><text x="614.6" y="193" font-size="15" font-weight="700" fill="var(--ink)">95</text><text x="188" y="247" font-size="14" text-anchor="end" fill="var(--ink)">GPU pass 3</text><rect x="200" y="226" width="440" height="26" rx="4" fill="var(--track)"/><rect x="200" y="226" width="440.0" height="26" rx="4" fill="var(--accent-2)"/><text x="650.0" y="245" font-size="15" font-weight="700" fill="var(--ink)">103.3</text></svg><p class="chartcap">BLAKE3 throughput (GB/s) — figures from the post's table</p></div>
+  <p>The GPU reached about 3.3× the CPU. That is a vendor measurement on one environment and workload; it does not mean Rust beats every CUDA program. The surface area Rust still opens up is broad.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Rust tool</th><th>Where it applies</th></tr></thead>
+    <tbody><tr><td>Tokio</td><td>Running async agents</td></tr><tr><td>Rayon</td><td>Parallel data processing</td></tr><tr><td>Tauri</td><td>Desktop applications</td></tr><tr><td>Axum</td><td>AI gateway and API servers</td></tr><tr><td>Serde</td><td>Config and log handling</td></tr><tr><td>GPU compute</td><td>High-performance data work</td></tr><tr><td>Systems programming</td><td>Managing agent execution environments</td></tr></tbody>
+  </table></div>
+  <p class="note">Suggested learning order from here: Tokio → Serde → process management → Tauri → GPU compute.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>AI agent sandboxes rise as infrastructure</h2>
+  <p class="small">Firecracker vs. gVisor for AI Agent Sandboxes — post · HN thread</p>
+  <p>Once agents install software, run code and start databases themselves, isolation of the execution environment becomes a real problem.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Item</th><th>Firecracker</th><th>gVisor</th></tr></thead>
+    <tbody><tr><td>Structure</td><td>MicroVM</td><td>User-space kernel</td></tr><tr><td>Linux kernel</td><td>Own kernel</td><td>Syscall interposition</td></tr><tr><td>Fits</td><td>Complex dev environments</td><td>Verified tool execution</td></tr><tr><td>KVM</td><td>Required</td><td>Not required in the usual setup</td></tr><tr><td>Direction</td><td>Isolated AI dev environment</td><td>Lightweight agent runs</td></tr></tbody>
+  </table></div>
+  <p class="note">Read it knowing the comparison comes from E2B, which uses Firecracker; it may not be neutral.</p>
+  <p>Evolving the current setup suggests this shape. Building it builds expertise in process management, work isolation, recovery and agent management — a field that can grow into enterprise AI development-environment services.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 320" role="img" aria-label="Target architecture" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect x="290" y="16" width="180" height="40" rx="6" fill="var(--accent)" stroke="var(--rule)"/><text x="380.0" y="41.0" font-size="15" text-anchor="middle" fill="var(--paper)">Herdr</text><path d="M380 56 L380 84" stroke="var(--rule)" stroke-width="2"/><rect x="250" y="84" width="260" height="42" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="380.0" y="110.0" font-size="14" text-anchor="middle" fill="var(--ink)">Rust Agent Manager</text><path d="M380 126 L380 148" stroke="var(--rule)" stroke-width="2"/><path d="M130 148 L630 148" stroke="var(--rule)" stroke-width="2"/><path d="M230 148 L230 168" stroke="var(--rule)" stroke-width="2"/><rect x="168" y="168" width="124" height="34" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="230.0" y="190.0" font-size="14" text-anchor="middle" fill="var(--ink)">Claude</text><rect x="168" y="210" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="230.0" y="230.0" font-size="12" text-anchor="middle" fill="var(--ink)">Worktree</text><rect x="168" y="248" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="230.0" y="268.0" font-size="12" text-anchor="middle" fill="var(--ink)">Sandbox</text><path d="M380 148 L380 168" stroke="var(--rule)" stroke-width="2"/><rect x="318" y="168" width="124" height="34" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="380.0" y="190.0" font-size="14" text-anchor="middle" fill="var(--ink)">Codex</text><rect x="318" y="210" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="380.0" y="230.0" font-size="12" text-anchor="middle" fill="var(--ink)">Worktree</text><rect x="318" y="248" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="380.0" y="268.0" font-size="12" text-anchor="middle" fill="var(--ink)">Sandbox</text><path d="M530 148 L530 168" stroke="var(--rule)" stroke-width="2"/><rect x="468" y="168" width="124" height="34" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="530.0" y="190.0" font-size="14" text-anchor="middle" fill="var(--ink)">Hermes</text><rect x="468" y="210" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="530.0" y="230.0" font-size="12" text-anchor="middle" fill="var(--ink)">Worktree</text><rect x="468" y="248" width="124" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="530.0" y="268.0" font-size="12" text-anchor="middle" fill="var(--ink)">Sandbox</text><rect x="130" y="292" width="500" height="22" rx="6" fill="var(--track)" stroke="var(--rule)"/><text x="380.0" y="308.0" font-size="12" text-anchor="middle" fill="var(--ink)">Monitoring · Logs · Recovery</text><path d="M230 278 L230 292" stroke="var(--rule)" stroke-width="2"/><path d="M380 278 L380 292" stroke="var(--rule)" stroke-width="2"/><path d="M530 278 L530 292" stroke="var(--rule)" stroke-width="2"/></svg><p class="chartcap">Sketch — Herdr over a Rust agent manager, per-agent worktree and sandbox, monitoring, logs, recovery</p></div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>Model evaluation moves to real work outcomes</h2>
+  <p class="small">Neon vs. Opus: We measured what benchmarks can't tell you — post · HN thread</p>
+  <p>The Devin team compared Gemini 4 Neon with Opus 5.5 in a real agent work environment. The relative improvements they report for Neon:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Measure</th><th>Result</th></tr></thead>
+    <tbody><tr><td>Task completion</td><td class="num">+4.8%</td></tr><tr><td>Sessions with a merged PR</td><td class="num">+4.4%</td></tr><tr><td>Scope-exceeded complaints</td><td class="num">−22.1%</td></tr><tr><td>Sessions interrupted by external factors</td><td class="num">−10.3%</td></tr><tr><td>Incomplete-work complaints</td><td class="num">−17.3%</td></tr></tbody>
+  </table></div>
+  <p>More interesting is working habit: Opus tended to read wider context and the surrounding rules, while Neon kept closer to the requested scope. It is Devin's own experiment, so it does not transfer automatically to other environments.</p>
+  <p>Which means you can build your own evaluation harness. The recent LiteLLM error, the Hermes gateway stall and Herdr task-state checks become the metrics themselves.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Metric</th><th>What it measures</th></tr></thead>
+    <tbody><tr><td>Task Success Rate</td><td>Work that actually succeeded</td></tr><tr><td>Human Intervention</td><td>Number of times a human stepped in</td></tr><tr><td>Retry Count</td><td>Number of retries</td></tr><tr><td>Recovery Time</td><td>Time to recover from a failure</td></tr><tr><td>Cost per Success</td><td>Spend per successful task</td></tr><tr><td>Scope Violation</td><td>Times the request scope was exceeded</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>User sentiment about AI becomes a data asset</h2>
+  <p class="small">Show HN: Tracking HN sentiment on AI labs and their models — site · HN thread</p>
+  <p>A developer collected and classified Hacker News comments to visualise how users rate AI labs and their models.</p>
+  <ul><li>22,066 comments classified as model evaluations</li><li>20 of 32 tracked models now rate below their launch</li><li>Lab-level and model-level sentiment differ</li></ul>
+  <p>It is HN-only data and should not be read as overall market satisfaction. Still, bolting a collector onto the personal wiki already in use gives a system that accumulates tech news daily and asks the business question.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 120" role="img" aria-label="Collect → knowledge → opportunity" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect x="20" y="34" width="108" height="52" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="74" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">HN · GitHub ·</text><text x="74" y="71" font-size="11" text-anchor="middle" fill="var(--ink)">Reddit · blogs</text><path d="M132 60 L138 60" stroke="var(--rule)" stroke-width="2"/><path d="M138 60 l-7 -4 v8 z" fill="var(--rule)"/><rect x="142" y="34" width="108" height="52" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="196" y="65" font-size="11" text-anchor="middle" fill="var(--ink)">Rust collector</text><path d="M254 60 L261 60" stroke="var(--rule)" stroke-width="2"/><path d="M261 60 l-7 -4 v8 z" fill="var(--rule)"/><rect x="265" y="34" width="108" height="52" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="319" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">Dedupe ·</text><text x="319" y="71" font-size="11" text-anchor="middle" fill="var(--ink)">classify</text><path d="M377 60 L383 60" stroke="var(--rule)" stroke-width="2"/><path d="M383 60 l-7 -4 v8 z" fill="var(--rule)"/><rect x="387" y="34" width="108" height="52" rx="6" fill="var(--accent-2)" stroke="var(--rule)"/><text x="441" y="65" font-size="11" text-anchor="middle" fill="var(--paper)">LLM analysis</text><path d="M499 60 L506 60" stroke="var(--rule)" stroke-width="2"/><path d="M506 60 l-7 -4 v8 z" fill="var(--rule)"/><rect x="510" y="34" width="108" height="52" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="564" y="65" font-size="11" text-anchor="middle" fill="var(--ink)">Personal wiki</text><path d="M622 60 L628 60" stroke="var(--rule)" stroke-width="2"/><path d="M628 60 l-7 -4 v8 z" fill="var(--rule)"/><rect x="632" y="34" width="108" height="52" rx="6" fill="var(--accent)" stroke="var(--rule)"/><text x="686" y="65" font-size="11" text-anchor="middle" fill="var(--paper)">Opportunity</text></svg><p class="chartcap">Sketch pipeline — HN/GitHub/Reddit/blogs → collector → dedupe + classify → LLM analysis → personal wiki → opportunity</p></div>
+  <h3>The daily questions</h3>
+  <ul><li>Which technology is growing?</li><li>What friction do developers hit repeatedly?</li><li>Is it a problem my current stack can solve?</li><li>Would a customer pay for it?</li></ul>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>Business ideas found today</h2>
+  <p>Today's HN crossed with existing experience, ranked by personal priority. Monetisation potential is a hypothesis from current skills and assumed customer pain; real demand still has to be tested.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 300" role="img" aria-label="Today's opportunities — tech fit (author's own scores)" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><text x="24" y="30" font-size="15" fill="var(--ink-3)">Today's opportunities — tech fit (author's own scores)</text><text x="30" y="72" font-size="13" fill="var(--ink)">#1</text><text x="62" y="72" font-size="13" fill="var(--ink)">AI Agent Monitoring &amp; Recovery</text><rect x="560" y="56" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="56" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="56" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="56" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="696" y="56" width="26" height="18" rx="3" fill="var(--accent)"/><text x="30" y="112" font-size="13" fill="var(--ink)">#2</text><text x="62" y="112" font-size="13" fill="var(--ink)">Rust developer automation tools</text><rect x="560" y="96" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="96" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="96" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="96" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="696" y="96" width="26" height="18" rx="3" fill="var(--accent)"/><text x="30" y="152" font-size="13" fill="var(--ink)">#3</text><text x="62" y="152" font-size="13" fill="var(--ink)">AI model performance and cost</text><rect x="560" y="136" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="136" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="136" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="136" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="696" y="136" width="26" height="18" rx="3" fill="var(--accent)"/><text x="30" y="192" font-size="13" fill="var(--ink)">#4</text><text x="62" y="192" font-size="13" fill="var(--ink)">Multi-agent development env</text><rect x="560" y="176" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="176" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="176" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="176" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="696" y="176" width="26" height="18" rx="3" fill="var(--accent)"/><text x="30" y="232" font-size="13" fill="var(--ink)">#5</text><text x="62" y="232" font-size="13" fill="var(--ink)">Automated trend-analysis wiki</text><rect x="560" y="216" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="216" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="216" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="216" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="696" y="216" width="26" height="18" rx="3" fill="var(--track)"/><text x="30" y="272" font-size="13" fill="var(--ink)">#6</text><text x="62" y="272" font-size="13" fill="var(--ink)">GPU high-performance processing</text><rect x="560" y="256" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="594" y="256" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="628" y="256" width="26" height="18" rx="3" fill="var(--accent)"/><rect x="662" y="256" width="26" height="18" rx="3" fill="var(--track)"/><rect x="696" y="256" width="26" height="18" rx="3" fill="var(--track)"/></svg></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Rank</th><th>Idea</th><th>Tech fit</th><th>Monetisation</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td>AI Agent Monitoring &amp; Recovery</td><td class="num">★★★★★</td><td>High</td></tr><tr><td class="num">2</td><td>Rust developer automation tools</td><td class="num">★★★★★</td><td>High</td></tr><tr><td class="num">3</td><td>AI model performance and cost analysis</td><td class="num">★★★★★</td><td>High</td></tr><tr><td class="num">4</td><td>Multi-agent development environment</td><td class="num">★★★★★</td><td>High</td></tr><tr><td class="num">5</td><td>Automated tech-trend analysis wiki</td><td class="num">★★★★☆</td><td>Medium</td></tr><tr><td class="num">6</td><td>GPU high-performance processing</td><td class="num">★★★☆☆</td><td>Long-term</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="s9">
+  <h2><span class="num">09</span>Recommended project: a Rust AI Agent Monitor</h2>
+  <p>It starts from problems being hit right now. Each experience becomes a feature item.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>What happened</th><th>What to build</th></tr></thead>
+    <tbody><tr><td>Hermes Gateway deadline</td><td>Gateway health monitoring</td></tr><tr><td>WSL unresponsive</td><td>System responsiveness check</td></tr><tr><td>LiteLLM num_retries error</td><td>First-error and retry analysis</td></tr><tr><td>Git pull failure</td><td>Select and retry failed jobs</td></tr><tr><td>Wi-Fi drop</td><td>Network state monitoring</td></tr><tr><td>Proxy node selection</td><td>Latency and connection quality probe</td></tr><tr><td>Herdr task management</td><td>Unified per-agent task status</td></tr></tbody>
+  </table></div>
+  <div class="twocol">
+    <div><h3>Stack</h3><ul><li>Rust — core engine</li><li>Tokio — async runtime</li><li>SQLite — run history and stats</li><li>Tauri — desktop UI</li><li>Herdr — multi-agent task control</li><li>LiteLLM — model routing and usage analytics</li></ul></div>
+    <div><h3>30-day plan</h3><div class="timeline"><div class="tl-row"><span class="tl-time">Week 1</span><div><div class="tl-title">Check process and Gateway state from Rust</div></div></div><div class="tl-row"><span class="tl-time">Week 2</span><div><div class="tl-title">Collect failure logs and classify causes</div></div></div><div class="tl-row"><span class="tl-time">Week 3</span><div><div class="tl-title">Verify Herdr task-state integration and recovery hints</div></div></div><div class="tl-row"><span class="tl-time">Week 4</span><div><div class="tl-title">Build the Tauri dashboard and test with real users</div></div></div></div></div>
+  </div>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>Closing note</h2>
+  <p>The part of today's HN worth keeping: the more development work AI performs, the more valuable the tooling that checks and manages it becomes. The problems hit recently can serve directly as study material and as product ideas.</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 130" role="img" aria-label="From experience to value" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect x="20" y="38" width="92" height="50" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="66" y="68" font-size="11" text-anchor="middle" fill="var(--ink)">Problem</text><path d="M116 63 L121 63" stroke="var(--rule)" stroke-width="2"/><path d="M121 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="125" y="38" width="92" height="50" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="171" y="58" font-size="11" text-anchor="middle" fill="var(--ink)">Cause</text><text x="171" y="73" font-size="11" text-anchor="middle" fill="var(--ink)">analysis</text><path d="M221 63 L225 63" stroke="var(--rule)" stroke-width="2"/><path d="M225 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="229" y="38" width="92" height="50" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="275" y="68" font-size="11" text-anchor="middle" fill="var(--ink)">Knowledge</text><path d="M325 63 L330 63" stroke="var(--rule)" stroke-width="2"/><path d="M330 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="334" y="38" width="92" height="50" rx="6" fill="var(--accent)" stroke="var(--rule)"/><text x="380" y="58" font-size="11" text-anchor="middle" fill="var(--paper)">Rust</text><text x="380" y="73" font-size="11" text-anchor="middle" fill="var(--paper)">automation</text><path d="M430 63 L435 63" stroke="var(--rule)" stroke-width="2"/><path d="M435 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="439" y="38" width="92" height="50" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="485" y="58" font-size="11" text-anchor="middle" fill="var(--ink)">Dev</text><text x="485" y="73" font-size="11" text-anchor="middle" fill="var(--ink)">tool</text><path d="M535 63 L539 63" stroke="var(--rule)" stroke-width="2"/><path d="M539 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="543" y="38" width="92" height="50" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/><text x="589" y="58" font-size="11" text-anchor="middle" fill="var(--ink)">Other</text><text x="589" y="73" font-size="11" text-anchor="middle" fill="var(--ink)">developers</text><path d="M639 63 L644 63" stroke="var(--rule)" stroke-width="2"/><path d="M644 63 l-7 -4 v8 z" fill="var(--rule)"/><rect x="648" y="38" width="92" height="50" rx="6" fill="var(--accent-2)" stroke="var(--rule)"/><text x="694" y="58" font-size="11" text-anchor="middle" fill="var(--paper)">Economic</text><text x="694" y="73" font-size="11" text-anchor="middle" fill="var(--paper)">value</text></svg><p class="chartcap">From experience to economic value — problem → cause analysis → knowledge → Rust automation → dev tool → offer → value</p></div>
+  <p>So the direction is: Rust as the technical base, Herdr as the task environment, and AI agent operational stability as the speciality. Today's HN gave several reasons to explore that direction deeper.</p>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>Sources and limits</h2>
+  <p>This page organises today's HN posts and threads plus personal notes. Figures are quoted, not reproduced.</p>
+  <ul><li><b>We are entering the software singularity</b> — HN post · thread</li><li><b>Beating optimized CUDA with ordinary Rust (VectorWare)</b> — post (NVIDIA DGX Spark measurements)</li><li><b>Firecracker vs. gVisor for AI Agent Sandboxes (E2B)</b> — post (vendor comparison)</li><li><b>Neon vs. Opus: We measured what benchmarks can't tell you (Devin)</b> — post (own experiment)</li><li><b>Show HN: Tracking HN sentiment on AI labs and their models</b> — site · thread</li></ul>
+  <p class="small">Stars, rankings and monetisation notes are the author's subjective assessment. Model comparisons and GPU throughput are the publishers' own measurements, not independently verified.</p>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Briefing: dogebi · 2026.12.24<br>Sources: Hacker News posts &amp; threads, 2026.12.24</div>
+    <div>Figures are quoted, not reproduced or verified. Stars and rankings are personal assessment.</div>
+  </div>
+</footer>
+
+<script src="../theme.js" defer></script>
+</body>
+</html>
