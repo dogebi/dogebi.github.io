@@ -1,0 +1,15 @@
+{
+  "name": "Argus Mobile",
+  "short_name": "Argus",
+  "description": "Argus (Windows 작업 관리자)의 모바일 데모 — 시뮬레이션 데이터",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f3f3",
+  "theme_color": "#f3f3f3",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
