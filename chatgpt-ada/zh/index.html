@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给数十亿也买不到 — AI 阶级社会 · AI 계급 사회의 시작.. 수천억 줘도 못쓰는 챗GPT ADA</title>
+<meta name="description" content="OpenAI 发布了推理模型 GPT-ADA。就算买最贵的套餐也选不到它：它是 Voyager 计划的首个模型，只能靠邀请进入。视频展示了 ADA 做出来的游戏、CPU 设计和 3D 资产，然后论证被邀请的企业和其他人之间的差距如何变成阶级。">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/chatgpt-ada/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/chatgpt-ada/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/chatgpt-ada/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/chatgpt-ada/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/chatgpt-ada/">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>视频拆解笔记 / 2026.12.24</span>
+    <span class="right">
+      <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+      <span class="langs"><a class="" href="../">KO</a><a class="" href="../en/">EN</a><a class="on" href="">中文</a><a class="" href="../ja/">日本語</a></span>
+    </span>
+  </div>
+</div>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">视频拆解 · AI 产业</p>
+      <h1>给数十亿也买不到<br>订阅里选不到的模型，<br><em>AI 阶级社会</em></h1>
+      <p class="lede">OpenAI 发布了推理模型 GPT-ADA。就算买最贵的套餐也选不到它：它是 Voyager 计划的首个模型，只能靠邀请进入。视频展示了 ADA 做出来的游戏、CPU 设计和 3D 资产，然后论证被邀请的企业和其他人之间的差距如何变成阶级。</p>
+    </div>
+    <dl class="hero-meta">
+      <dt>原视频</dt><dd>스마트대디_SmartDaddy<br>「AI 계급 사회의 시작.. 수천억 줘도 못쓰는 챗GPT ADA」</dd>
+      <dt>发布</dt><dd>2026.12.23 · 时长 6:26</dd>
+      <dt>主题</dt><dd>GPT-ADA · Voyager · 企业专属模型</dd>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+
+<aside class="toc">
+  <div class="toc-title">目录</div>
+  <a href="#s1">一眼看</a><a href="#s2">发生了什么</a><a href="#s3">游戏：Critters</a><a href="#s4">芯片设计：100 → 500</a><a href="#s5">3D 资产：4 小时</a><a href="#s6">Voyager 的门</a><a href="#s7">三个月情景</a><a href="#s8">消费者的差距</a><a href="#s9">交叉核对与局限</a><a href="#s10">视频解剖</a><a href="#s11">完整文稿</a>
+</aside>
+
+<main>
+
+<section id="s1">
+  <h2><span class="num">01</span>一眼看</h2>
+  <p>视频的论点可以压成一句话：最强的模型不再是有钱就能用，而是受邀的少数人先用。论证由四个数字撑起。</p>
+  <div class="kpis"><div class="kpi"><span class="v">100 → 500</span><span class="k">ADA 的 CPU 设计对比基准设计（估算值）</span></div><div class="kpi"><span class="v">4 小时</span><span class="k">做完并让一只鸭子 3D 资产动起来（画师一个月 → 4 小时）</span></div><div class="kpi"><span class="v">$100M+</span><span class="k">Axios 报道的未发布模型谈判数字（不是 Voyager 价格）</span></div><div class="kpi"><span class="v">6–12 个月</span><span class="k">消费者可能面临的差距（作者展望）</span></div></div>
+  <p class="small">所有数字均引自视频讲解或屏幕图形。模拟值与媒体报道值在交叉核对一节分开标注。</p>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>发生了什么</h2>
+  <p>视频用三张卡概括现在的 AI 订阅：3 万、10 万、30 万韩元，只要付钱谁都能用。随后画面打出标题：AI 阶级社会。</p>
+  <p>新模型叫 GPT-ADA，以数学家阿达·洛夫莱斯命名；旁白说“她如今在用机器手学钢琴”。关键在访问权。面对“我的订阅能用吗”，屏幕的答案是：即使订阅 ChatGPT Pro 也“不包含”，而是“OpenAI · Voyager 仅限邀请”。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 220" role="img" aria-label="此前的订阅 — 屏幕上的三张卡" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><text x="24" y="30" font-size="15" fill="var(--ink-3)">此前的订阅 — 屏幕上的三张卡</text><rect x="24" y="52" width="224" height="100" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="136" y="110" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">3 万韩元</text><rect x="268" y="52" width="224" height="100" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="380" y="110" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">10 万韩元</text><rect x="512" y="52" width="224" height="100" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="624" y="110" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">30 万韩元</text><text x="736" y="202" font-size="13" text-anchor="end" fill="var(--accent)">只要付钱谁都能用</text></svg></div>
+  <p>Voyager 是 OpenAI 让少数企业和研究机构先用最新模型的计划。个人不能申请，最贵的套餐也不行，企业必须登记意向并收到邀请。</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>游戏：Critters</h2>
+  <p>第一个成果是 OpenAI 与电影制作团队用 ADA 做的游戏 Critters。流程能用两幅画面说明：在地图上画路，再写一张便条说明见谁、说什么——便条上写着“见面：Rumi / 要说：___”——其余由 ADA 完成，一小时后就能亲自玩到那个任务。</p>
+  <p>作者亲自试玩公开版本：角色选择页有 Sky 和 Lio，还有二段跳、对话、湿了会垂下来又能干的毛、树枝摇动、随风和重力变化的坠落。他说“绑定（rigging）本来就是游戏制作里最难的部分”，反复指向角色动作有多自然。</p>
+  <p>视频也保持平衡：做出 30 秒的精彩片段相对容易，让玩家真的觉得好玩需要大量工作。游戏已公开，链接在置顶评论和原视频简介里。</p>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>芯片设计：100 → 210 → 500</h2>
+  <p>“三星、SK 海力士的股东要听清楚”，旁白先打了招呼。OpenAI 让 ADA 从零设计 CPU 的核心部分，只给了尺寸限制和“必须比基准设计更快”的条件，内部结构全部交给它。结果在模拟器里启动了 Linux，还通过了内存测试。</p>
+  <p>比较基准是每秒处理 100 条指令的基准设计。Astra 6.3 设计的电路平均 210 条，ADA 的设计平均 500 条——是基准的五倍。屏幕上也标着“基准设计 = 100 · 估算”和“是基准的五倍”。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 330" role="img" aria-label="CPU 设计 — 每秒指令处理量（估算）" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><text x="24" y="34" font-size="15" fill="var(--ink-3)">CPU 设计 — 每秒指令处理量（估算）</text><text x="736" y="34" font-size="15" text-anchor="end" fill="var(--accent)">基准的 5 倍</text><text x="206" y="96" font-size="15" text-anchor="end" fill="var(--ink)">基准设计</text><rect x="220" y="70" width="430" height="34" rx="4" fill="var(--track)"/><rect x="220" y="70" width="86.0" height="34" rx="4" fill="var(--accent)"/><text x="316.0" y="94" font-size="17" font-weight="700" fill="var(--ink)">100</text><text x="206" y="182" font-size="15" text-anchor="end" fill="var(--ink)">Astra 6.3</text><rect x="220" y="156" width="430" height="34" rx="4" fill="var(--track)"/><rect x="220" y="156" width="180.6" height="34" rx="4" fill="var(--accent)"/><text x="410.6" y="180" font-size="17" font-weight="700" fill="var(--ink)">210</text><text x="206" y="268" font-size="15" text-anchor="end" fill="var(--ink)">GPT-ADA</text><rect x="220" y="242" width="430" height="34" rx="4" fill="var(--track)"/><rect x="220" y="242" width="430.0" height="34" rx="4" fill="var(--accent-2)"/><text x="660.0" y="266" font-size="17" font-weight="700" fill="var(--ink)">500</text><line x1="220" y1="310" x2="650" y2="310" stroke="var(--rule)"/></svg><p class="chartcap">02:50–03:10 图表重绘 — 相对基准的指令处理量（估算）</p></div>
+  <div class="note"><b>note</b> 关键限定：这些不是流片实测速度，而是模拟值。视频用“墙推倒了要花几倍的钱”的建筑比喻，说明在工厂投产前在电脑里反复修改的价值。</div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>3D 资产：一个月变成四小时</h2>
+  <p>第二个游戏是 Byte-Size Town：文具吃掉东西越变越大。视频同时展示了官方 3D 制作过程。</p>
+  <p>把一只鸭子模型拆开，得到 16 个大块和 37 个小片——砍的力度不同，碎裂方式也要不同。ADA 做完这只鸭子并让它动起来用了 4 小时。视频对比“画师一个人要整整一个月”，并说这样的物件还有约 600 个。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 260" role="img" aria-label="一只鸭子模型 — 大块 16 个 + 小片 37 个" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><text x="24" y="32" font-size="15" fill="var(--ink-3)">一只鸭子模型 — 大块 16 个 + 小片 37 个</text><rect x="60" y="66" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="94" y="66" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="128" y="66" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="162" y="66" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="60" y="100" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="94" y="100" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="128" y="100" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="162" y="100" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="60" y="134" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="94" y="134" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="128" y="134" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="162" y="134" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="60" y="168" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="94" y="168" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="128" y="168" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><rect x="162" y="168" width="26" height="26" rx="3" fill="var(--accent-2)" opacity="0.85"/><text x="124" y="206" font-size="14" text-anchor="middle" fill="var(--ink)">大块</text><text x="124" y="232" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">16</text><rect x="300" y="64" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="320" y="64" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="340" y="64" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="360" y="64" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="380" y="64" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="400" y="64" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="420" y="64" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="440" y="64" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="460" y="64" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="480" y="64" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="300" y="86" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="320" y="86" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="340" y="86" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="360" y="86" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="380" y="86" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="400" y="86" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="420" y="86" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="440" y="86" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="460" y="86" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="480" y="86" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="300" y="108" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="320" y="108" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="340" y="108" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="360" y="108" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="380" y="108" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="400" y="108" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="420" y="108" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="440" y="108" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="460" y="108" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="480" y="108" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="300" y="130" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="320" y="130" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="340" y="130" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="360" y="130" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="380" y="130" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="400" y="130" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><rect x="420" y="130" width="13" height="13" rx="2" fill="var(--accent)" opacity="0.85"/><text x="400" y="206" font-size="14" text-anchor="middle" fill="var(--ink)">小片</text><text x="400" y="232" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">37</text><line x1="270" y1="60" x2="270" y2="200" stroke="var(--rule)"/><text x="736" y="236" font-size="13" text-anchor="end" fill="var(--ink-3)">做完并动起来 4 小时 · 画师一个月</text></svg><p class="chartcap">03:48–03:56 画面重绘 — 大块 16 个 + 小片 37 个</p></div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>Voyager 的门</h2>
+  <p>进入路径有三道过滤：个人不能申请，最贵套餐也没用，企业登记意向再等邀请。屏幕上的岔路是“个人 ? 企业与研究机构”，费用岔路是“用量 / 合同条件”。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 190" role="img" aria-label="Voyager 的门 — 三道过滤" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><text x="24" y="30" font-size="15" fill="var(--ink-3)">Voyager 的门 — 三道过滤</text><rect x="24" y="52" width="224" height="104" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="136" y="96" font-size="16" text-anchor="middle" fill="var(--ink)">个人申请</text><text x="136" y="132" font-size="18" font-weight="700" text-anchor="middle" fill="var(--accent-2)">不可</text><rect x="268" y="52" width="224" height="104" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="380" y="96" font-size="16" text-anchor="middle" fill="var(--ink)">最贵套餐</text><text x="380" y="132" font-size="18" font-weight="700" text-anchor="middle" fill="var(--accent-2)">不可</text><rect x="512" y="52" width="224" height="104" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="624" y="96" font-size="16" text-anchor="middle" fill="var(--ink)">企业登记 → 受邀</text><text x="624" y="132" font-size="18" font-weight="700" text-anchor="middle" fill="var(--accent)">可以</text></svg><p class="chartcap">04:22–04:36 画面重绘 — Voyager 的进入与费用岔路</p></div>
+  <p>价格没有公开。OpenAI 对 AFP 的说法是按用量付费或按公司单独签约。Axios 的报道多了一层：OpenAI 与 Anthropic 就在谈未发布模型时，部分报价超过 1 亿美元——视频立刻划线说这不是 Voyager 的价格，是否真的付了钱也不知道。</p>
+  <p>作者觉得更惊人的是接价方的反应：如果我们拒绝，竞争对手就付钱先用前沿模型，难道只有我们能拒绝吗？</p>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>三个月情景</h2>
+  <p>假设 A 公司做半导体电路设计，竞争对手 B 只早三个月用上这个 AI。三个月后 A 也拿到同一模型，但 B 已经在看下一代 HBM 设计了。屏幕写的是“等待 0 个月 · 使用 3 个月”。</p>
+  <p>把引入成本放在天平一端、提前得到的时间放在另一端，视频给出的结论是“不可能不用”。数千亿韩元级别的合同由此而来；旁白还补上 Google 和 Anthropic 也是一样的结构。</p>
+  <p class="small">04:52–05:04 画面重绘 — 等待 0 个月 vs 使用 3 个月</p>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>消费者的差距</h2>
+  <p>视频把企业间的差距移到消费者身上。一张“Anthropic 内部记录”卡写着 2026 年 12 月 3 日 → Model 8 训练完成；旁白说“这次发布闹得天翻地覆的 Opus 5.6 就是 Model 6”，比那个怪物还先进两级的模型先给有限用户。</p>
+  <p>消费者一侧的总结是“普通用户 ─需要邀请→ 最新模型”。差距也不会停：现在是 1 个月，接着 6 个月，再后来 1 年，才能用上。体感例子是“对现在用 GPT-6.3 Astra 的各位说，用回一年前的 GPT-5 吧，大概会难受得用不下去”。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 300" role="img" aria-label="Anthropic 模型阶梯 — 按屏幕所示" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><text x="24" y="30" font-size="15" fill="var(--ink-3)">Anthropic 模型阶梯 — 按屏幕所示</text><rect x="60" y="100" width="180" height="150" rx="6" fill="var(--track)"/><text x="150" y="88" font-size="15" text-anchor="middle" fill="var(--ink)">Model 6 = Opus 5.6</text><rect x="280" y="134" width="180" height="116" rx="6" fill="var(--accent)"/><text x="370" y="122" font-size="15" text-anchor="middle" fill="var(--ink)">Model 7</text><rect x="500" y="168" width="180" height="82" rx="6" fill="var(--accent-2)"/><text x="590" y="156" font-size="15" text-anchor="middle" fill="var(--ink)">Model 8（已训练完）</text><text x="24" y="282" font-size="13" fill="var(--ink-3)">2026-12-03 · 先给有限用户</text></svg></div>
+  <p>最后作者把展望分成两支。一是功能机与 iPhone 的比喻——极少数人拿着最新体验，把自己那座城堡越筑越牢，时间久了就变成钱、权力和阶级。另一支是“如果技术向所有人开放”。他怀疑有多少善意的企业，重量压在第一支，但没有关掉第二支。也顺带给出 2027 年技术进步会比 2026 年快 10 倍的展望。</p>
+</section>
+
+<section id="s9">
+  <h2><span class="num">09</span>交叉核对与局限</h2>
+  <p>把视频自己加的限定，与写页面时核对过的来源层级分开列出。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>项目</th><th>来源层级</th><th>核对·局限</th></tr></thead>
+    <tbody><tr><td>CPU 性能 100 → 210 → 500</td><td>视频讲解 + 屏幕图形</td><td>模拟值，不是流片实测；屏幕也标注为估算</td></tr><tr><td>大块 16 个 + 小片 37 个</td><td>屏幕图形</td><td>以一只鸭子模型为准，其他网格可能不同</td></tr><tr><td>4 小时 / 画师一个月</td><td>视频讲解</td><td>制作团队给出的画师基准，不是与其他流程的等比比较</td></tr><tr><td>1 亿美元以上报价</td><td>引用 Axios 报道</td><td>未发布模型谈判中的部分金额，不是 Voyager 价格；视频明确说是否支付未确认</td></tr><tr><td>价格 = 按用量或按公司签约</td><td>引用 AFP（OpenAI 说明）</td><td>准确价格表未公开</td></tr><tr><td>Opus 5.6 = Model 6，Model 8 已训练完</td><td>引用内部记录画面</td><td>画面日期为 2026-12-03；代号与产品名的对应来自视频讲解</td></tr><tr><td>消费者滞后 1 月 → 6 月 → 1 年</td><td>作者展望</td><td>是趋势预测而不是测量；“GPT-6.3 Astra”也是视频里的叫法</td></tr></tbody>
+  </table></div>
+  <p class="small">自动字幕常听错专有名词（“Astra”“Ada Lovelace”等段落）。数字优先与屏幕图形核对。本页只是整理视频的说法，没有做独立测量或一手资料验证。</p>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>视频解剖</h2>
+  <p>自动分解把 6 分 26 秒、1920×1080、30fps 的视频切成 146 个镜头（平均 2.6 秒，最长 20.5 秒）：切 131、跳切 8、闪白 3、叠化 3。画面类型估算为代码/模板渲染 43.7%、AI 生成视频 31.3%、3D 渲染 14.6%、实拍 10.0%。该分类器在无人出镜的画面里常把游戏和 3D 片段误归为实拍或 AI，所以这些比例只能当参考。字幕 183 行，关键词随讲述变色。旁白清晰，背景音乐很薄，检出 95 个音效候选（未确认）。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>项目</th><th>数值</th></tr></thead>
+    <tbody><tr><td>时长 / 分辨率</td><td>6:26 · 1920×1080 · 30fps · h264/aac</td></tr><tr><td>镜头数</td><td>146（平均 2.6 秒 · 最长 20.5 秒）</td></tr><tr><td>转场</td><td>切 131 · 跳切 8 · 闪白 3 · 叠化 3</td></tr><tr><td>画面类型（自动估算）</td><td>代码/模板 43.7% · AI 视频 31.3% · 3D 14.6% · 实拍 10.0%</td></tr><tr><td>字幕 / 叠加</td><td>字幕 183 行（关键词变色）· 贴纸 11 · 样式文字 3 · 标签 193</td></tr><tr><td>声音</td><td>有旁白 · 背景音乐偏低 · 音效候选 95（未确认）· 平均 −20.7 dB · 峰值 −1.5 dB</td></tr></tbody>
+  </table></div>
+  <h3>分段年表</h3>
+  <div class="timeline"><div class="tl-row"><span class="tl-time">00:00</span><div><div class="tl-title">开场 — 3 万·10 万·30 万韩元与「AI 阶级社会」标题</div></div></div><div class="tl-row"><span class="tl-time">00:25</span><div><div class="tl-title">GPT-ADA 登场、名字由来、“我的订阅用不了”</div></div></div><div class="tl-row"><span class="tl-time">00:55</span><div><div class="tl-title">Critters：地图+便条做任务，亲自试玩</div></div></div><div class="tl-row"><span class="tl-time">02:15</span><div><div class="tl-title">CPU 核心设计：100 → 210 → 500，模拟器验证</div></div></div><div class="tl-row"><span class="tl-time">03:15</span><div><div class="tl-title">Byte-Size Town：鸭子 16+37 片、4 小时、600 个资产</div></div></div><div class="tl-row"><span class="tl-time">04:05</span><div><div class="tl-title">Voyager 进入与价格：用量/签约、Axios 1 亿美元、压力</div></div></div><div class="tl-row"><span class="tl-time">04:45</span><div><div class="tl-title">三个月情景 — 三星 vs SK 海力士，成本与时间</div></div></div><div class="tl-row"><span class="tl-time">05:30</span><div><div class="tl-title">消费者差距：Model 8 / Opus 5.6，1 个月→6 个月→1 年</div></div></div><div class="tl-row"><span class="tl-time">06:10</span><div><div class="tl-title">两条路 — 如果技术向所有人开放</div></div></div></div>
+  <p class="small">自动分类仅供参考。分段由作者结合字幕、画面卡片与转场划分。</p>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>完整文稿</h2>
+  <p>按段落整理的自动字幕原文（韩语）。存在误听，请对照正文数字阅读。</p>
+  <details class="script">
+    <summary>展开文稿</summary>
+    <div id="scriptBody"><p>챗GPT, 아스트라, 클로드, 페이블. 지금까지 공개된 AI 모델들은 3만 원, 10만 원, 30만 원. 돈만 내면 누구나 쓸 수 있었습니다. 그런데 이제는 아닙니다. 수천억을 줘도 저 같은 보통 사람들은 최상위 AI 모델을 쓸 수 없는 시대가 오고 있거든요. 이게 우리한테 무슨 의미인지, 왜 계급 사회가 다시 시작되는 건지 알아볼게요. 얼마 전 오픈AI가 GPT 에이다라는 새로운 추론 모델을 발표했습니다. 이름이 왜 에이다일까요? 꼬세기에 계산하는 기계가 언젠가 작곡도 할 수 있겠다라고 생각한 수학자가 있었는데요. 에이다 러브레이스. 이분의 이름을 딴 에이다가 지금은 로봇 손으로 피아노를 배웁니다. 이 에이다라는 모델은 반도체 설계 같은 분야에선 우리가 쓸 수 있는 최상위 모델인 아스트라를 한참 뛰어넘는데요. 그런데 지금 제 챗GPT에선 이 모델을 고를 수가 없어요. 오픈AI가 정말 소수의 기업과 연구 기관에만 최신 기술을 먼저 써보게 하는 보이저라는 프로그램을 시작했거든요.</p><p>보이저의 첫 번째 모델이 바로 에이다입니다. 그럼 에이다가 만든 결과물부터 같이 살펴봅시다. 첫 번째는 오픈AI가 영화 제작진과 함께 에이다로 만든 게임 크리터즈입니다. 공식 플레이 영상인데요. 얘가 지금 물에 뛰어들죠. 아, 잠깐 여기 털 좀 보세요. 젖으니까 이렇게 축 쳐졌다가 다시 보송보송해져요. 이렇게 날아갈 때도 바람하고 중력에 따라 움직임이 달라지게 만들었어요. 제작진이 지도에 길을 그려주고 여기서 누굴 만나서 무슨 얘기를 할지 적어만 주면 이렇게 에이다가 알아서 다 만들고 한 시간 뒤면 그 퀘스트를 직접 해 볼 수 있는 거죠. 근데 게임을 만들어 보면요. 30초짜리 하이라이트를 재밌게 만드는 건 비교적 쉬운데 실제로 유저들이 플레이할 때도 와, 재밌다. 이런 느낌을 주는 건 진짜 많은 작업이 필요하거든요. 마침 오픈AI가 이 게임을 공개해 놔서 누구나 직접 플레이해 볼 수 있거든요. 저도 직접 해 볼게요. 뉴 게임 해 보면 캐릭터 진짜 귀엽죠?</p><p>스카이랑 리오 두 명 있는데 스카이를 한번 해 볼게요. 이러면 요렇게 게임이 시작됩니다. 와. 요 캐릭터 움직이는 거 보세요. 아, 진짜 귀엽네. 자, 밖으로 나오면 주인공 말고 다른 캐릭터들도 있고요. 여기 이단 점프도 되고. 보통 게임 만들다 보면 리깅 하는 게 되게 난이도가 높거든요. 생각보다 원하는 대로 자연스럽게 안 나오는데 이 친구는 팔다리가 짧아서 좀 더 봐요. 여기서 2를 누르면 이렇게 &amp;gt;&amp;gt; Hello, you are S. &amp;gt;&amp;gt; 대화하는 것도 되게 자연스럽고요. 와, 근데 오픈 월드인데 이 주변 배경이랑 사물 구현한 거 보세요. 이거 어떻게 이렇게 자연스럽게 만들었지? 이 나뭇가지 흔들림이나 와, 물에 빠졌을 때 질감, 효과, 느낌 여기서 점프를 하면 요렇게 방에 빠지는데 요렇게 바다로 들어갈 수도 있습니다. 와, 바닷속 구현한 거 보세요. 진짜 잘 만들었네요. 보는 거랑 직접 플레이해 보는 거랑 느낌이 정말 다르거든요.</p><p>고정 댓글에 링크는 남겨 드릴 테니까 이거 한번 플레이해 보시고 한번 느껴 보셨으면 좋겠어요. 근데 이게 엔터테인먼트가 아니라 실제 산업 영역으로 들어가면 훨씬 더 진지해집니다. 삼성, 하이닉스 주주분들 잘 들어 주셔야 됩니다. 오픈AI가 에이다한테 CPU의 핵심 부분을 처음부터 설계해 보라고 했어요. 크기는 까지만. 이 안에서 기준 설계보다 빨라야 되고 내부 구조를 어떻게 짤지는 에이다한테 전부 맡겼거든요. 시뮬레이터에서 리눅스가 켜지고 메모리 검사까지 통과합니다. 그래서 얼마나 차이가 났냐? 기준 설계가 1초에 명령을 100개 처리한다고 치면 아스트라 6.3이 설계한 건 평균 210개, 에이다의 설계는 무려 평균 500개입니다. 기준의 다섯 배예요. 실제로 칩을 찍어서 잰 속도는 아니고 물론 시뮬레이션이긴 하죠. 근데 칩도 다 지어 놓고 벽을 허물면 돈이 몇 배로 들잖아요. 칩도 똑같거든요. 훨씬 더 비싸죠. 공장에서 찍기 전에 컴퓨터 안에서 실컷 고쳐 보고 제일 잘 나온 것만 찍는 겁니다.</p><p>반도체처럼 기술 집약적인 첨단 산업 영역에서 두 배, 세 배의 속도 개선이 의미하는 게 뭘까요? 경쟁자와의 압도적 격차, 돈과 직결되는 거죠. 자, 이번엔 에이다가 만든 또 다른 게임인데요. 바이트 사이즈 타운. 저 스테이플러가 물건을 먹으면 점점 커지거든요. 자, 이렇게 먹더니 자, 집까지 먹네요. 야, 이 게임 재밌는데요. 이 게임의 공식 3D 제작 과정도 한번 볼게요. 이 나무 오리 하나를 쪼개 보면 큰 덩어리가 16개, 작은 조각이 37개예요. 얼마나 크게 베어 보느냐에 따라 다르게 부서져야 되니까요. 에이다로 이 오리를 만들고 움직이기까지 한 네 시간. 이런 물건이 총 600개 정도 더 있답니다. 원래는 아티스트 한 명이 한 달을 꼬박 매달려야 되는 작업을 이제 네 시간이면 끝내는 겁니다. 이제부터가 진짜 중요한 내용입니다. 그럼 오픈AI의 보이저 프로그램은 어떻게 가입하는 건지 저도 찾아봤거든요. 일단 개인이 그냥 신청하는 건 안 되고요.</p><p>제일 비싼 요금제로 올려도 당연히 안 되고요. 기업도 관심 있다고 등록하고 오픈에이아이한테 초대를 받아야만 들어갈 수 있습니다. 그럼 가격은 얼마냐? 오픈에이아이가 AFP에 설명한 걸 보면 쓴 만큼 내거나 회사별로 따로 계약하는 방식랍니다. 정확한 가격표는 공개가 안 됐지만 미국 매체 악시오스 보도를 보니까 오픈에이아이와 엔트로픽이 미공개 모델을 놓고 기업들과 얘기하는 과정에서 일부 협상에서 나온 금액이 1억 달러 이상이었답니다. 수억 달러, 우리 돈으로 수천억 원짜리 계약도 나올 수 있다는 거죠. 이게 보이저 가격이란 얘기는 아니고요. 실제로 그 돈을 냈는지도 모릅니다. 근데 제가 더 놀란 건 제안을 받은 쪽의 반응이에요. 만약 우리가 거절하면 경쟁사는 돈을 내고 최첨단 프론티어 모델을 우리보다 먼저 쓸 수가 있는데 아 우리만 거절할 수 있을까? 이런 압박을 사람들이 다 느꼈답니다. 자, 근데 예를 한번 들어볼게요. 제가 삼성전자에서 반도체 회로 설계를 맡고 있어요.</p><p>근데 SK하이닉스만 이런 AI를 세 달 먼저 쓴다고 가정해 볼게요. 그렇게 길지 않죠? 딱 세 달이요. 세 달 뒤에 우리도 똑같은 모델을 받았습니다. 근데 저는 이제 받아서 모델 테스트하는데 저쪽은 벌써 다음 세대 HBM 설계를 보고 있다네요. 이러면 기업 입장에서는 수천억을 내고서라도 안 쓸 수가 없는 겁니다. 물론 오픈에이아이뿐 아니라 구글, 엔트로픽도 마찬가지일 거예요. 참고로 엔트로픽 내부적으로 모델 8이라는 신모델 훈련을 마쳤는데 이번에 출시해서 난리가 난 오푸스 5.6이 모델 6랍니다. 저 괴물 같은 모델보다 두 단계 더 앞선 모델이 있고 제한된 사용자들은 그걸 누구보다 먼저 써볼 수 있다는 거죠. 여러분, 이게 우리 같은 소비자 입장에선 어떨까요? 상관없다고 생각하시나요? 지금까지는 구독료만 내면 누구나 최신 AI 모델을 쓸 수 있었죠. 근데 앞으로는 소수의 기업 권위자들이 지금 쓰고 있는 모델을 우리는 한 달, 6개월, 나중엔 1년이 지나야 겨우 쓸 수 있게 될 겁니다.</p><p>AI가 기하급수적으로 진화하는 요즘 같은 시대에 6개월, 1년의 차이는 치명적이죠. 지금 GPT 아스트라 쓰고 있는 여러분한테 1년 전 GPT 5 쓰라고 하면 아마 답답해서 못 쓰실 겁니다. 앞으로의 AI 기술은 더 빠르게 더 급격하게 발전할 테고요. 대부분의 사람들이 피처폰을 쓰고 있을 때 극소수의 사람들만 최신 아이폰을 갖고 다른 경험과 다른 지식으로 그들만의 성을 공고히 쌓아 나간다고 생각해 보세요. 시간이 지나면 그게 돈, 권력, 계급이 되는 거죠. 물론 AI 기업들이 정말 선한 마음으로 일반 좋은 기술을 숨김없이 가급적 많이 평등하게 배포해 준다면 또 모르죠. 근데 그런 선한 기업들이 얼마나 있을지 모르겠습니다. 다가오는 27년은 26년보다 10배 빠른 기술의 진보를 보게 될 겁니다. 이 혼돈의 시기에 여러분들에게 필요한 AI 정보들을 가장 먼저 그리고 쉽게 공유해 드릴게요. 영상 도움되셨다면 구독, 좋아요 하이프 누르시고 가족분들과 행복한 크리스마스 보내세요.</p></div>
+  </details>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>原视频: <a href="https://youtu.be/-Lv44FP56dI" target="_blank" rel="noopener">스마트대디_SmartDaddy</a><br>
+      拆解 · 整理: dogebi · 2026.12.24</div>
+    <div>数字引自视频讲解与屏幕图形，部分引自媒体报道。AI 生成判定为自动估算，仅供参考。<br>本页是引用原视频简介、数字与画面布局的二次笔记。所有图像都是用 SVG 重绘的画面重构，没有使用视频帧或人物照片。原作者如需下架，我们将立即撤下。</div>
+  </div>
+</footer>
+
+<script src="../theme.js" defer></script>
+</body>
+</html>
