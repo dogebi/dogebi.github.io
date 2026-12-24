@@ -189,7 +189,7 @@ main::-webkit-scrollbar{display:none}
 .svc-act:active{background:var(--press)}
 /* tabbar */
 nav.tabs{
-  flex:0 0 auto; display:grid; grid-template-columns:repeat(4,1fr);
+  flex:0 0 auto; display:grid; grid-template-columns:repeat(5,1fr);
   border-top:1px solid var(--stroke); background:var(--window);
   padding-bottom:env(safe-area-inset-bottom);
 }
@@ -238,6 +238,27 @@ nav.tabs button[aria-selected="true"]::before{content:"";position:absolute;top:-
 }
 :root[data-theme="dark"] .toast{background:#f1f2f6;color:#1b1c22}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* settings */
+.set-group{margin:12px 14px 0;border:1px solid var(--stroke);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.set-group h2{margin:0;padding:11px 14px 4px;font-size:11px;font-weight:650;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+.set-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--stroke);min-height:48px}
+.set-row .lbl{flex:1;min-width:0}
+.set-row .lbl b{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}
+.set-row .lbl span{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
+.seg{display:flex;gap:4px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+.seg button{height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--stroke);background:var(--solid);
+  font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:var(--on-accent);font-weight:650}
+.sw{width:44px;height:26px;border-radius:13px;background:var(--stroke-2);position:relative;flex:0 0 auto;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+:root[data-theme="dark"] .sw::after{background:#e8e9ee}
+.sw[aria-checked="true"]{background:var(--accent)}
+.sw[aria-checked="true"]::after{transform:translateX(18px)}
+.set-btn{height:30px;padding:0 12px;border-radius:7px;border:1px solid var(--stroke-2);background:var(--solid);
+  font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.set-btn:active{background:var(--press)}
+.about-val{font-size:12.5px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+.about-val a{color:var(--accent);text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -268,6 +289,7 @@ nav.tabs button[aria-selected="true"]::before{content:"";position:absolute;top:-
     <section class="page" id="page-performance" role="tabpanel"></section>
     <section class="page" id="page-history" role="tabpanel"></section>
     <section class="page" id="page-services" role="tabpanel"></section>
+    <section class="page" id="page-settings" role="tabpanel"></section>
   </main>
 
   <nav class="tabs" role="tablist" id="tabs">
@@ -287,6 +309,10 @@ nav.tabs button[aria-selected="true"]::before{content:"";position:absolute;top:-
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14M8 4.5v5M16 9.5v5M11 14.5v5"/></svg>
       <span data-t="tab.services">서비스</span>
     </button>
+    <button role="tab" aria-selected="false" data-tab="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 17 4.6a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h0a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span data-t="tab.settings">설정</span>
+    </button>
   </nav>
 </div>
 
@@ -304,7 +330,17 @@ nav.tabs button[aria-selected="true"]::before{content:"";position:absolute;top:-
 const I18N = {
   ko: {
     "host": "데스크톱 데모 · 32 GB",
-    "tab.processes": "프로세스", "tab.performance": "성능", "tab.history": "기록", "tab.services": "서비스",
+    "tab.processes": "프로세스", "tab.performance": "성능", "tab.history": "기록", "tab.services": "서비스", "tab.settings": "설정",
+    "set.title": "설정", "set.sub": "시뮬레이션 데모 설정",
+    "set.general": "일반", "set.interval": "새로 고침 간격", "set.intervalNote": "1초 틱 시뮬레이션 주기", "set.sec1": "1초", "set.sec2": "2초", "set.sec5": "5초",
+    "set.pause": "새로 고침 일시 중지", "set.on": "켜짐", "set.off": "꺼짐",
+    "set.display": "표시", "set.theme": "테마", "set.themeNote": "시스템은 기기 설정을 따릅니다", "set.system": "시스템", "set.light": "라이트", "set.dark": "다크",
+    "set.heat": "CPU 히트 틴트", "set.heatNote": "사용률에 따라 행 배경에 색을 입힙니다",
+    "set.marks": "이름 옆 표식", "set.marksNote": "효율성 모드와 낮은 우선 순위를 표시합니다",
+    "set.limit": "임계값", "set.limitNote": "임계값을 넘으면 히트 색이 주황·빨강으로 바뀝니다", "set.high": "높음", "set.crit": "심각",
+    "set.lang": "언어",
+    "set.data": "데이터", "set.reset": "시뮬레이션 초기화", "set.resetNote": "종료한 프로세스와 중지한 서비스를 되돌립니다", "set.resetBtn": "초기화", "set.resetDone": "시뮬레이션을 초기화했습니다",
+    "set.info": "정보", "set.version": "버전", "set.source": "원본 프로젝트", "set.license": "라이선스", "set.demo": "데이터", "set.demov": "시뮬레이션 (실데이터 아님)",
     "pause": "새로 고침 일시 중지", "resume": "새로 고침 재개",
     "theme": "테마 전환", "lang": "언어",
     "p.title": "프로세스", "p.sub": "시뮬레이션 데이터",
@@ -347,7 +383,17 @@ const I18N = {
   },
   en: {
     "host": "Desktop demo · 32 GB",
-    "tab.processes": "Processes", "tab.performance": "Performance", "tab.history": "History", "tab.services": "Services",
+    "tab.processes": "Processes", "tab.performance": "Performance", "tab.history": "History", "tab.services": "Services", "tab.settings": "Settings",
+    "set.title": "Settings", "set.sub": "Demo settings",
+    "set.general": "General", "set.interval": "Refresh interval", "set.intervalNote": "Period of the 1 s simulation tick", "set.sec1": "1 s", "set.sec2": "2 s", "set.sec5": "5 s",
+    "set.pause": "Pause updates", "set.on": "On", "set.off": "Off",
+    "set.display": "Display", "set.theme": "Theme", "set.themeNote": "System follows the device setting", "set.system": "System", "set.light": "Light", "set.dark": "Dark",
+    "set.heat": "CPU heat tint", "set.heatNote": "Tints the row background by utilization",
+    "set.marks": "Marks beside names", "set.marksNote": "Show efficiency mode and lowered priority",
+    "set.limit": "Thresholds", "set.limitNote": "Past a threshold the heat colour turns amber or red", "set.high": "High", "set.crit": "Critical",
+    "set.lang": "Language",
+    "set.data": "Data", "set.reset": "Reset simulation", "set.resetNote": "Restores ended processes and stopped services", "set.resetBtn": "Reset", "set.resetDone": "Simulation reset",
+    "set.info": "About", "set.version": "Version", "set.source": "Source project", "set.license": "License", "set.demo": "Data", "set.demov": "Simulated (not live data)",
     "pause": "Pause updates", "resume": "Resume updates",
     "theme": "Toggle theme", "lang": "Language",
     "p.title": "Processes", "p.sub": "Simulated data",
@@ -390,7 +436,17 @@ const I18N = {
   },
   zh: {
     "host": "桌面演示 · 32 GB",
-    "tab.processes": "进程", "tab.performance": "性能", "tab.history": "历史", "tab.services": "服务",
+    "tab.processes": "进程", "tab.performance": "性能", "tab.history": "历史", "tab.services": "服务", "tab.settings": "设置",
+    "set.title": "设置", "set.sub": "演示设置",
+    "set.general": "常规", "set.interval": "刷新间隔", "set.intervalNote": "1 秒模拟节拍的周期", "set.sec1": "1 秒", "set.sec2": "2 秒", "set.sec5": "5 秒",
+    "set.pause": "暂停刷新", "set.on": "开", "set.off": "关",
+    "set.display": "显示", "set.theme": "主题", "set.themeNote": "跟随系统使用设备设置", "set.system": "跟随系统", "set.light": "浅色", "set.dark": "深色",
+    "set.heat": "CPU 热度底色", "set.heatNote": "按利用率给行背景着色",
+    "set.marks": "名称旁的标识", "set.marksNote": "显示效率模式与降低的优先级",
+    "set.limit": "阈值", "set.limitNote": "超过阈值后底色变为橙色或红色", "set.high": "偏高", "set.crit": "严重",
+    "set.lang": "语言",
+    "set.data": "数据", "set.reset": "重置演示", "set.resetNote": "恢复已结束的进程与已停止的服务", "set.resetBtn": "重置", "set.resetDone": "已重置演示",
+    "set.info": "关于", "set.version": "版本", "set.source": "原项目", "set.license": "许可证", "set.demo": "数据", "set.demov": "模拟数据（非实时）",
     "pause": "暂停刷新", "resume": "继续刷新",
     "theme": "切换主题", "lang": "语言",
     "p.title": "进程", "p.sub": "模拟数据",
@@ -441,14 +497,33 @@ const T = (k, vars) => {
   return s;
 };
 
-/* ---------- theme ---------- */
+/* ---------- settings (+ theme) ---------- */
+const SET_KEY = "argus.settings";
+const DEFAULT_SETTINGS = { interval: 1, theme: "system", heat: true, marks: true, cpuHigh: 70, cpuCrit: 90, memHigh: 80, memCrit: 95 };
+let settings = Object.assign({}, DEFAULT_SETTINGS, (() => {
+  try { return JSON.parse(localStorage.getItem(SET_KEY) || "{}"); } catch (e) { return {}; }
+})());
+function saveSettings(){ try { localStorage.setItem(SET_KEY, JSON.stringify(settings)); } catch (e) {} }
 const root = document.documentElement;
-let theme = localStorage.getItem("argus.theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+function resolvedTheme(){
+  return settings.theme === "system"
+    ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    : settings.theme;
+}
 function applyTheme(){
-  root.dataset.theme = theme;
-  document.getElementById("themeIcon").innerHTML = theme === "dark"
+  const t = resolvedTheme();
+  root.dataset.theme = t;
+  document.getElementById("themeIcon").innerHTML = t === "dark"
     ? '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'
     : '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>';
+}
+function applyEffects(){
+  applyTheme();
+  scheduleTick();
+  renderProcessList();
+  if (state.tab === "settings") renderSettings();
+  updatePerformance();
+  drawHistory();
 }
 
 /* ---------- deterministic noise ---------- */
@@ -518,6 +593,7 @@ const processes = [
   { pid: 8340, name: "explorer.exe", exe: "explorer.exe", cls: "folder", group: "bg", cpu: 0, mem: 22, disk: 0, net: 0, gpu: 0, path: "C:\\Windows\\explorer.exe --background", user: "DESKTOP-DEMO\\demo", threads: 8, handles: 260 }
 ];
 processes.forEach(p => { p.eff = false; p.priority = "normal"; p.started = "2026-12-24 09:12:04"; p.alive = true; });
+const INITIAL_PROCESSES = processes.map(p => ({ ...p }));
 
 const services = [
   { name: "AppInfo",           display: "Application Information", type: "manual",   running: true  },
@@ -540,6 +616,7 @@ const services = [
   { name: "WlanSvc",           display: "WLAN AutoConfig",         type: "manual",   running: false },
   { name: "Zentyal",           display: "Redis Cache (demo)",      type: "manual",   running: false }
 ];
+const INITIAL_SERVICES = services.map(s => ({ ...s }));
 
 /* ---------- simulation ---------- */
 const SPAN = 60;
@@ -607,6 +684,9 @@ const glyphLetter = p => {
   return map[p.cls] || p.name.slice(0, 2).toUpperCase();
 };
 const heatStyle = pct => {
+  if (!settings.heat) return "";
+  if (pct >= settings.cpuCrit) return "background:rgb(196 43 28 / .26);";
+  if (pct >= settings.cpuHigh) return "background:rgb(var(--heat) / .30);";
   // Argus heat: percent minimum 1, full 40, opacity 0.34
   const a = pct <= 1 ? 0 : clamp((pct - 1) / (40 - 1), 0, 1) * 0.34;
   return a > 0.005 ? `background:rgb(var(--heat) / ${a.toFixed(3)});` : "";
@@ -683,7 +763,8 @@ function groupHtml(list){
 function rowHtml(p){
   const t = tick;
   const cpu = procCpu(p, t), mem = procMem(p, t);
-  const marks = (p.eff ? `<span class="tag">${esc(T("p.efficiency"))}</span>` : "") +
+  const marks = !settings.marks ? "" :
+                (p.eff ? `<span class="tag">${esc(T("p.efficiency"))}</span>` : "") +
                 (p.priority === "low" ? `<span class="tag">${esc(T("p.lowTag"))}</span>` : "");
   return `<button class="row" data-pid="${p.pid}" role="listitem">
     <span class="glyph" aria-hidden="true">${esc(glyphLetter(p))}</span>
@@ -1091,6 +1172,113 @@ function renderServices(){
   }));
 }
 
+/* ---------- settings page ---------- */
+function segRow(key, label, note, options, current){
+  return `<div class="set-row">
+    <div class="lbl"><b>${esc(label)}</b>${note ? `<span>${esc(note)}</span>` : ""}</div>
+    <div class="seg">${options.map(o => `<button type="button" data-key="${esc(key)}" data-val="${esc(String(o.value))}" aria-pressed="${String(o.value) === String(current)}">${esc(o.label)}</button>`).join("")}</div>
+  </div>`;
+}
+
+function switchRow(key, label, note, on){
+  return `<div class="set-row">
+    <div class="lbl"><b>${esc(label)}</b>${note ? `<span>${esc(note)}</span>` : ""}</div>
+    <button class="sw" role="switch" aria-checked="${on}" aria-label="${esc(label)}" data-toggle="${esc(key)}"></button>
+  </div>`;
+}
+
+function setSetting(key, val){
+  if (key === "lang") {
+    lang = val;
+    localStorage.setItem("argus.lang", lang);
+    saveSettings();
+    rerenderAll();
+    setTab("settings");
+    return;
+  }
+  if (key === "interval" || key === "cpuHigh" || key === "cpuCrit") settings[key] = +val;
+  else if (key === "pause") paused = !paused;
+  else settings[key] = val;
+  if (key === "pause") { $("#pauseBtn").setAttribute("aria-pressed", String(paused)); applyStatic(); }
+  saveSettings();
+  renderSettings();
+  renderProcessList();
+  applyTheme();
+  updatePerformance();
+  drawHistory();
+}
+
+function renderSettings(){
+  const el = $("#page-settings");
+  if (!el) return;
+  const themeOpts = [{ value: "system", label: T("set.system") }, { value: "light", label: T("set.light") }, { value: "dark", label: T("set.dark") }];
+  const intOpts = [{ value: 1, label: T("set.sec1") }, { value: 2, label: T("set.sec2") }, { value: 5, label: T("set.sec5") }];
+  const langOpts = [{ value: "ko", label: "한국어" }, { value: "en", label: "English" }, { value: "zh", label: "简体中文" }];
+  el.innerHTML = `
+    <div class="pagehead"><h1>${esc(T("set.title"))}</h1><p>${esc(T("set.sub"))}</p></div>
+
+    <div class="set-group">
+      <h2>${esc(T("set.general"))}</h2>
+      ${segRow("interval", T("set.interval"), T("set.intervalNote"), intOpts, settings.interval)}
+      ${switchRow("pause", T("set.pause"), "", paused)}
+    </div>
+
+    <div class="set-group">
+      <h2>${esc(T("set.display"))}</h2>
+      ${segRow("theme", T("set.theme"), T("set.themeNote"), themeOpts, settings.theme)}
+      ${switchRow("heat", T("set.heat"), T("set.heatNote"), settings.heat)}
+      ${switchRow("marks", T("set.marks"), T("set.marksNote"), settings.marks)}
+    </div>
+
+    <div class="set-group">
+      <h2>${esc(T("set.limit"))}</h2>
+      ${segRow("cpuHigh", T("set.high") + " · " + T("k.cpu"), T("set.limitNote"), [60, 70, 80].map(v => ({ value: v, label: v + "%" })), settings.cpuHigh)}
+      ${segRow("cpuCrit", T("set.crit") + " · " + T("k.cpu"), "", [80, 90, 95].map(v => ({ value: v, label: v + "%" })), settings.cpuCrit)}
+    </div>
+
+    <div class="set-group">
+      <h2>${esc(T("set.lang"))}</h2>
+      ${segRow("lang", T("set.lang"), "", langOpts, lang)}
+    </div>
+
+    <div class="set-group">
+      <h2>${esc(T("set.data"))}</h2>
+      <div class="set-row">
+        <div class="lbl"><b>${esc(T("set.reset"))}</b><span>${esc(T("set.resetNote"))}</span></div>
+        <button class="set-btn" type="button" data-act="reset">${esc(T("set.resetBtn"))}</button>
+      </div>
+    </div>
+
+    <div class="set-group">
+      <h2>${esc(T("set.info"))}</h2>
+      <div class="set-row"><div class="lbl"><b>${esc(T("set.version"))}</b></div><div class="about-val">0.1.0</div></div>
+      <div class="set-row"><div class="lbl"><b>${esc(T("set.demo"))}</b></div><div class="about-val">${esc(T("set.demov"))}</div></div>
+      <div class="set-row"><div class="lbl"><b>${esc(T("set.source"))}</b></div><div class="about-val"><a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener">Ray-lea/Argus</a></div></div>
+      <div class="set-row"><div class="lbl"><b>${esc(T("set.license"))}</b></div><div class="about-val">AGPL-3.0-or-later</div></div>
+    </div>
+
+    <div class="note">${T("note")}</div>`;
+
+  el.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+    setSetting(b.dataset.key, b.dataset.val);
+  }));
+  el.querySelectorAll(".sw").forEach(b => b.addEventListener("click", () => {
+    const key = b.dataset.toggle;
+    if (key === "pause") setSetting("pause", true);
+    else setSetting(key, !settings[key]);
+  }));
+  const reset = el.querySelector('[data-act="reset"]');
+  if (reset) reset.addEventListener("click", () => {
+    processes.forEach((pr, i) => Object.assign(pr, INITIAL_PROCESSES[i]));
+    services.forEach((s, i) => Object.assign(s, INITIAL_SERVICES[i]));
+    saveSettings();
+    renderSettings();
+    renderServices();
+    renderProcessList();
+    toast(T("set.resetDone"));
+  });
+}
+
 /* ---------- static text refresh ---------- */
 function applyStatic(){
   document.documentElement.lang = lang;
@@ -1114,6 +1302,7 @@ function rerenderAll(){
   renderPerformanceShell();
   renderHistoryShell();
   renderServicesShell();
+  renderSettings();
   buildHistory(state.range);
   applyStatic();
   syncChips(); syncRange();
@@ -1130,6 +1319,7 @@ function setTab(tab){
   if (tab === "history") { drawHistory(); renderHistoryRead(); }
   if (tab === "services") { renderServices(); }
   if (tab === "processes") { renderProcessList(); }
+  if (tab === "settings") { renderSettings(); }
 }
 document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
 $("#scrim").addEventListener("click", closeSheet);
@@ -1140,10 +1330,11 @@ $("#pauseBtn").addEventListener("click", () => {
   toast(paused ? "⏸ " + T("pause") : "▶ " + T("resume"));
 });
 $("#themeBtn").addEventListener("click", () => {
-  theme = theme === "dark" ? "light" : "dark";
-  localStorage.setItem("argus.theme", theme);
+  settings.theme = resolvedTheme() === "dark" ? "light" : "dark";
+  saveSettings();
   applyTheme();
   updatePerformance(); drawHistory();
+  if (state.tab === "settings") renderSettings();
 });
 $("#langBtn").addEventListener("click", () => {
   lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
@@ -1155,8 +1346,8 @@ document.addEventListener("click", ev => {
   if (row) openSheet(+row.dataset.pid);
 });
 window.addEventListener("resize", () => { updatePerformance(); drawHistory(); });
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ev => {
-  if (!localStorage.getItem("argus.theme")) { theme = ev.matches ? "dark" : "light"; applyTheme(); updatePerformance(); drawHistory(); }
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  if (settings.theme === "system") { applyTheme(); updatePerformance(); drawHistory(); }
 });
 
 /* ---------- loop ---------- */
@@ -1189,13 +1380,18 @@ function tickOnce(){
 }
 
 /* init */
+let tickTimer = null;
+function scheduleTick(){
+  clearTimeout(tickTimer);
+  tickTimer = setTimeout(() => { tickOnce(); scheduleTick(); }, Math.max(0.5, settings.interval || 1) * 1000);
+}
 applyTheme();
 rerenderAll();
 setTab("processes");
 for (let i = 0; i < SPAN; i++){ tick = i; sysHistory.push({ t: i, ...sample(i) }); }
 tick = SPAN - 1;
 frame();
-setInterval(tickOnce, 1000);
+scheduleTick();
 </script>
 </body>
 </html>
