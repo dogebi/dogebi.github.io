@@ -1,0 +1,48 @@
+{
+  "p": {
+    "ko": "자동 분해 결과는 4분 26초·1920×1080 영상을 9개 샷(평균 29.6초, 최장 51.0초)으로 나눴다. 전환은 점프컷 4·컷 3·디졸브 1이다. 화면 유형은 3D 렌더 56.7%, AI 생성 영상 32.9%, 코드/템플릿 렌더 10.4%로 추정됐는데, 실제 영상은 진행자(화자)가 화면에 크게 나오고 그래픽이 겹쳐지는 토킹헤드 형식이다. 자동 분류기는 사람이 나오는 화면을 3D나 AI로 잘못 묶는 경향이 있어 비중은 참고값으로만 읽어야 한다. 자막은 31줄이고, 효과음 후보 97개(휘슬 31·딩 35·팝 28·히트 3, 미확정)가 검출됐다. 음성 비중이 0.44로 높고 배경음악은 낮다.",
+    "en": "The automatic shot breakdown split the 4:26, 1920×1080 video into 9 shots (29.6 s average, 51.0 s longest): 4 jump cuts, 3 cuts, 1 dissolve. Material was estimated as 3D render 56.7%, AI-generated video 32.9%, code/template render 10.4% — but the actual video is a talking-head: the presenter is large on screen with graphics composited over. That classifier tends to file a person on camera under 3D or AI, so the shares are hints only. There are 31 subtitle lines and 97 sound-effect candidates (whoosh 31, ding 35, pop 28, hit 3; unconfirmed). Voice dominates (ratio 0.44) and music beds are thin.",
+    "zh": "自动分解把 4 分 26 秒、1920×1080 的视频切成 9 个镜头（平均 29.6 秒，最长 51.0 秒）：跳切 4、切 3、叠化 1。画面类型估算为 3D 渲染 56.7%、AI 生成视频 32.9%、代码/模板渲染 10.4%——但实际视频是口播：讲述者在画面中出镜很大，图形叠加其上。该分类器倾向把出镜的人归为 3D 或 AI，比例只能当参考。字幕 31 行，检出 97 个音效候选（whoosh 31、ding 35、pop 28、hit 3，未确认）。人声占比较高（0.44），背景音乐偏少。",
+    "ja": "自動分解は 4 分 26 秒・1920×1080 の動画を 9 カットに分けた（平均 29.6 秒、最長 51.0 秒）：ジャンプカット 4、カット 3、ディゾルブ 1。画面の種類は 3D レンダー 56.7%、AI 生成映像 32.9%、コード/テンプレート描画 10.4% と推定されたが、実際は話し手が大きく映りグラフィックが重なるトーキングヘッド形式だ。この分類器は人物の出る画面を 3D や AI に寄せやすいため、比率は参考値にとどまる。字幕は 31 行、効果音候補 97 個（whoosh 31・ding 35・pop 28・hit 3、未確定）を検出。音声の比率が高く（0.44）、BGM は薄い。"
+  },
+  "note": {
+    "ko": "자동 분류는 참고용입니다. 구간 경계는 자막과 화면 그래픽 전환을 함께 보고 필자가 나눈 것입니다.",
+    "en": "The automatic classifier is only a hint. Section boundaries were set by the author from captions and graphic transitions.",
+    "zh": "自动分类仅供参考。分段由作者结合字幕与画面转场划分。",
+    "ja": "自動分類は参考程度です。区間は字幕と画面の切り替わりを見て筆者が区切りました。"
+  },
+  "rows": {
+    "ko": [
+      ["길이 / 해상도", "4:26 · 1920×1080 · h264/aac"],
+      ["샷 수", "9 (평균 29.6초 · 최장 51.0초)"],
+      ["전환", "점프컷 4 · 컷 3 · 디졸브 1"],
+      ["화면 유형 (자동 추정)", "3D 렌더 56.7% · AI 영상 32.9% · 코드/템플릿 10.4% (토킹헤드 — 분류기 부정확)"],
+      ["자막 / 오버레이", "자막 31줄 · 라벨 18 · 스타일 텍스트 3 · 스티커 1"],
+      ["소리", "음성 비중 0.44 · 배경음악 낮음 · 효과음 후보 97(미확정) · 평균 −17.9 dB · 피크 −0.3 dB"]
+    ],
+    "en": [
+      ["Length / resolution", "4:26 · 1920×1080 · h264/aac"],
+      ["Shots", "9 (29.6 s avg · 51.0 s longest)"],
+      ["Transitions", "jump 4 · cut 3 · dissolve 1"],
+      ["Material (auto estimate)", "3D 56.7% · AI video 32.9% · code/template 10.4% (talking head — classifier unreliable)"],
+      ["Subtitles / overlays", "31 subtitle lines · 18 labels · 3 styled text · 1 sticker"],
+      ["Audio", "voice ratio 0.44 · music low · 97 SFX candidates (unconfirmed) · mean −17.9 dB · peak −0.3 dB"]
+    ],
+    "zh": [
+      ["时长 / 分辨率", "4:26 · 1920×1080 · h264/aac"],
+      ["镜头数", "9（平均 29.6 秒 · 最长 51.0 秒）"],
+      ["转场", "跳切 4 · 切 3 · 叠化 1"],
+      ["画面类型（自动估算）", "3D 56.7% · AI 视频 32.9% · 代码/模板 10.4%（口播——分类器不可靠）"],
+      ["字幕 / 叠加", "字幕 31 行 · 标签 18 · 样式文字 3 · 贴纸 1"],
+      ["声音", "人声占比 0.44 · 背景音乐偏低 · 音效候选 97（未确认）· 平均 −17.9 dB · 峰值 −0.3 dB"]
+    ],
+    "ja": [
+      ["長さ / 解像度", "4:26 · 1920×1080 · h264/aac"],
+      ["カット数", "9（平均 29.6 秒・最長 51.0 秒）"],
+      ["転換", "ジャンプ 4・カット 3・ディゾルブ 1"],
+      ["画面の種類（自動推定）", "3D 56.7%・AI 映像 32.9%・コード/テンプレート 10.4%（トーキングヘッド — 分類器は不正確）"],
+      ["字幕 / オーバーレイ", "字幕 31 行・ラベル 18・スタイル文字 3・ステッカー 1"],
+      ["音声", "音声比率 0.44・BGM 低い・効果音候補 97（未確定）・平均 −17.9 dB・ピーク −0.3 dB"]
+    ]
+  }
+}
