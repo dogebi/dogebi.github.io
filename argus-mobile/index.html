@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f3f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#202020" media="(prefers-color-scheme: dark)">
+<title>Argus Mobile — Windows 작업 관리자, 손 안에서</title>
+<meta name="description" content="Argus의 모바일 버전: 프로세스·성능·기록·서비스를 스마트폰 화면에 맞춘 인터랙티브 데모. 데이터는 시뮬레이션입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%234cc2ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%234cc2ff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --font:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,"Malgun Gothic","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+  --display:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,"Malgun Gothic","Microsoft YaHei UI",system-ui,sans-serif;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,ui-monospace,monospace;
+  --r:12px; --r-sm:8px;
+  --bg:#eef1f6;
+  --window:#f3f3f3;
+  --surface:rgb(255 255 255 / .66);
+  --solid:#f8f9fb;
+  --stroke:rgb(0 0 0 / .08);
+  --stroke-2:rgb(0 0 0 / .16);
+  --hover:rgb(0 0 0 / .045);
+  --press:rgb(0 0 0 / .08);
+  --ink:#1b1c22; --ink-2:#555a68; --ink-3:#666a7a;
+  --accent:#0067c0; --on-accent:#fff;
+  --cpu:#0a8bbd; --mem:#6a52ec; --io:#c27a00; --net:#1f9d55; --gpu:#d6336c;
+  --heat:240 160 30;
+  --danger:#c42b1c;
+  --ease:cubic-bezier(.1,.9,.2,1);
+  --bar:56px;
+}
+:root[data-theme="dark"]{
+  --bg:#0a0b0d;
+  --window:#202020;
+  --surface:rgb(255 255 255 / .04);
+  --solid:#272727;
+  --stroke:rgb(255 255 255 / .08);
+  --stroke-2:rgb(255 255 255 / .16);
+  --hover:rgb(255 255 255 / .05);
+  --press:rgb(255 255 255 / .09);
+  --ink:#f1f2f6; --ink-2:#a9adbb; --ink-3:#8f93a3;
+  --accent:#4cc2ff; --on-accent:#00213b;
+  --cpu:#46cff4; --mem:#9b8cff; --io:#f4b446; --net:#4fd18b; --gpu:#ff7aa8;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font); font-size:14px; line-height:1.4;
+  -webkit-font-smoothing:antialiased; font-synthesis-weight:none;
+  overscroll-behavior-y:none;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+.app{
+  max-width:520px; margin:0 auto; min-height:100%; display:flex; flex-direction:column;
+  background:var(--window); position:relative;
+  height:100dvh; overflow:hidden;
+}
+/* header */
+header{
+  flex:0 0 auto; display:flex; align-items:center; gap:10px;
+  padding:calc(8px + env(safe-area-inset-top)) 14px 8px; border-bottom:1px solid var(--stroke);
+  background:var(--window); z-index:5;
+}
+.logo{width:28px;height:28px;flex:0 0 auto}
+.brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand b{font-family:var(--display);font-size:16px;font-weight:650;letter-spacing:-.01em}
+.brand span{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hspacer{flex:1}
+.hbtn{
+  width:34px;height:34px;border-radius:var(--r-sm);display:grid;place-items:center;
+  color:var(--ink-2); transition:background .15s;
+}
+.hbtn:active{background:var(--press)}
+.hbtn[aria-pressed="true"]{background:var(--press);color:var(--accent)}
+.hbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.langbtn{width:auto;padding:0 9px;font-size:12px;font-weight:600;letter-spacing:.02em}
+/* content */
+main{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.page{display:none;padding:0 0 16px}
+.page.on{display:block}
+.pagehead{padding:12px 14px 4px;display:flex;align-items:baseline;gap:8px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:22px;font-weight:650;letter-spacing:-.015em}
+.pagehead p{margin:0;font-size:11.5px;color:var(--ink-3)}
+.note{margin:10px 14px 0;padding:8px 10px;border:1px solid var(--stroke);border-radius:var(--r-sm);
+  font-size:11.5px;color:var(--ink-3);background:var(--surface)}
+.note b{color:var(--ink-2);font-weight:600}
+/* process page */
+.searchwrap{position:sticky;top:0;z-index:3;background:var(--window);padding:8px 14px 6px}
+.search{
+  display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;
+  border:1px solid var(--stroke-2);border-radius:var(--r-sm);background:var(--solid);
+}
+.search svg{width:15px;height:15px;flex:0 0 auto;stroke:var(--ink-3);fill:none;stroke-width:1.7;stroke-linecap:round}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:13.5px}
+.search input::placeholder{color:var(--ink-3)}
+.chips{display:flex;gap:6px;padding:0 14px 8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--stroke);
+  background:var(--surface);font-size:12.5px;color:var(--ink-2);white-space:nowrap;
+}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:var(--on-accent);font-weight:600}
+.summary{padding:2px 14px 8px;font-size:11.5px;color:var(--ink-3);display:flex;gap:10px;flex-wrap:wrap}
+.summary b{color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums}
+.grouph{padding:12px 14px 4px;font-size:11px;font-weight:650;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+.rows{display:flex;flex-direction:column}
+.row{
+  display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--stroke);
+  transition:background .12s; width:100%; text-align:left;
+}
+.row:active{background:var(--press)}
+.glyph{width:32px;height:32px;border-radius:var(--r-sm);flex:0 0 auto;display:grid;place-items:center;
+  font-size:12.5px;font-weight:650;color:var(--ink-2);background:var(--surface);border:1px solid var(--stroke);overflow:hidden}
+.glyph svg{width:18px;height:18px}
+.rname{flex:1 1 auto;min-width:0}
+.rname b{display:block;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rname span{display:block;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rcpu{flex:0 0 auto;min-width:64px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;
+  padding:3px 6px;border-radius:6px;color:var(--ink)}
+.rmem{flex:0 0 auto;min-width:52px;text-align:right;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tag{font-size:9.5px;font-weight:650;padding:1px 5px;border-radius:4px;border:1px solid var(--stroke-2);
+  color:var(--ink-3);margin-left:6px;vertical-align:1px}
+.empty{padding:28px 14px;text-align:center;color:var(--ink-3);font-size:13px}
+/* performance */
+.perf-top{margin:12px 14px 0;padding:14px;border:1px solid var(--stroke);border-radius:var(--r);background:var(--surface)}
+.perf-cpu{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.perf-cpu .big{display:flex;align-items:baseline;gap:4px}
+.perf-cpu .big b{font-family:var(--display);font-size:40px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.perf-cpu .big span{font-size:15px;color:var(--ink-3);font-weight:600}
+.perf-cpu .lbl{font-size:11.5px;color:var(--ink-3);text-align:right;line-height:1.5;font-variant-numeric:tabular-nums}
+.spark{display:block;width:100%;height:84px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:10px;border-top:1px solid var(--stroke)}
+.stats div{padding:8px 0 0;text-align:left}
+.stats div+div{padding-left:10px}
+.stats dt{font-size:10.5px;color:var(--ink-3)}
+.stats dd{margin:1px 0 0;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.cores{margin:12px 14px 0;padding:12px 14px;border:1px solid var(--stroke);border-radius:var(--r);background:var(--surface)}
+.cores h2,.card h2{margin:0 0 8px;font-size:12px;font-weight:650;color:var(--ink-2);letter-spacing:.01em}
+.coregrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.core{border:1px solid var(--stroke);border-radius:6px;padding:5px 4px;background:var(--solid)}
+.core span{display:block;font-size:9.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:center}
+.core i{display:block;height:4px;border-radius:2px;background:var(--stroke);margin-top:3px;overflow:hidden}
+.core i b{display:block;height:100%;background:var(--cpu);border-radius:2px;transition:width .9s linear}
+.cores .legend{display:flex;justify-content:space-between;margin-top:8px;font-size:10.5px;color:var(--ink-3)}
+.cards{display:flex;flex-direction:column;gap:12px;margin:12px 14px 0}
+.card{border:1px solid var(--stroke);border-radius:var(--r);background:var(--surface);padding:12px 14px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.card-head .v{font-size:13.5px;font-weight:650;font-variant-numeric:tabular-nums}
+.card-head .k{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.meter{height:6px;border-radius:3px;background:var(--stroke);margin:9px 0 8px;overflow:hidden}
+.meter b{display:block;height:100%;border-radius:3px;transition:width .9s linear}
+.minis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px}
+.mini .k{font-size:10.5px;color:var(--ink-3)}
+.mini .v{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+/* history */
+.hist-chart{margin:12px 14px 0;padding:12px 0 8px;border:1px solid var(--stroke);border-radius:var(--r);background:var(--surface);position:relative}
+.hist-chart canvas{display:block;width:100%;height:170px;touch-action:pan-y}
+.hist-read{margin:10px 14px 0;padding:11px 14px;border:1px solid var(--stroke);border-radius:var(--r);background:var(--surface)}
+.hist-read .when{display:flex;justify-content:space-between;align-items:baseline}
+.hist-read .when b{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+.hist-read .when span{font-size:11.5px;color:var(--ink-3)}
+.hist-read .hint{font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
+.hist-read ol{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1px}
+.hist-read li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--stroke);font-size:12.5px}
+.hist-read li span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-read li span:last-child{color:var(--ink-2);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.card .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;color:var(--ink-3)}
+.card .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+/* services */
+.svc-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--stroke)}
+.svc-row .info{flex:1;min-width:0}
+.svc-row .info b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc-row .info span{display:block;font-size:11px;color:var(--ink-3)}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--ink-3)}
+.dot.run{background:var(--net)}
+.svc-act{flex:0 0 auto;height:30px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--stroke-2);
+  font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface)}
+.svc-act:active{background:var(--press)}
+/* tabbar */
+nav.tabs{
+  flex:0 0 auto; display:grid; grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--stroke); background:var(--window);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+nav.tabs button{
+  height:var(--bar); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  font-size:10.5px; color:var(--ink-3); position:relative; transition:color .15s;
+}
+nav.tabs button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-selected="true"]{color:var(--accent);font-weight:650}
+nav.tabs button[aria-selected="true"]::before{content:"";position:absolute;top:-1px;width:22px;height:2.5px;border-radius:2px;background:var(--accent)}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgb(0 0 0 / .32);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:50%;bottom:0;width:100%;max-width:520px;transform:translate(-50%,105%);
+  background:var(--solid);border:1px solid var(--stroke-2);border-bottom:0;border-radius:16px 16px 0 0;
+  z-index:21;transition:transform .24s var(--ease);max-height:82dvh;display:flex;flex-direction:column;
+}
+.sheet.on{transform:translate(-50%,0)}
+.sheet-grip{width:36px;height:4px;border-radius:2px;background:var(--stroke-2);margin:8px auto 4px;flex:0 0 auto}
+.sheet-body{padding:4px 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
+.sheet-head{display:flex;align-items:center;gap:11px;padding:6px 0 12px}
+.sheet-head .glyph{width:38px;height:38px;font-size:14px}
+.sheet-head h3{margin:0;font-size:16px;font-weight:650;line-height:1.25}
+.sheet-head p{margin:2px 0 0;font-size:11.5px;color:var(--ink-3);word-break:break-all}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--stroke);border-radius:var(--r-sm);overflow:hidden;background:var(--stroke)}
+.kv div{background:var(--solid);padding:9px 10px}
+.kv dt{font-size:10.5px;color:var(--ink-3)}
+.kv dd{margin:1px 0 0;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.sheet dl{margin:0}
+.sheet .facts{margin:12px 0 0;display:grid;gap:6px;font-size:12px}
+.sheet .facts div{display:flex;gap:10px}
+.sheet .facts dt{color:var(--ink-3);flex:0 0 78px}
+.sheet .facts dd{margin:0;word-break:break-all;color:var(--ink-2)}
+.sheet-actions{display:grid;gap:8px;margin-top:14px}
+.act{height:42px;border-radius:var(--r-sm);border:1px solid var(--stroke-2);font-size:13.5px;font-weight:600;background:var(--surface)}
+.act:active{background:var(--press)}
+.act.danger{color:#fff;background:var(--danger);border-color:transparent}
+.act.primary{color:var(--on-accent);background:var(--accent);border-color:transparent}
+.act[disabled]{opacity:.45}
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--bar) + 18px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  background:#24262c;color:#f2f3f6;font-size:12.5px;padding:9px 14px;border-radius:999px;opacity:0;
+  transition:opacity .18s,transform .18s;pointer-events:none;z-index:30;max-width:88vw;text-align:center;
+}
+:root[data-theme="dark"] .toast{background:#f1f2f6;color:#1b1c22}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="7" fill="#23262c"/>
+      <circle cx="16" cy="16" r="7" fill="none" stroke="#4cc2ff" stroke-width="2.4"/>
+      <circle cx="16" cy="16" r="2.4" fill="#4cc2ff"/>
+    </svg>
+    <div class="brand">
+      <b>Argus</b>
+      <span id="hostline">DESKTOP-DEMO · 32 GB</span>
+    </div>
+    <div class="hspacer"></div>
+    <button class="hbtn" id="pauseBtn" aria-pressed="false" aria-label="일시 중지" title="일시 중지">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+    </button>
+    <button class="hbtn langbtn" id="langBtn" aria-label="언어">KO</button>
+    <button class="hbtn" id="themeBtn" aria-label="테마" title="테마">
+      <svg viewBox="0 0 24 24" aria-hidden="true" id="themeIcon"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="page on" id="page-processes" role="tabpanel"></section>
+    <section class="page" id="page-performance" role="tabpanel"></section>
+    <section class="page" id="page-history" role="tabpanel"></section>
+    <section class="page" id="page-services" role="tabpanel"></section>
+  </main>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-tab="processes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span data-t="tab.processes">프로세스</span>
+    </button>
+    <button role="tab" aria-selected="false" data-tab="performance">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l4-5 4 3 4-7 4 4"/></svg>
+      <span data-t="tab.performance">성능</span>
+    </button>
+    <button role="tab" aria-selected="false" data-tab="history">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3 4.6V8h3.4"/></svg>
+      <span data-t="tab.history">기록</span>
+    </button>
+    <button role="tab" aria-selected="false" data-tab="services">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14M8 4.5v5M16 9.5v5M11 14.5v5"/></svg>
+      <span data-t="tab.services">서비스</span>
+    </button>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-grip"></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ---------- i18n ---------- */
+const I18N = {
+  ko: {
+    "host": "데스크톱 데모 · 32 GB",
+    "tab.processes": "프로세스", "tab.performance": "성능", "tab.history": "기록", "tab.services": "서비스",
+    "pause": "새로 고침 일시 중지", "resume": "새로 고침 재개",
+    "theme": "테마 전환", "lang": "언어",
+    "p.title": "프로세스", "p.sub": "시뮬레이션 데이터",
+    "p.search": "이름 또는 PID 검색",
+    "p.sort.cpu": "CPU 순", "p.sort.mem": "메모리 순", "p.sort.name": "이름 순",
+    "p.group.apps": "앱", "p.group.bg": "백그라운드 프로세스",
+    "p.sum": "프로세스 {n} · CPU {cpu}% · 메모리 {mem} GB / 32 GB",
+    "p.empty": "일치하는 프로세스가 없습니다",
+    "p.end": "작업 끝내기", "p.efficiency": "효율성 모드", "p.efficiencyOn": "효율성 모드 해제",
+    "p.priority": "우선 순위 낮추기", "p.details": "세부 정보", "p.lowTag": "낮음",
+    "p.killed": "{name} 작업을 끝냈습니다",
+    "p.effOn": "{name}: 효율성 모드 켜짐", "p.effOff": "{name}: 효율성 모드 꺼짐",
+    "p.priLow": "{name}: 우선 순위 낮음", "p.procAlive": "이 프로세스는 시뮬레이션입니다",
+    "k.cpu": "CPU", "k.mem": "메모리", "k.disk": "디스크", "k.net": "네트워크", "k.gpu": "그래픽",
+    "k.pid": "PID", "k.threads": "스레드", "k.handles": "핸들", "k.user": "계정", "k.path": "경로",
+    "k.started": "시작 시간", "k.uptime": "가동 시간", "k.status": "상태", "k.type": "시작 유형",
+    "p.meta": "스레드 {t} · 핸들 {h} · {u}",
+    "f.title": "성능", "f.sub": "실시간 · 60초 창",
+    "f.cpu": "CPU 사용률", "f.speed": "속도", "f.temp": "온도", "f.power": "전력",
+    "f.cores": "논리 프로세서 ({n})", "f.pcore": "P 코어", "f.ecore": "E 코어",
+    "f.memory": "메모리", "f.disk": "디스크", "f.net": "네트워크", "f.gpu": "GPU",
+    "f.used": "사용 중", "f.available": "사용 가능", "f.committed": "커밋됨",
+    "f.active": "활성 시간", "f.read": "읽기", "f.write": "쓰기",
+    "f.send": "보내기", "f.recv": "받기", "f.engine": "3D 엔진", "f.memVram": "전용 GPU 메모리",
+    "f.ghz": "GHz", "f.w": "W", "f.c": "°C",
+    "h.title": "기록", "h.sub": "CPU 사용률 추이",
+    "h.1h": "1시간", "h.24h": "24시간", "h.3d": "3일", "h.7d": "7일",
+    "h.tap": "그래프를 눌러 그 시각의 가장 바쁜 프로세스를 봅니다",
+    "h.picked": "선택한 시각", "h.avg": "평균", "h.peak": "최대", "h.now": "지금",
+    "h.top": "이 시각에 가장 바쁜 프로세스",
+    "h.share": "{v}%",
+    "s.title": "서비스", "s.sub": "로컬 서비스 (시뮬레이션)",
+    "s.search": "서비스 검색",
+    "s.running": "실행 중 {r} / {n}",
+    "s.start": "시작", "s.stop": "중지", "s.auto": "자동", "s.manual": "수동", "s.disabled": "사용 안 함",
+    "s.status.run": "실행 중", "s.status.stop": "중지됨",
+    "s.started": "{name} 서비스를 시작했습니다", "s.stopped": "{name} 서비스를 중지했습니다",
+    "s.empty": "일치하는 서비스가 없습니다",
+    "note": "이 페이지는 <b>시뮬레이션 데이터</b>를 쓰는 모바일 데모입니다. 실제 Argus는 Windows 10/11 네이티브 앱(Rust + GPUI)이며, 휴대폰에서는 PC의 실시간 데이터를 읽을 수 없습니다."
+  },
+  en: {
+    "host": "Desktop demo · 32 GB",
+    "tab.processes": "Processes", "tab.performance": "Performance", "tab.history": "History", "tab.services": "Services",
+    "pause": "Pause updates", "resume": "Resume updates",
+    "theme": "Toggle theme", "lang": "Language",
+    "p.title": "Processes", "p.sub": "Simulated data",
+    "p.search": "Search name or PID",
+    "p.sort.cpu": "CPU", "p.sort.mem": "Memory", "p.sort.name": "Name",
+    "p.group.apps": "Apps", "p.group.bg": "Background processes",
+    "p.sum": "{n} processes · CPU {cpu}% · Memory {mem} GB / 32 GB",
+    "p.empty": "No process matches",
+    "p.end": "End task", "p.efficiency": "Efficiency mode", "p.efficiencyOn": "Turn off efficiency mode",
+    "p.priority": "Lower priority", "p.details": "Details", "p.lowTag": "Low",
+    "p.killed": "Ended {name}",
+    "p.effOn": "{name}: efficiency mode on", "p.effOff": "{name}: efficiency mode off",
+    "p.priLow": "{name}: priority lowered", "p.procAlive": "This process is simulated",
+    "k.cpu": "CPU", "k.mem": "Memory", "k.disk": "Disk", "k.net": "Network", "k.gpu": "GPU",
+    "k.pid": "PID", "k.threads": "Threads", "k.handles": "Handles", "k.user": "User", "k.path": "Path",
+    "k.started": "Started", "k.uptime": "Uptime", "k.status": "Status", "k.type": "Startup type",
+    "p.meta": "{t} threads · {h} handles · {u}",
+    "f.title": "Performance", "f.sub": "Live · 60 s window",
+    "f.cpu": "CPU utilization", "f.speed": "Speed", "f.temp": "Temperature", "f.power": "Power",
+    "f.cores": "Logical processors ({n})", "f.pcore": "P cores", "f.ecore": "E cores",
+    "f.memory": "Memory", "f.disk": "Disk", "f.net": "Network", "f.gpu": "GPU",
+    "f.used": "In use", "f.available": "Available", "f.committed": "Committed",
+    "f.active": "Active time", "f.read": "Read", "f.write": "Write",
+    "f.send": "Send", "f.recv": "Receive", "f.engine": "3D engine", "f.memVram": "Dedicated GPU memory",
+    "f.ghz": "GHz", "f.w": "W", "f.c": "°C",
+    "h.title": "History", "h.sub": "CPU utilization over time",
+    "h.1h": "1 hour", "h.24h": "24 hours", "h.3d": "3 days", "h.7d": "7 days",
+    "h.tap": "Tap the chart to see the busiest processes at that moment",
+    "h.picked": "Selected time", "h.avg": "Average", "h.peak": "Peak", "h.now": "Now",
+    "h.top": "Busiest processes at this time",
+    "h.share": "{v}%",
+    "s.title": "Services", "s.sub": "Local services (simulated)",
+    "s.search": "Search services",
+    "s.running": "{r} of {n} running",
+    "s.start": "Start", "s.stop": "Stop", "s.auto": "Automatic", "s.manual": "Manual", "s.disabled": "Disabled",
+    "s.status.run": "Running", "s.status.stop": "Stopped",
+    "s.started": "Started {name}", "s.stopped": "Stopped {name}",
+    "s.empty": "No service matches",
+    "note": "This page is a mobile demo running on <b>simulated data</b>. The real Argus is a native Windows 10/11 app (Rust + GPUI); a phone cannot read live data from your PC."
+  },
+  zh: {
+    "host": "桌面演示 · 32 GB",
+    "tab.processes": "进程", "tab.performance": "性能", "tab.history": "历史", "tab.services": "服务",
+    "pause": "暂停刷新", "resume": "继续刷新",
+    "theme": "切换主题", "lang": "语言",
+    "p.title": "进程", "p.sub": "模拟数据",
+    "p.search": "搜索名称或 PID",
+    "p.sort.cpu": "CPU 排序", "p.sort.mem": "内存排序", "p.sort.name": "名称排序",
+    "p.group.apps": "应用", "p.group.bg": "后台进程",
+    "p.sum": "{n} 个进程 · CPU {cpu}% · 内存 {mem} GB / 32 GB",
+    "p.empty": "没有匹配的进程",
+    "p.end": "结束进程", "p.efficiency": "效率模式", "p.efficiencyOn": "关闭效率模式",
+    "p.priority": "降低优先级", "p.details": "详细信息", "p.lowTag": "低",
+    "p.killed": "已结束 {name}",
+    "p.effOn": "{name}：已开启效率模式", "p.effOff": "{name}：已关闭效率模式",
+    "p.priLow": "{name}：优先级已降低", "p.procAlive": "该进程为模拟数据",
+    "k.cpu": "CPU", "k.mem": "内存", "k.disk": "磁盘", "k.net": "网络", "k.gpu": "图形",
+    "k.pid": "PID", "k.threads": "线程", "k.handles": "句柄", "k.user": "账户", "k.path": "路径",
+    "k.started": "启动时间", "k.uptime": "运行时间", "k.status": "状态", "k.type": "启动类型",
+    "p.meta": "线程 {t} · 句柄 {h} · {u}",
+    "f.title": "性能", "f.sub": "实时 · 60 秒窗口",
+    "f.cpu": "CPU 利用率", "f.speed": "速度", "f.temp": "温度", "f.power": "功率",
+    "f.cores": "逻辑处理器（{n}）", "f.pcore": "P 核", "f.ecore": "E 核",
+    "f.memory": "内存", "f.disk": "磁盘", "f.net": "网络", "f.gpu": "GPU",
+    "f.used": "使用中", "f.available": "可用", "f.committed": "已提交",
+    "f.active": "活动时间", "f.read": "读取", "f.write": "写入",
+    "f.send": "发送", "f.recv": "接收", "f.engine": "3D 引擎", "f.memVram": "专用 GPU 内存",
+    "f.ghz": "GHz", "f.w": "W", "f.c": "°C",
+    "h.title": "历史", "h.sub": "CPU 利用率变化",
+    "h.1h": "1 小时", "h.24h": "24 小时", "h.3d": "3 天", "h.7d": "7 天",
+    "h.tap": "点按图表查看该时刻最忙的进程",
+    "h.picked": "所选时间", "h.avg": "平均", "h.peak": "最高", "h.now": "现在",
+    "h.top": "该时刻最忙的进程",
+    "h.share": "{v}%",
+    "s.title": "服务", "s.sub": "本地服务（模拟）",
+    "s.search": "搜索服务",
+    "s.running": "正在运行 {r} / 共 {n} 个",
+    "s.start": "开始", "s.stop": "停止", "s.auto": "自动", "s.manual": "手动", "s.disabled": "已禁用",
+    "s.status.run": "正在运行", "s.status.stop": "已停止",
+    "s.started": "已启动 {name}", "s.stopped": "已停止 {name}",
+    "s.empty": "没有匹配的服务",
+    "note": "本页是使用<b>模拟数据</b>的移动端演示。真正的 Argus 是 Windows 10/11 原生应用（Rust + GPUI），手机无法读取 PC 的实时数据。"
+  }
+};
+const LANGS = ["ko","en","zh"];
+let lang = localStorage.getItem("argus.lang") || (navigator.language.startsWith("zh") ? "zh" : navigator.language.startsWith("ko") ? "ko" : "en");
+if(!I18N[lang]) lang = "ko";
+const T = (k, vars) => {
+  let s = (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+  if (vars) for (const v in vars) s = s.replace("{" + v + "}", vars[v]);
+  return s;
+};
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+let theme = localStorage.getItem("argus.theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+function applyTheme(){
+  root.dataset.theme = theme;
+  document.getElementById("themeIcon").innerHTML = theme === "dark"
+    ? '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'
+    : '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>';
+}
+
+/* ---------- deterministic noise ---------- */
+function noise(seed, t){
+  const x = Math.sin(seed * 127.1 + t * 311.7) * 43758.5453;
+  return (x - Math.floor(x)) * 2 - 1;          // -1..1
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmt1 = v => (Math.round(v * 10) / 10).toFixed(1);
+const fmt0 = v => Math.round(v).toLocaleString();
+
+/* ---------- mock data (fictional values, RFC 5737 / 3849 addresses) ---------- */
+const TOTAL_MEM_GB = 32;
+const processes = [
+  // apps
+  { pid: 9876, name: "Microsoft Edge",  exe: "msedge.exe", cls: "browser", group: "app", cpu: 1.6, mem: 268, disk: .4, net: 5.2, gpu: 2.1, path: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", user: "DESKTOP-DEMO\\demo", threads: 64, handles: 2140 },
+  { pid: 10140, name: "Microsoft Edge", exe: "msedge.exe", cls: "browser", group: "app", cpu: 3.1, mem: 340, disk: .2, net: 1.1, gpu: .8, path: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe --type=renderer", user: "DESKTOP-DEMO\\demo", threads: 22, handles: 640 },
+  { pid: 10188, name: "Microsoft Edge", exe: "msedge.exe", cls: "browser", group: "app", cpu: 1.3, mem: 236, disk: 0, net: .4, gpu: .2, path: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe --type=renderer", user: "DESKTOP-DEMO\\demo", threads: 18, handles: 520 },
+  { pid: 14400, name: "Google Chrome",  exe: "chrome.exe", cls: "browser", group: "app", cpu: .9,  mem: 148, disk: .1, net: 1.8, gpu: .6, path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", user: "DESKTOP-DEMO\\demo", threads: 58, handles: 1720 },
+  { pid: 14600, name: "Google Chrome",  exe: "chrome.exe", cls: "browser", group: "app", cpu: 1.4,  mem: 188, disk: .2, net: .7, gpu: .4, path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --type=renderer", user: "DESKTOP-DEMO\\demo", threads: 20, handles: 560 },
+  { pid: 11240, name: "Visual Studio Code", exe: "Code.exe", cls: "code", group: "app", cpu: 1.1, mem: 210, disk: .3, net: 0, gpu: .2, path: "C:\\Users\\demo\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe", user: "DESKTOP-DEMO\\demo", threads: 52, handles: 1260 },
+  { pid: 11296, name: "Visual Studio Code", exe: "Code.exe", cls: "code", group: "app", cpu: 2.2, mem: 330, disk: .4, net: 0, gpu: .1, path: "C:\\Users\\demo\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe --type=renderer", user: "DESKTOP-DEMO\\demo", threads: 26, handles: 700 },
+  { pid: 11324, name: "Visual Studio Code", exe: "Code.exe", cls: "code", group: "app", cpu: 3.4, mem: 486, disk: 1.2, net: 0, gpu: 0, path: "C:\\Users\\demo\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe --type=utility --utility-sub-type=node.mojom.NodeService", user: "DESKTOP-DEMO\\demo", threads: 34, handles: 880 },
+  { pid: 6120, name: "explorer.exe", exe: "explorer.exe", cls: "folder", group: "app", cpu: .5, mem: 168, disk: .4, net: 0, gpu: .1, path: "C:\\Windows\\explorer.exe", user: "DESKTOP-DEMO\\demo", threads: 118, handles: 4260 },
+  { pid: 12880, name: "WindowsTerminal.exe", exe: "WindowsTerminal.exe", cls: "terminal", group: "app", cpu: .7, mem: 96, disk: .1, net: 0, gpu: .4, path: "C:\\Program Files\\WindowsApps\\Microsoft.WindowsTerminal\\WindowsTerminal.exe", user: "DESKTOP-DEMO\\demo", threads: 44, handles: 980 },
+  { pid: 14868, name: "mspaint.exe", exe: "mspaint.exe", cls: "paint", group: "app", cpu: .3, mem: 134, disk: 0, net: 0, gpu: .2, path: "C:\\Program Files\\WindowsApps\\Microsoft.Paint\\PaintApp\\mspaint.exe", user: "DESKTOP-DEMO\\demo", threads: 12, handles: 420 },
+  { pid: 15204, name: "Notepad.exe", exe: "Notepad.exe", cls: "note", group: "app", cpu: .2, mem: 48, disk: 0, net: 0, gpu: 0, path: "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad\\Notepad.exe", user: "DESKTOP-DEMO\\demo", threads: 16, handles: 360 },
+  { pid: 16120, name: "Calculator.exe", exe: "Calculator.exe", cls: "calc", group: "app", cpu: .1, mem: 42, disk: 0, net: 0, gpu: .1, path: "C:\\Program Files\\WindowsApps\\Microsoft.WindowsCalculator\\Calculator.exe", user: "DESKTOP-DEMO\\demo", threads: 14, handles: 300 },
+  { pid: 17008, name: "Spotify", exe: "Spotify.exe", cls: "music", group: "app", cpu: 1.2, mem: 286, disk: .2, net: 3.4, gpu: .6, path: "C:\\Users\\demo\\AppData\\Roaming\\Spotify\\Spotify.exe", user: "DESKTOP-DEMO\\demo", threads: 62, handles: 1420 },
+  { pid: 17320, name: "Discord", exe: "Discord.exe", cls: "chat", group: "app", cpu: 1.8, mem: 312, disk: .3, net: 2.9, gpu: 1.4, path: "C:\\Users\\demo\\AppData\\Local\\Discord\\app-1.0.9180\\Discord.exe", user: "DESKTOP-DEMO\\demo", threads: 58, handles: 1380 },
+  { pid: 17640, name: "Steam", exe: "steam.exe", cls: "game", group: "app", cpu: .8, mem: 224, disk: .6, net: 1.2, gpu: .5, path: "C:\\Program Files (x86)\\Steam\\steam.exe", user: "DESKTOP-DEMO\\demo", threads: 48, handles: 1240 },
+  { pid: 18012, name: "Docker Desktop", exe: "Docker Desktop.exe", cls: "cloud", group: "app", cpu: 1.5, mem: 268, disk: 1.1, net: .6, gpu: 0, path: "C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe", user: "DESKTOP-DEMO\\demo", threads: 54, handles: 1600 },
+  { pid: 18460, name: "KakaoTalk", exe: "KakaoTalk.exe", cls: "chat", group: "app", cpu: .6, mem: 176, disk: .1, net: 2.1, gpu: .2, path: "C:\\Program Files (x86)\\Kakao\\KakaoTalk\\KakaoTalk.exe", user: "DESKTOP-DEMO\\demo", threads: 32, handles: 900 },
+  { pid: 18820, name: "Teams.exe", exe: "ms-teams.exe", cls: "chat", group: "app", cpu: 1.9, mem: 348, disk: .2, net: 1.6, gpu: 1.1, path: "C:\\Program Files\\WindowsApps\\MSTeams\\ms-teams.exe", user: "DESKTOP-DEMO\\demo", threads: 68, handles: 1980 },
+  { pid: 19240, name: "node.exe", exe: "node.exe", cls: "node", group: "app", cpu: 2.6, mem: 164, disk: .5, net: .2, gpu: 0, path: "C:\\Program Files\\nodejs\\node.exe", user: "DESKTOP-DEMO\\demo", threads: 22, handles: 640, x86: false },
+  // background
+  { pid: 4,    name: "System", exe: "System", cls: "kernel", group: "bg", cpu: .4, mem: 24, disk: 0, net: 0, gpu: 0, path: "System", user: "NT AUTHORITY\\SYSTEM", threads: 240, handles: 0 },
+  { pid: 168,  name: "Registry", exe: "Registry", cls: "kernel", group: "bg", cpu: 0, mem: 42, disk: 0, net: 0, gpu: 0, path: "Registry", user: "NT AUTHORITY\\SYSTEM", threads: 4, handles: 0 },
+  { pid: 612,  name: "smss.exe", exe: "smss.exe", cls: "kernel", group: "bg", cpu: 0, mem: 2, disk: 0, net: 0, gpu: 0, path: "\\SystemRoot\\System32\\smss.exe", user: "NT AUTHORITY\\SYSTEM", threads: 3, handles: 120 },
+  { pid: 820,  name: "csrss.exe", exe: "csrss.exe", cls: "kernel", group: "bg", cpu: .1, mem: 6, disk: 0, net: 0, gpu: 0, path: "C:\\Windows\\System32\\csrss.exe", user: "NT AUTHORITY\\SYSTEM", threads: 12, handles: 380 },
+  { pid: 944,  name: "wininit.exe", exe: "wininit.exe", cls: "kernel", group: "bg", cpu: 0, mem: 7, disk: 0, net: 0, gpu: 0, path: "C:\\Windows\\System32\\wininit.exe", user: "NT AUTHORITY\\SYSTEM", threads: 4, handles: 180 },
+  { pid: 1012, name: "services.exe", exe: "services.exe", cls: "service", group: "bg", cpu: .2, mem: 14, disk: .1, net: 0, gpu: 0, path: "C:\\Windows\\System32\\services.exe", user: "NT AUTHORITY\\SYSTEM", threads: 12, handles: 620 },
+  { pid: 1044, name: "lsass.exe", exe: "lsass.exe", cls: "shield", group: "bg", cpu: .2, mem: 22, disk: .1, net: 0, gpu: 0, path: "C:\\Windows\\System32\\lsass.exe", user: "NT AUTHORITY\\SYSTEM", threads: 18, handles: 900 },
+  { pid: 1240, name: "svchost.exe", exe: "svchost.exe", cls: "service", group: "bg", cpu: .6, mem: 78, disk: .2, net: .4, gpu: 0, path: "C:\\Windows\\System32\\svchost.exe -k netsvcs", user: "NT AUTHORITY\\SYSTEM", threads: 28, handles: 1120 },
+  { pid: 1304, name: "svchost.exe", exe: "svchost.exe", cls: "service", group: "bg", cpu: .3, mem: 52, disk: .1, net: .2, gpu: 0, path: "C:\\Windows\\System32\\svchost.exe -k RPCSS", user: "NT AUTHORITY\\NETWORK SERVICE", threads: 18, handles: 680 },
+  { pid: 1500, name: "svchost.exe", exe: "svchost.exe", cls: "service", group: "bg", cpu: .2, mem: 36, disk: 0, net: 0, gpu: 0, path: "C:\\Windows\\System32\\svchost.exe -k LocalService", user: "NT AUTHORITY\\LOCAL SERVICE", threads: 12, handles: 460 },
+  { pid: 2116, name: "dwm.exe", exe: "dwm.exe", cls: "paint", group: "bg", cpu: 1.1, mem: 132, disk: 0, net: 0, gpu: 3.2, path: "C:\\Windows\\System32\\dwm.exe", user: "Window Manager\\DWM-1", threads: 34, handles: 1240 },
+  { pid: 2260, name: "fontdrvhost.exe", exe: "fontdrvhost.exe", cls: "note", group: "bg", cpu: 0, mem: 12, disk: 0, net: 0, gpu: 0, path: "C:\\Windows\\System32\\fontdrvhost.exe", user: "Window Manager\\UMFD-1", threads: 6, handles: 140 },
+  { pid: 3120, name: "sihost.exe", exe: "sihost.exe", cls: "gear", group: "bg", cpu: .1, mem: 24, disk: 0, net: 0, gpu: .1, path: "C:\\Windows\\System32\\sihost.exe", user: "DESKTOP-DEMO\\demo", threads: 18, handles: 520 },
+  { pid: 3640, name: "taskhostw.exe", exe: "taskhostw.exe", cls: "gear", group: "bg", cpu: .1, mem: 28, disk: .1, net: 0, gpu: 0, path: "C:\\Windows\\System32\\taskhostw.exe", user: "DESKTOP-DEMO\\demo", threads: 14, handles: 420 },
+  { pid: 4210, name: "RuntimeBroker.exe", exe: "RuntimeBroker.exe", cls: "gear", group: "bg", cpu: .1, mem: 32, disk: 0, net: 0, gpu: 0, path: "C:\\Windows\\System32\\RuntimeBroker.exe", user: "DESKTOP-DEMO\\demo", threads: 16, handles: 480 },
+  { pid: 4460, name: "RuntimeBroker.exe", exe: "RuntimeBroker.exe", cls: "gear", group: "bg", cpu: 0, mem: 18, disk: 0, net: 0, gpu: 0, path: "C:\\Windows\\System32\\RuntimeBroker.exe", user: "DESKTOP-DEMO\\demo", threads: 10, handles: 300 },
+  { pid: 4880, name: "SearchHost.exe", exe: "SearchHost.exe", cls: "search", group: "bg", cpu: .4, mem: 96, disk: .2, net: 0, gpu: .2, path: "C:\\Windows\\SystemApps\\MicrosoftWindows.SearchHost\\SearchHost.exe", user: "DESKTOP-DEMO\\demo", threads: 24, handles: 760 },
+  { pid: 5140, name: "StartMenuExperienceHost.exe", exe: "StartMenuExperienceHost.exe", cls: "gear", group: "bg", cpu: .2, mem: 84, disk: 0, net: 0, gpu: .3, path: "C:\\Windows\\SystemApps\\MicrosoftWindows.StartMenuExperienceHost\\StartMenuExperienceHost.exe", user: "DESKTOP-DEMO\\demo", threads: 22, handles: 680 },
+  { pid: 5390, name: "TextInputHost.exe", exe: "TextInputHost.exe", cls: "gear", group: "bg", cpu: 0, mem: 38, disk: 0, net: 0, gpu: .1, path: "C:\\Windows\\SystemApps\\MicrosoftWindows.InputApp\\TextInputHost.exe", user: "DESKTOP-DEMO\\demo", threads: 18, handles: 520 },
+  { pid: 5620, name: "SecurityHealthService.exe", exe: "SecurityHealthService.exe", cls: "shield", group: "bg", cpu: .2, mem: 48, disk: .1, net: 0, gpu: 0, path: "C:\\Windows\\System32\\SecurityHealthService.exe", user: "NT AUTHORITY\\SYSTEM", threads: 14, handles: 440 },
+  { pid: 5904, name: "MsMpEng.exe", exe: "MsMpEng.exe", cls: "shield", group: "bg", cpu: 1.4, mem: 186, disk: 1.6, net: 0, gpu: 0, path: "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\MsMpEng.exe", user: "NT AUTHORITY\\SYSTEM", threads: 46, handles: 1500 },
+  { pid: 6150, name: "NisSrv.exe", exe: "NisSrv.exe", cls: "shield", group: "bg", cpu: .2, mem: 42, disk: .2, net: .6, gpu: 0, path: "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\NisSrv.exe", user: "NT AUTHORITY\\NETWORK SERVICE", threads: 18, handles: 560 },
+  { pid: 6400, name: "OneDrive.exe", exe: "OneDrive.exe", cls: "cloud", group: "bg", cpu: .5, mem: 118, disk: .4, net: 1.4, gpu: 0, path: "C:\\ Users\\demo\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe", user: "DESKTOP-DEMO\\demo", threads: 34, handles: 1100 },
+  { pid: 6680, name: "SearchIndexer.exe", exe: "SearchIndexer.exe", cls: "search", group: "bg", cpu: .8, mem: 62, disk: 2.2, net: 0, gpu: 0, path: "C:\\Windows\\System32\\SearchIndexer.exe", user: "NT AUTHORITY\\SYSTEM", threads: 26, handles: 900 },
+  { pid: 6920, name: "audiodg.exe", exe: "audiodg.exe", cls: "service", group: "bg", cpu: .2, mem: 22, disk: 0, net: 0, gpu: 0, path: "C:\\Windows\\System32\\audiodg.exe", user: "NT AUTHORITY\\LOCAL SERVICE", threads: 8, handles: 260 },
+  { pid: 7140, name: "spoolsv.exe", exe: "spoolsv.exe", cls: "service", group: "bg", cpu: 0, mem: 18, disk: 0, net: 0, gpu: 0, path: "C:\\Windows\\System32\\spoolsv.exe", user: "NT AUTHORITY\\SYSTEM", threads: 12, handles: 360 },
+  { pid: 7360, name: "postgres.exe", exe: "postgres.exe", cls: "service", group: "bg", cpu: .9, mem: 74, disk: .8, net: .3, gpu: 0, path: "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe", user: "NT AUTHORITY\\NETWORK SERVICE", threads: 14, handles: 480 },
+  { pid: 7580, name: "redis-server.exe", exe: "redis-server.exe", cls: "service", group: "bg", cpu: .3, mem: 14, disk: .2, net: .2, gpu: 0, path: "C:\\Program Files\\Redis\\redis-server.exe", user: "NT AUTHORITY\\NETWORK SERVICE", threads: 6, handles: 220 },
+  { pid: 7820, name: "WmiPrvSE.exe", exe: "WmiPrvSE.exe", cls: "gear", group: "bg", cpu: .2, mem: 26, disk: .1, net: 0, gpu: 0, path: "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe", user: "NT AUTHORITY\\SYSTEM", threads: 10, handles: 340 },
+  { pid: 8096, name: "dotnet.exe", exe: "dotnet.exe", cls: "code", group: "bg", cpu: .6, mem: 112, disk: .3, net: 0, gpu: 0, path: "C:\\Program Files\\dotnet\\dotnet.exe", user: "DESKTOP-DEMO\\demo", threads: 18, handles: 620 },
+  { pid: 8340, name: "explorer.exe", exe: "explorer.exe", cls: "folder", group: "bg", cpu: 0, mem: 22, disk: 0, net: 0, gpu: 0, path: "C:\\Windows\\explorer.exe --background", user: "DESKTOP-DEMO\\demo", threads: 8, handles: 260 }
+];
+processes.forEach(p => { p.eff = false; p.priority = "normal"; p.started = "2026-12-24 09:12:04"; p.alive = true; });
+
+const services = [
+  { name: "AppInfo",           display: "Application Information", type: "manual",   running: true  },
+  { name: "AudioSrv",          display: "Windows Audio",           type: "auto",     running: true  },
+  { name: "BITS",              display: "Background Intelligent Transfer Service", type: "manual", running: true },
+  { name: "Dhcp",              display: "DHCP Client",             type: "auto",     running: true  },
+  { name: "Dnscache",          display: "DNS Client",              type: "auto",     running: true  },
+  { name: "Docker",            display: "Docker Desktop Service",  type: "auto",     running: true  },
+  { name: "EventLog",          display: "Windows Event Log",       type: "auto",     running: true  },
+  { name: "LanmanServer",      display: "Server",                  type: "auto",     running: true  },
+  { name: "LanmanWorkstation", display: "Workstation",             type: "auto",     running: true  },
+  { name: "MpsSvc",            display: "Windows Defender Firewall", type: "auto",   running: true  },
+  { name: "postgresql-x64-17", display: "PostgreSQL 17 Server",    type: "auto",     running: true  },
+  { name: "Schedule",          display: "Task Scheduler",          type: "auto",     running: true  },
+  { name: "Spooler",           display: "Print Spooler",           type: "auto",     running: true  },
+  { name: "TermService",       display: "Remote Desktop Services", type: "manual",   running: false },
+  { name: "W32Time",           display: "Windows Time",            type: "manual",   running: false },
+  { name: "WSearch",           display: "Windows Search",          type: "auto",     running: true  },
+  { name: "WinDefend",         display: "Microsoft Defender Antivirus Service", type: "auto", running: true },
+  { name: "WlanSvc",           display: "WLAN AutoConfig",         type: "manual",   running: false },
+  { name: "Zentyal",           display: "Redis Cache (demo)",      type: "manual",   running: false }
+];
+
+/* ---------- simulation ---------- */
+const SPAN = 60;
+let tick = 0, paused = false;
+const sysHistory = [];                    // {t, cpu, mem, disk, net, gpu}
+
+function sample(t){
+  const base = 22 + noise(1, t) * 9 + Math.max(0, noise(2, t * .31)) * 22;
+  const burst = noise(3, Math.floor(t / 17)) > .82 ? 14 : 0;
+  const cpu = clamp(base + burst + noise(4, t) * 3, 3, 99);
+  const memGb = clamp(14.2 + noise(5, t) * .5 + Math.sin(t / 23) * .8, 4, 30);
+  const disk = clamp(4 + Math.max(0, noise(6, t)) * 22 + burst, 0, 100);
+  const read = 8 + Math.max(0, noise(7, t)) * 84;
+  const write = 4 + Math.max(0, noise(8, t)) * 46;
+  const rx = 0.8 + Math.max(0, noise(9, t)) * 7.4;
+  const tx = 0.2 + Math.max(0, noise(10, t)) * 2.1;
+  const gpu = clamp(6 + Math.max(0, noise(11, t)) * 26 + noise(12, t * .7) * 5, 0, 99);
+  const temp = 48 + cpu * .18 + noise(13, t) * 2;
+  const power = 26 + cpu * .8 + noise(14, t) * 3;
+  const pClock = 3.1 + cpu * 0.021 + noise(15, t) * .08;
+  const eClock = 2.2 + cpu * 0.014 + noise(16, t) * .05;
+  return { cpu, memGb, disk, read, write, rx, tx, gpu, temp, power, pClock, eClock };
+}
+
+function coreLoad(index, t){
+  const p = index < 12;                                   // 12 logical P, 8 logical E
+  const sys = sample(t).cpu / 100;
+  const bias = p ? .22 : -.1;
+  return clamp((sys * 100 * (p ? 1.05 : .8)) + noise(20 + index, t) * (p ? 22 : 14) + bias * 40, 1, 100);
+}
+
+function procCpu(p, t){
+  if (!p.alive) return 0;
+  const s = sample(t);
+  const jitter = 1 + noise(p.pid, t) * .45;
+  const boost = p.eff ? .55 : 1;
+  const pri = p.priority === "low" ? .8 : 1;
+  return Math.max(0, p.cpu * (s.cpu / 26) * jitter * boost * pri);
+}
+function procMem(p, t){ return p.alive ? Math.max(0, p.mem * (1 + noise(p.pid + 7, t) * .04)) : 0; }
+function procVal(p, key, t){
+  if (!p.alive) return 0;
+  const s = sample(t);
+  if (key === "disk") return p.disk ? p.disk * (s.disk / 14) * (1 + noise(p.pid + 3, t) * .5) : 0;
+  if (key === "net")  return p.net  ? p.net  * (s.rx / 3.2) * (1 + noise(p.pid + 5, t) * .5) : 0;
+  if (key === "gpu")  return p.gpu  ? p.gpu  * (s.gpu / 12) * (1 + noise(p.pid + 9, t) * .5) : 0;
+  return 0;
+}
+
+/* ---------- ui state ---------- */
+const state = {
+  tab: "processes",
+  sort: "cpu",
+  query: "",
+  svcQuery: "",
+  range: "1h",
+  picked: null,
+  selectedPid: null
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const glyphLetter = p => {
+  const map = { browser: "E", code: "VS", folder: "▤", terminal: ">_", paint: "▨", note: "✎", calc: "±", music: "♪", chat: "✉", game: "▶", cloud: "☁", node: "JS", kernel: "◈", service: "⚙", shield: "⛨", search: "⌕", gear: "⚙" };
+  return map[p.cls] || p.name.slice(0, 2).toUpperCase();
+};
+const heatStyle = pct => {
+  // Argus heat: percent minimum 1, full 40, opacity 0.34
+  const a = pct <= 1 ? 0 : clamp((pct - 1) / (40 - 1), 0, 1) * 0.34;
+  return a > 0.005 ? `background:rgb(var(--heat) / ${a.toFixed(3)});` : "";
+};
+const memText = mb => mb >= 1024 ? fmt1(mb / 1024) + " GB" : Math.round(mb) + " MB";
+
+function toast(msg){
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("on"), 1900);
+}
+
+/* ---------- processes page ---------- */
+function visibleProcesses(){
+  const q = state.query.trim().toLowerCase();
+  let list = processes.filter(p => p.alive && (!q || p.name.toLowerCase().includes(q) || String(p.pid).startsWith(q) || p.exe.toLowerCase().includes(q)));
+  const t = tick;
+  const key = state.sort;
+  list.sort((a, b) => {
+    if (key === "name") return a.name.localeCompare(b.name);
+    if (key === "mem") return procMem(b, t) - procMem(a, t);
+    return procCpu(b, t) - procCpu(a, t);
+  });
+  return list;
+}
+
+function renderProcessesShell(){
+  const el = $("#page-processes");
+  el.innerHTML = `
+    <div class="pagehead"><h1 data-t="p.title"></h1><p data-t="p.sub"></p></div>
+    <div class="searchwrap">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="procSearch" type="search" autocomplete="off" spellcheck="false" aria-label="search">
+      </div>
+    </div>
+    <div class="chips" id="sortChips">
+      <button class="chip" data-sort="cpu" data-t="p.sort.cpu"></button>
+      <button class="chip" data-sort="mem" data-t="p.sort.mem"></button>
+      <button class="chip" data-sort="name" data-t="p.sort.name"></button>
+    </div>
+    <div class="summary" id="procSummary"></div>
+    <div class="rows" id="procRows"></div>
+    <div class="note" data-t="note"></div>`;
+  const input = el.querySelector("#procSearch");
+  input.value = state.query;
+  input.addEventListener("input", e => { state.query = e.target.value; renderProcessList(); });
+  el.querySelectorAll("#sortChips .chip").forEach(b => b.addEventListener("click", () => {
+    state.sort = b.dataset.sort; syncChips(); renderProcessList();
+  }));
+}
+
+function syncChips(){
+  document.querySelectorAll("#sortChips .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort)));
+}
+
+function groupHtml(list){
+  const apps = list.filter(p => p.group === "app");
+  const bg = list.filter(p => p.group === "bg");
+  let html = "";
+  if (apps.length){
+    html += `<div class="grouph">${esc(T("p.group.apps"))} · ${apps.length}</div>`;
+    html += apps.map(rowHtml).join("");
+  }
+  if (bg.length){
+    html += `<div class="grouph">${esc(T("p.group.bg"))} · ${bg.length}</div>`;
+    html += bg.map(rowHtml).join("");
+  }
+  return html;
+}
+
+function rowHtml(p){
+  const t = tick;
+  const cpu = procCpu(p, t), mem = procMem(p, t);
+  const marks = (p.eff ? `<span class="tag">${esc(T("p.efficiency"))}</span>` : "") +
+                (p.priority === "low" ? `<span class="tag">${esc(T("p.lowTag"))}</span>` : "");
+  return `<button class="row" data-pid="${p.pid}" role="listitem">
+    <span class="glyph" aria-hidden="true">${esc(glyphLetter(p))}</span>
+    <span class="rname"><b>${esc(p.name)}${marks}</b><span>${p.pid}</span></span>
+    <span class="rcpu" style="${heatStyle(cpu)}">${fmt1(cpu)}%</span>
+    <span class="rmem">${memText(mem)}</span>
+  </button>`;
+}
+
+function renderProcessList(){
+  const list = visibleProcesses();
+  const t = tick;
+  const s = sample(t);
+  const rowBox = $("#procRows");
+  if (!rowBox) return;
+  rowBox.innerHTML = list.length ? groupHtml(list) : `<div class="empty">${esc(T("p.empty"))}</div>`;
+  const sum = $("#procSummary");
+  if (sum) sum.innerHTML = `<span>${T("p.sum", { n: processes.filter(p => p.alive).length, cpu: fmt0(s.cpu), mem: fmt1(s.memGb) })}</span>`;
+  // live-update numbers without rebuilding DOM order
+  rowBox.querySelectorAll(".row").forEach(row => {
+    const p = processes.find(x => x.pid === +row.dataset.pid);
+    if (!p) return;
+    const cpu = procCpu(p, t), mem = procMem(p, t);
+    const c = row.querySelector(".rcpu"), m = row.querySelector(".rmem");
+    c.textContent = fmt1(cpu) + "%"; c.setAttribute("style", heatStyle(cpu));
+    m.textContent = memText(mem);
+  });
+}
+
+function openSheet(pid){
+  const p = processes.find(x => x.pid === pid);
+  if (!p) return;
+  state.selectedPid = pid;
+  renderSheet();
+  $("#sheet").classList.add("on");
+  $("#scrim").classList.add("on");
+}
+function closeSheet(){
+  state.selectedPid = null;
+  $("#sheet").classList.remove("on");
+  $("#scrim").classList.remove("on");
+}
+
+function renderSheet(){
+  const p = processes.find(x => x.pid === state.selectedPid);
+  if (!p) return;
+  const t = tick;
+  const cpu = procCpu(p, t), mem = procMem(p, t);
+  $("#sheetBody").innerHTML = `
+    <div class="sheet-head">
+      <span class="glyph" aria-hidden="true">${esc(glyphLetter(p))}</span>
+      <div style="min-width:0">
+        <h3 id="sheetTitle">${esc(p.name)}</h3>
+        <p>${esc(p.exe)} · PID ${p.pid}</p>
+      </div>
+    </div>
+    <dl class="kv">
+      <div><dt>${esc(T("k.cpu"))}</dt><dd>${fmt1(cpu)}%</dd></div>
+      <div><dt>${esc(T("k.mem"))}</dt><dd>${memText(mem)}</dd></div>
+      <div><dt>${esc(T("k.disk"))}</dt><dd>${fmt1(procVal(p, "disk", t))}%</dd></div>
+      <div><dt>${esc(T("k.net"))}</dt><dd>${fmt1(procVal(p, "net", t))} Mbps</dd></div>
+      <div><dt>${esc(T("k.gpu"))}</dt><dd>${fmt1(procVal(p, "gpu", t))}%</dd></div>
+      <div><dt>${esc(T("k.threads"))}</dt><dd>${p.threads}</dd></div>
+    </dl>
+    <dl class="facts">
+      <div><dt>${esc(T("k.path"))}</dt><dd>${esc(p.path)}</dd></div>
+      <div><dt>${esc(T("k.user"))}</dt><dd>${esc(p.user)}</dd></div>
+      <div><dt>${esc(T("k.threads"))} / ${esc(T("k.handles"))}</dt><dd>${p.threads} / ${p.handles}</dd></div>
+      <div><dt>${esc(T("k.status"))}</dt><dd>${p.eff ? esc(T("p.efficiency")) : esc(T("s.status.run"))}</dd></div>
+    </dl>
+    <div class="sheet-actions">
+      <button class="act primary" id="actEff">${esc(T(p.eff ? "p.efficiencyOn" : "p.efficiency"))}</button>
+      <button class="act" id="actPri">${esc(T("p.priority"))}</button>
+      <button class="act danger" id="actEnd">${esc(T("p.end"))}</button>
+    </div>`;
+  $("#actEff").addEventListener("click", () => {
+    p.eff = !p.eff;
+    toast(T(p.eff ? "p.effOn" : "p.effOff", { name: p.name }));
+    renderSheet(); renderProcessList();
+  });
+  $("#actPri").addEventListener("click", () => {
+    p.priority = "low";
+    toast(T("p.priLow", { name: p.name }));
+    renderSheet(); renderProcessList();
+  });
+  $("#actEnd").addEventListener("click", () => {
+    p.alive = false;
+    closeSheet();
+    toast(T("p.killed", { name: p.name }));
+    renderProcessList();
+  });
+}
+
+/* ---------- performance page ---------- */
+function renderPerformanceShell(){
+  const el = $("#page-performance");
+  el.innerHTML = `
+    <div class="pagehead"><h1 data-t="f.title"></h1><p data-t="f.sub"></p></div>
+    <div class="perf-top">
+      <div class="perf-cpu">
+        <div class="big"><b id="cpuBig">0</b><span>%</span></div>
+        <div class="lbl"><span data-t="f.cpu"></span><br><span id="cpuSub">—</span></div>
+      </div>
+      <canvas class="spark" id="cpuSpark" aria-label="CPU 60s"></canvas>
+      <dl class="stats">
+        <div><dt data-t="f.speed"></dt><dd id="statSpeed">—</dd></div>
+        <div><dt data-t="f.temp"></dt><dd id="statTemp">—</dd></div>
+        <div><dt data-t="f.power"></dt><dd id="statPower">—</dd></div>
+      </dl>
+    </div>
+    <div class="cores">
+      <h2 id="coresTitle"></h2>
+      <div class="coregrid" id="coreGrid"></div>
+      <div class="legend"><span data-t="f.pcore"></span><span data-t="f.ecore"></span></div>
+    </div>
+    <div class="cards">
+      <div class="card" id="cardMem">
+        <div class="card-head"><h2 data-t="f.memory"></h2><span class="v" id="memV">—</span></div>
+        <div class="meter"><b id="memBar" style="background:var(--mem);width:0"></b></div>
+        <div class="minis">
+          <div class="mini"><div class="k" data-t="f.used"></div><div class="v" id="memUsed">—</div></div>
+          <div class="mini"><div class="k" data-t="f.available"></div><div class="v" id="memAvail">—</div></div>
+          <div class="mini"><div class="k" data-t="f.committed"></div><div class="v" id="memCommitted">—</div></div>
+        </div>
+      </div>
+      <div class="card" id="cardDisk">
+        <div class="card-head"><h2 data-t="f.disk"></h2><span class="v" id="diskV">—</span></div>
+        <div class="meter"><b id="diskBar" style="background:var(--io);width:0"></b></div>
+        <div class="minis">
+          <div class="mini"><div class="k" data-t="f.active"></div><div class="v" id="diskActive">—</div></div>
+          <div class="mini"><div class="k" data-t="f.read"></div><div class="v" id="diskRead">—</div></div>
+          <div class="mini"><div class="k" data-t="f.write"></div><div class="v" id="diskWrite">—</div></div>
+        </div>
+      </div>
+      <div class="card" id="cardNet">
+        <div class="card-head"><h2 data-t="f.net"></h2><span class="v" id="netV">—</span></div>
+        <div class="minis">
+          <div class="mini"><div class="k" data-t="f.send"></div><div class="v" id="netTx">—</div></div>
+          <div class="mini"><div class="k" data-t="f.recv"></div><div class="v" id="netRx">—</div></div>
+        </div>
+      </div>
+      <div class="card" id="cardGpu">
+        <div class="card-head"><h2 data-t="f.gpu"></h2><span class="v" id="gpuV">—</span></div>
+        <div class="meter"><b id="gpuBar" style="background:var(--gpu);width:0"></b></div>
+        <div class="minis">
+          <div class="mini"><div class="k" data-t="f.engine"></div><div class="v" id="gpuEngine">—</div></div>
+          <div class="mini"><div class="k" data-t="f.memVram"></div><div class="v" id="gpuVram">—</div></div>
+        </div>
+      </div>
+    </div>`;
+  const grid = el.querySelector("#coreGrid");
+  grid.innerHTML = Array.from({ length: 20 }, (_, i) =>
+    `<div class="core"><span>${i < 12 ? "P" + (i + 1) : "E" + (i - 11)}</span><i><b></b></i></div>`).join("");
+}
+
+const css = name => getComputedStyle(root).getPropertyValue(name).trim();
+let sparkDpr = 1;
+
+function drawSpark(){
+  const c = $("#cpuSpark");
+  if (!c) return;
+  const dpr = sparkDpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== w * dpr || c.height !== h * dpr){ c.width = w * dpr; c.height = h * dpr; }
+  const g = c.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  const stroke = css("--cpu"), grid = css("--stroke");
+  g.strokeStyle = grid; g.lineWidth = 1;
+  for (let i = 1; i < 4; i++){
+    const y = Math.round(h * i / 4) + .5;
+    g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+  }
+  const pts = sysHistory.length ? sysHistory.map(s => s.cpu) : [0];
+  const max = 100;
+  const x = i => w - (pts.length - 1 - i) * (w / (SPAN - 1));
+  g.beginPath();
+  pts.forEach((v, i) => {
+    const px = x(i), py = h - (clamp(v, 0, max) / max) * (h - 4) - 2;
+    i ? g.lineTo(px, py) : g.moveTo(px, py);
+  });
+  g.strokeStyle = stroke; g.lineWidth = 1.8; g.lineJoin = "round"; g.stroke();
+  g.lineTo(x(pts.length - 1), h); g.lineTo(x(0), h); g.closePath();
+  g.globalAlpha = .16;
+  g.fillStyle = stroke;
+  g.fill();
+  g.globalAlpha = 1;
+}
+
+function updatePerformance(){
+  const s = sample(tick);
+  const big = $("#cpuBig"); if (!big) return;
+  big.textContent = fmt0(s.cpu);
+  $("#cpuSub").textContent = T("f.sub");
+  $("#statSpeed").textContent = fmt1(s.pClock) + " " + T("f.ghz");
+  $("#statTemp").textContent = fmt0(s.temp) + " " + T("f.c");
+  $("#statPower").textContent = fmt0(s.power) + " " + T("f.w");
+  drawSpark();
+  $("#coresTitle").textContent = T("f.cores", { n: 20 });
+  document.querySelectorAll("#coreGrid .core").forEach((el, i) => {
+    const v = coreLoad(i, tick);
+    el.querySelector("b").style.width = v.toFixed(0) + "%";
+  });
+  const memUsed = s.memGb, memAvail = TOTAL_MEM_GB - memUsed;
+  $("#memV").textContent = `${fmt1(memUsed)} / ${TOTAL_MEM_GB} GB (${fmt0(memUsed / TOTAL_MEM_GB * 100)}%)`;
+  $("#memBar").style.width = (memUsed / TOTAL_MEM_GB * 100).toFixed(1) + "%";
+  $("#memUsed").textContent = fmt1(memUsed) + " GB";
+  $("#memAvail").textContent = fmt1(memAvail) + " GB";
+  $("#memCommitted").textContent = fmt1(memUsed + 4.6) + " GB";
+  $("#diskV").textContent = fmt0(s.disk) + "%";
+  $("#diskBar").style.width = s.disk.toFixed(1) + "%";
+  $("#diskActive").textContent = fmt0(s.disk) + "%";
+  $("#diskRead").textContent = fmt1(s.read) + " MB/s";
+  $("#diskWrite").textContent = fmt1(s.write) + " MB/s";
+  $("#netV").textContent = fmt1(s.rx + s.tx) + " Mbps";
+  $("#netRx").textContent = fmt1(s.rx) + " Mbps";
+  $("#netTx").textContent = fmt1(s.tx) + " Mbps";
+  $("#gpuV").textContent = fmt0(s.gpu) + "%";
+  $("#gpuBar").style.width = s.gpu.toFixed(1) + "%";
+  $("#gpuEngine").textContent = fmt0(clamp(s.gpu * .8 + noise(41, tick) * 6, 0, 100)) + "%";
+  $("#gpuVram").textContent = fmt1(2.4 + s.gpu * .02) + " GB";
+}
+
+/* ---------- history page ---------- */
+const RANGES = {
+  "1h":  { points: 60,  tick: 60 * 1000,     label: "h.1h" },
+  "24h": { points: 96,  tick: 15 * 60 * 1000, label: "h.24h" },
+  "3d":  { points: 72,  tick: 60 * 60 * 1000, label: "h.3d" },
+  "7d":  { points: 84,  tick: 2 * 60 * 60 * 1000, label: "h.7d" }
+};
+let histSeries = [];
+
+function buildHistory(range){
+  const spec = RANGES[range];
+  const now = Date.now();
+  const out = [];
+  for (let i = spec.points - 1; i >= 0; i--){
+    const time = now - i * spec.tick;
+    const phase = (now - time) / (spec.tick * spec.points);
+    const seed = Math.floor((now - time) / spec.tick) * 0.017;
+    const base = 26 + noise(101 + range.length, seed) * 10;
+    const work = 16 * Math.max(0, Math.sin(phase * Math.PI * 2 * (range === "7d" ? 3 : 1.5) + 1.1));
+    const spike = noise(131 + range.length, seed * 3.7) > .78 ? 22 + noise(151, seed) * 8 : 0;
+    out.push({ time, cpu: clamp(base + work + spike + noise(171, seed * 1.3) * 5, 3, 99) });
+  }
+  histSeries = out;
+  if (!state.picked) state.picked = out.length - 1;
+  state.picked = clamp(state.picked, 0, out.length - 1);
+}
+
+function renderHistoryShell(){
+  const el = $("#page-history");
+  el.innerHTML = `
+    <div class="pagehead"><h1 data-t="h.title"></h1><p data-t="h.sub"></p></div>
+    <div class="chips" id="rangeChips">
+      ${Object.keys(RANGES).map(r => `<button class="chip" data-range="${r}" data-t="${RANGES[r].label}"></button>`).join("")}
+    </div>
+    <div class="hist-chart"><canvas id="histCanvas" aria-label="CPU history"></canvas></div>
+    <div class="hist-read" id="histRead"></div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-head"><h2 data-t="h.sub"></h2><span class="k" id="histStats"></span></div>
+        <div class="legend">
+          <span><i style="background:var(--cpu)"></i><span data-t="f.cpu"></span></span>
+        </div>
+      </div>
+    </div>`;
+  el.querySelectorAll("#rangeChips .chip").forEach(b => b.addEventListener("click", () => {
+    state.range = b.dataset.range;
+    state.picked = null;
+    buildHistory(state.range);
+    syncRange(); drawHistory(); renderHistoryRead();
+  }));
+  const cv = el.querySelector("#histCanvas");
+  const pick = ev => {
+    const rect = cv.getBoundingClientRect();
+    const x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+    const idx = Math.round(clamp(x / rect.width, 0, 1) * (histSeries.length - 1));
+    state.picked = idx;
+    drawHistory(); renderHistoryRead();
+  };
+  cv.addEventListener("pointerdown", pick);
+  cv.addEventListener("pointermove", ev => { if (ev.buttons || ev.pointerType === "touch") pick(ev); });
+}
+
+function syncRange(){
+  document.querySelectorAll("#rangeChips .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.range === state.range)));
+}
+
+function drawHistory(){
+  const cv = $("#histCanvas");
+  if (!cv || !histSeries.length) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== w * dpr || cv.height !== h * dpr){ cv.width = w * dpr; cv.height = h * dpr; }
+  const g = cv.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  const padL = 12, padR = 12, padT = 12, padB = 22;
+  const iw = w - padL - padR, ih = h - padT - padB;
+  const stroke = css("--cpu"), gridc = css("--stroke"), ink3 = css("--ink-3");
+  g.strokeStyle = gridc; g.lineWidth = 1;
+  for (let i = 0; i <= 4; i++){
+    const y = Math.round(padT + ih * i / 4) + .5;
+    g.beginPath(); g.moveTo(padL, y); g.lineTo(w - padR, y); g.stroke();
+  }
+  const n = histSeries.length;
+  const x = i => padL + (n === 1 ? iw / 2 : i * iw / (n - 1));
+  const y = v => padT + ih - clamp(v, 0, 100) / 100 * ih;
+  g.beginPath();
+  histSeries.forEach((p, i) => i ? g.lineTo(x(i), y(p.cpu)) : g.moveTo(x(i), y(p.cpu)));
+  g.strokeStyle = stroke; g.lineWidth = 1.8; g.lineJoin = "round"; g.stroke();
+  g.lineTo(x(n - 1), padT + ih); g.lineTo(x(0), padT + ih); g.closePath();
+  g.globalAlpha = .16; g.fillStyle = stroke; g.fill(); g.globalAlpha = 1;
+  // x labels
+  g.fillStyle = ink3; g.font = `10px ${css("--font")}`; g.textBaseline = "top";
+  const labelEvery = Math.ceil(n / 4);
+  for (let i = 0; i < n; i += labelEvery){
+    const d = new Date(histSeries[i].time);
+    const txt = state.range === "1h" || state.range === "24h"
+      ? `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`
+      : `${d.getMonth() + 1}/${d.getDate()}`;
+    const tw = g.measureText(txt).width;
+    g.fillText(txt, clamp(x(i) - tw / 2, 2, w - tw - 2), padT + ih + 6);
+  }
+  // picked marker
+  const pi = clamp(state.picked ?? n - 1, 0, n - 1);
+  const px = x(pi), py = y(histSeries[pi].cpu);
+  g.strokeStyle = stroke; g.globalAlpha = .5; g.setLineDash([3, 3]);
+  g.beginPath(); g.moveTo(px, padT); g.lineTo(px, padT + ih); g.stroke();
+  g.setLineDash([]); g.globalAlpha = 1;
+  g.fillStyle = stroke; g.beginPath(); g.arc(px, py, 4, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = css("--solid"); g.lineWidth = 2; g.stroke();
+  // stats
+  const avg = histSeries.reduce((a, b) => a + b.cpu, 0) / n;
+  const peak = Math.max(...histSeries.map(p => p.cpu));
+  const stats = $("#histStats");
+  if (stats) stats.textContent = `${T("h.avg")} ${fmt0(avg)}% · ${T("h.peak")} ${fmt0(peak)}%`;
+}
+
+function renderHistoryRead(){
+  const box = $("#histRead");
+  if (!box || !histSeries.length) return;
+  const i = clamp(state.picked ?? histSeries.length - 1, 0, histSeries.length - 1);
+  const p = histSeries[i];
+  const d = new Date(p.time);
+  const pad = v => String(v).padStart(2, "0");
+  const when = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  // busiest processes at that time (deterministic from the point's own cpu)
+  const cand = processes.filter(x => x.alive && x.group === "app");
+  const byName = new Map();
+  cand.forEach(x => {
+    const v = clamp((p.cpu / 100) * x.cpu * 26 * (1 + noise(x.pid + i, i) * .5), .1, 100);
+    byName.set(x.name, (byName.get(x.name) || 0) + v);
+  });
+  const ranked = [...byName.entries()].map(([name, v]) => ({ name, v: clamp(v, .1, 100) }))
+    .sort((a, b) => b.v - a.v).slice(0, 5);
+  box.innerHTML = `
+    <div class="when"><b>${esc(when)}</b><span>${esc(T("f.cpu"))} ${fmt0(p.cpu)}%</span></div>
+    <p class="hint">${esc(T("h.tap"))}</p>
+    <ol>
+      ${ranked.map(r => `<li><span>${esc(r.name)}</span><span>${T("h.share", { v: fmt1(r.v) })}</span></li>`).join("")}
+    </ol>`;
+}
+
+/* ---------- services page ---------- */
+function renderServicesShell(){
+  const el = $("#page-services");
+  el.innerHTML = `
+    <div class="pagehead"><h1 data-t="s.title"></h1><p data-t="s.sub"></p></div>
+    <div class="searchwrap">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="svcSearch" type="search" autocomplete="off" spellcheck="false" aria-label="search">
+      </div>
+    </div>
+    <div class="summary" id="svcSummary"></div>
+    <div class="rows" id="svcRows"></div>`;
+  const input = el.querySelector("#svcSearch");
+  input.value = state.svcQuery;
+  input.addEventListener("input", e => { state.svcQuery = e.target.value; renderServices(); });
+}
+
+function renderServices(){
+  const q = state.svcQuery.trim().toLowerCase();
+  const list = services.filter(s => !q || s.display.toLowerCase().includes(q) || s.name.toLowerCase().includes(q));
+  const running = services.filter(s => s.running).length;
+  const sum = $("#svcSummary");
+  if (sum) sum.innerHTML = `<span>${esc(T("s.running", { r: running, n: services.length }))}</span>`;
+  const box = $("#svcRows");
+  if (!box) return;
+  box.innerHTML = list.length ? list.map((s, i) => {
+    const idx = services.indexOf(s);
+    return `<div class="svc-row">
+      <span class="dot ${s.running ? "run" : ""}"></span>
+      <span class="info"><b>${esc(s.display)}</b><span>${esc(s.name)} · ${esc(T("s." + s.type))} · ${esc(T(s.running ? "s.status.run" : "s.status.stop"))}</span></span>
+      <button class="svc-act" data-i="${idx}" type="button">${esc(T(s.running ? "s.stop" : "s.start"))}</button>
+    </div>`;
+  }).join("") : `<div class="empty">${esc(T("s.empty"))}</div>`;
+  box.querySelectorAll(".svc-act").forEach(b => b.addEventListener("click", () => {
+    const s = services[+b.dataset.i];
+    s.running = !s.running;
+    toast(T(s.running ? "s.started" : "s.stopped", { name: s.display }));
+    renderServices();
+  }));
+}
+
+/* ---------- static text refresh ---------- */
+function applyStatic(){
+  document.documentElement.lang = lang;
+  document.getElementById("langBtn").textContent = lang.toUpperCase();
+  document.getElementById("hostline").textContent = T("host");
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const k = el.dataset.t;
+    el.innerHTML = k === "note" ? T("note") : esc(T(k));
+  });
+  document.getElementById("pauseBtn").setAttribute("aria-label", T(paused ? "resume" : "pause"));
+  document.getElementById("pauseBtn").title = T(paused ? "resume" : "pause");
+  document.getElementById("themeBtn").setAttribute("aria-label", T("theme"));
+  document.getElementById("langBtn").setAttribute("aria-label", T("lang"));
+  const ps = document.getElementById("procSearch"), ss = document.getElementById("svcSearch");
+  if (ps) ps.placeholder = T("p.search");
+  if (ss) ss.placeholder = T("s.search");
+}
+
+function rerenderAll(){
+  renderProcessesShell();
+  renderPerformanceShell();
+  renderHistoryShell();
+  renderServicesShell();
+  buildHistory(state.range);
+  applyStatic();
+  syncChips(); syncRange();
+  renderProcessList(); renderServices(); updatePerformance(); drawHistory(); renderHistoryRead();
+}
+
+/* ---------- wiring ---------- */
+function setTab(tab){
+  state.tab = tab;
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "page-" + tab));
+  $("#main").scrollTop = 0;
+  if (tab === "performance") { updatePerformance(); }
+  if (tab === "history") { drawHistory(); renderHistoryRead(); }
+  if (tab === "services") { renderServices(); }
+  if (tab === "processes") { renderProcessList(); }
+}
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+$("#scrim").addEventListener("click", closeSheet);
+$("#pauseBtn").addEventListener("click", () => {
+  paused = !paused;
+  $("#pauseBtn").setAttribute("aria-pressed", String(paused));
+  applyStatic();
+  toast(paused ? "⏸ " + T("pause") : "▶ " + T("resume"));
+});
+$("#themeBtn").addEventListener("click", () => {
+  theme = theme === "dark" ? "light" : "dark";
+  localStorage.setItem("argus.theme", theme);
+  applyTheme();
+  updatePerformance(); drawHistory();
+});
+$("#langBtn").addEventListener("click", () => {
+  lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+  localStorage.setItem("argus.lang", lang);
+  rerenderAll();
+});
+document.addEventListener("click", ev => {
+  const row = ev.target.closest(".row[data-pid]");
+  if (row) openSheet(+row.dataset.pid);
+});
+window.addEventListener("resize", () => { updatePerformance(); drawHistory(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ev => {
+  if (!localStorage.getItem("argus.theme")) { theme = ev.matches ? "dark" : "light"; applyTheme(); updatePerformance(); drawHistory(); }
+});
+
+/* ---------- loop ---------- */
+function frame(){
+  const s = sample(tick);
+  sysHistory.push({ t: tick, ...s });
+  while (sysHistory.length > SPAN) sysHistory.shift();
+  if (state.tab === "processes") renderProcessList();
+  if (state.tab === "performance") updatePerformance();
+  if (state.selectedPid) updateSheetLive();
+}
+function updateSheetLive(){
+  const p = processes.find(x => x.pid === state.selectedPid);
+  const body = $("#sheetBody");
+  if (!p || !body) return;
+  const dds = body.querySelectorAll(".kv dd");
+  if (dds.length < 5) return;
+  const t = tick;
+  dds[0].textContent = fmt1(procCpu(p, t)) + "%";
+  dds[1].textContent = memText(procMem(p, t));
+  dds[2].textContent = fmt1(procVal(p, "disk", t)) + "%";
+  dds[3].textContent = fmt1(procVal(p, "net", t)) + " Mbps";
+  dds[4].textContent = fmt1(procVal(p, "gpu", t)) + "%";
+}
+function tickOnce(){
+  if (!paused){
+    tick++;
+    frame();
+  }
+}
+
+/* init */
+applyTheme();
+rerenderAll();
+setTab("processes");
+for (let i = 0; i < SPAN; i++){ tick = i; sysHistory.push({ t: i, ...sample(i) }); }
+tick = SPAN - 1;
+frame();
+setInterval(tickOnce, 1000);
+</script>
+</body>
+</html>
