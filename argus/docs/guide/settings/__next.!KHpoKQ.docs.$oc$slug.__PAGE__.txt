@@ -1,0 +1,62 @@
+4:"$Sreact.fragment"
+5:"/argus/_next/static/chunks/3pj85pjrbyixo.js"
+6:I[678681,["$5"],"default"]
+7:I[142076,["$5"],"default"]
+c:"/argus/_next/static/chunks/3l1ee9ixcl131.js"
+d:"/argus/_next/static/chunks/35-h_hzw64n_e.js"
+e:"/argus/_next/static/chunks/1aijt39t0rgz6.js"
+f:"/argus/_next/static/chunks/2hquvzljcoga1.js"
+10:"/argus/_next/static/chunks/04z-g_pqdn44g.js"
+11:"/argus/_next/static/chunks/07ll50m1i34vf.js"
+12:"/argus/_next/static/chunks/2w5ptrx_6po3p.js"
+13:"/argus/_next/static/chunks/273gopt-h206a.js"
+14:"/argus/_next/static/chunks/1_xpo5h84a6o5.js"
+15:"/argus/_next/static/chunks/1nm1ateju6f89.js"
+16:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:"MarkdownCopyButton"
+18:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$17"]
+19:"ViewOptionsPopover"
+1a:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1c:I[630015,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"Image"]
+2f:"ViewportBoundary"
+30:I[926908,["$5"],"$2f"]
+31:"MetadataBoundary"
+32:I[926908,["$5"],"$31"]
+33:"$Sreact.suspense"
+34:I[316493,["$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[["$","$L16",null,{"toc":[{"depth":2,"url":"#内核传感器","title":"内核传感器"},{"depth":2,"url":"#ai-访问","title":"AI 访问"},{"depth":2,"url":"#更新","title":"更新"},{"depth":2,"url":"#导入与导出","title":"导入与导出"}],"className":"layout:[--fd-toc-width:--spacing(76)]","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Argus\",\"item\":\"https://argustask.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"稳定版 v0.9.2\",\"item\":\"https://argustask.com/docs/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"设置\",\"item\":\"https://argustask.com/docs/guide/settings/\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"@id\":\"https://argustask.com/docs/guide/settings/#article\",\"headline\":\"设置\",\"description\":\"本页介绍设置页的布局与通用行为。各分组的设置项、取值、默认值与作用分别在子页面中说明，权限分组中的内核传感器与系统任务管理器替换也各有一页。\",\"url\":\"https://argustask.com/docs/guide/settings/\",\"inLanguage\":\"zh-CN\",\"dateModified\":\"2026-12-21\",\"isPartOf\":{\"@id\":\"https://argustask.com/#website\"},\"about\":{\"@id\":\"https://argustask.com/#software\"}}"}}],["$","span",null,{"id":"设置"}],["$","h1",null,{"className":"text-[1.75rem] leading-[1.3] font-bold sm:text-[2rem]","children":"设置"}],false,["$","div",null,{"className":"mb-6 flex flex-row flex-wrap items-center gap-2 border-b pb-6","children":[["$","$L18",null,{"markdownUrl":"/argus/llms.mdx/docs/guide/settings/content.md"}],["$","$L1a",null,{"markdownUrl":"/argus/llms.mdx/docs/guide/settings/content.md","githubUrl":"https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/docs/guide/settings.md","pageUrl":"https://argustask.com/docs/guide/settings/"}]]}],["$","$L1b",null,{"className":"docs-prose flex-1 text-fd-foreground/90","children":[[["$","p",null,{"children":["本页介绍设置页的布局与通用行为。各分组的设置项、取值、默认值与作用分别在子页面中说明，",["$","strong",null,{"children":"权限"}],"分组中的内核传感器与系统任务管理器替换也各有一页。"]}],"\n",["$","p",null,{"children":"设置页左侧列出各分组的完整名称，宽度随界面语言和字号调整，列表最上方提供搜索框，可输入关键词实时筛选当前页面的设置项（按 Ctrl+F 可直接定位到搜索框，按 Esc 清除搜索）。列表跟随滚动标出当前位置，单击分组可直接跳转。窗口较宽时，设置内容随窗口适当加宽，最宽 960 px，其余空间留在两侧；窗口较窄时，设置内容占满可用宽度。"}],"\n",[["$","div",null,{"className":"dark:hidden","children":["$","$L1c",".0",{"sizes":"(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 900px","alt":"设置页：左侧列出语言与外观、启动与后台、快捷键、权限、动画、数据与历史、AI 访问、规则与更新等分组，右侧显示语言与外观分组的界面语言、主题、导航栏位置等设置项","src":{"src":"/argus/_next/static/media/settings-light.1sge3ma3l_ygv.png","width":1602,"height":1001,"blurWidth":8,"blurHeight":5,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAIAAAD38zoCAAAATUlEQVR42jWMSxKAMAhDuf9R2075FXRpEM0iZHgBmmuJCLOcX+6uarQ3K6ZZ5nW/iggwYi4Adz8NMrNAlc36VW+/C9RFdYyJAAYAR34AxXBxz0E/sAUAAAAASUVORK5CYII="},"className":"rounded-lg"}]}],["$","div",null,{"className":"hidden dark:block","children":["$","$L1c",".1",{"sizes":"(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 900px","alt":"设置页：左侧列出语言与外观、启动与后台、快捷键、权限、动画、数据与历史、AI 访问、规则与更新等分组，右侧显示语言与外观分组的界面语言、主题、导航栏位置等设置项","src":{"src":"/argus/_next/static/media/settings-dark.17wlxu9o-zswp.png","width":1602,"height":1001,"blurWidth":8,"blurHeight":5,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAIAAAD38zoCAAAAVklEQVR42jWLWxLAIAgDvYoPRBhpwd7/bo12mo8Ms0vSEBlDmLnWWkpB00nqHZDNTPbHjrvjTq01ou4ecxoo0HXfW+Sc4Y6YEOiI+AXRWg8Wqvo5EX0Bk6ITIdugecUAAAAASUVORK5CYII="},"className":"rounded-lg"}]}]],"\n",["$","p",null,{"children":"功能关闭时，仅在功能开启时生效的设置项收起，分组中只保留开关，开启后展开；搜索时，收起的设置项照常列出。"}],"\n",["$","p",null,{"children":"进程、服务、启动项和连接列表分别记住排序列及方向；视图、常用筛选、导航栏、刷新间隔等偏好也随配置保存。"}],"\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29"],false]}],"$L2a"]}],["$L2b","$L2c"],"$L2d"]}],"p":"$@2e","v":null,"s":"$a"}}]]
+3:[["children",{"s":{"n":"slug","t":"oc","k":"guide/settings","s":[]},"h":64,"d":{"r":["$","$4","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+2:[["children",{"s":"docs","c":"$Q3"}]]
+1:[["children",{"s":"(zh)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L30",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f7","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0b0d","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L32",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$33",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"设置 · Argus 文档"}],["$","meta","1",{"name":"description","content":"本页介绍设置页的布局与通用行为。各分组的设置项、取值、默认值与作用分别在子页面中说明，权限分组中的内核传感器与系统任务管理器替换也各有一页。"}],["$","link","2",{"rel":"canonical","href":"https://argustask.com/docs/guide/settings/"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"https://argustask.com/llms.mdx/docs/guide/settings/content.md"}],["$","meta","4",{"property":"og:title","content":"设置 · Argus 文档"}],["$","meta","5",{"property":"og:description","content":"本页介绍设置页的布局与通用行为。各分组的设置项、取值、默认值与作用分别在子页面中说明，权限分组中的内核传感器与系统任务管理器替换也各有一页。"}],["$","meta","6",{"property":"og:url","content":"https://argustask.com/docs/guide/settings/"}],["$","meta","7",{"property":"og:site_name","content":"Argus"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","10",{"property":"og:image:alt","content":"Argus 窗口中的进程列表"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"property":"article:modified_time","content":"2026-12-21"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"设置 · Argus 文档"}],["$","meta","15",{"name":"twitter:description","content":"本页介绍设置页的布局与通用行为。各分组的设置项、取值、默认值与作用分别在子页面中说明，权限分组中的内核传感器与系统任务管理器替换也各有一页。"}],["$","meta","16",{"name":"twitter:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","17",{"name":"twitter:image:alt","content":"Argus 窗口中的进程列表"}],["$","link","18",{"rel":"icon","href":"/argus/assets/argus.svg","type":"image/svg+xml"}],["$","$L34","19",{}]]}]}],null]}],null]}],"p":"$@35","v":null,"s":"$a"}},"u":"$@36","b":"TLHlkOPbsrqqs1RhYvVZ7"}
+37:I[677817,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+38:I[317096,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"Heading"]
+39:I[926908,["$5"],"OutletBoundary"]
+1d:["$","p",null,{"children":["启动时设置文件持续被占用，Argus 会保留原文件，以默认值运行。解除占用后重新启动即可恢复设置。暂停的功能与等待时间见",["$","$L37",null,{"href":"/argus/docs/known-issues/","children":"已知问题"}],"。"]}]
+1e:["$","$L38",null,{"as":"h2","id":"内核传感器","children":"内核传感器"}]
+1f:["$","p",null,{"children":[["$","strong",null,{"children":"权限"}],"分组的",["$","strong",null,{"children":"内核传感器"}],"开关默认关闭，仅在 x64 系统上提供；开启、驱动准备与故障处理见",["$","$L37",null,{"href":"/argus/docs/guide/settings/kernel-sensors/","children":"内核传感器"}],"。"]}]
+20:["$","$L38",null,{"as":"h2","id":"ai-访问","children":"AI 访问"}]
+21:["$","p",null,{"children":[["$","strong",null,{"children":"AI 访问"}],"分组默认关闭；配置方法、可查询与不提供的数据见",["$","$L37",null,{"href":"/argus/docs/guide/settings/ai-access/","children":"AI 访问"}],"。"]}]
+22:["$","$L38",null,{"as":"h2","id":"更新","children":"更新"}]
+23:["$","p",null,{"children":["自动检查、更新通道、下载线路与签名校验见",["$","$L37",null,{"href":"/argus/docs/guide/settings/updates/","children":"更新"}],"。"]}]
+24:["$","$L38",null,{"as":"h2","id":"导入与导出","children":"导入与导出"}]
+25:["$","p",null,{"children":"以管理员身份运行时，选择配置文件或保存位置期间仍可操作主窗口。配置导入、导出与 CSV 导出一次只打开一个文件选择窗口。"}]
+26:["$","p",null,{"children":[["$","strong",null,{"children":"设置 → 导入与导出"}],"的",["$","strong",null,{"children":"配置文件"}],"卡片可将设置与界面偏好保存为 ",["$","code",null,{"children":".json"}]," 文件，在另一台电脑或重新安装后导入。单击",["$","strong",null,{"children":"导出"}],"并选择保存位置即可导出，文件包含改动过的设置、监控与托盘选项、进程规则，以及列宽、排序、筛选、导航栏、缩放与字体等界面偏好。"]}]
+27:["$","p",null,{"children":"下列与本机、当前安装或隐私相关的项不会导出，导入时保留本机现有的值："}]
+28:["$","ul",null,{"children":["\n",["$","li",null,{"children":"历史记录数据与历史记录文件夹，以及历史页记住的已运行程序的类别与名称后的标识"}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"登录 Windows 时启动"}],"、管理员运行与内核传感器"]}],"\n",["$","li",null,{"children":["$","strong",null,{"children":"允许 AI 客户端访问"}]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"硬件加速"}],"与",["$","strong",null,{"children":"渲染 GPU"}]]}],"\n",["$","li",null,{"children":"主窗口与桌面监控在屏幕上的位置"}],"\n"]}]
+29:["$","p",null,{"children":["单击",["$","strong",null,{"children":"导入"}],"并选择配置文件后，Argus 校验文件并显示其导出版本与时间。单击",["$","strong",null,{"children":"导入并重新启动"}],"后，当前设置与界面偏好整体替换为文件中的配置，文件中未记录的设置恢复默认值，随后 Argus 重新启动以应用新配置。超过 4 MiB 的文件、其他程序的文件和由较新版本 Argus 导出的配置文件无法导入。"]}]
+2a:["$","div",null,{"className":"flex flex-row flex-wrap items-center justify-between gap-4 empty:hidden","children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":["最后更新于 ","2026 年 12 月 21 日"]}],false]}]
+2b:["$","script","script-0",{"src":"/argus/_next/static/chunks/1_xpo5h84a6o5.js","async":true}]
+2c:["$","script","script-1",{"src":"/argus/_next/static/chunks/1nm1ateju6f89.js","async":true}]
+2d:["$","$L39",null,{"children":["$","$33",null,{"name":"Next.MetadataOutlet","children":"$@3a"}]}]
+36:true
+a:300
+3a:null
+a:C
+8:"$undefined"
+35:"$undefined"
+2e:"$undefined"

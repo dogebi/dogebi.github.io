@@ -1,0 +1,25 @@
+2:"$Sreact.fragment"
+3:"/argus/_next/static/chunks/286dykqpqesy0.js"
+4:"/argus/_next/static/chunks/34cyq9fajzvj2.js"
+5:I[678681,["$3","$4"],"default"]
+6:I[142076,["$3","$4"],"default"]
+b:I[926908,["$3","$4"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[926908,["$3","$4"],"$f"]
+11:"MetadataBoundary"
+12:I[926908,["$3","$4"],"$11"]
+13:I[316493,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[null,null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$9"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f7","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0b0d","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"页面未找到 · Argus"}],["$","meta","1",{"name":"description","content":"前往 Argus 官网或文档。"}],["$","meta","2",{"name":"robots","content":"noindex, follow"}],["$","meta","3",{"property":"og:title","content":"页面未找到 · Argus"}],["$","meta","4",{"property":"og:description","content":"前往 Argus 官网或文档。"}],["$","meta","5",{"property":"og:url","content":"https://argustask.com/404.html"}],["$","meta","6",{"property":"og:site_name","content":"Argus"}],["$","meta","7",{"property":"og:locale","content":"zh_CN"}],["$","meta","8",{"property":"og:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","9",{"property":"og:image:alt","content":"Argus 窗口中的进程列表"}],["$","meta","10",{"property":"og:type","content":"website"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"页面未找到 · Argus"}],["$","meta","13",{"name":"twitter:description","content":"前往 Argus 官网或文档。"}],["$","meta","14",{"name":"twitter:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","15",{"name":"twitter:image:alt","content":"Argus 窗口中的进程列表"}],["$","link","16",{"rel":"icon","href":"/argus/assets/argus.svg","type":"image/svg+xml"}],["$","$L13","17",{}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$9"}},"u":"$@15","b":"TLHlkOPbsrqqs1RhYvVZ7"}
+d:null
+15:true
+9:300
+9:C
+7:"$undefined"
+14:"$undefined"
+e:"$undefined"

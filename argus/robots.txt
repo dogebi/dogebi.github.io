@@ -1,0 +1,7 @@
+User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+Allow: /
+Disallow: /*index.txt$
+Disallow: /*index.md$
+Disallow: /*__next.
+Sitemap: https://argustask.com/sitemap.xml

@@ -1,0 +1,71 @@
+4:"$Sreact.fragment"
+5:"/argus/_next/static/chunks/3pj85pjrbyixo.js"
+6:I[678681,["$5"],"default"]
+7:I[142076,["$5"],"default"]
+c:"/argus/_next/static/chunks/3l1ee9ixcl131.js"
+d:"/argus/_next/static/chunks/35-h_hzw64n_e.js"
+e:"/argus/_next/static/chunks/1aijt39t0rgz6.js"
+f:"/argus/_next/static/chunks/2hquvzljcoga1.js"
+10:"/argus/_next/static/chunks/04z-g_pqdn44g.js"
+11:"/argus/_next/static/chunks/07ll50m1i34vf.js"
+12:"/argus/_next/static/chunks/2w5ptrx_6po3p.js"
+13:"/argus/_next/static/chunks/273gopt-h206a.js"
+14:"/argus/_next/static/chunks/1_xpo5h84a6o5.js"
+15:"/argus/_next/static/chunks/1nm1ateju6f89.js"
+16:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:"MarkdownCopyButton"
+18:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$17"]
+19:"ViewOptionsPopover"
+1a:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1c:I[317096,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"Heading"]
+1d:I[677817,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+3a:"ViewportBoundary"
+3b:I[926908,["$5"],"$3a"]
+3c:"MetadataBoundary"
+3d:I[926908,["$5"],"$3c"]
+3e:"$Sreact.suspense"
+3f:I[316493,["$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[["$","$L16",null,{"toc":[{"depth":2,"url":"#代码结构","title":"代码结构"},{"depth":3,"url":"#图标","title":"图标"},{"depth":3,"url":"#图标动效","title":"图标动效"},{"depth":3,"url":"#进程列","title":"进程列"},{"depth":2,"url":"#平台边界","title":"平台边界"},{"depth":3,"url":"#触摸输入","title":"触摸输入"},{"depth":3,"url":"#命中测试与远程指针","title":"命中测试与远程指针"},{"depth":2,"url":"#界面验证","title":"界面验证"},{"depth":2,"url":"#vendored-gpui-的补丁与升级","title":"vendored GPUI 的补丁与升级"}],"className":"layout:[--fd-toc-width:--spacing(76)]","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Argus\",\"item\":\"https://argustask.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"稳定版 v0.9.2\",\"item\":\"https://argustask.com/docs/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"GPUI 开发\",\"item\":\"https://argustask.com/docs/development/gpui/\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"@id\":\"https://argustask.com/docs/development/gpui/#article\",\"headline\":\"GPUI 开发\",\"description\":\"本页说明 GPUI 原生界面的代码结构与平台边界，并概述界面验证的工具与 vendored GPUI 的补丁；验证脚本、测试控制、探针命令与升级步骤见子页面。\",\"url\":\"https://argustask.com/docs/development/gpui/\",\"inLanguage\":\"zh-CN\",\"dateModified\":\"2026-12-21\",\"isPartOf\":{\"@id\":\"https://argustask.com/#website\"},\"about\":{\"@id\":\"https://argustask.com/#software\"}}"}}],["$","span",null,{"id":"gpui-开发"}],["$","h1",null,{"className":"text-[1.75rem] leading-[1.3] font-bold sm:text-[2rem]","children":"GPUI 开发"}],false,["$","div",null,{"className":"mb-6 flex flex-row flex-wrap items-center gap-2 border-b pb-6","children":[["$","$L18",null,{"markdownUrl":"/argus/llms.mdx/docs/development/gpui/content.md"}],["$","$L1a",null,{"markdownUrl":"/argus/llms.mdx/docs/development/gpui/content.md","githubUrl":"https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/docs/development/gpui.md","pageUrl":"https://argustask.com/docs/development/gpui/"}]]}],["$","$L1b",null,{"className":"docs-prose flex-1 text-fd-foreground/90","children":[[["$","p",null,{"children":"本页说明 GPUI 原生界面的代码结构与平台边界，并概述界面验证的工具与 vendored GPUI 的补丁；验证脚本、测试控制、探针命令与升级步骤见子页面。"}],"\n",["$","$L1c",null,{"as":"h2","id":"代码结构","children":"代码结构"}],"\n",["$","p",null,{"children":[["$","code",null,{"children":"start.bat"}]," 通过 ",["$","code",null,{"children":"scripts/desktop.mjs"}]," 启动 GPUI 开发实例，",["$","code",null,{"children":"start.bat build"}]," 通过 ",["$","code",null,{"children":"scripts/build.mjs"}]," 构建发行版。"]}],"\n",["$","p",null,{"children":["界面代码在 ",["$","$L1d",null,{"href":"https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/src-gpui/src/frontend","children":["$","code",null,{"children":"src-gpui/src/frontend"}]}],"。应用元数据、色板、字体、动画参数和快捷键表在 ",["$","$L1d",null,{"href":"https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/resources","children":["$","code",null,{"children":"resources"}]}],"。"]}],"\n",["$","p",null,{"children":"采样、存储和系统操作由后台 Rust 模块执行。界面按快照时间更新读数，动画帧平移已有曲线纹理。"}],"\n",["$","p",null,{"children":["新增图表时，保留采样时间戳、缺测断点和窗口可见性判断，细节见",["$","$L1d",null,{"href":"/argus/docs/design/charts/","children":"曲线与时间轴"}],"。"]}],"\n",["$","$L1c",null,{"as":"h3","id":"图标","children":"图标"}],"\n",["$","p",null,{"children":["界面图标取自组件库随附的 ",["$","$L1d",null,{"href":"https://lucide.dev/","children":"Lucide"}]," 目录。",["$","code",null,{"children":"frontend/assets.rs"}]," 的 ",["$","code",null,{"children":"product_icons!"}]," 表列出界面使用的图标名及其对应的 Lucide 图标，只有表中的图标嵌入程序。"]}],"\n",["$","p",null,{"children":["加载时，图标的线宽改为 16 px 下的 1.25 px；名称以 ",["$","code",null,{"children":"FilledIcon"}]," 结尾的图标同时填充轮廓。"]}],"\n",["$","p",null,{"children":["新增图标时，在表中加一行，再用 ",["$","code",null,{"children":"theme::icon"}]," 或 ",["$","code",null,{"children":"theme::glyph"}]," 按名称绘制。"]}],"\n",["$","$L1c",null,{"as":"h3","id":"图标动效","children":"图标动效"}],"\n",["$","p",null,{"children":["控件上的图标用 ",["$","code",null,{"children":"moving_icon"}]," 绘制，并在控件内放置 ","$L1e","，控件须为 ","$L1f","。指针移入时，图标按 ","$L20"," 的 ","$L21"," 播放一次动效；控件换用另一图标时，新图标弹入。"]}],"\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34"],false]}],"$L35"]}],["$L36","$L37"],"$L38"]}],"p":"$@39","v":null,"s":"$a"}}]]
+3:[["children",{"s":{"n":"slug","t":"oc","k":"development/gpui","s":[]},"h":64,"d":{"r":["$","$4","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+2:[["children",{"s":"docs","c":"$Q3"}]]
+1:[["children",{"s":"(zh)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L3b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f7","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0b0d","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L3d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$3e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"GPUI 开发 · Argus 文档"}],["$","meta","1",{"name":"description","content":"本页说明 GPUI 原生界面的代码结构与平台边界，并概述界面验证的工具与 vendored GPUI 的补丁；验证脚本、测试控制、探针命令与升级步骤见子页面。"}],["$","link","2",{"rel":"canonical","href":"https://argustask.com/docs/development/gpui/"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"https://argustask.com/llms.mdx/docs/development/gpui/content.md"}],["$","meta","4",{"property":"og:title","content":"GPUI 开发 · Argus 文档"}],["$","meta","5",{"property":"og:description","content":"本页说明 GPUI 原生界面的代码结构与平台边界，并概述界面验证的工具与 vendored GPUI 的补丁；验证脚本、测试控制、探针命令与升级步骤见子页面。"}],["$","meta","6",{"property":"og:url","content":"https://argustask.com/docs/development/gpui/"}],["$","meta","7",{"property":"og:site_name","content":"Argus"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","10",{"property":"og:image:alt","content":"Argus 窗口中的进程列表"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"property":"article:modified_time","content":"2026-12-21"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"GPUI 开发 · Argus 文档"}],["$","meta","15",{"name":"twitter:description","content":"本页说明 GPUI 原生界面的代码结构与平台边界，并概述界面验证的工具与 vendored GPUI 的补丁；验证脚本、测试控制、探针命令与升级步骤见子页面。"}],["$","meta","16",{"name":"twitter:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","17",{"name":"twitter:image:alt","content":"Argus 窗口中的进程列表"}],["$","link","18",{"rel":"icon","href":"/argus/assets/argus.svg","type":"image/svg+xml"}],["$","$L3f","19",{}]]}]}],null]}],null]}],"p":"$@40","v":null,"s":"$a"}},"u":"$@41","b":"TLHlkOPbsrqqs1RhYvVZ7"}
+42:I[926908,["$5"],"OutletBoundary"]
+1e:["$","code",null,{"children":"icon_probe"}]
+1f:["$","code",null,{"children":"relative"}]
+20:["$","code",null,{"children":"frontend/icon_motion.rs"}]
+21:["$","code",null,{"children":"Motion::of"}]
+22:["$","p",null,{"children":["图标是整张栅格，动效只做整体的旋转、位移与缩放，结束时回到未变换的静止状态，不循环。关闭",["$","strong",null,{"children":"界面动画"}],"后不播放动效。"]}]
+23:["$","p",null,{"children":[["$","code",null,{"children":"btn"}],"、",["$","code",null,{"children":"tool_button"}],"、分段选择器、页面导航和设置分组已接入动效。测试实例下，",["$","code",null,{"children":"icon_probe"}]," 以控件名登记锚点，可用 ",["$","code",null,{"children":"hoverAnchor"}]," 触发。"]}]
+24:["$","$L1c",null,{"as":"h3","id":"进程列","children":"进程列"}]
+25:["$","p",null,{"children":["进程列定义在 ",["$","code",null,{"children":"argus-view-logic"}]," 的 ",["$","code",null,{"children":"columns.rs"}],"，界面经 ",["$","code",null,{"children":"frontend/columns.rs"}]," 引用。表头列菜单与",["$","strong",null,{"children":"选择列"}],"对话框在 ",["$","code",null,{"children":"frontend/columns/dialog.rs"}],"。"]}]
+26:["$","p",null,{"children":[["$","code",null,{"children":"processColumns"}]," 保存列的选择、顺序与宽度，名称列固定。表格、滚动和文本布局见",["$","$L1d",null,{"href":"/argus/docs/architecture/frontend/","children":"原生界面"}],"。"]}]
+27:["$","$L1c",null,{"as":"h2","id":"平台边界","children":"平台边界"}]
+28:["$","p",null,{"children":"Windows 平台层负责 HWND、窗口显隐和系统事件；宿主管理托盘、全局快捷键、单实例、安装与任务启动。"}]
+29:["$","p",null,{"children":["当前构建目标为 Windows（x64 与 ARM64），其他平台的采集和系统集成计划见",["$","$L1d",null,{"href":"/argus/docs/roadmap/","children":"路线图"}],"。"]}]
+2a:["$","$L1c",null,{"as":"h3","id":"触摸输入","children":"触摸输入"}]
+2b:["$","p",null,{"children":["Windows 触摸屏的 ",["$","code",null,{"children":"WM_POINTER"}]," 消息转换为 GPUI ",["$","code",null,{"children":"TouchEvent"}],"，坐标按窗口 DPI 与界面缩放换算，每次接触分配独立标识。"]}]
+2c:["$","p",null,{"children":"GPUI 负责点按、双击、滑动、惯性与长按；Windows 上未被文本选择或提示认领的长按进入右键菜单路径。失去指针捕获、系统取消、窗口隐藏或失去焦点时，取消未完成的接触。"}]
+2d:["$","p",null,{"children":["前台窗口中的触摸文本输入通过 ",["$","code",null,{"children":"InputPane"}]," 请求系统触摸键盘。"]}]
+2e:["$","$L1c",null,{"as":"h3","id":"命中测试与远程指针","children":"命中测试与远程指针"}]
+2f:["$","p",null,{"children":["窗口按 ",["$","code",null,{"children":"WM_NCHITTEST"}]," 消息中的坐标区分标题栏与客户区，触点可独立于系统鼠标光标。"]}]
+30:["$","p",null,{"children":["对远程转发的指针消息，Windows 平台层优先查询设备类型和输入来源。两者均缺失时，带有主指针、接触和左键标志的按下消息可开始一次手势，后续消息按同一指针 ID 处理。",["$","code",null,{"children":"touch_input"}]," 测试在隐藏窗口中以 150% 界面缩放检查这条路径。"]}]
+31:["$","$L1c",null,{"as":"h2","id":"界面验证","children":"界面验证"}]
+32:["$","p",null,{"children":["界面改动在隔离的测试实例上验证：",["$","code",null,{"children":"tools/window-probe"}]," 中的窗口探针以独立标识运行隐藏、不激活的测试实例，仅捕获目标窗口。启动参数、冒烟检查、截图与录制见",["$","$L1d",null,{"href":"/argus/docs/development/gpui/verification/","children":"界面验证"}],"，步骤中发送的控制见",["$","$L1d",null,{"href":"/argus/docs/development/gpui/test-controls/","children":"测试控制"}],"，探针命令与检查平台路径的测试见",["$","$L1d",null,{"href":"/argus/docs/development/gpui/probe/","children":"探针命令与相关测试"}],"。"]}]
+33:["$","$L1c",null,{"as":"h2","id":"vendored-gpui-的补丁与升级","children":"vendored GPUI 的补丁与升级"}]
+34:["$","p",null,{"children":[["$","code",null,{"children":"vendor/gpui"}],"、",["$","code",null,{"children":"vendor/gpui_platform_windows"}]," 与 ",["$","code",null,{"children":"vendor/gpui_renderer_d3d11"}]," 是 crates.io 上同名包的快照加本地补丁。补丁脚本的用法、新克隆中建立上游分支与升级上游的方法见",["$","$L1d",null,{"href":"/argus/docs/development/gpui/vendor/","children":"vendored GPUI 的补丁与升级"}],"。"]}]
+35:["$","div",null,{"className":"flex flex-row flex-wrap items-center justify-between gap-4 empty:hidden","children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":["最后更新于 ","2026 年 12 月 21 日"]}],false]}]
+36:["$","script","script-0",{"src":"/argus/_next/static/chunks/1_xpo5h84a6o5.js","async":true}]
+37:["$","script","script-1",{"src":"/argus/_next/static/chunks/1nm1ateju6f89.js","async":true}]
+38:["$","$L42",null,{"children":["$","$3e",null,{"name":"Next.MetadataOutlet","children":"$@43"}]}]
+41:true
+a:300
+43:null
+a:C
+8:"$undefined"
+40:"$undefined"
+39:"$undefined"

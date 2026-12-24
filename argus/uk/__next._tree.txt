@@ -1,0 +1,8 @@
+:HL["/argus/_next/static/chunks/1q25057t-sz-x.css","style"]
+:HC["/",""]
+:HL["/argus/_next/static/chunks/3t4gwl9yln5up.css","style"]
+:HL["/argus/_next/static/chunks/23jyar_1elpiq.css","style"]
+:HL["/argus/assets/argus.svg","image"]
+2:[["children",{"s":"__PAGE__","h":128}]]
+1:[["children",{"s":"uk","h":48,"c":"$Q2"}]]
+0:{"b":"TLHlkOPbsrqqs1RhYvVZ7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

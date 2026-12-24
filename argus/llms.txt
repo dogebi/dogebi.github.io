@@ -1,0 +1,145 @@
+# Argus
+
+> Argus is an open-source task manager for Windows: a native GPU-drawn interface, curves at the display's refresh rate, ports, file locks, per-process disk I/O, disk health and 30 days of history.
+
+Argus reads Windows directly in Rust and draws its window on the GPU. Processes, performance, services, startup apps, network connections and file locks share one fluid window.
+
+中文简介：Argus 是开源的 Windows 任务管理器：原生 GPU 绘制界面，曲线随刷新率流动，可查端口、文件占用、每进程磁盘读写、磁盘健康和最近 30 天的历史。
+
+- Latest release: v0.9.2, released 2026-12-21
+- System requirements: Windows 10 version 22H2 (build 19045) or later, including Windows 11 (x64 and ARM64)
+- Price and license: free and open source under AGPL-3.0
+- Installer: https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe (15.3 MiB, SHA-256 4a8300aa0024393802b7b45d343e3532ed9e901860906a0e5ab1279aa2fbbb38)
+- Portable edition: https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64.exe (60.8 MiB, SHA-256 839be7cef06f5ce3321eb036329ff177396bd10995528fd63c2571c21d61eb1f)
+- Installer (ARM64): https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64-setup.exe (13.1 MiB, SHA-256 7f093c6cca01d2ad90fedd7d7747d1cec885ff68b370a531422f794ffde9d596)
+- Portable edition (ARM64): https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64.exe (54.8 MiB, SHA-256 0375369c7f4e1148324c49e0c0088f4eb6b1fd41f7a40bdb796fa14bdf45732b)
+- Source code: https://github.com/Ray-lea/Argus
+- Measured speed: Sort by PID takes 52 ms in Argus and 871 ms in Task Manager on an idle PC (median time from the click until the window shows the complete target content)
+
+Compared with the Windows Task Manager (only the differences):
+
+- Which process holds a port: Argus — The Connections page lists TCP and UDP endpoints; search for an exact port and close a connection. Task Manager — Not available; use Resource Monitor or the command line.
+- Which process locks a file: Argus — Drop the file or folder on the window, then end the holder. Task Manager — Not available; use Resource Monitor.
+- Parent and child processes: Argus — A process tree view. Task Manager — Grouped by app only.
+- Disk reads and writes: Argus — Separate read, write and I/O rates per process. Task Manager — One combined Disk column.
+- Disk health and wear: Argus — The disk's details page shows health, remaining life, temperature and SMART attributes. Task Manager — Model, capacity and transfer rates only.
+- A busy moment yesterday: Argus — Curves kept for 30 days by default, with the busiest processes at any moment or period. Task Manager — App history shows cumulative totals.
+- Priority and efficiency mode: Argus — Save as a rule that applies whenever the program starts. Task Manager — Applies to the running process only.
+- Change a service's startup type: Argus — Set it to automatic, manual or disabled on the Services page. Task Manager — Not available; use the Services console.
+- CPU temperature and power: Argus — Package temperature, power and per-core readings with optional kernel sensors. Task Manager — Not shown.
+- Performance and efficiency cores: Argus — Filter the per-core view by P and E cores with separate clocks. Task Manager — Logical processors without core types.
+- GPU power and clocks: Argus — The Performance page shows GPU power draw, core and memory clocks and each engine's load. Task Manager — Utilization, memory and temperature only.
+- Battery health: Argus — The Performance page shows health, cycle count, design capacity and charge or discharge power. Task Manager — Not shown.
+
+Questions:
+
+- Can Argus replace the Windows Task Manager? Yes. Turn on the replacement in Settings → Permissions and Ctrl+Shift+Esc, the taskbar menu and taskmgr open Argus. It needs the optional privileged service and one administrator approval; turning it off restores Task Manager. (https://argustask.com/en/docs/architecture/task-manager/)
+- Why does security software flag the Task Manager replacement? The replacement hands taskmgr.exe launches to Argus through the IFEO Debugger value, a mechanism some malware also uses, so Kaspersky, Malwarebytes and others may report that registry value. Exclusions for files or folders do not cover this detection. Report a false positive to the vendor, or restore Task Manager in Settings → Permissions and open Argus with its global shortcut, Ctrl+Alt+Esc by default. (https://argustask.com/en/docs/guide/settings/task-manager/#antivirus-interference)
+- Does it need to run as administrator? Standard rights are enough to view processes and resource use. The optional privileged service handles operations and collection that require additional permissions, including controlling services and collecting per-process network traffic. Installing it requires administrator approval; the interface can keep standard rights. (https://argustask.com/en/docs/guide/settings/permissions/)
+- Which versions of Windows are supported? Windows 10 22H2 (build 19045) and later, including Windows 11, on x64 and ARM64, with a DirectX 11 capable graphics device and driver. (https://argustask.com/en/docs/guide/hardware-data/#system-compatibility)
+- How much does it cost to keep running? The tray and minimized states default to a 5-second sampling interval and free UI caches automatically while hidden, keeping idle resource usage minimal. When the desktop or taskbar monitor is active, sampling follows the foreground refresh rate. (https://argustask.com/en/docs/guide/resident-mode/)
+- Why is the CPU temperature missing? Windows does not report processor temperature directly. With kernel sensors turned on in Settings → Permissions, Argus reads temperatures, power and per-core values through the privileged service and the signed PawnIO driver. (https://argustask.com/en/docs/guide/hardware-data/)
+- What can AI clients read? Only read-only data for processes, performance, history, services and startup items when Settings → AI access is turned on. Sensitive fields such as command lines, account names, network connections and SMART data are omitted; see the guide for the full list. (https://argustask.com/en/docs/guide/settings/ai-access/)
+- Does Argus upload anything? Process lists, history and settings stay on the computer. Argus has no usage telemetry, ad tracking or automatic crash reporting. Network access covers update checks and downloads, optional PawnIO downloads, and external links opened on request. Update checks can be switched to manual in Settings. With AI access turned on, whether the data an AI client reads is uploaded depends on that client. (https://argustask.com/en/privacy/)
+- Installer or portable? Choose the installer for in-app updates, Start menu shortcuts and system-wide installation; choose the portable edition for a single executable that updates manually. Both share settings and history. (https://argustask.com/en/download/)
+- Why are there Argus folders in Program Files when it is installed elsewhere? The privileged service, “Run as administrator” and kernel sensors run as SYSTEM or administrator without asking each time, so wherever Argus is installed, their files are kept in Program Files, which only administrators can change. They are created only when these features are turned on. (https://argustask.com/en/docs/guide/settings/permissions/)
+
+Official documentation is available in English and Chinese. The sections after Website link to the Markdown of each page in the English stable edition, released with v0.9.2.
+
+## Website
+
+- [Home](https://argustask.com/en/): overview in English; the Chinese home page is https://argustask.com/
+- [Download](https://argustask.com/en/download/): installer, portable edition, system requirements and checksums
+- [Changelog](https://argustask.com/en/changelog/): new features, fixes and upgrade notes in every release
+- [Privacy](https://argustask.com/en/privacy/): local data, update requests and network connections
+- [Security](https://argustask.com/en/security/): reporting a vulnerability
+
+## Getting started
+
+- [Quick start](https://argustask.com/llms.mdx/en/docs/start/quick-start/content.md): installation, first launch, and basic use of the Processes, Performance, and History pages
+- [What is Argus](https://argustask.com/llms.mdx/en/docs/start/content.md): goals, main features, how it works, and license
+- [Installation and updates](https://argustask.com/llms.mdx/en/docs/start/install/content.md): system requirements, editions, installing, updating, uninstalling, and data locations
+- [Comparison with Windows Task Manager](https://argustask.com/llms.mdx/en/docs/start/comparison/content.md): shared features, differences, and when to use each
+
+## User guide
+
+- [Interface and navigation](https://argustask.com/llms.mdx/en/docs/guide/content.md): window layout, page overview, cross-page actions, keyboard shortcuts, and permissions
+- [Processes](https://argustask.com/llms.mdx/en/docs/guide/processes/content.md): views, grouping, columns, details, and process actions
+- [Performance](https://argustask.com/llms.mdx/en/docs/guide/performance/content.md): per-device charts and readings, plus memory, disk, and GPU details
+- [Services and startup](https://argustask.com/llms.mdx/en/docs/guide/services/content.md): managing services and startup apps, column widths, and deletion
+- [Connections](https://argustask.com/llms.mdx/en/docs/guide/connections/content.md): TCP and UDP endpoints, closing connections, and grouping by app
+- [History](https://argustask.com/llms.mdx/en/docs/guide/history/content.md): recorded data, chart controls, storage location, and watching processes
+- [Background mode, tray, and shortcuts](https://argustask.com/llms.mdx/en/docs/guide/resident-mode/content.md): system tray, hover card, desktop monitor, and taskbar monitor
+- [Settings](https://argustask.com/llms.mdx/en/docs/guide/settings/content.md): layout, search, general behavior, and importing or exporting settings
+  - [Language and appearance](https://argustask.com/llms.mdx/en/docs/guide/settings/appearance/content.md): display language, regional format, theme, navigation bar, UI scaling, and Processes page display
+  - [Startup and background](https://argustask.com/llms.mdx/en/docs/guide/settings/startup/content.md): launch at sign-in, default page, system tray, and Components entry
+  - [Keyboard shortcuts](https://argustask.com/llms.mdx/en/docs/guide/settings/shortcuts/content.md): changing and disabling global shortcuts, key combination rules, and conflict notices
+  - [Permissions](https://argustask.com/llms.mdx/en/docs/guide/settings/permissions/content.md): running as administrator, program folder permissions, and the privileged service
+  - [Kernel sensors](https://argustask.com/llms.mdx/en/docs/guide/settings/kernel-sensors/content.md): setting up and upgrading the PawnIO driver, troubleshooting, readings, and turning off
+  - [Replace Task Manager](https://argustask.com/llms.mdx/en/docs/guide/settings/task-manager/content.md): enabling and restoring, antivirus interference, updates, and uninstalling
+  - [Animations](https://argustask.com/llms.mdx/en/docs/guide/settings/animation/content.md): window transitions, interface and chart animations, hardware acceleration, and rendering GPU
+  - [Data and history](https://argustask.com/llms.mdx/en/docs/guide/settings/data/content.md): refresh rate, units, and history contents, limits, and storage location
+  - [AI access](https://argustask.com/llms.mdx/en/docs/guide/settings/ai-access/content.md): read-only queries from AI clients via MCP, client configuration, available data, and exclusions
+  - [Rules](https://argustask.com/llms.mdx/en/docs/guide/settings/rules/content.md): automatically applying priority or efficiency mode when programs start
+  - [Updates](https://argustask.com/llms.mdx/en/docs/guide/settings/updates/content.md): checking and installing updates, release notifications, star reminder, and upgrading from older versions
+- [Common errors](https://argustask.com/llms.mdx/en/docs/guide/troubleshooting/content.md): errors and fixes for folder permissions, the privileged service, and running as administrator, plus recording and startup problems caused by NVIDIA driver profiles
+- [Metric definitions](https://argustask.com/llms.mdx/en/docs/guide/metrics/content.md): how memory, GPU, disk counters, and power usage are measured
+- [Hardware data sources and limits](https://argustask.com/llms.mdx/en/docs/guide/hardware-data/content.md): sensor sources, OS compatibility, and hardware coverage
+
+## Development guide
+
+- [Environment and commands](https://argustask.com/llms.mdx/en/docs/development/content.md): prerequisites, common commands, dev builds, verifying collection data, and analyzing crash dumps
+- [Build and cache](https://argustask.com/llms.mdx/en/docs/development/build/content.md): toolchain, build scripts, quick builds, and build caching
+- [GPUI development](https://argustask.com/llms.mdx/en/docs/development/gpui/content.md): code structure and platform boundaries
+  - [UI verification](https://argustask.com/llms.mdx/en/docs/development/gpui/verification/content.md): launch flags, mock snapshots, smoke checks, and step-based screenshots, recordings, and comparisons
+  - [Test controls](https://argustask.com/llms.mdx/en/docs/development/gpui/test-controls/content.md): roles and values of test controls, and layout check fields
+  - [Probe commands and related tests](https://argustask.com/llms.mdx/en/docs/development/gpui/probe/content.md): window probe commands, UI platform tests, and utilities
+  - [Vendored GPUI patches and upgrades](https://argustask.com/llms.mdx/en/docs/development/gpui/vendor/content.md): patch organization and scripts, fresh clones and switching machines, and upstream upgrades
+- [Performance measurement](https://argustask.com/llms.mdx/en/docs/development/performance/content.md): measurement conditions, window probe, and build comparisons
+  - [Interaction latency comparison](https://argustask.com/llms.mdx/en/docs/development/performance/vm/content.md): comparing interaction latency between Argus and Windows Task Manager in a lab VM or on a physical machine
+  - [Resource and stress testing](https://argustask.com/llms.mdx/en/docs/development/performance/stress/content.md): accelerated-clock resource tests, fault injection, and resource stress
+  - [Frame trace and resource counters](https://argustask.com/llms.mdx/en/docs/development/performance/frame-trace/content.md): output format, frame trace, and diagnostic event fields
+  - [UI comparison scenarios](https://argustask.com/llms.mdx/en/docs/development/performance/scenarios/content.md): ui-smoke.mjs options and drawing path comparisons
+- [Environment variables](https://argustask.com/llms.mdx/en/docs/development/environment/content.md): ARGUS_* variables for rendering diagnostics, window probe, test instances, and builds
+- [Internationalization](https://argustask.com/llms.mdx/en/docs/development/i18n/content.md): locale files, usage, checks, adding languages, and glossary
+- [Commits and releases](https://argustask.com/llms.mdx/en/docs/development/release/content.md): CI, commit conventions, versioning, release steps, and update channels
+- [Website and release mirror](https://argustask.com/llms.mdx/en/docs/development/website/content.md): site build, release mirror, deployment, and distribution manifest
+- [Windows code signing](https://argustask.com/llms.mdx/en/docs/development/signing/content.md): Authenticode configuration, runtime copies and release verification
+- [Dependencies and security maintenance](https://argustask.com/llms.mdx/en/docs/development/security/content.md): toolchain and dependencies, security boundaries, and migrating unmaintained dependencies
+- [Documentation style guide](https://argustask.com/llms.mdx/en/docs/development/docs-style/content.md): document categories, structure, writing style, formatting, and linting
+
+## Architecture
+
+- [Overview](https://argustask.com/llms.mdx/en/docs/architecture/content.md): directory layout and responsibilities, data flow, system operations, and permissions
+- [Tech stack](https://argustask.com/llms.mdx/en/docs/architecture/tech-stack/content.md): languages, frameworks, dependencies, and platform APIs per layer
+- [Collection layer argus-core](https://argustask.com/llms.mdx/en/docs/architecture/core/content.md): module index, diagnostics and localization, and example programs
+  - [Process and system collection](https://argustask.com/llms.mdx/en/docs/architecture/core/process/content.md): process snapshots and extra counters, CPU and memory, names, icons, grouping, and per-process resources
+  - [System operations](https://argustask.com/llms.mdx/en/docs/architecture/core/operations/content.md): process actions, services, startup apps, logon sessions, and file locks
+  - [History and process watching](https://argustask.com/llms.mdx/en/docs/architecture/core/history/content.md): history file format, writing, maintenance, queries, and process watching
+  - [Hardware collection](https://argustask.com/llms.mdx/en/docs/architecture/core/hardware/content.md): collection methods and query limits for CPU, sensors, disks, GPUs, and NPUs
+  - [Disk details interface](https://argustask.com/llms.mdx/en/docs/architecture/core/disk-details/content.md): call flow, returned fields, NVMe and ATA queries, and health determination
+- [Native host](https://argustask.com/llms.mdx/en/docs/architecture/host/content.md): startup, sampling scheduler, windows, system tray, and monitors
+- [Native UI](https://argustask.com/llms.mdx/en/docs/architecture/frontend/content.md): data and preferences, tables, region painting, dialogs, and accessibility
+- [Privileged service](https://argustask.com/llms.mdx/en/docs/architecture/privileged-service/content.md): installation, authorization boundaries, IPC, and verification
+- [Administrator startup](https://argustask.com/llms.mdx/en/docs/architecture/administrator-startup/content.md): launch channels, privilege switching, and migration
+- [Task Manager replacement](https://argustask.com/llms.mdx/en/docs/architecture/task-manager/content.md): launch path, enabling and restoring, updates, and uninstalling
+
+## Design
+
+- [Design principles](https://argustask.com/llms.mdx/en/docs/design/content.md): UI and interaction principles
+- [Charts and timelines](https://argustask.com/llms.mdx/en/docs/design/charts/content.md): sampling and display, texture cache, compositing, partial redraw, and history charts
+- [Window appearance](https://argustask.com/llms.mdx/en/docs/design/window/content.md): materials, title bar, window sizing, frame clock, and overlays
+- [Global shortcuts](https://argustask.com/llms.mdx/en/docs/design/hotkey/content.md): recording, registration, and observed RegisterHotKey behavior
+
+## Other
+
+- [Roadmap](https://argustask.com/llms.mdx/en/docs/roadmap/content.md): planned features and maintenance
+- [Known issues](https://argustask.com/llms.mdx/en/docs/known-issues/content.md): limitations in the current release
+
+## Optional
+
+- [Full documentation](https://argustask.com/llms-full.txt): every English page above in one file
+- [Development documentation](https://argustask.com/en/docs/dev/): the main branch, with changes not yet released
+- [Chinese documentation](https://argustask.com/docs/): the Simplified Chinese source documentation
+- [Interaction latency](https://argustask.com/benchmarks/windows-interaction.json): the raw measurements behind the speed figure
+- [简体中文首页](https://argustask.com/): the home page in Chinese

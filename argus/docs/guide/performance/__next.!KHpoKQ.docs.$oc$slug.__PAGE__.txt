@@ -1,0 +1,124 @@
+4:"$Sreact.fragment"
+5:"/argus/_next/static/chunks/3pj85pjrbyixo.js"
+6:I[678681,["$5"],"default"]
+7:I[142076,["$5"],"default"]
+c:"/argus/_next/static/chunks/3l1ee9ixcl131.js"
+d:"/argus/_next/static/chunks/35-h_hzw64n_e.js"
+e:"/argus/_next/static/chunks/1aijt39t0rgz6.js"
+f:"/argus/_next/static/chunks/2hquvzljcoga1.js"
+10:"/argus/_next/static/chunks/04z-g_pqdn44g.js"
+11:"/argus/_next/static/chunks/07ll50m1i34vf.js"
+12:"/argus/_next/static/chunks/2w5ptrx_6po3p.js"
+13:"/argus/_next/static/chunks/273gopt-h206a.js"
+14:"/argus/_next/static/chunks/1_xpo5h84a6o5.js"
+15:"/argus/_next/static/chunks/1nm1ateju6f89.js"
+16:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:"MarkdownCopyButton"
+18:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$17"]
+19:"ViewOptionsPopover"
+1a:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1c:I[630015,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"Image"]
+6c:"ViewportBoundary"
+6d:I[926908,["$5"],"$6c"]
+6e:"MetadataBoundary"
+6f:I[926908,["$5"],"$6e"]
+70:"$Sreact.suspense"
+71:I[316493,["$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[["$","$L16",null,{"toc":[{"depth":2,"url":"#设备列表","title":"设备列表"},{"depth":3,"url":"#隐藏设备","title":"隐藏设备"},{"depth":3,"url":"#调整设备顺序","title":"调整设备顺序"},{"depth":2,"url":"#视图的布局","title":"视图的布局"},{"depth":2,"url":"#cpu","title":"CPU"},{"depth":3,"url":"#多核视图","title":"多核视图"},{"depth":3,"url":"#概览与详情","title":"概览与详情"},{"depth":2,"url":"#内存","title":"内存"},{"depth":2,"url":"#磁盘详情","title":"磁盘详情"},{"depth":3,"url":"#读取磁盘信息","title":"读取磁盘信息"},{"depth":3,"url":"#健康状况","title":"健康状况"},{"depth":3,"url":"#设备信息","title":"设备信息"},{"depth":3,"url":"#smart-属性","title":"SMART 属性"},{"depth":3,"url":"#健康状态的判定","title":"健康状态的判定"},{"depth":2,"url":"#网络","title":"网络"},{"depth":2,"url":"#gpu","title":"GPU"},{"depth":3,"url":"#引擎小图的排列","title":"引擎小图的排列"},{"depth":3,"url":"#电源状态","title":"电源状态"},{"depth":2,"url":"#曲线与量程","title":"曲线与量程"}],"className":"layout:[--fd-toc-width:--spacing(76)]","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Argus\",\"item\":\"https://argustask.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"稳定版 v0.9.2\",\"item\":\"https://argustask.com/docs/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"性能页\",\"item\":\"https://argustask.com/docs/guide/performance/\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"@id\":\"https://argustask.com/docs/guide/performance/#article\",\"headline\":\"性能页\",\"description\":\"性能页按设备显示 CPU、内存、磁盘、网络、GPU、NPU 与电池的实时读数、曲线与规格。本页说明设备列表的操作、视图的布局、各设备视图的内容、内存与磁盘及 GPU 详情，以及曲线的量程。\",\"url\":\"https://argustask.com/docs/guide/performance/\",\"inLanguage\":\"zh-CN\",\"dateModified\":\"2026-12-21\",\"isPartOf\":{\"@id\":\"https://argustask.com/#website\"},\"about\":{\"@id\":\"https://argustask.com/#software\"}}"}}],["$","span",null,{"id":"性能页"}],["$","h1",null,{"className":"text-[1.75rem] leading-[1.3] font-bold sm:text-[2rem]","children":"性能页"}],false,["$","div",null,{"className":"mb-6 flex flex-row flex-wrap items-center gap-2 border-b pb-6","children":[["$","$L18",null,{"markdownUrl":"/argus/llms.mdx/docs/guide/performance/content.md"}],["$","$L1a",null,{"markdownUrl":"/argus/llms.mdx/docs/guide/performance/content.md","githubUrl":"https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/docs/guide/performance.md","pageUrl":"https://argustask.com/docs/guide/performance/"}]]}],["$","$L1b",null,{"className":"docs-prose flex-1 text-fd-foreground/90","children":[[["$","p",null,{"children":"性能页按设备显示 CPU、内存、磁盘、网络、GPU、NPU 与电池的实时读数、曲线与规格。本页说明设备列表的操作、视图的布局、各设备视图的内容、内存与磁盘及 GPU 详情，以及曲线的量程。"}],"\n",[["$","div",null,{"className":"dark:hidden","children":["$","$L1c",".0",{"sizes":"(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 900px","alt":"性能页：左侧的设备列表列出 CPU、内存、两块磁盘、两个网络适配器、GPU 与电池；右侧的 CPU 视图显示最近 60 秒的利用率与内核时间曲线，下方是利用率、速度、功耗等读数与处理器规格","src":{"src":"/argus/_next/static/media/performance-light.2lgl70fto4-jw.png","width":1602,"height":1001,"blurWidth":8,"blurHeight":5,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAIAAAD38zoCAAAAVUlEQVR42k2MMRaAIAxDuf9JFYGmaQuMVib/y5Ah+eVpXaCqjB8kS60PaYypsTI+t80lFuW6b1HAHB6wL4yVu3xUjJEnP6RzH4qIAOh9mFnaG5w+s7y2BnGLoe/dWwAAAABJRU5ErkJggg=="},"className":"rounded-lg"}]}],["$","div",null,{"className":"hidden dark:block","children":["$","$L1c",".1",{"sizes":"(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 900px","alt":"性能页：左侧的设备列表列出 CPU、内存、两块磁盘、两个网络适配器、GPU 与电池；右侧的 CPU 视图显示最近 60 秒的利用率与内核时间曲线，下方是利用率、速度、功耗等读数与处理器规格","src":{"src":"/argus/_next/static/media/performance-dark.00hen_rm2plyi.png","width":1602,"height":1001,"blurWidth":8,"blurHeight":5,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAIAAAD38zoCAAAAVUlEQVR42h2MCwrAMAhDe5euLH6qHWO9/9GWGh4iPmIznxBlxhhXwQDSzBwiGikzDj45NVYJFc9lBRct3fjEzTJznsRaD/sAWu8duL9v8xSR8W42KH7aDhRJn8J0rwAAAABJRU5ErkJggg=="},"className":"rounded-lg"}]}]],"\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41","\n","$L42","\n","$L43","\n","$L44","\n","$L45","\n","$L46","\n","$L47","\n","$L48","\n","$L49","\n","$L4a","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","$L4f","\n","$L50","\n","$L51","\n","$L52","\n","$L53","\n","$L54","\n","$L55","\n","$L56","\n","$L57","\n","$L58","\n","$L59","\n","$L5a","\n","$L5b","\n","$L5c","\n","$L5d","\n","$L5e","\n","$L5f","\n","$L60","\n","$L61","\n","$L62","\n","$L63","\n","$L64","\n","$L65","\n","$L66"],false]}],"$L67"]}],["$L68","$L69"],"$L6a"]}],"p":"$@6b","v":null,"s":"$a"}}]]
+3:[["children",{"s":{"n":"slug","t":"oc","k":"guide/performance","s":[]},"h":64,"d":{"r":["$","$4","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+2:[["children",{"s":"docs","c":"$Q3"}]]
+1:[["children",{"s":"(zh)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L6d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f7","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0b0d","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L6f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$70",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"性能页 · Argus 文档"}],["$","meta","1",{"name":"description","content":"性能页按设备显示 CPU、内存、磁盘、网络、GPU、NPU 与电池的实时读数、曲线与规格。本页说明设备列表的操作、视图的布局、各设备视图的内容、内存与磁盘及 GPU 详情，以及曲线的量程。"}],["$","link","2",{"rel":"canonical","href":"https://argustask.com/docs/guide/performance/"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"https://argustask.com/llms.mdx/docs/guide/performance/content.md"}],["$","meta","4",{"property":"og:title","content":"性能页 · Argus 文档"}],["$","meta","5",{"property":"og:description","content":"性能页按设备显示 CPU、内存、磁盘、网络、GPU、NPU 与电池的实时读数、曲线与规格。本页说明设备列表的操作、视图的布局、各设备视图的内容、内存与磁盘及 GPU 详情，以及曲线的量程。"}],["$","meta","6",{"property":"og:url","content":"https://argustask.com/docs/guide/performance/"}],["$","meta","7",{"property":"og:site_name","content":"Argus"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","10",{"property":"og:image:alt","content":"Argus 窗口中的进程列表"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"property":"article:modified_time","content":"2026-12-21"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"性能页 · Argus 文档"}],["$","meta","15",{"name":"twitter:description","content":"性能页按设备显示 CPU、内存、磁盘、网络、GPU、NPU 与电池的实时读数、曲线与规格。本页说明设备列表的操作、视图的布局、各设备视图的内容、内存与磁盘及 GPU 详情，以及曲线的量程。"}],["$","meta","16",{"name":"twitter:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","17",{"name":"twitter:image:alt","content":"Argus 窗口中的进程列表"}],["$","link","18",{"rel":"icon","href":"/argus/assets/argus.svg","type":"image/svg+xml"}],["$","$L71","19",{}]]}]}],null]}],null]}],"p":"$@72","v":null,"s":"$a"}},"u":"$@73","b":"TLHlkOPbsrqqs1RhYvVZ7"}
+74:I[317096,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"Heading"]
+75:I[797052,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+76:I[677817,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+77:I[926908,["$5"],"OutletBoundary"]
+1d:["$","$L74",null,{"as":"h2","id":"设备列表","children":"设备列表"}]
+1e:["$","p",null,{"children":"设备列表列出 CPU、内存、各个磁盘、网络适配器、GPU、NPU 与电池；NPU 为 Windows 识别的硬件 NPU，显示利用率与曲线。各项默认在标题下另起一行显示设备名称：CPU、磁盘、网络适配器、GPU、NPU 与电池为型号，内存为容量与类型，便于区分同类设备。拖动设备列表右侧的分隔条可调整列表宽度，双击恢复默认宽度。"}]
+1f:["$","$L74",null,{"as":"h3","id":"隐藏设备","children":"隐藏设备"}]
+20:["$","p",null,{"children":["在设备列表的某一项上单击右键，可隐藏该项，例如不常用的可移动磁盘或虚拟网络适配器，其余各项随之上移。右键菜单的",["$","strong",null,{"children":"显示的设备"}],"子菜单可逐项勾选，",["$","strong",null,{"children":"显示的设备名称"}],"子菜单可逐项关闭或重新显示设备名称，",["$","strong",null,{"children":"恢复默认显示"}],"恢复全部设备及其名称。"]}]
+21:["$","p",null,{"children":"隐藏的设备按型号、容量、连接名称等信息记录，重新插拔或重启后仍保持隐藏。列表至少保留一项，隐藏当前选中的项时，改为选中其后一项。从概况带或详细信息面板打开已隐藏的设备时，该项回到列表。"}]
+22:["$","$L74",null,{"as":"h3","id":"调整设备顺序","children":"调整设备顺序"}]
+23:["$","p",null,{"children":"上下拖动设备列表中的某一项可调整顺序：该项浮起并跟随指针，其余各项实时让位，松开后滑入新位置。"}]
+24:["$","p",null,{"children":["右键菜单的",["$","strong",null,{"children":"磁盘排序"}],"提供以下三种方式："]}]
+25:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"按磁盘编号"}],"：即 Windows 磁盘管理中的磁盘编号，为默认方式。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"按盘符"}],"：有多个盘符的磁盘按首个盘符，没有盘符的磁盘排在后面。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"自定义（拖动调整）"}],"：拖动打乱了所选的磁盘顺序时，自动改为此项；只调整其他设备的位置时，保持原选择。"]}],"\n"]}]
+26:["$","p",null,{"children":[["$","strong",null,{"children":"恢复默认顺序"}],"恢复全部设备的初始顺序。顺序按设备的记录信息保存：暂时拔出的设备重新接入后回到原位置，新接入的设备排在原顺序中与其相邻的设备之后。"]}]
+27:["$","div",null,{"className":"flex gap-2 my-4 rounded-xl border bg-fd-card p-3 ps-1 text-sm text-fd-card-foreground","style":{"--callout-color":"var(--color-fd-info, var(--color-fd-muted))"},"children":[["$","div",null,{"role":"none","className":"w-0.5 bg-(--callout-color)/50 rounded-sm"}],["$","$L75",null,{"icon":{"name":"info","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 16v-4","key":"1dtifu"}],["path",{"d":"M12 8h.01","key":"e9boi3"}]]},"className":"size-5 -me-0.5 fill-(--callout-color) text-fd-card"}],["$","div",null,{"className":"flex flex-col gap-2 min-w-0 flex-1","children":[["$","p",null,{"className":"font-medium my-0!","children":"说明"}],["$","div",null,{"className":"text-fd-muted-foreground prose-no-margin empty:hidden","children":[["$","p",".1",{"children":"记录信息完全相同的设备（如同型号、同容量的两块磁盘）按采集顺序区分。其中一台拔出或磁盘编号改变后，隐藏状态与顺序可能转到另一台。"}]]}]]}]]}]
+28:["$","$L74",null,{"as":"h2","id":"视图的布局","children":"视图的布局"}]
+29:["$","p",null,{"children":"曲线随窗口大小伸缩，填满实时数字以外的空间；窗口较矮时压扁曲线，以显示实时数字。"}]
+2a:["$","p",null,{"children":"可用宽度不足时，设备列表和分隔条会收起，曲线卡片占满页面宽度。工具栏保留 CPU 和内存图标以切换设备；其他设备通过选择菜单切换。菜单沿用已保存的设备顺序，并保留设备显示、隐藏和磁盘排序操作。"}]
+2b:["$","p",null,{"children":"窗口较短时，其他设备菜单限制高度并显示滚动条。窗口较窄时，菜单也限制宽度并截断过长的设备名称。可用鼠标滚轮、滚动条或方向键浏览全部设备。"}]
+2c:["$","p",null,{"children":"实时数字与规格在较宽的窗口中左右并排。窗口较窄时（含默认尺寸），规格排在实时数字下方并分为两列，实时数字按能占最少行数的列数排列。"}]
+2d:["$","$L74",null,{"as":"h2","id":"cpu","children":"CPU"}]
+2e:["$","p",null,{"children":["CPU 视图显示利用率曲线，以及频率、温度与功耗。在 CPU 图表上单击右键，可切换",["$","strong",null,{"children":"整体视图"}],"与",["$","strong",null,{"children":"多核视图"}],"。两种视图都在利用率曲线下叠加内核时间，同一菜单可取消或重新勾选",["$","strong",null,{"children":"显示内核时间"}],"。所选视图、核心类型与内核时间在重启后保留。"]}]
+2f:["$","$L74",null,{"as":"h3","id":"多核视图","children":"多核视图"}]
+30:["$","p",null,{"children":"多核视图为每个逻辑处理器显示一张小图，优先排成没有空位的整齐行列；逻辑处理器的数量在当前窗口大小下排不满时，才留出空位。小图保持接近原生任务管理器的比例。"}]
+31:["$","p",null,{"children":"空间不足时，小图上方的文字先省去频率，再整行隐藏，省去的内容在悬停提示中显示。窗口较矮时优先保证小图可见，实时数字与规格移至下方滚动查看。"}]
+32:["$","p",null,{"children":["混合架构处理器的性能核、能效核与低功耗能效核各用一种颜色，并标注 P、E、LP。多核视图下，右键菜单另可选择",["$","strong",null,{"children":"全部核心"}],"，或仅显示某一类核心，例如",["$","strong",null,{"children":"仅性能核"}],"。"]}]
+33:["$","$L74",null,{"as":"h3","id":"概览与详情","children":"概览与详情"}]
+34:["$","p",null,{"children":["CPU 标题旁的",["$","strong",null,{"children":"概览"}],"与",["$","strong",null,{"children":"详情"}],"切换两页，所选页面在重启后保留："]}]
+35:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"概览"}],"：曲线、实时数据与规格。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"详情"}],"：以卡片列出处理器信息（含指令集）、温度与功耗曲线、内部传感器、每核读数、主板传感器、封装限制与空闲状态，标题行显示摘要。"]}],"\n"]}]
+36:["$","$L74",null,{"as":"h2","id":"内存","children":"内存"}]
+37:["$","p",null,{"children":["单击内存标题旁的",["$","strong",null,{"children":"详情"}],"可按插槽比较容量、已配置速率、最高支持速率、Rank 数、数据与总位宽以及配置电压。默认显示已安装的内存条，单击",["$","strong",null,{"children":"全部"}],"可查看固件列出的空插槽。窗口较窄时，插槽按顺序分组显示。"]}]
+38:["$","p",null,{"children":[["$","strong",null,{"children":"概览"}],"优先显示已配置速率。各条速率不同时显示范围，均未提供配置值时改用最高支持速率。读数来自固件，详见",["$","$L76",null,{"href":"/argus/docs/guide/hardware-data/#%E5%86%85%E5%AD%98%E6%9D%A1%E5%8F%82%E6%95%B0","children":"内存条参数"}],"。"]}]
+39:["$","p",null,{"children":["开启",["$","strong",null,{"children":"设置 → 权限 → 内核传感器"}],"后，内存详情按硬件支持情况增加",["$","strong",null,{"children":"实时内存时序"}],"与",["$","strong",null,{"children":"内存温度"}],"。切换到其他页面后仍定期采集，采集间隔至少 2 秒。采用相同时序的通道合并显示，温度按传感器地址区分。若提示特权服务不支持内存传感器，可在",["$","strong",null,{"children":"设置 → 权限 → 特权服务"}],"中单击",["$","strong",null,{"children":"更新服务"}],"。"]}]
+3a:["$","p",null,{"children":"内存视图的组成条区分“使用中”“已修改”“备用”和“空闲”。已修改的内容须先写入磁盘才能重新使用；备用内存包含未在使用的缓存数据与代码；空闲内存可直接分配。“已缓存”包含备用与已修改内存，“可用”包含备用与空闲内存。"}]
+3b:["$","p",null,{"children":"各项说明仅在下方的色块图标上悬停时显示，说明文字不随采样数值变化，悬停期间图标位置保持稳定。没有组成明细时显示“—”。"}]
+3c:["$","p",null,{"children":"已压缩内存是使用中内存的一部分，即内存压缩进程（Memory Compression）占用的物理内存。组成条以斜纹把它显示在“使用中”的末端，图例另列“已压缩”；“使用中（已压缩）”的括号内为其数值，悬停可查看压缩内存估计存储的数据量与为系统节省的内存。"}]
+3d:["$","p",null,{"children":["系统未报告压缩存储时，组成条与图例不显示已压缩部分，该项仅显示“使用中”。进程合计与整机占用的区别见",["$","$L76",null,{"href":"/argus/docs/guide/metrics/#%E5%86%85%E5%AD%98%E7%BB%9F%E8%AE%A1%E5%8F%A3%E5%BE%84","children":"内存统计口径"}],"。"]}]
+3e:["$","$L74",null,{"as":"h2","id":"磁盘详情","children":"磁盘详情"}]
+3f:["$","p",null,{"children":["磁盘标题旁的",["$","strong",null,{"children":"概览"}],"与",["$","strong",null,{"children":"详情"}],"切换两页，所选页面在重启后保留。详情页显示健康状况、设备信息与 SMART 属性。"]}]
+40:["$","$L74",null,{"as":"h3","id":"读取磁盘信息","children":"读取磁盘信息"}]
+41:["$","p",null,{"children":["详情页每次打开时读取一次磁盘信息，单击",["$","strong",null,{"children":"重新读取"}],"可再次读取；温度显示实时读数，其余数值保持读取时的状态。"]}]
+42:["$","p",null,{"children":["读取期间或读取返回后的 2 分钟内，Argus 未正常退出时（如系统崩溃、断电或进程被强制结束），此后启动不再自动读取，详情页显示“已暂停自动读取”及原因。单击",["$","strong",null,{"children":"仍要读取"}],"或",["$","strong",null,{"children":"重新读取"}],"可照常读取；若当时系统崩溃，重试可能再次引发崩溃。读取返回后 Argus 继续运行满 2 分钟，自动读取恢复；在此之前退出，下次启动仍暂停。"]}]
+43:["$","$L74",null,{"as":"h3","id":"健康状况","children":"健康状况"}]
+44:["$","p",null,{"children":"健康状况卡片显示状态、剩余寿命、温度与可用备用空间，下方列出读取总量、写入总量、通电时间、通电次数、不安全关机与介质错误。"}]
+45:["$","p",null,{"children":"部分磁盘另有以下读数："}]
+46:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"已适配的 SATA SSD"}],"：按型号显示对应的寿命、累计主机读写、通电统计、异常断电及不可校正错误；提供备用空间比例的型号还显示其比例和阈值。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"SATA/ATA HDD"}],"：显示可读取的通电、启停、磁头加载、重映射／待映射／离线不可校正扇区及接口 CRC 计数；已适配的型号也列出读写总量。"]}],"\n"]}]
+47:["$","p",null,{"children":"NVMe 温度条以硬盘报告的严重温度为满刻度，刻线标出警告温度；备用空间条的刻线标出阈值。"}]
+48:["$","$L74",null,{"as":"h3","id":"设备信息","children":"设备信息"}]
+49:["$","p",null,{"children":["设备信息卡片列出型号、固件版本、序列号、容量、卷、接口、PCIe、SATA 或 PATA UDMA 传输模式、NVMe 或 ATA 标准版本、扇区大小与支持的功能。传输模式在当前链路与设备支持的最高链路不同时，同时列出两者；支持的功能包含设备报告的 SMART、TRIM、写入缓存及 NCQ。USB 磁盘另列 ",["$","strong",null,{"children":"USB 连接"}],"，即与集线器端口协商的速率及 USB 3.2 模式。设备支持更高的 USB 3 速率而连接较慢时，同时列出最高速率并提示换用接口或线缆。"]}]
+4a:["$","p",null,{"children":["经 Thunderbolt 或 USB4 连接的 NVMe 硬盘另列",["$","strong",null,{"children":"外部连接"}],"，并说明传输模式为硬盘盒内的 PCIe 链路。"]}]
+4b:["$","p",null,{"children":["序列号默认隐藏，单击",["$","strong",null,{"children":"显示"}],"查看。序列号优先采用 NVMe／ATA 厂商 SN，缺失时回退至 SCSI 单元序列号及 Windows 通用存储描述符。转速按 ATA 设备报告的值显示。"]}]
+4c:["$","$L74",null,{"as":"h3","id":"smart-属性","children":"SMART 属性"}]
+4d:["$","p",null,{"children":"SMART 属性卡片按设备的类型显示："}]
+4e:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"NVMe"}],"：健康日志按健康、使用情况和温度分组，读写量按每单位 512,000 字节换算；温度原始值的单位为开尔文，未报告的传感器不列出。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"ATA／SATA 和支持 SAT 的桥接设备"}],"：属性编号、名称、当前值、最差值、阈值及原始值。原始值的 6 个字节合为一个数，已识别的 SSD 字段按型号命名。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"SCSI／SAS"}],"：设备提供的健康状态、温度与读写错误统计。"]}],"\n"]}]
+4f:["$","p",null,{"children":["异常的数值以红色显示。卡片右上方的",["$","strong",null,{"children":"十进制"}]," / ",["$","strong",null,{"children":"十六进制"}],"切换原始值的进制，默认为十进制，对所有磁盘生效并在重启后保留。属性表随窗口宽度自动分栏排布。"]}]
+50:["$","$L74",null,{"as":"h3","id":"健康状态的判定","children":"健康状态的判定"}]
+51:["$","p",null,{"children":"健康状态按下表判定："}]
+52:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"状态"}],["$","th",null,{"children":"条件"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"异常"}],["$","td",null,{"children":"严重警告中的备用空间低于阈值、可靠性下降、介质转为只读、易失性存储备份设备故障或持久性内存区域转为只读，或可用备用空间低于阈值"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"注意"}],["$","td",null,{"children":"严重警告中的温度超出阈值或尚未定义的警告位，存在介质与数据完整性错误，剩余寿命不高于 10%，或 HDD 存在重映射、待映射、离线不可校正扇区"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"良好"}],["$","td",null,{"children":"以上情况均未出现"}]]}]]}]]}]}]
+53:["$","p",null,{"children":["NVMe 剩余寿命为 ",["$","code",null,{"children":"100 − 已用寿命"}],"，已用寿命是厂商对耐久度的估计，可超过 100%。严重警告与剩余寿命分别判定。缺失的阈值与读数显示“—”。"]}]
+54:["$","p",null,{"children":"USB 桥接设备常不回传 SMART 状态。未取得设备故障预测时，按属性与阈值判定：有预故障属性达到阈值为“异常”，均未达到时按上表判定；阈值也未取得时，健康状态显示“未知”。读取保留设备的 SMART 启用状态。"}]
+55:["$","p",null,{"children":["ATA／SATA、USB-SAT、USB 硬盘盒中的 NVMe 硬盘和 SCSI／SAS 的扩展数据经已运行的特权服务读取，可在",["$","strong",null,{"children":"设置 → 权限"}],"中安装、启动或更新服务。经 USB 桥接读取时，SMART 卡片的来源显示为 ",["$","strong",null,{"children":"NVMe 健康日志（经 USB 桥接）"}],"。厂商专用 RAID 通道的覆盖情况见",["$","$L76",null,{"href":"/argus/docs/roadmap/","children":"路线图"}],"。"]}]
+56:["$","$L74",null,{"as":"h2","id":"网络","children":"网络"}]
+57:["$","p",null,{"children":["Wi-Fi 适配器分别显示",["$","strong",null,{"children":"接收链路速度"}],"与",["$","strong",null,{"children":"发送链路速度"}],"，即当前与接入点协商的速率，随信号强弱变化。其他适配器两个方向的速度相同时只显示一项",["$","strong",null,{"children":"链路速度"}],"，不同时同样分开显示。"]}]
+58:["$","p",null,{"children":["网络适配器的 IPv4 地址、IPv6 地址与物理地址右侧带有复制按钮，单击可复制该地址。IPv4、IPv6 地址超过 3 个时，单击",["$","strong",null,{"children":"展开全部"}],"可查看其余地址。速率的单位见",["$","$L76",null,{"href":"/argus/docs/guide/metrics/#%E7%BD%91%E7%BB%9C%E9%80%9F%E7%8E%87%E7%9A%84%E5%8D%95%E4%BD%8D","children":"网络速率的单位"}],"。"]}]
+59:["$","$L74",null,{"as":"h2","id":"gpu","children":"GPU"}]
+5a:["$","p",null,{"children":["单击 GPU 标题旁的",["$","strong",null,{"children":"详情"}],"可查看当前显卡的传感器、功耗曲线和 PCIe 链路。显卡工作时，这些读数随常规采样更新，切换页面后持续采集。驱动提供的项目因设备而异，具体含义见 ",["$","$L76",null,{"href":"/argus/docs/guide/hardware-data/#gpu-%E8%AF%BB%E6%95%B0","children":"GPU 读数"}],"。",["$","strong",null,{"children":"概览"}],"保留引擎和显存曲线。内存与 GPU 分别记住上次查看的页面。"]}]
+5b:["$","p",null,{"children":"详情页按测点配对显示数据。例如，驱动提供热点温度时，可同时对照 GPU 温度。提供有效频率时，可同时对照核心频率。"}]
+5c:["$","p",null,{"children":["GPU 视图的引擎利用率默认为",["$","strong",null,{"children":"智能显示"}],"：仅列出曲线时间范围内有占用的引擎，引擎空闲满一个时间范围后才收起。也可改为固定数量，并选择每张小图显示的引擎，所选引擎按显卡型号保存。"]}]
+5d:["$","p",null,{"children":["显卡按驱动的支持情况显示温度、频率、电压与功耗瓦数。GPU 读数的统计方法见",["$","$L76",null,{"href":"/argus/docs/guide/metrics/#gpu-%E7%BB%9F%E8%AE%A1%E5%8F%A3%E5%BE%84","children":"GPU 统计口径"}],"。"]}]
+5e:["$","$L74",null,{"as":"h3","id":"引擎小图的排列","children":"引擎小图的排列"}]
+5f:["$","p",null,{"children":"引擎小图有三种排列，均始终铺满、不留空位："}]
+60:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"网格"}],"：引擎数不能排成整齐的行列时，由第一个引擎多占一格。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"焦点"}],"：第一个引擎放大，其余排在旁边或围成 L 形。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"列表"}],"：每个引擎一行。"]}],"\n"]}]
+61:["$","p",null,{"children":"除放大的第一个引擎外，其余小图大小一致。拖动引擎图与显存图之间的分隔条，可调整两者的高度比例，双击恢复默认。"}]
+62:["$","$L74",null,{"as":"h3","id":"电源状态","children":"电源状态"}]
+63:["$","p",null,{"children":["显卡在空闲时由 Windows 断电休眠后，",["$","strong",null,{"children":"电源状态"}],"显示“已休眠”，温度、风扇、频率、电压与功耗保持缺测以免唤醒显卡，恢复工作后该行消失；详情见",["$","$L76",null,{"href":"/argus/docs/guide/hardware-data/#%E4%BD%8E%E5%8A%9F%E8%80%97%E7%8A%B6%E6%80%81%E7%9A%84%E6%98%BE%E5%8D%A1","children":"低功耗状态的显卡"}],"。"]}]
+64:["$","$L74",null,{"as":"h2","id":"曲线与量程","children":"曲线与量程"}]
+65:["$","p",null,{"children":["磁盘与网络曲线按峰值选择预设的量程档位，最低分别为 100 KB/s 和 100 Kbps（字节单位下为 100 KB/s），各级档位见",["$","$L76",null,{"href":"/argus/docs/design/charts/#%E9%80%9F%E7%8E%87%E9%87%8F%E7%A8%8B","children":"速率量程"}],"。功耗等其他动态量程取整数或整十数。"]}]
+66:["$","p",null,{"children":["量程上限变化时，曲线平滑过渡，上限标签淡入，随",["$","strong",null,{"children":"曲线动画"}],"设置；关闭曲线动画时直接切换。"]}]
+67:["$","div",null,{"className":"flex flex-row flex-wrap items-center justify-between gap-4 empty:hidden","children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":["最后更新于 ","2026 年 12 月 21 日"]}],false]}]
+68:["$","script","script-0",{"src":"/argus/_next/static/chunks/1_xpo5h84a6o5.js","async":true}]
+69:["$","script","script-1",{"src":"/argus/_next/static/chunks/1nm1ateju6f89.js","async":true}]
+6a:["$","$L77",null,{"children":["$","$70",null,{"name":"Next.MetadataOutlet","children":"$@78"}]}]
+73:true
+a:300
+78:null
+a:C
+8:"$undefined"
+72:"$undefined"
+6b:"$undefined"

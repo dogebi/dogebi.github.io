@@ -1,0 +1,62 @@
+4:"$Sreact.fragment"
+5:"/argus/_next/static/chunks/3pj85pjrbyixo.js"
+6:I[678681,["$5"],"default"]
+7:I[142076,["$5"],"default"]
+c:"/argus/_next/static/chunks/3l1ee9ixcl131.js"
+d:"/argus/_next/static/chunks/35-h_hzw64n_e.js"
+e:"/argus/_next/static/chunks/1aijt39t0rgz6.js"
+f:"/argus/_next/static/chunks/2hquvzljcoga1.js"
+10:"/argus/_next/static/chunks/04z-g_pqdn44g.js"
+11:"/argus/_next/static/chunks/07ll50m1i34vf.js"
+12:"/argus/_next/static/chunks/2w5ptrx_6po3p.js"
+13:"/argus/_next/static/chunks/273gopt-h206a.js"
+14:"/argus/_next/static/chunks/1_xpo5h84a6o5.js"
+15:"/argus/_next/static/chunks/1nm1ateju6f89.js"
+16:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:"MarkdownCopyButton"
+18:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$17"]
+19:"ViewOptionsPopover"
+1a:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1c:I[317096,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"Heading"]
+1d:I[677817,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+31:"ViewportBoundary"
+32:I[926908,["$5"],"$31"]
+33:"MetadataBoundary"
+34:I[926908,["$5"],"$33"]
+35:"$Sreact.suspense"
+36:I[316493,["$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[["$","$L16",null,{"toc":[{"depth":2,"url":"#定位","title":"定位"},{"depth":2,"url":"#主要功能","title":"主要功能"},{"depth":2,"url":"#工作方式","title":"工作方式"},{"depth":2,"url":"#许可与名称","title":"许可与名称"}],"className":"layout:[--fd-toc-width:--spacing(76)]","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Argus\",\"item\":\"https://argustask.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"稳定版 v0.9.2\",\"item\":\"https://argustask.com/docs/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"什么是 Argus\",\"item\":\"https://argustask.com/docs/start/\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"@id\":\"https://argustask.com/docs/start/#article\",\"headline\":\"什么是 Argus\",\"description\":\"Argus 是一款开源的 Windows 任务管理器，用于查看和管理进程、性能、服务、启动项与网络连接，并记录资源占用的历史。本页介绍它的功能、工作方式与适用范围。\",\"url\":\"https://argustask.com/docs/start/\",\"inLanguage\":\"zh-CN\",\"dateModified\":\"2026-12-21\",\"isPartOf\":{\"@id\":\"https://argustask.com/#website\"},\"about\":{\"@id\":\"https://argustask.com/#software\"}}"}}],["$","span",null,{"id":"什么是-argus"}],["$","h1",null,{"className":"text-[1.75rem] leading-[1.3] font-bold sm:text-[2rem]","children":"什么是 Argus"}],false,["$","div",null,{"className":"mb-6 flex flex-row flex-wrap items-center gap-2 border-b pb-6","children":[["$","$L18",null,{"markdownUrl":"/argus/llms.mdx/docs/start/content.md"}],["$","$L1a",null,{"markdownUrl":"/argus/llms.mdx/docs/start/content.md","githubUrl":"https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/docs/start/README.md","pageUrl":"https://argustask.com/docs/start/"}]]}],["$","$L1b",null,{"className":"docs-prose flex-1 text-fd-foreground/90","children":[[["$","p",null,{"children":"Argus 是一款开源的 Windows 任务管理器，用于查看和管理进程、性能、服务、启动项与网络连接，并记录资源占用的历史。本页介绍它的功能、工作方式与适用范围。"}],"\n",["$","$L1c",null,{"as":"h2","id":"定位","children":"定位"}],"\n",["$","p",null,{"children":["Argus 的目标是快速、现代、信息丰富：多数页面切换与排序的耗时只有系统任务管理器的几分之一，见",["$","$L1d",null,{"href":"/argus/docs/start/comparison/#%E5%93%8D%E5%BA%94%E9%80%9F%E5%BA%A6","children":"响应速度"}],"。它覆盖系统任务管理器的常用功能，并补充历史记录、硬件传感器、磁盘健康、网络连接与文件占用等信息，适合日常查看资源占用，也适合排查卡顿、发热与资源泄漏。"]}],"\n",["$","p",null,{"children":"界面使用 Mica 材质，跟随 Windows 的强调色与深浅主题，图表曲线随屏幕刷新率连续移动。界面提供简体中文、繁体中文、英文、西班牙文、德文、日文、韩文、法文、俄文、土耳其文、巴西葡萄牙文、乌克兰文、阿拉伯文与希伯来文 14 种语言。"}],"\n",["$","$L1c",null,{"as":"h2","id":"主要功能","children":"主要功能"}],"\n",["$","p",null,{"children":"下表列出 Argus 的主要功能及其说明页面："}],"\n",["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"功能"}],["$","th",null,{"children":"内容"}],["$","th",null,{"children":"详见"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"进程"}],["$","td",null,{"children":"按应用、进程树、列表或分布查看，支持搜索、排序与结束进程树；名称旁标出 32 位、未响应与签名异常的程序"}],["$","td",null,{"children":["$","$L1d",null,{"href":"/argus/docs/guide/processes/","children":"进程页"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"性能"}],["$","td",null,{"children":"CPU 的每个核心、频率、温度与功耗，以及内存、磁盘、网络与 GPU"}],["$","td",null,{"children":["$","$L1d",null,{"href":"/argus/docs/guide/performance/","children":"性能页"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"历史"}],["$","td",null,{"children":"选择时间范围后单击曲线上的任一时刻，查看当时占用最高的进程"}],["$","td",null,{"children":["$","$L1d",null,{"href":"/argus/docs/guide/history/","children":"历史"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"服务与启动项"}],["$","td",null,{"children":"启停与删除服务、修改启动类型；启用、禁用或删除启动项"}],["$","td",null,{"children":["$","$L1d",null,{"href":"/argus/docs/guide/services/","children":"服务与启动项"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"连接"}],["$","td",null,{"children":"按端口查找连接及所属进程，可直接断开连接"}],["$","td",null,{"children":["$","$L1d",null,{"href":"/argus/docs/guide/connections/","children":"连接页"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"文件占用"}],["$","td",null,{"children":"把文件或文件夹拖入窗口，列出占用它的进程"}],"$L1e"]}],"$L1f","$L20","$L21","$L22"]}]]}]}],"\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b"],false]}],"$L2c"]}],["$L2d","$L2e"],"$L2f"]}],"p":"$@30","v":null,"s":"$a"}}]]
+3:[["children",{"s":{"n":"slug","t":"oc","k":"start","s":[]},"h":64,"d":{"r":["$","$4","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+2:[["children",{"s":"docs","c":"$Q3"}]]
+1:[["children",{"s":"(zh)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L32",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f7","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0b0d","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L34",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$35",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"什么是 Argus · Argus 文档"}],["$","meta","1",{"name":"description","content":"Argus 是一款开源的 Windows 任务管理器，用于查看和管理进程、性能、服务、启动项与网络连接，并记录资源占用的历史。本页介绍它的功能、工作方式与适用范围。"}],["$","link","2",{"rel":"canonical","href":"https://argustask.com/docs/start/"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"https://argustask.com/llms.mdx/docs/start/content.md"}],["$","meta","4",{"property":"og:title","content":"什么是 Argus · Argus 文档"}],["$","meta","5",{"property":"og:description","content":"Argus 是一款开源的 Windows 任务管理器，用于查看和管理进程、性能、服务、启动项与网络连接，并记录资源占用的历史。本页介绍它的功能、工作方式与适用范围。"}],["$","meta","6",{"property":"og:url","content":"https://argustask.com/docs/start/"}],["$","meta","7",{"property":"og:site_name","content":"Argus"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","10",{"property":"og:image:alt","content":"Argus 窗口中的进程列表"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"property":"article:modified_time","content":"2026-12-21"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"什么是 Argus · Argus 文档"}],["$","meta","15",{"name":"twitter:description","content":"Argus 是一款开源的 Windows 任务管理器，用于查看和管理进程、性能、服务、启动项与网络连接，并记录资源占用的历史。本页介绍它的功能、工作方式与适用范围。"}],["$","meta","16",{"name":"twitter:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","17",{"name":"twitter:image:alt","content":"Argus 窗口中的进程列表"}],["$","link","18",{"rel":"icon","href":"/argus/assets/argus.svg","type":"image/svg+xml"}],["$","$L36","19",{}]]}]}],null]}],null]}],"p":"$@37","v":null,"s":"$a"}},"u":"$@38","b":"TLHlkOPbsrqqs1RhYvVZ7"}
+39:I[926908,["$5"],"OutletBoundary"]
+1e:["$","td",null,{"children":["$","$L1d",null,{"href":"/argus/docs/guide/#%E6%96%87%E4%BB%B6%E5%8D%A0%E7%94%A8","children":"文件占用"}]}]
+1f:["$","tr",null,{"children":[["$","td",null,{"children":"进程调整"}],["$","td",null,{"children":"设置优先级、开启效率模式，或添加在每次启动时套用的规则"}],["$","td",null,{"children":["$","$L1d",null,{"href":"/argus/docs/guide/processes/","children":"进程页"}]}]]}]
+20:["$","tr",null,{"children":[["$","td",null,{"children":"托盘与监控"}],["$","td",null,{"children":"托盘图标实时显示 CPU 占用；桌面监控与任务栏监控常驻显示读数"}],["$","td",null,{"children":["$","$L1d",null,{"href":"/argus/docs/guide/resident-mode/","children":"常驻、托盘与快捷键"}]}]]}]
+21:["$","tr",null,{"children":[["$","td",null,{"children":"替换任务管理器"}],["$","td",null,{"children":"替换系统任务管理器，按 Ctrl+Shift+Esc 打开 Argus"}],["$","td",null,{"children":["$","$L1d",null,{"href":"/argus/docs/guide/settings/task-manager/","children":"替换系统任务管理器"}]}]]}]
+22:["$","tr",null,{"children":[["$","td",null,{"children":"应用内更新"}],["$","td",null,{"children":"稳定版与测试版两个通道，后台下载，可查看更新内容"}],["$","td",null,{"children":["$","$L1d",null,{"href":"/argus/docs/start/install/","children":"安装与更新"}]}]]}]
+23:["$","$L1c",null,{"as":"h2","id":"工作方式","children":"工作方式"}]
+24:["$","p",null,{"children":"Argus 由 Rust 编写，直接调用 Windows 的 NT 原生接口与 Win32 API 采集数据，不使用 WMI。界面基于 GPUI Kit 的原生组件绘制。"}]
+25:["$","p",null,{"children":"Argus 以标准权限即可查看全部进程。需要管理员权限的操作有两种执行方式："}]
+26:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"特权服务"}],"：可选安装的 Windows 服务，以标准权限运行 Argus 时代为执行需要管理员权限的操作。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"管理员运行"}],"：以管理员身份启动 Argus。"]}],"\n"]}]
+27:["$","p",null,{"children":["两种方式都可在首次启动的引导或",["$","strong",null,{"children":"设置 → 权限"}],"中开启，权限的范围见",["$","$L1d",null,{"href":"/argus/docs/guide/settings/permissions/","children":"权限"}],"。"]}]
+28:["$","p",null,{"children":["CPU 的内部传感器（例如每个核心的温度与电压）需要开启",["$","strong",null,{"children":"内核传感器"}],"，它依赖特权服务与签名的 PawnIO 驱动。各类读数的来源与限制见",["$","$L1d",null,{"href":"/argus/docs/guide/hardware-data/","children":"硬件数据的来源与限制"}],"。"]}]
+29:["$","p",null,{"children":["设置保存在 ",["$","code",null,{"children":"%APPDATA%\\dev.argus.taskmanager"}],"，历史记录与诊断日志保存在 ",["$","code",null,{"children":"%LOCALAPPDATA%\\dev.argus.taskmanager"}],"。Argus 联网的场合与数据处理方式见",["$","$L1d",null,{"href":"https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/PRIVACY.md","children":"隐私策略"}],"。"]}]
+2a:["$","$L1c",null,{"as":"h2","id":"许可与名称","children":"许可与名称"}]
+2b:["$","p",null,{"children":["Argus 以 ",["$","$L1d",null,{"href":"https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/LICENSE","children":"GNU Affero General Public License 第 3 版或任何更高版本"}],"（AGPL-3.0-or-later）发布，源代码托管在 ",["$","$L1d",null,{"href":"https://github.com/Ray-lea/Argus","children":"GitHub"}],"。名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。"]}]
+2c:["$","div",null,{"className":"flex flex-row flex-wrap items-center justify-between gap-4 empty:hidden","children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":["最后更新于 ","2026 年 12 月 21 日"]}],false]}]
+2d:["$","script","script-0",{"src":"/argus/_next/static/chunks/1_xpo5h84a6o5.js","async":true}]
+2e:["$","script","script-1",{"src":"/argus/_next/static/chunks/1nm1ateju6f89.js","async":true}]
+2f:["$","$L39",null,{"children":["$","$35",null,{"name":"Next.MetadataOutlet","children":"$@3a"}]}]
+38:true
+a:300
+3a:null
+a:C
+8:"$undefined"
+37:"$undefined"
+30:"$undefined"

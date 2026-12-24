@@ -1,0 +1,88 @@
+4:"$Sreact.fragment"
+5:"/argus/_next/static/chunks/3pj85pjrbyixo.js"
+6:I[678681,["$5"],"default"]
+7:I[142076,["$5"],"default"]
+c:"/argus/_next/static/chunks/3l1ee9ixcl131.js"
+d:"/argus/_next/static/chunks/35-h_hzw64n_e.js"
+e:"/argus/_next/static/chunks/1aijt39t0rgz6.js"
+f:"/argus/_next/static/chunks/2hquvzljcoga1.js"
+10:"/argus/_next/static/chunks/04z-g_pqdn44g.js"
+11:"/argus/_next/static/chunks/07ll50m1i34vf.js"
+12:"/argus/_next/static/chunks/2w5ptrx_6po3p.js"
+13:"/argus/_next/static/chunks/273gopt-h206a.js"
+14:"/argus/_next/static/chunks/1_xpo5h84a6o5.js"
+15:"/argus/_next/static/chunks/1nm1ateju6f89.js"
+16:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:"MarkdownCopyButton"
+18:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$17"]
+19:"ViewOptionsPopover"
+1a:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+47:"ViewportBoundary"
+48:I[926908,["$5"],"$47"]
+49:"MetadataBoundary"
+4a:I[926908,["$5"],"$49"]
+4b:"$Sreact.suspense"
+4c:I[316493,["$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[["$","$L16",null,{"toc":[{"depth":2,"url":"#刷新间隔","title":"刷新间隔"},{"depth":3,"url":"#短于-5-秒的间隔","title":"短于 5 秒的间隔"},{"depth":3,"url":"#间隔放宽的提示","title":"间隔放宽的提示"},{"depth":2,"url":"#隐藏时释放内存","title":"隐藏时释放内存"},{"depth":2,"url":"#字节与速率单位","title":"字节与速率单位"},{"depth":2,"url":"#历史记录的内容","title":"历史记录的内容"},{"depth":2,"url":"#保留上限与精度","title":"保留上限与精度"},{"depth":2,"url":"#保存位置","title":"保存位置"}],"className":"layout:[--fd-toc-width:--spacing(76)]","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Argus\",\"item\":\"https://argustask.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"开发版\",\"item\":\"https://argustask.com/docs/dev/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"数据与历史\",\"item\":\"https://argustask.com/docs/dev/guide/settings/data/\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"@id\":\"https://argustask.com/docs/dev/guide/settings/data/#article\",\"headline\":\"数据与历史\",\"description\":\"本页说明设置页数据与历史分组的设置项：刷新间隔、隐藏时释放内存、字节与速率单位，以及历史记录的内容、保留上限、精度与保存位置。\",\"url\":\"https://argustask.com/docs/dev/guide/settings/data/\",\"inLanguage\":\"zh-CN\",\"dateModified\":\"2026-12-22\",\"isPartOf\":{\"@id\":\"https://argustask.com/#website\"},\"about\":{\"@id\":\"https://argustask.com/#software\"}}"}}],["$","span",null,{"id":"数据与历史"}],["$","h1",null,{"className":"text-[1.75rem] leading-[1.3] font-bold sm:text-[2rem]","children":"数据与历史"}],false,["$","div",null,{"className":"mb-6 flex flex-row flex-wrap items-center gap-2 border-b pb-6","children":[["$","$L18",null,{"markdownUrl":"/argus/llms.mdx/docs/dev/guide/settings/data/content.md"}],["$","$L1a",null,{"markdownUrl":"/argus/llms.mdx/docs/dev/guide/settings/data/content.md","githubUrl":"https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/docs/guide/settings/data.md","pageUrl":"https://argustask.com/docs/dev/guide/settings/data/"}]]}],["$","$L1b",null,{"className":"docs-prose flex-1 text-fd-foreground/90","children":[[["$","p",null,{"children":["本页说明设置页",["$","strong",null,{"children":"数据与历史"}],"分组的设置项：刷新间隔、隐藏时释放内存、字节与速率单位，以及历史记录的内容、保留上限、精度与保存位置。"]}],"\n",["$","p",null,{"children":"本分组的设置项如下："}],"\n",["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"设置项"}],["$","th",null,{"children":"取值"}],["$","th",null,{"children":"作用"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"刷新频率"}],["$","td",null,{"children":"每 0.5、1（默认）、2 或 5 秒"}],["$","td",null,{"children":"前台的采样间隔"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"最小化时的刷新间隔"}],["$","td",null,{"children":"每 0.5、1、2、5（默认）、10 或 30 秒"}],["$","td",null,{"children":"窗口最小化到任务栏时的采样间隔"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"隐藏时释放内存"}],["$","td",null,{"children":"1、10（默认）或 30 分钟后，或从不"}],["$","td",null,{"children":"窗口隐藏较久后释放界面缓存并归还未使用的内存"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"字节单位"}],["$","td",null,{"children":"传统风格（默认）、二进制 IEC、十进制 SI"}],["$","td",null,{"children":"以字节计的数值采用的单位"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"网络速率单位"}],["$","td",null,{"children":"字节每秒（默认）、比特每秒"}],["$","td",null,{"children":"网络速率的单位"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"记录历史"}],["$","td",null,{"children":"开启（默认）、关闭"}],["$","td",null,{"children":"记录资源占用的历史"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"记录内容"}],["$","td",null,{"children":"各类读数分别开关，默认全部开启"}],["$","td",null,{"children":"历史记录包含的读数与进程"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"保留上限"}],["$","td",null,{"children":"时间默认 30 天，空间默认 2 GB"}],["$","td",null,{"children":"历史记录保留的时长与空间"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"较早记录的精度"}],["$","td",null,{"children":"保留全部 5 秒记录，或 7 天（默认）、30 天后合并"}],["$","td",null,{"children":"较早的记录是否合并为每分钟一帧"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"保存位置"}],["$","td",null,{"children":["默认 ",["$","code",null,{"children":"%LOCALAPPDATA%\\dev.argus.taskmanager\\history"}]]}],"$L1c"]}]]}]]}]}],"\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41"],false]}],"$L42"]}],["$L43","$L44"],"$L45"]}],"p":"$@46","v":null,"s":"$a"}}]]
+3:[["children",{"s":{"n":"slug","t":"oc","k":"dev/guide/settings/data","s":[]},"h":64,"d":{"r":["$","$4","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+2:[["children",{"s":"docs","c":"$Q3"}]]
+1:[["children",{"s":"(zh)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L48",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f7","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0b0d","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L4a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$4b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"数据与历史 · 开发版 · Argus 文档"}],["$","meta","1",{"name":"description","content":"本页说明设置页数据与历史分组的设置项：刷新间隔、隐藏时释放内存、字节与速率单位，以及历史记录的内容、保留上限、精度与保存位置。"}],["$","link","2",{"rel":"canonical","href":"https://argustask.com/docs/guide/settings/data/"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"https://argustask.com/llms.mdx/docs/dev/guide/settings/data/content.md"}],["$","meta","4",{"property":"og:title","content":"数据与历史 · 开发版 · Argus 文档"}],["$","meta","5",{"property":"og:description","content":"本页说明设置页数据与历史分组的设置项：刷新间隔、隐藏时释放内存、字节与速率单位，以及历史记录的内容、保留上限、精度与保存位置。"}],["$","meta","6",{"property":"og:url","content":"https://argustask.com/docs/dev/guide/settings/data/"}],["$","meta","7",{"property":"og:site_name","content":"Argus"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","10",{"property":"og:image:alt","content":"Argus 窗口中的进程列表"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"property":"article:modified_time","content":"2026-12-22"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"数据与历史 · 开发版 · Argus 文档"}],["$","meta","15",{"name":"twitter:description","content":"本页说明设置页数据与历史分组的设置项：刷新间隔、隐藏时释放内存、字节与速率单位，以及历史记录的内容、保留上限、精度与保存位置。"}],["$","meta","16",{"name":"twitter:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","17",{"name":"twitter:image:alt","content":"Argus 窗口中的进程列表"}],["$","link","18",{"rel":"icon","href":"/argus/assets/argus.svg","type":"image/svg+xml"}],["$","$L4c","19",{}]]}]}],null]}],null]}],"p":"$@4d","v":null,"s":"$a"}},"u":"$@4e","b":"TLHlkOPbsrqqs1RhYvVZ7"}
+4f:I[317096,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"Heading"]
+50:I[677817,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+51:I[797052,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+52:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"EditOnGitHub"]
+53:I[926908,["$5"],"OutletBoundary"]
+1c:["$","td",null,{"children":"历史记录保存的文件夹"}]
+1d:["$","$L4f",null,{"as":"h2","id":"刷新间隔","children":"刷新间隔"}]
+1e:["$","p",null,{"children":[["$","strong",null,{"children":"刷新频率"}],"的间隔越短，读数更新越频繁，采样开销也越高。状态栏的刷新控件可切换间隔或暂停界面刷新；暂停期间，历史与规则每 5 秒采样一次。"]}]
+1f:["$","p",null,{"children":[["$","strong",null,{"children":"最小化时的刷新间隔"}],"用于窗口最小化到任务栏后。窗口最小化时界面停止绘制，只保留采样。间隔越长后台开销越低，但规则对新启动程序的生效最多延后一个间隔；长于 5 秒时，历史记录也随之变稀。"]}]
+20:["$","p",null,{"children":["窗口关闭到后台或隐藏到托盘后，改按组件页的",["$","strong",null,{"children":"后台常驻时的刷新间隔"}],"采样，见",["$","$L50",null,{"href":"/argus/docs/dev/guide/resident-mode/#%E5%85%B3%E9%97%AD%E7%AA%97%E5%8F%A3%E4%B8%8E%E5%90%8E%E5%8F%B0%E7%9A%84%E5%88%B7%E6%96%B0%E9%97%B4%E9%9A%94","children":"关闭窗口与后台的刷新间隔"}],"。两项的说明分别注明生效时窗口所处的状态。"]}]
+21:["$","p",null,{"children":["桌面监控或任务栏监控显示期间按",["$","strong",null,{"children":"刷新频率"}],"采样，",["$","strong",null,{"children":"最小化时的刷新间隔"}],"不生效。其中任一开启、且此项与",["$","strong",null,{"children":"刷新频率"}],"不同时，下拉框变淡（仍可选择，监控关闭后生效），说明下方展开一行，注明开启的监控与实际的采样间隔。"]}]
+22:["$","p",null,{"children":"系统挂起时，Argus 暂停采样、托盘图标更新和任务栏监控。支持现代待机的电脑从屏幕关闭时起暂停，屏幕调暗或锁屏时仍按原间隔采样。通过远程桌面使用这台电脑时，屏幕关闭不影响采样；断开远程连接后，若屏幕仍关闭，则再次暂停。暂停期间历史记录留空，进程规则在恢复采样后继续检查新进程。"}]
+23:["$","$L4f",null,{"as":"h3","id":"短于-5-秒的间隔","children":"短于 5 秒的间隔"}]
+24:["$","p",null,{"children":"最小化时与后台常驻时的刷新间隔短于 5 秒时，选择后立即生效，说明下方展开一行，提示后台 CPU 占用与耗电会增加。使用电池时，影响更为明显。"}]
+25:["$","p",null,{"children":["后台常驻时的刷新间隔位于",["$","$L50",null,{"href":"/argus/docs/dev/guide/resident-mode/#%E7%BB%84%E4%BB%B6%E9%A1%B5","children":"组件页"}],"，规则相同。首次启动引导不提供这两项。"]}]
+26:["$","$L4f",null,{"as":"h3","id":"间隔放宽的提示","children":"间隔放宽的提示"}]
+27:["$","p",null,{"children":["窗口从最小化或托盘回到前台、且后台期间使用了更长的采样间隔时，右下角会提示一次间隔变化，提供",["$","strong",null,{"children":"调整间隔"}],"与",["$","strong",null,{"children":"不再提醒"}],"（最小化与后台常驻分别设置）。"]}]
+28:["$","$L4f",null,{"as":"h2","id":"隐藏时释放内存","children":"隐藏时释放内存"}]
+29:["$","p",null,{"children":["窗口最小化或隐藏到托盘时，先释放渲染器缓存并收缩已解码图标；达到所选时长后，进一步释放图表图像、剩余图标、组件预览与闲置托盘浮层，归还未使用的内存（选",["$","strong",null,{"children":"从不"}],"则保留）。采样、历史记录和规则照常运行，再次显示窗口时重绘图表。"]}]
+2a:["$","$L4f",null,{"as":"h2","id":"字节与速率单位","children":"字节与速率单位"}]
+2b:["$","p",null,{"children":[["$","strong",null,{"children":"字节单位"}],"在整个应用统一切换，可选以下三种进位："]}]
+2c:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"传统风格"}],"：1 MB = 1024 KB，与 Windows 的写法一致。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"二进制 IEC"}],"：1 MiB = 1024 KiB。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"十进制 SI"}],"：1 MB = 1000 KB，与硬盘标称容量一致；字节速率乘以 8 即为比特速率。"]}],"\n"]}]
+2d:["$","p",null,{"children":"十进制下，按 1024 计的数值显示为十进制实际值（例如 16 GiB 内存显示为 17.2 GB，2 GB 上限显示为 2.1 GB）；扇区与簇的大小显示为字节数，比特速率始终按 1000 进位。"}]
+2e:["$","p",null,{"children":[["$","strong",null,{"children":"网络速率单位"}],"控制整个应用的网络速率写法，可选字节每秒（MB/s）或比特每秒（Mbps）；性能页的网络视图始终同时显示两种。"]}]
+2f:["$","$L4f",null,{"as":"h2","id":"历史记录的内容","children":"历史记录的内容"}]
+30:["$","p",null,{"children":[["$","strong",null,{"children":"记录历史"}],"关闭后，",["$","strong",null,{"children":"记录内容"}],"收起；已有数据仍按保留上限清理与合并。历史的查看与操作见",["$","$L50",null,{"href":"/argus/docs/dev/guide/history/","children":"历史"}],"。"]}]
+31:["$","p",null,{"children":[["$","strong",null,{"children":"记录内容"}],"中，系统总量始终记录。以下读数可分别关闭：处理器附加读数、传感器、内存细分、系统计数、每块磁盘、每个网络适配器、每块显卡、电池细分，以及进程的磁盘、网络与显存读数。"]}]
+32:["$","p",null,{"children":"需要特权服务的项目标出盾牌，服务可用后开始记录。每帧记录的进程可选约 20 个（默认）、约 40 个或全部活跃进程。卡片底部给出按当前选择连续运行一天的估计大小。"}]
+33:["$","$L4f",null,{"as":"h2","id":"保留上限与精度","children":"保留上限与精度"}]
+34:["$","p",null,{"children":[["$","strong",null,{"children":"保留上限"}],"分为两项："]}]
+35:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"时间"}],"：7、14、30（默认）、90、180 天、1 年或不限。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"空间"}],"：256 MB、512 MB、1 GB、2 GB（默认）、5 GB、10 GB 或不限。"]}],"\n"]}]
+36:["$","p",null,{"children":"两项都设置时，先达到的上限生效；超出时按日期从早到晚删除，当天的记录始终保留。缩小上限前先确认。两项都不限时历史会持续增长，卡片以红字提示。"}]
+37:["$","div",null,{"className":"flex gap-2 my-4 rounded-xl border bg-fd-card p-3 ps-1 text-sm text-fd-card-foreground","style":{"--callout-color":"var(--color-fd-error, var(--color-fd-muted))"},"children":[["$","div",null,{"role":"none","className":"w-0.5 bg-(--callout-color)/50 rounded-sm"}],["$","$L51",null,{"icon":{"name":"circle-x","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m15 9-6 6","key":"1uzhvr"}],["path",{"d":"m9 9 6 6","key":"z0biqf"}]],"aliases":["x-circle"]},"className":"size-5 -me-0.5 fill-(--callout-color) text-fd-card"}],["$","div",null,{"className":"flex flex-col gap-2 min-w-0 flex-1","children":[["$","p",null,{"className":"font-medium my-0!","children":"危险"}],["$","div",null,{"className":"text-fd-muted-foreground prose-no-margin empty:hidden","children":[["$","p",".1",{"children":"较早的记录合并后，无法恢复 5 秒明细。"}]]}]]}]]}]
+38:["$","p",null,{"children":[["$","strong",null,{"children":"较早记录的精度"}],"可选保留全部 5 秒记录，或在 7 天、30 天后合并为每分钟一帧。合并后保留每分钟的平均值、最高值与占用最高的进程，约为原大小的四分之一，记录全部活跃进程时约为五分之二。改为更早合并前先确认。"]}]
+39:["$","$L4f",null,{"as":"h2","id":"保存位置","children":"保存位置"}]
+3a:["$","p",null,{"children":["历史记录默认保存在 ",["$","code",null,{"children":"%LOCALAPPDATA%\\dev.argus.taskmanager\\history"}],"，设置页显示实际保存路径。",["$","strong",null,{"children":"打开"}],"在文件资源管理器中打开该文件夹。"]}]
+3b:["$","p",null,{"children":["单击",["$","strong",null,{"children":"更改"}],"，可直接使用空文件夹或带有 ",["$","code",null,{"children":".argus-history"}]," 标记的文件夹。所选文件夹已有其他内容时，使用其中的 ",["$","code",null,{"children":"Argus History"}]," 子文件夹；同名子文件夹已有内容且缺少标记时，需另选位置。"]}]
+3c:["$","p",null,{"children":"以管理员身份运行时，所选文件夹还须允许当前账户以普通权限写入：保存位置在两种权限之间共用，以普通权限启动后同样写入这里。Program Files 下等仅管理员可写的文件夹因此不可选。"}]
+3d:["$","p",null,{"children":"更改时可选择是否一并移动现有记录与进程观察，不移动则在新位置重新开始记录。移动遵循以下规则："}]
+3e:["$","ul",null,{"children":["\n",["$","li",null,{"children":"新旧位置不能互相包含。"}],"\n",["$","li",null,{"children":"移动期间暂停记录，同一日期的记录须完整迁入。"}],"\n",["$","li",null,{"children":"目标目录已有同日记录或同名观察时，保留原位置。"}],"\n",["$","li",null,{"children":"目标副本就绪且新设置保存成功后，才清理原文件。原位置中无法删除的文件保留为副本，完成提示给出文件数量与所在位置，可手动删除。"}],"\n"]}]
+3f:["$","p",null,{"children":["使用其他位置时，",["$","strong",null,{"children":"恢复默认"}],"移回默认文件夹。"]}]
+40:["$","p",null,{"children":["历史记录持续无法写入保存位置时（如拒绝访问、磁盘已满），右下角提示历史记录未能保存，单击",["$","strong",null,{"children":"更改保存位置"}],"转到本项；本项同时注明原因，恢复写入后消失。"]}]
+41:["$","p",null,{"children":[["$","strong",null,{"children":"已保存的历史"}],"显示历史记录占用的空间、最早的一条记录，以及系统读数、进程与观察记录各占的空间。",["$","strong",null,{"children":"清除"}],"会在确认后删除全部历史记录，并清除已保存的",["$","$L50",null,{"href":"/argus/docs/dev/guide/processes/#%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%9A%84%E6%A0%A1%E9%AA%8C","children":"数字签名校验结果"}],"，清除时尚未完成的校验结果也不再保存。校验结果的文件无法删除时，提示清除失败，可再次单击",["$","strong",null,{"children":"清除"}],"。"]}]
+42:["$","div",null,{"className":"flex flex-row flex-wrap items-center justify-between gap-4 empty:hidden","children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":["最后更新于 ","2026 年 12 月 22 日"]}],["$","$L52",null,{"href":"https://github.com/Ray-lea/Argus/edit/main/docs/guide/settings/data.md"}]]}]
+43:["$","script","script-0",{"src":"/argus/_next/static/chunks/1_xpo5h84a6o5.js","async":true}]
+44:["$","script","script-1",{"src":"/argus/_next/static/chunks/1nm1ateju6f89.js","async":true}]
+45:["$","$L53",null,{"children":["$","$4b",null,{"name":"Next.MetadataOutlet","children":"$@54"}]}]
+4e:true
+a:300
+54:null
+a:C
+8:"$undefined"
+4d:"$undefined"
+46:"$undefined"

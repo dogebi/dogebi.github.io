@@ -1,0 +1,65 @@
+4:"$Sreact.fragment"
+5:"/argus/_next/static/chunks/3pj85pjrbyixo.js"
+6:I[678681,["$5"],"default"]
+7:I[142076,["$5"],"default"]
+c:"/argus/_next/static/chunks/3l1ee9ixcl131.js"
+d:"/argus/_next/static/chunks/35-h_hzw64n_e.js"
+e:"/argus/_next/static/chunks/1aijt39t0rgz6.js"
+f:"/argus/_next/static/chunks/2hquvzljcoga1.js"
+10:"/argus/_next/static/chunks/04z-g_pqdn44g.js"
+11:"/argus/_next/static/chunks/07ll50m1i34vf.js"
+12:"/argus/_next/static/chunks/2w5ptrx_6po3p.js"
+13:"/argus/_next/static/chunks/273gopt-h206a.js"
+14:"/argus/_next/static/chunks/1_xpo5h84a6o5.js"
+15:"/argus/_next/static/chunks/1nm1ateju6f89.js"
+16:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:"MarkdownCopyButton"
+18:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$17"]
+19:"ViewOptionsPopover"
+1a:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1c:I[317096,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"Heading"]
+32:"ViewportBoundary"
+33:I[926908,["$5"],"$32"]
+34:"MetadataBoundary"
+35:I[926908,["$5"],"$34"]
+36:"$Sreact.suspense"
+37:I[316493,["$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[["$","$L16",null,{"toc":[{"depth":2,"url":"#窗口过渡动画与界面动画","title":"窗口过渡动画与界面动画"},{"depth":2,"url":"#任务管理器入口淡入","title":"任务管理器入口淡入"},{"depth":2,"url":"#曲线动画","title":"曲线动画"},{"depth":2,"url":"#硬件加速","title":"硬件加速"},{"depth":2,"url":"#渲染-gpu","title":"渲染 GPU"}],"className":"layout:[--fd-toc-width:--spacing(76)]","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Argus\",\"item\":\"https://argustask.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"开发版\",\"item\":\"https://argustask.com/docs/dev/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"动画\",\"item\":\"https://argustask.com/docs/dev/guide/settings/animation/\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"@id\":\"https://argustask.com/docs/dev/guide/settings/animation/#article\",\"headline\":\"动画\",\"description\":\"本页说明设置页动画分组的设置项：窗口过渡动画、任务管理器入口淡入、界面动画、曲线动画、硬件加速与渲染 GPU 的默认值和作用。\",\"url\":\"https://argustask.com/docs/dev/guide/settings/animation/\",\"inLanguage\":\"zh-CN\",\"dateModified\":\"2026-12-22\",\"isPartOf\":{\"@id\":\"https://argustask.com/#website\"},\"about\":{\"@id\":\"https://argustask.com/#software\"}}"}}],["$","span",null,{"id":"动画"}],["$","h1",null,{"className":"text-[1.75rem] leading-[1.3] font-bold sm:text-[2rem]","children":"动画"}],false,["$","div",null,{"className":"mb-6 flex flex-row flex-wrap items-center gap-2 border-b pb-6","children":[["$","$L18",null,{"markdownUrl":"/argus/llms.mdx/docs/dev/guide/settings/animation/content.md"}],["$","$L1a",null,{"markdownUrl":"/argus/llms.mdx/docs/dev/guide/settings/animation/content.md","githubUrl":"https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/docs/guide/settings/animation.md","pageUrl":"https://argustask.com/docs/dev/guide/settings/animation/"}]]}],["$","$L1b",null,{"className":"docs-prose flex-1 text-fd-foreground/90","children":[[["$","p",null,{"children":["本页说明设置页",["$","strong",null,{"children":"动画"}],"分组的设置项：窗口过渡动画、任务管理器入口淡入、界面动画、曲线动画、硬件加速与渲染 GPU 的默认值和作用。"]}],"\n",["$","p",null,{"children":"本分组的设置项如下："}],"\n",["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"设置项"}],["$","th",null,{"children":"默认值"}],["$","th",null,{"children":"作用"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"窗口过渡动画"}],["$","td",null,{"children":["跟随 Windows 的",["$","strong",null,{"children":"动画效果"}],"设置"]}],["$","td",null,{"children":"窗口显示、隐藏、最小化与还原时的淡入淡出"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"任务管理器入口淡入"}],["$","td",null,{"children":"关闭"}],["$","td",null,{"children":"从 Ctrl+Shift+Esc 等任务管理器入口打开 Argus 时，窗口是否淡入"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"界面动画"}],["$","td",null,{"children":["跟随 Windows 的",["$","strong",null,{"children":"动画效果"}],"设置"]}],["$","td",null,{"children":"页面与对话框过渡、选中标记滑动、滚动滑行、点阵动画与图标动效"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"曲线动画"}],["$","td",null,{"children":"流畅；Windows 关闭了动画效果时为关闭"}],["$","td",null,{"children":"曲线的动画档位：流畅、均衡、省电、关闭"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"硬件加速"}],["$","td",null,{"children":"开启"}],["$","td",null,{"children":"由 GPU 绘制界面，关闭后改由 CPU 绘制"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"渲染 GPU"}],["$","td",null,{"children":"自动"}],["$","td",null,{"children":"指定硬件加速使用的 GPU"}]]}]]}]]}]}],"\n",["$","p",null,{"children":["窗口过渡动画、界面动画与曲线动画互相独立，修改后立即生效并保存；",["$","strong",null,{"children":"任务管理器入口淡入"}],"从属于窗口过渡动画。",["$","strong",null,{"children":"硬件加速"}],"与",["$","strong",null,{"children":"渲染 GPU"}]," 不改变动画设置。"]}],"\n",["$","$L1c",null,{"as":"h2","id":"窗口过渡动画与界面动画","children":"窗口过渡动画与界面动画"}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"窗口过渡动画"}],"关闭后，由 Windows 或其他窗口管理软件处理窗口过渡；最大化与从最大化还原始终使用 Windows 的窗口动画。使用第三方窗口动画软件时，可单独关闭此项，保留界面与曲线动画。"]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"界面动画"}],"另控制设置项随开关展开与收起，以及工具栏与按钮图标的微动效。"]}],"\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c"],false]}],"$L2d"]}],["$L2e","$L2f"],"$L30"]}],"p":"$@31","v":null,"s":"$a"}}]]
+3:[["children",{"s":{"n":"slug","t":"oc","k":"dev/guide/settings/animation","s":[]},"h":64,"d":{"r":["$","$4","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+2:[["children",{"s":"docs","c":"$Q3"}]]
+1:[["children",{"s":"(zh)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L33",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f7","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0b0d","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L35",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$36",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"动画 · 开发版 · Argus 文档"}],["$","meta","1",{"name":"description","content":"本页说明设置页动画分组的设置项：窗口过渡动画、任务管理器入口淡入、界面动画、曲线动画、硬件加速与渲染 GPU 的默认值和作用。"}],["$","link","2",{"rel":"canonical","href":"https://argustask.com/docs/guide/settings/animation/"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"https://argustask.com/llms.mdx/docs/dev/guide/settings/animation/content.md"}],["$","meta","4",{"property":"og:title","content":"动画 · 开发版 · Argus 文档"}],["$","meta","5",{"property":"og:description","content":"本页说明设置页动画分组的设置项：窗口过渡动画、任务管理器入口淡入、界面动画、曲线动画、硬件加速与渲染 GPU 的默认值和作用。"}],["$","meta","6",{"property":"og:url","content":"https://argustask.com/docs/dev/guide/settings/animation/"}],["$","meta","7",{"property":"og:site_name","content":"Argus"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","10",{"property":"og:image:alt","content":"Argus 窗口中的进程列表"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"property":"article:modified_time","content":"2026-12-22"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"动画 · 开发版 · Argus 文档"}],["$","meta","15",{"name":"twitter:description","content":"本页说明设置页动画分组的设置项：窗口过渡动画、任务管理器入口淡入、界面动画、曲线动画、硬件加速与渲染 GPU 的默认值和作用。"}],["$","meta","16",{"name":"twitter:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","17",{"name":"twitter:image:alt","content":"Argus 窗口中的进程列表"}],["$","link","18",{"rel":"icon","href":"/argus/assets/argus.svg","type":"image/svg+xml"}],["$","$L37","19",{}]]}]}],null]}],null]}],"p":"$@38","v":null,"s":"$a"}},"u":"$@39","b":"TLHlkOPbsrqqs1RhYvVZ7"}
+3a:I[677817,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+3b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"EditOnGitHub"]
+3c:I[926908,["$5"],"OutletBoundary"]
+1d:["$","p",null,{"children":[["$","strong",null,{"children":"界面动画"}],"也决定滚动的手感。开启时，滚轮每格立即平稳起步、缓缓停下，约 170 ms 停稳；连续转动时速度均匀，停转后很快停下。在触控板上滑过列表或设置页的两端时，内容被拉出一段后弹回。关闭时，滚轮与 PageUp、PageDown、Home、End 等按键直接滚到位，不再滑行，也不再弹回。"]}]
+1e:["$","$L1c",null,{"as":"h2","id":"任务管理器入口淡入","children":"任务管理器入口淡入"}]
+1f:["$","p",null,{"children":["开启",["$","$L3a",null,{"href":"/argus/docs/dev/guide/settings/task-manager/","children":"替换系统任务管理器"}],"后，按 Ctrl+Shift+Esc 或从任务栏右键菜单选择“任务管理器”都会打开 Argus。此项决定这时窗口是否淡入。"]}]
+20:["$","p",null,{"children":"默认关闭：窗口直接完全显示，系统卡顿时也能尽快看到。开启后窗口与其他方式打开时一样淡入；系统繁忙使淡入在 0.5 秒内未能完成时，窗口立即完全显示。"}]
+21:["$","p",null,{"children":["此项仅在",["$","strong",null,{"children":"窗口过渡动画"}],"开启时生效。关闭",["$","strong",null,{"children":"窗口过渡动画"}],"时此项收起，所选值保留，重新开启后恢复。全局快捷键、托盘图标与任务栏监控打开窗口时，始终按",["$","strong",null,{"children":"窗口过渡动画"}],"淡入，不受此项影响。"]}]
+22:["$","$L1c",null,{"as":"h2","id":"曲线动画","children":"曲线动画"}]
+23:["$","p",null,{"children":[["$","strong",null,{"children":"曲线动画"}],"分为流畅、均衡、省电、关闭四档，也控制图表量程上限变化的过渡。各档的区别与开销见",["$","$L3a",null,{"href":"/argus/docs/dev/design/charts/","children":"曲线动画"}],"。"]}]
+24:["$","$L1c",null,{"as":"h2","id":"硬件加速","children":"硬件加速"}]
+25:["$","p",null,{"children":[["$","strong",null,{"children":"硬件加速"}],"开启时由 GPU 绘制界面；关闭后改由 Windows 软件渲染器 WARP 使用 CPU 绘制，包括托盘悬停卡片与快捷面板。切换立即生效，无需重启。未检测到可用 GPU 的电脑始终由 CPU 绘制。"]}]
+26:["$","p",null,{"children":["GPU 满载导致界面卡顿，或需为游戏、渲染、训练等任务减少 GPU 占用时，可关闭硬件加速，并按需调低",["$","strong",null,{"children":"曲线动画"}],"。软件渲染期间 Windows 仍参与窗口合成，因此仍可能看到少量 GPU 占用。两种模式下，主窗口最小化或隐藏到托盘后都会停止绘制，已开启的桌面监控和任务栏监控继续更新。"]}]
+27:["$","p",null,{"children":"若驱动为 Argus 启用了 NVIDIA Smooth Motion，Argus 会先在独立进程中测试所选显卡；测试通过时以实色背景继续由该显卡绘制，失败、超时或上次启动在绘制期间异常中断时，临时回退至其他显卡或 CPU 绘制，不改动已保存的设置。"}]
+28:["$","$L1c",null,{"as":"h2","id":"渲染-gpu","children":"渲染 GPU"}]
+29:["$","p",null,{"children":["多显卡电脑可通过",["$","strong",null,{"children":"渲染 GPU"}]," 指定绘制界面的显卡，切换立即生效。进入设置页或展开列表时会重新枚举当前可用显卡。"]}]
+2a:["$","p",null,{"children":"各选项的行为如下："}]
+2b:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"自动"}],"：跟随 Windows 的适配器顺序与系统图形设置。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"指定显卡"}],"：固定使用所选显卡，不受休眠唤醒或外接显示器插拔导致的默认顺序变化影响。"]}],"\n"]}]
+2c:["$","p",null,{"children":["混合显卡笔记本指定集成显卡可避免占用独立显卡；所选显卡已断开或不可用时，列表标注“不可用”并自动换用其他可用显卡。关闭",["$","strong",null,{"children":"硬件加速"}],"时此项收起，所选显卡保留，重新开启后恢复。"]}]
+2d:["$","div",null,{"className":"flex flex-row flex-wrap items-center justify-between gap-4 empty:hidden","children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":["最后更新于 ","2026 年 12 月 22 日"]}],["$","$L3b",null,{"href":"https://github.com/Ray-lea/Argus/edit/main/docs/guide/settings/animation.md"}]]}]
+2e:["$","script","script-0",{"src":"/argus/_next/static/chunks/1_xpo5h84a6o5.js","async":true}]
+2f:["$","script","script-1",{"src":"/argus/_next/static/chunks/1nm1ateju6f89.js","async":true}]
+30:["$","$L3c",null,{"children":["$","$36",null,{"name":"Next.MetadataOutlet","children":"$@3d"}]}]
+39:true
+a:300
+3d:null
+a:C
+8:"$undefined"
+38:"$undefined"
+31:"$undefined"

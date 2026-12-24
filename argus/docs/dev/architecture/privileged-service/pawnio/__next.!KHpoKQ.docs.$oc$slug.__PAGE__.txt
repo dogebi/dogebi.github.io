@@ -1,0 +1,81 @@
+4:"$Sreact.fragment"
+5:"/argus/_next/static/chunks/3pj85pjrbyixo.js"
+6:I[678681,["$5"],"default"]
+7:I[142076,["$5"],"default"]
+c:"/argus/_next/static/chunks/3l1ee9ixcl131.js"
+d:"/argus/_next/static/chunks/35-h_hzw64n_e.js"
+e:"/argus/_next/static/chunks/1aijt39t0rgz6.js"
+f:"/argus/_next/static/chunks/2hquvzljcoga1.js"
+10:"/argus/_next/static/chunks/04z-g_pqdn44g.js"
+11:"/argus/_next/static/chunks/07ll50m1i34vf.js"
+12:"/argus/_next/static/chunks/2w5ptrx_6po3p.js"
+13:"/argus/_next/static/chunks/273gopt-h206a.js"
+14:"/argus/_next/static/chunks/1_xpo5h84a6o5.js"
+15:"/argus/_next/static/chunks/1nm1ateju6f89.js"
+16:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:"MarkdownCopyButton"
+18:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$17"]
+19:"ViewOptionsPopover"
+1a:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1c:I[677817,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+1d:I[317096,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"Heading"]
+43:"ViewportBoundary"
+44:I[926908,["$5"],"$43"]
+45:"MetadataBoundary"
+46:I[926908,["$5"],"$45"]
+47:"$Sreact.suspense"
+48:I[316493,["$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[["$","$L16",null,{"toc":[{"depth":2,"url":"#安装包的下载与校验","title":"安装包的下载与校验"},{"depth":2,"url":"#安装与启动","title":"安装与启动"},{"depth":2,"url":"#设备与安装记录的修复","title":"设备与安装记录的修复"},{"depth":2,"url":"#替换其他软件的注册","title":"替换其他软件的注册"},{"depth":2,"url":"#已运行驱动的复用","title":"已运行驱动的复用"},{"depth":2,"url":"#从-pawnio-20-迁移","title":"从 PawnIO 2.0 迁移"},{"depth":2,"url":"#开启失败的诊断","title":"开启失败的诊断"}],"className":"layout:[--fd-toc-width:--spacing(76)]","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Argus\",\"item\":\"https://argustask.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"开发版\",\"item\":\"https://argustask.com/docs/dev/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"PawnIO 驱动的准备\",\"item\":\"https://argustask.com/docs/dev/architecture/privileged-service/pawnio/\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"@id\":\"https://argustask.com/docs/dev/architecture/privileged-service/pawnio/#article\",\"headline\":\"PawnIO 驱动的准备\",\"description\":\"本页说明 Argus 如何下载、校验、安装与修复 PawnIO 驱动，以及如何替换其他软件的注册和迁移旧版本。用户的操作步骤见内核传感器。\",\"url\":\"https://argustask.com/docs/dev/architecture/privileged-service/pawnio/\",\"inLanguage\":\"zh-CN\",\"dateModified\":\"2026-12-22\",\"isPartOf\":{\"@id\":\"https://argustask.com/#website\"},\"about\":{\"@id\":\"https://argustask.com/#software\"}}"}}],["$","span",null,{"id":"pawnio-驱动的准备"}],["$","h1",null,{"className":"text-[1.75rem] leading-[1.3] font-bold sm:text-[2rem]","children":"PawnIO 驱动的准备"}],false,["$","div",null,{"className":"mb-6 flex flex-row flex-wrap items-center gap-2 border-b pb-6","children":[["$","$L18",null,{"markdownUrl":"/argus/llms.mdx/docs/dev/architecture/privileged-service/pawnio/content.md"}],["$","$L1a",null,{"markdownUrl":"/argus/llms.mdx/docs/dev/architecture/privileged-service/pawnio/content.md","githubUrl":"https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/docs/architecture/privileged-service/pawnio.md","pageUrl":"https://argustask.com/docs/dev/architecture/privileged-service/pawnio/"}]]}],["$","$L1b",null,{"className":"docs-prose flex-1 text-fd-foreground/90","children":[[["$","p",null,{"children":["本页说明 Argus 如何下载、校验、安装与修复 PawnIO 驱动，以及如何替换其他软件的注册和迁移旧版本。用户的操作步骤见",["$","$L1c",null,{"href":"/argus/docs/dev/guide/settings/kernel-sensors/","children":"内核传感器"}],"。"]}],"\n",["$","p",null,{"children":["手动开启开关时，宿主先确认特权服务运行且已授权，再检查 PawnIO。需要安装或启动时，以 ",["$","code",null,{"children":"--argus-sensor-driver-manage"}]," 启动独立 UAC 助手；用户同意替换其他软件的注册后改用 ",["$","code",null,{"children":"--argus-sensor-driver-replace"}],"（见",["$","$L1c",null,{"href":"#%E6%9B%BF%E6%8D%A2%E5%85%B6%E4%BB%96%E8%BD%AF%E4%BB%B6%E7%9A%84%E6%B3%A8%E5%86%8C","children":"替换其他软件的注册"}],"）。两种模式都不接受额外参数、安装路径、下载地址或自定义服务名。"]}],"\n",["$","$L1d",null,{"as":"h2","id":"安装包的下载与校验","children":"安装包的下载与校验"}],"\n",["$","p",null,{"children":["固定包为 ",["$","$L1c",null,{"href":"https://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0","children":"PawnIO 2.2.0"}],"，地址、大小与 SHA-256 存于",["$","$L1c",null,{"href":"https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/crates/argus-service/vendor/pawnio/installer.json","children":"安装包清单"}],"。下载仅允许 HTTPS 及固定 GitHub 发布域名，大小与完整摘要匹配后，再通过 WinVerifyTrust 验证签名和证书吊销状态。"]}],"\n",["$","$L1d",null,{"as":"h2","id":"安装与启动","children":"安装与启动"}],"\n",["$","p",null,{"children":["安装程序写入受保护目录 ",["$","code",null,{"children":"setup"}]," 下只允许管理员与 SYSTEM 修改的暂存目录，执行前保持文件只读句柄，阻止替换。执行参数固定为 ",["$","code",null,{"children":"-install -silent"}],"。"]}],"\n",["$","p",null,{"children":["不同 Argus 实例共用安装锁。等待安装程序退出后，仅清理本次创建的安装文件与目录，不中途结束驱动安装；随后删除安装锁，","$L1e"," 为空时一并删除，受保护目录因此变空时也删除。"]}],"\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d"],false]}],"$L3e"]}],["$L3f","$L40"],"$L41"]}],"p":"$@42","v":null,"s":"$a"}}]]
+3:[["children",{"s":{"n":"slug","t":"oc","k":"dev/architecture/privileged-service/pawnio","s":[]},"h":64,"d":{"r":["$","$4","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+2:[["children",{"s":"docs","c":"$Q3"}]]
+1:[["children",{"s":"(zh)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L44",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f7","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0b0d","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L46",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$47",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"PawnIO 驱动的准备 · 开发版 · Argus 文档"}],["$","meta","1",{"name":"description","content":"本页说明 Argus 如何下载、校验、安装与修复 PawnIO 驱动，以及如何替换其他软件的注册和迁移旧版本。用户的操作步骤见内核传感器。"}],["$","link","2",{"rel":"canonical","href":"https://argustask.com/docs/dev/architecture/privileged-service/pawnio/"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"https://argustask.com/llms.mdx/docs/dev/architecture/privileged-service/pawnio/content.md"}],["$","meta","4",{"property":"og:title","content":"PawnIO 驱动的准备 · 开发版 · Argus 文档"}],["$","meta","5",{"property":"og:description","content":"本页说明 Argus 如何下载、校验、安装与修复 PawnIO 驱动，以及如何替换其他软件的注册和迁移旧版本。用户的操作步骤见内核传感器。"}],["$","meta","6",{"property":"og:url","content":"https://argustask.com/docs/dev/architecture/privileged-service/pawnio/"}],["$","meta","7",{"property":"og:site_name","content":"Argus"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","10",{"property":"og:image:alt","content":"Argus 窗口中的进程列表"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"property":"article:modified_time","content":"2026-12-22"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"PawnIO 驱动的准备 · 开发版 · Argus 文档"}],["$","meta","15",{"name":"twitter:description","content":"本页说明 Argus 如何下载、校验、安装与修复 PawnIO 驱动，以及如何替换其他软件的注册和迁移旧版本。用户的操作步骤见内核传感器。"}],["$","meta","16",{"name":"twitter:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","17",{"name":"twitter:image:alt","content":"Argus 窗口中的进程列表"}],["$","link","18",{"rel":"icon","href":"/argus/assets/argus.svg","type":"image/svg+xml"}],["$","$L48","19",{}]]}]}],null]}],null]}],"p":"$@49","v":null,"s":"$a"}},"u":"$@4a","b":"TLHlkOPbsrqqs1RhYvVZ7"}
+4b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"EditOnGitHub"]
+4c:I[926908,["$5"],"OutletBoundary"]
+1e:["$","code",null,{"children":"setup"}]
+1f:["$","p",null,{"children":["启动只接受 ",["$","code",null,{"children":"PawnIO"}]," 内核服务，核对受保护的官方驱动位置及最低版本，不覆盖同名异类服务。兼容版本还需核对该服务对应的 PnP 设备：服务与设备均运行正常时才视为就绪；设备被禁用时，提示在设备管理器启用后重试。"]}]
+20:["$","$L1d",null,{"as":"h2","id":"设备与安装记录的修复","children":"设备与安装记录的修复"}]
+21:["$","p",null,{"children":["驱动只在 ",["$","code",null,{"children":"Root\\PawnIO"}]," 设备节点的 ",["$","code",null,{"children":"AddDevice"}]," 中创建 ",["$","code",null,{"children":"\\Device\\PawnIO"}],"；该节点被删除后，启动服务也不会出现设备。官方安装程序在同一版本已登记安装时以 183 退出，不补回节点。"]}]
+22:["$","p",null,{"children":["因此，驱动版本不高于固定安装包时，先以同一安装包执行 ",["$","code",null,{"children":"-uninstall -silent"}],"，再执行 ",["$","code",null,{"children":"-install -silent"}]," 重建节点；执行前，在下载完成后复查一次状态。卸载这一步清除安装登记，保留服务与驱动包；无登记时同样返回 0，中断后可重试。驱动版本更高时不降级，提示未就绪。"]}]
+23:["$","p",null,{"children":["安装或修复前，Argus 检查两个注册表视图中 ",["$","code",null,{"children":"Uninstall\\PawnIO"}]," 的 ",["$","code",null,{"children":"DisplayVersion"}],"。若最高版本高于固定安装包，在请求授权和下载前提示使用对应版本修复。下载完成后再次检查，避免改动其他软件刚安装的较新版本。"]}]
+24:["$","p",null,{"children":["其他软件删除 ",["$","code",null,{"children":"PawnIO"}]," 服务或改写其驱动路径后，官方卸载登记可能仍在。安装程序返回 183 时，仅在登记版本可核实且不高于固定安装包时，先卸载再安装一次。登记缺失、无法核实或重试又返回 183 时，提示安装记录冲突。版本字段缺失时，官方安装程序可能在首次安装时直接补齐。"]}]
+25:["$","p",null,{"children":["驱动已停止、设备报告代码 39 时，Argus 核对该服务唯一在场设备的 ",["$","code",null,{"children":"DEVPKEY_Device_DriverInfPath"}],"。通过 ",["$","code",null,{"children":"SetupGetInfDriverStoreLocationW"}]," 定位实际绑定的 ",["$","code",null,{"children":"pawnio.inf"}],"，逐级检查驱动存储目录，仅在包目录存在且缺少 ",["$","code",null,{"children":"PawnIO.sys"}]," 时提示移除受损的包。此时安装程序可能已把服务路径改为 ",["$","code",null,{"children":"System32\\drivers\\PawnIO.sys"}],"，再次运行仍会复用受损的包。"]}]
+26:["$","p",null,{"children":["Argus 保留共享驱动包，移除步骤见",["$","$L1c",null,{"href":"/argus/docs/dev/guide/settings/kernel-sensors/#%E9%A9%B1%E5%8A%A8%E4%B8%8E%E8%AE%BE%E5%A4%87%E7%9A%84%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86","children":"驱动与设备的故障处理"}],"。安装失败或安装程序返回非零退出码时，诊断日志记录各次安装和卸载的退出码、操作前后的卸载登记版本、设备和驱动包状态。"]}]
+27:["$","p",null,{"children":["设备枚举带 ",["$","code",null,{"children":"CM_GETIDLIST_DONOTGENERATE"}],"，只枚举已有设备节点。启动完成后，用固定的版本 IOCTL 确认设备可访问。仅在检查就绪后保存开启状态。"]}]
+28:["$","p",null,{"children":["关闭开关或卸载 Argus 会保留系统中的共享 PawnIO 驱动。各项读数的含义见",["$","$L1c",null,{"href":"/argus/docs/dev/guide/hardware-data/","children":"硬件数据的来源与限制"}],"。"]}]
+29:["$","$L1d",null,{"as":"h2","id":"替换其他软件的注册","children":"替换其他软件的注册"}]
+2a:["$","p",null,{"children":["PawnIO 的设备名与服务名固定，一个系统只能有一份。外设或硬件软件可能自行以 ",["$","code",null,{"children":"sc create"}]," 注册 ",["$","code",null,{"children":"PawnIO"}],"，指向自带的驱动文件（常为 2.0 或 2.1），没有 INF、设备节点与卸载登记。服务类型或文件名不符、版本标识无法核验时，检查分别报告各自的原因，不改动服务。"]}]
+2b:["$","p",null,{"children":["只有驱动位于受支持目录之外（",["$","code",null,{"children":"ForeignDriverReason::ThirdPartyLocation"}],"）时，设置页说明情况并询问是否替换为官方版本。用户确认后，助手在下载并校验安装包后复查一次：仍是同样的注册时，先请求停止该驱动，最多等待 10 秒，再运行官方安装程序。安装程序把服务改指向驱动存储中的官方驱动，建立 ",["$","code",null,{"children":"Root\\PawnIO"}]," 节点与卸载登记，原驱动文件保留不动。"]}]
+2c:["$","ul",null,{"children":["\n",["$","li",null,{"children":"驱动已停止时，安装程序返回 0，随即可以启动。"}],"\n",["$","li",null,{"children":"驱动仍被其他程序打开或由 PnP 加载、无法停止时，安装程序返回 3010，提示重启 Windows。"}],"\n",["$","li",null,{"children":"对方之后再改回自己的驱动或删除服务时，再次开启会重新询问，并按上节的 183 处理修复。"}],"\n"]}]
+2d:["$","p",null,{"children":["整个过程不启动、修改或删除对方的驱动文件。官方模块在 2.0.1、2.1.0 与 2.2.0 驱动上行为相同，2.2.0 同时提供旧的 ",["$","code",null,{"children":"\\\\.\\PawnIO"}]," 路径，因此使用官方模块的软件在替换后通常照常工作。"]}]
+2e:["$","$L1d",null,{"as":"h2","id":"已运行驱动的复用","children":"已运行驱动的复用"}]
+2f:["$","p",null,{"children":["已运行的 PawnIO 优先通过固定版本 IOCTL 核验实际设备：达到最低版本、PnP 设备正常且服务复查仍在运行时，直接复用。标准权限宿主从已认证的特权服务 ",["$","code",null,{"children":"Ping"}]," 回复中取得可选的 ",["$","code",null,{"children":"sensor_driver_version"}],"；旧服务省略该字段时沿用驱动文件预检，新旧回复兼容。"]}]
+30:["$","p",null,{"children":"复用过程不读取或加载磁盘上的驱动文件，不修改系统目录权限；日志分别记录设备版本和文件版本。设备禁用、待重启或复查时已停止，均保留对应错误。"}]
+31:["$","p",null,{"children":"升级现有驱动及从磁盘启动驱动时，路径检查覆盖文件及各级父目录；启动检查取得的路径句柄保持到启动完成。目录或文件未通过所有者、写入权限或重解析点检查时，返回码按目录层级与具体原因编码。界面据此指明受影响的目录与恢复方式；安装暂存目录未通过检查时另行提示。复用已运行设备的检查结果仅用于就绪判断，启动流程始终重新校验磁盘路径。"}]
+32:["$","$L1d",null,{"as":"h2","id":"从-pawnio-20-迁移","children":"从 PawnIO 2.0 迁移"}]
+33:["$","p",null,{"children":["官方 2.0.1 安装包中的签名驱动没有 ",["$","code",null,{"children":"VERSIONINFO"}],"。",["$","code",null,{"children":"driver/legacy.rs"}]," 通过文件大小与完整 SHA-256 识别已知的 x64、ARM64 官方文件，其他缺少版本资源的文件会被拒绝。迁移还要求驱动位于默认的 ",["$","code",null,{"children":"Program Files\\PawnIO"}],"，两个注册表视图中存在的卸载信息均指向此目录、版本属于 2.0，且注册表键的所有者可信。"]}]
+34:["$","p",null,{"children":"Windows 默认的卸载项权限可包含 Terminal Server User 写权限。执行旧版卸载程序前，助手临时改名原记录，在原位置创建仅管理员与 SYSTEM 可写的副本，复制并重新校验全部值后移除原记录。更换键对象使已有写句柄无法修改新副本；复制失败时尝试恢复原记录，名称被占用时保留备份并停止。非预期子项、注册表链接或在原位置抢先创建的其他键会使迁移停止，不递归删除未知注册表内容。"}]
+35:["$","p",null,{"children":[["$","$L1c",null,{"href":"https://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0","children":"官方 2.2.0 安装器"}],"仅支持从 2.1.0 直接升级。因此 2.0 的迁移先准备并验证新旧两个安装包，再重新检查现有安装，使用固定的 2.0.1 安装器执行 ",["$","code",null,{"children":"-uninstall -silent"}],"，不执行注册表中的卸载命令。"]}]
+36:["$","p",null,{"children":["旧版安装器的地址、大小与摘要固定在 ",["$","code",null,{"children":"legacy-installer.json"}],"，同样验证 Windows 签名。子进程的 TEMP/TMP 指向受保护暂存目录，避免旧版卸载程序跨卷移动文件失败。旧版返回的 NTSTATUS 转换为 Win32 错误。只有卸载成功且旧服务已不存在，才安装 2.2.0；服务仍在使用或待删除时，停止并提示重启，不结束其他监控程序，不强制删除服务。"]}]
+37:["$","$L1d",null,{"as":"h2","id":"开启失败的诊断","children":"开启失败的诊断"}]
+38:["$","p",null,{"children":["开启失败时，宿主向 ",["$","code",null,{"children":"argus.log"}]," 附加一次只读诊断快照，内容包括："]}]
+39:["$","ul",null,{"children":["\n",["$","li",null,{"children":"当前权限、特权服务状态与授权结果"}],"\n",["$","li",null,{"children":"PawnIO 服务类型与状态、启动类型"}],"\n",["$","li",null,{"children":"驱动路径所属类别、权限检查所在层级"}],"\n",["$","li",null,{"children":"数值版本、版本资源大小与语言/代码页、原始文件名是否符合预期"}],"\n",["$","li",null,{"children":"是否匹配官方旧版摘要，以及缺少版本资源的驱动文件大小与 SHA-256"}],"\n",["$","li",null,{"children":"PnP 设备数量与启动数量、问题代码和待重启标记"}],"\n",["$","li",null,{"children":"校验失败阶段和错误码"}],"\n"]}]
+3a:["$","p",null,{"children":"缺少版本资源时，只对不超过 1 MiB 的文件计算摘要，超出上限仍拒绝；摘要一致也须通过路径和卸载信息校验。设备标记为待重启时，即使服务仍运行，也要求重启后再启用。"}]
+3b:["$","p",null,{"children":"快照不加载或启动驱动。快照记录驱动实际路径、被拒的父目录或文件、失败 API、所有者类别、ACE 索引、类型、标志及权限掩码，不记录设备实例标识、账户名或资源中的自由文本。路径限长并转义。"}]
+3c:["$","p",null,{"children":"操作当时的失败与随后查询到的当前状态分别记录，避免重查结果掩盖原始原因。"}]
+3d:["$","p",null,{"children":"开关保持开启、而运行中的读数变为驱动不可用或模块被拒时（例如共享驱动随后被停止、卸载或失去 PnP 设备），宿主的传感器线程同样附加一次该快照。读数恢复正常后才会再次记录，后台重试不重复写入。"}]
+3e:["$","div",null,{"className":"flex flex-row flex-wrap items-center justify-between gap-4 empty:hidden","children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":["最后更新于 ","2026 年 12 月 22 日"]}],["$","$L4b",null,{"href":"https://github.com/Ray-lea/Argus/edit/main/docs/architecture/privileged-service/pawnio.md"}]]}]
+3f:["$","script","script-0",{"src":"/argus/_next/static/chunks/1_xpo5h84a6o5.js","async":true}]
+40:["$","script","script-1",{"src":"/argus/_next/static/chunks/1nm1ateju6f89.js","async":true}]
+41:["$","$L4c",null,{"children":["$","$47",null,{"name":"Next.MetadataOutlet","children":"$@4d"}]}]
+4a:true
+a:300
+4d:null
+a:C
+8:"$undefined"
+49:"$undefined"
+42:"$undefined"

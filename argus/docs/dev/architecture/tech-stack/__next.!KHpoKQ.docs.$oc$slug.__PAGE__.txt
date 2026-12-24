@@ -1,0 +1,50 @@
+4:"$Sreact.fragment"
+5:"/argus/_next/static/chunks/3pj85pjrbyixo.js"
+6:I[678681,["$5"],"default"]
+7:I[142076,["$5"],"default"]
+c:"/argus/_next/static/chunks/3l1ee9ixcl131.js"
+d:"/argus/_next/static/chunks/35-h_hzw64n_e.js"
+e:"/argus/_next/static/chunks/1aijt39t0rgz6.js"
+f:"/argus/_next/static/chunks/2hquvzljcoga1.js"
+10:"/argus/_next/static/chunks/04z-g_pqdn44g.js"
+11:"/argus/_next/static/chunks/07ll50m1i34vf.js"
+12:"/argus/_next/static/chunks/2w5ptrx_6po3p.js"
+13:"/argus/_next/static/chunks/273gopt-h206a.js"
+14:"/argus/_next/static/chunks/1_xpo5h84a6o5.js"
+15:"/argus/_next/static/chunks/1nm1ateju6f89.js"
+16:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:"MarkdownCopyButton"
+18:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$17"]
+19:"ViewOptionsPopover"
+1a:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1c:I[677817,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+24:"ViewportBoundary"
+25:I[926908,["$5"],"$24"]
+26:"MetadataBoundary"
+27:I[926908,["$5"],"$26"]
+28:"$Sreact.suspense"
+29:I[316493,["$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[["$","$L16",null,{"toc":[],"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Argus\",\"item\":\"https://argustask.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"开发版\",\"item\":\"https://argustask.com/docs/dev/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"技术栈\",\"item\":\"https://argustask.com/docs/dev/architecture/tech-stack/\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"@id\":\"https://argustask.com/docs/dev/architecture/tech-stack/#article\",\"headline\":\"技术栈\",\"description\":\"本页列出 Argus 各层采用的语言、框架、平台接口与工具。各目录的职责见架构。\",\"url\":\"https://argustask.com/docs/dev/architecture/tech-stack/\",\"inLanguage\":\"zh-CN\",\"dateModified\":\"2026-12-22\",\"isPartOf\":{\"@id\":\"https://argustask.com/#website\"},\"about\":{\"@id\":\"https://argustask.com/#software\"}}"}}],["$","span",null,{"id":"技术栈"}],["$","h1",null,{"className":"text-[1.75rem] leading-[1.3] font-bold sm:text-[2rem]","children":"技术栈"}],false,["$","div",null,{"className":"mb-6 flex flex-row flex-wrap items-center gap-2 border-b pb-6","children":[["$","$L18",null,{"markdownUrl":"/argus/llms.mdx/docs/dev/architecture/tech-stack/content.md"}],["$","$L1a",null,{"markdownUrl":"/argus/llms.mdx/docs/dev/architecture/tech-stack/content.md","githubUrl":"https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/docs/architecture/tech-stack.md","pageUrl":"https://argustask.com/docs/dev/architecture/tech-stack/"}]]}],["$","$L1b",null,{"className":"docs-prose flex-1 text-fd-foreground/90","children":[[["$","p",null,{"children":["本页列出 Argus 各层采用的语言、框架、平台接口与工具。各目录的职责见",["$","$L1c",null,{"href":"/argus/docs/dev/architecture/","children":"架构"}],"。"]}],"\n",["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"层"}],["$","th",null,{"children":"技术"}],["$","th",null,{"children":"说明"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"桌面界面"}],["$","td",null,{"children":["Rust、GPUI Kit、",["$","code",null,{"children":"argus-view-logic"}],"、D3D11、DirectComposition、DirectWrite、WARP"]}],["$","td",null,{"children":["纯逻辑位于 ",["$","code",null,{"children":"argus-view-logic"}],"；D3D11/DirectComposition 合成，关闭硬件加速由 WARP 绘制"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"进程表与实时图表"}],["$","td",null,{"children":[["$","code",null,{"children":"DataTable"}],"、",["$","code",null,{"children":"TimePlot"}],"、tiny-skia"]}],["$","td",null,{"children":[["$","code",null,{"children":"DataTable"}]," 提供表头与列框架，可见行由 Argus 自行虚拟化绘制；",["$","code",null,{"children":"TimePlot"}]," 用 tiny-skia 栅格化曲线并在滚动时平移缓存纹理"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"采集与系统操作"}],["$","td",null,{"children":[["$","code",null,{"children":"argus-core"}],"、",["$","code",null,{"children":"argus-app"}],"、",["$","code",null,{"children":"argus-service"}],"，NT 与 Win32 接口"]}],["$","td",null,{"children":[["$","code",null,{"children":"argus-core"}]," 经 NT/Win32 采集（见",["$","$L1c",null,{"href":"/argus/docs/dev/architecture/core/","children":"采集层"}],"），",["$","code",null,{"children":"argus-app"}]," 编排用例与调度，可选的",["$","$L1c",null,{"href":"/argus/docs/dev/architecture/privileged-service/","children":"特权服务"}],"执行已授权操作"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"本地存储"}],["$","td",null,{"children":[["$","code",null,{"children":"settings.json"}],"、",["$","code",null,{"children":"preferences.json"}],"、按日历史文件"]}],["$","td",null,{"children":"分别保存非默认设置、界面偏好与窗口位置，以及本地数据目录中的按日历史与观察文件"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"应用内更新"}],["$","td",null,{"children":"reqwest、系统 TLS、Minisign、ML-DSA-65"}],["$","td",null,{"children":["系统 TLS 下载清单与程序包，内置公钥校验 Minisign 版本签名及 ML-DSA-65 后量子签名（见",["$","$L1c",null,{"href":"/argus/docs/dev/development/release/#%E5%90%8E%E9%87%8F%E5%AD%90%E7%AD%BE%E5%90%8D","children":"后量子签名"}],"）"]}]]}],"$L1d"]}]]}]}],"\n","$L1e"],false]}],"$L1f"]}],["$L20","$L21"],"$L22"]}],"p":"$@23","v":null,"s":"$a"}}]]
+3:[["children",{"s":{"n":"slug","t":"oc","k":"dev/architecture/tech-stack","s":[]},"h":64,"d":{"r":["$","$4","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+2:[["children",{"s":"docs","c":"$Q3"}]]
+1:[["children",{"s":"(zh)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L25",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f7","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0b0d","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L27",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$28",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"技术栈 · 开发版 · Argus 文档"}],["$","meta","1",{"name":"description","content":"本页列出 Argus 各层采用的语言、框架、平台接口与工具。各目录的职责见架构。"}],["$","link","2",{"rel":"canonical","href":"https://argustask.com/docs/architecture/tech-stack/"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"https://argustask.com/llms.mdx/docs/dev/architecture/tech-stack/content.md"}],["$","meta","4",{"property":"og:title","content":"技术栈 · 开发版 · Argus 文档"}],["$","meta","5",{"property":"og:description","content":"本页列出 Argus 各层采用的语言、框架、平台接口与工具。各目录的职责见架构。"}],["$","meta","6",{"property":"og:url","content":"https://argustask.com/docs/dev/architecture/tech-stack/"}],["$","meta","7",{"property":"og:site_name","content":"Argus"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","10",{"property":"og:image:alt","content":"Argus 窗口中的进程列表"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"property":"article:modified_time","content":"2026-12-22"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"技术栈 · 开发版 · Argus 文档"}],["$","meta","15",{"name":"twitter:description","content":"本页列出 Argus 各层采用的语言、框架、平台接口与工具。各目录的职责见架构。"}],["$","meta","16",{"name":"twitter:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","17",{"name":"twitter:image:alt","content":"Argus 窗口中的进程列表"}],["$","link","18",{"rel":"icon","href":"/argus/assets/argus.svg","type":"image/svg+xml"}],["$","$L29","19",{}]]}]}],null]}],null]}],"p":"$@2a","v":null,"s":"$a"}},"u":"$@2b","b":"TLHlkOPbsrqqs1RhYvVZ7"}
+2c:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"EditOnGitHub"]
+2d:I[926908,["$5"],"OutletBoundary"]
+1d:["$","tr",null,{"children":[["$","td",null,{"children":"构建与发布"}],["$","td",null,{"children":"Rust stable（MSVC）、NSIS、Node.js、pnpm"}],["$","td",null,{"children":"构建 Windows x64/ARM64 程序与安装包（跨平台层检查 macOS），Node/pnpm 运行开发与发布脚本"}]]}]
+1e:["$","p",null,{"children":["Rust 依赖版本见 ",["$","$L1c",null,{"href":"https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/Cargo.lock","children":"Cargo.lock"}],"，脚本依赖见 ",["$","$L1c",null,{"href":"https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/pnpm-lock.yaml","children":"pnpm-lock.yaml"}],"，构建命令见",["$","$L1c",null,{"href":"/argus/docs/dev/development/","children":"开发指南"}],"。"]}]
+1f:["$","div",null,{"className":"flex flex-row flex-wrap items-center justify-between gap-4 empty:hidden","children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":["最后更新于 ","2026 年 12 月 22 日"]}],["$","$L2c",null,{"href":"https://github.com/Ray-lea/Argus/edit/main/docs/architecture/tech-stack.md"}]]}]
+20:["$","script","script-0",{"src":"/argus/_next/static/chunks/1_xpo5h84a6o5.js","async":true}]
+21:["$","script","script-1",{"src":"/argus/_next/static/chunks/1nm1ateju6f89.js","async":true}]
+22:["$","$L2d",null,{"children":["$","$28",null,{"name":"Next.MetadataOutlet","children":"$@2e"}]}]
+2b:true
+a:300
+2e:null
+a:C
+8:"$undefined"
+2a:"$undefined"
+23:"$undefined"

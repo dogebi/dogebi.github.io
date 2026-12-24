@@ -1,0 +1,95 @@
+4:"$Sreact.fragment"
+5:"/argus/_next/static/chunks/3pj85pjrbyixo.js"
+6:I[678681,["$5"],"default"]
+7:I[142076,["$5"],"default"]
+c:"/argus/_next/static/chunks/3l1ee9ixcl131.js"
+d:"/argus/_next/static/chunks/35-h_hzw64n_e.js"
+e:"/argus/_next/static/chunks/1aijt39t0rgz6.js"
+f:"/argus/_next/static/chunks/2hquvzljcoga1.js"
+10:"/argus/_next/static/chunks/04z-g_pqdn44g.js"
+11:"/argus/_next/static/chunks/07ll50m1i34vf.js"
+12:"/argus/_next/static/chunks/2w5ptrx_6po3p.js"
+13:"/argus/_next/static/chunks/273gopt-h206a.js"
+14:"/argus/_next/static/chunks/1_xpo5h84a6o5.js"
+15:"/argus/_next/static/chunks/1nm1ateju6f89.js"
+16:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:"MarkdownCopyButton"
+18:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$17"]
+19:"ViewOptionsPopover"
+1a:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1c:I[677817,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+50:"ViewportBoundary"
+51:I[926908,["$5"],"$50"]
+52:"MetadataBoundary"
+53:I[926908,["$5"],"$52"]
+54:"$Sreact.suspense"
+55:I[316493,["$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[["$","$L16",null,{"toc":[{"depth":2,"url":"#版本类型","title":"版本类型"},{"depth":2,"url":"#加速代理与签名校验","title":"加速代理与签名校验"},{"depth":2,"url":"#新版本的提示","title":"新版本的提示"},{"depth":3,"url":"#状态栏的版本号","title":"状态栏的版本号"},{"depth":3,"url":"#右下角提示与-windows-通知","title":"右下角提示与 Windows 通知"},{"depth":3,"url":"#托盘的提示","title":"托盘的提示"},{"depth":2,"url":"#更新对话框","title":"更新对话框"},{"depth":2,"url":"#从关于页检查更新","title":"从关于页检查更新"},{"depth":2,"url":"#安装更新","title":"安装更新"},{"depth":2,"url":"#更新后显示的内容","title":"更新后显示的内容"},{"depth":2,"url":"#star-提醒","title":"Star 提醒"},{"depth":2,"url":"#旧版升级与数据","title":"旧版升级与数据"}],"className":"layout:[--fd-toc-width:--spacing(76)]","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Argus\",\"item\":\"https://argustask.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"稳定版 v0.9.2\",\"item\":\"https://argustask.com/docs/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"更新\",\"item\":\"https://argustask.com/docs/guide/settings/updates/\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"@id\":\"https://argustask.com/docs/guide/settings/updates/#article\",\"headline\":\"更新\",\"description\":\"本页说明设置页更新分组的设置项、新版本的提示与安装过程、更新后显示的内容与 Star 提醒，以及从旧版升级时的数据处理。\",\"url\":\"https://argustask.com/docs/guide/settings/updates/\",\"inLanguage\":\"zh-CN\",\"dateModified\":\"2026-12-21\",\"isPartOf\":{\"@id\":\"https://argustask.com/#website\"},\"about\":{\"@id\":\"https://argustask.com/#software\"}}"}}],["$","span",null,{"id":"更新"}],["$","h1",null,{"className":"text-[1.75rem] leading-[1.3] font-bold sm:text-[2rem]","children":"更新"}],false,["$","div",null,{"className":"mb-6 flex flex-row flex-wrap items-center gap-2 border-b pb-6","children":[["$","$L18",null,{"markdownUrl":"/argus/llms.mdx/docs/guide/settings/updates/content.md"}],["$","$L1a",null,{"markdownUrl":"/argus/llms.mdx/docs/guide/settings/updates/content.md","githubUrl":"https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/docs/guide/settings/updates.md","pageUrl":"https://argustask.com/docs/guide/settings/updates/"}]]}],["$","$L1b",null,{"className":"docs-prose flex-1 text-fd-foreground/90","children":[[["$","p",null,{"children":["本页说明设置页",["$","strong",null,{"children":"更新"}],"分组的设置项、新版本的提示与安装过程、更新后显示的内容与 Star 提醒，以及从旧版升级时的数据处理。"]}],"\n",["$","p",null,{"children":["Argus 从 GitHub Releases 获取新版本。自动线路支持 ",["$","code",null,{"children":"update.argustask.com"}]," 上的官方清单和 ",["$","code",null,{"children":"dl.argustask.com"}]," 上的版本化安装包。"]}],"\n",["$","p",null,{"children":"本分组包含以下设置项："}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"自动检查更新"}],"：默认开启。启动约 1 分钟后检查一次，此后每天检查一次；检查失败时 6 小时后重试。首次使用时，完成或跳过引导之前不自动检查，在引导中切换更新通道也不检查。关闭后仅在单击",["$","strong",null,{"children":"检查更新"}],"时检查，切换更新通道也不再立即检查。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"有新版本时发送通知"}],"：默认开启。窗口隐藏在托盘或未处于前台时，以 Windows 通知提示新版本，每个版本一次；关闭后仅在窗口显示时于右下角提示。通知由托盘图标发出，",["$","$L1c",null,{"href":"/argus/docs/guide/resident-mode/#%E9%9A%90%E8%97%8F%E6%89%98%E7%9B%98%E5%9B%BE%E6%A0%87","children":"隐藏托盘图标"}],"期间此项变淡，新版本同样改为打开窗口后提示。关闭",["$","strong",null,{"children":"自动检查更新"}],"时此项也变淡，并注明只在单击",["$","strong",null,{"children":"检查更新"}],"后提示新版本。两种情况下开关的值均保留。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"更新后显示更新内容"}],"：默认开启。更新完成后首次打开窗口时显示新版本的更新内容，每个版本仅显示一次；关闭后改为右下角的提示。同一行的",["$","strong",null,{"children":"查看本版本更新"}],"可随时打开当前版本的更新内容。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"更新通道"}],"：",["$","strong",null,{"children":"稳定版"}],"（默认）仅接收正式版本。",["$","strong",null,{"children":"测试版"}],"同时接收预发布版本，如 ",["$","code",null,{"children":"1.2.0-beta.1"}],"。切回稳定版后，下一次更新须高于已安装版本。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"下载线路"}],"：",["$","strong",null,{"children":"自动"}],"（默认，依次尝试 GitHub、Argus 官方镜像和加速代理）、","$L1d"," 或","$L1e","。"]}],"\n","$L1f","\n","$L20","\n"]}],"\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41","\n","$L42","\n","$L43","\n","$L44","\n","$L45","\n","$L46","\n","$L47","\n","$L48","\n","$L49","\n","$L4a"],false]}],"$L4b"]}],["$L4c","$L4d"],"$L4e"]}],"p":"$@4f","v":null,"s":"$a"}}]]
+3:[["children",{"s":{"n":"slug","t":"oc","k":"guide/settings/updates","s":[]},"h":64,"d":{"r":["$","$4","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+2:[["children",{"s":"docs","c":"$Q3"}]]
+1:[["children",{"s":"(zh)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L51",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f7","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0b0d","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L53",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$54",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"更新 · Argus 文档"}],["$","meta","1",{"name":"description","content":"本页说明设置页更新分组的设置项、新版本的提示与安装过程、更新后显示的内容与 Star 提醒，以及从旧版升级时的数据处理。"}],["$","link","2",{"rel":"canonical","href":"https://argustask.com/docs/guide/settings/updates/"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"https://argustask.com/llms.mdx/docs/guide/settings/updates/content.md"}],["$","meta","4",{"property":"og:title","content":"更新 · Argus 文档"}],["$","meta","5",{"property":"og:description","content":"本页说明设置页更新分组的设置项、新版本的提示与安装过程、更新后显示的内容与 Star 提醒，以及从旧版升级时的数据处理。"}],["$","meta","6",{"property":"og:url","content":"https://argustask.com/docs/guide/settings/updates/"}],["$","meta","7",{"property":"og:site_name","content":"Argus"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","10",{"property":"og:image:alt","content":"Argus 窗口中的进程列表"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"property":"article:modified_time","content":"2026-12-21"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"更新 · Argus 文档"}],["$","meta","15",{"name":"twitter:description","content":"本页说明设置页更新分组的设置项、新版本的提示与安装过程、更新后显示的内容与 Star 提醒，以及从旧版升级时的数据处理。"}],["$","meta","16",{"name":"twitter:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","17",{"name":"twitter:image:alt","content":"Argus 窗口中的进程列表"}],["$","link","18",{"rel":"icon","href":"/argus/assets/argus.svg","type":"image/svg+xml"}],["$","$L55","19",{}]]}]}],null]}],null]}],"p":"$@56","v":null,"s":"$a"}},"u":"$@57","b":"TLHlkOPbsrqqs1RhYvVZ7"}
+58:I[317096,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"Heading"]
+59:I[797052,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+5a:I[926908,["$5"],"OutletBoundary"]
+1d:["$","strong",null,{"children":"仅连接 GitHub"}]
+1e:["$","strong",null,{"children":"仅使用加速代理"}]
+1f:["$","li",null,{"children":[["$","strong",null,{"children":"加速代理"}],"：默认为 gh-proxy.com，另内置 gh-proxy.org、ghfast.top，也可填写自定义代理，即添加在 GitHub 地址之前的前缀，须使用 https。"]}]
+20:["$","li",null,{"children":[["$","strong",null,{"children":"Star 提醒"}],"：默认开启。每天至多在窗口右下角显示一次卡片，邀请在 GitHub 上为 Argus 点亮 Star。"]}]
+21:["$","$L58",null,{"as":"h2","id":"版本类型","children":"版本类型"}]
+22:["$","p",null,{"children":[["$","strong",null,{"children":"更新"}],"分组中，当前版本后的类型来自实际程序：开发版独立标识，本地测试构建和预发布版本显示为测试版，正式发行显示为稳定版。更新通道决定后续检查的版本来源，切换通道会保留当前程序的版本类型。"]}]
+23:["$","p",null,{"children":["安装版支持应用内更新，包括通过管理员启动或任务管理器替换打开的副本。免安装版发现新版本时显示更新内容，单击",["$","strong",null,{"children":"前往下载"}],"手动替换程序。开发构建跳过更新检查。"]}]
+24:["$","$L58",null,{"as":"h2","id":"加速代理与签名校验","children":"加速代理与签名校验"}]
+25:["$","div",null,{"className":"flex gap-2 my-4 rounded-xl border bg-fd-card p-3 ps-1 text-sm text-fd-card-foreground","style":{"--callout-color":"var(--color-fd-info, var(--color-fd-muted))"},"children":[["$","div",null,{"role":"none","className":"w-0.5 bg-(--callout-color)/50 rounded-sm"}],["$","$L59",null,{"icon":{"name":"info","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 16v-4","key":"1dtifu"}],["path",{"d":"M12 8h.01","key":"e9boi3"}]]},"className":"size-5 -me-0.5 fill-(--callout-color) text-fd-card"}],["$","div",null,{"className":"flex flex-col gap-2 min-w-0 flex-1","children":[["$","p",null,{"className":"font-medium my-0!","children":"说明"}],["$","div",null,{"className":"text-fd-muted-foreground prose-no-margin empty:hidden","children":[["$","p",".1",{"children":"第三方加速代理可获知本机 IP 地址和请求的文件。"}]]}]]}]]}]
+26:["$","p",null,{"children":["Argus 核验安装包签名及绑定的版本号，仅安装高于当前版本且校验通过的软件包；更新说明同样需通过校验才会显示。签名机制与后量子签名阶段见",["$","$L1c",null,{"href":"/argus/docs/development/release/#%E5%90%8E%E9%87%8F%E5%AD%90%E7%AD%BE%E5%90%8D","children":"提交与发布"}],"。"]}]
+27:["$","$L58",null,{"as":"h2","id":"新版本的提示","children":"新版本的提示"}]
+28:["$","p",null,{"children":"发现新版本后，Argus 在后台下载；下载完成并通过签名校验后，在状态栏、窗口右下角或 Windows 通知以及托盘中提示。"}]
+29:["$","p",null,{"children":"再次检查时，如果已下载的版本被撤回，Argus 会撤下对应的安装入口。如果发布方提供了替代版本，Argus 会下载该版本；下载失败时可稍后重试。"}]
+2a:["$","$L58",null,{"as":"h3","id":"状态栏的版本号","children":"状态栏的版本号"}]
+2b:["$","p",null,{"children":"状态栏左端的版本号改为强调色的“安装 x.y.z”，各页面均可见，指针悬停时显示说明。下载期间该处显示下载进度。免安装版不自动下载，发现新版本时显示“新版本 x.y.z”。"}]
+2c:["$","p",null,{"children":["右键单击该处可选择",["$","strong",null,{"children":"此版本不再提醒"}],"，之后仅在导航栏的",["$","strong",null,{"children":"设置"}],"和设置页的",["$","strong",null,{"children":"更新"}],"分组上显示提示点。"]}]
+2d:["$","$L58",null,{"as":"h3","id":"右下角提示与-windows-通知","children":"右下角提示与 Windows 通知"}]
+2e:["$","p",null,{"children":"窗口处于前台时，右下角提示一次“Argus x.y.z 已准备就绪”。窗口隐藏在托盘或未处于前台时，改为发送一条 Windows 通知，单击通知显示窗口并打开更新对话框。"}]
+2f:["$","p",null,{"children":[["$","strong",null,{"children":"有新版本时发送通知"}],"在此分组与首次启动引导的",["$","strong",null,{"children":"保持最新"}],"一步中均可开关。关闭后，窗口显示时在右下角提示，隐藏在托盘时留到下次显示窗口时提示。首次启动引导打开时，在引导结束后提示。"]}]
+30:["$","p",null,{"children":["每个版本仅提示一次，选择",["$","strong",null,{"children":"此版本不再提醒"}],"后不再提示；启动时不弹出对话框。"]}]
+31:["$","p",null,{"children":["通知由 Argus 的托盘图标发出，以 Argus 的名称和图标显示，可在 Windows 的",["$","strong",null,{"children":"设置 → 系统 → 通知"}],"中单独关闭；免打扰期间通知直接进入通知中心。Argus 退出后，单击通知中心里留下的旧通知不再打开 Argus。"]}]
+32:["$","$L58",null,{"as":"h3","id":"托盘的提示","children":"托盘的提示"}]
+33:["$","p",null,{"children":["托盘图标显示强调色圆点，悬停卡片标出新版本号，快捷面板顶部显示更新入口，托盘菜单增加",["$","strong",null,{"children":"更新到 x.y.z"}],"。关闭悬停卡片时，系统提示增加“新版本 x.y.z 已就绪”。"]}]
+34:["$","$L58",null,{"as":"h2","id":"更新对话框","children":"更新对话框"}]
+35:["$","p",null,{"children":["发现新版本后，",["$","strong",null,{"children":"更新"}],"分组的状态卡片显示",["$","strong",null,{"children":"查看更新内容"}],"按钮。单击该按钮、状态栏的更新标记、快捷面板的",["$","strong",null,{"children":"更新"}],"、托盘菜单项或关于页的",["$","strong",null,{"children":"检查更新"}],"，可打开更新对话框；首次启动引导打开时，对话框在引导结束后打开。"]}]
+36:["$","p",null,{"children":"对话框中可阅读当前版本与新版本的差异，查看安装包大小、签名校验结果并安装。每个版本的条目按新功能、修复、性能、升级提示等类别分组，以颜色区分并标出条数，新功能以卡片列出。"}]
+37:["$","p",null,{"children":["跨越多个版本时，列表上方汇总各类条目的数量；最新版本默认展开，其余版本可单击或通过",["$","strong",null,{"children":"展开所有"}],"、",["$","strong",null,{"children":"折叠所有"}],"切换。更新后显示的更新内容中，各版本默认展开。更新内容按界面语言显示对应译文，缺失时繁体中文回退简体中文，其他语言回退英文。"]}]
+38:["$","p",null,{"children":["更新内容的末尾是",["$","strong",null,{"children":"前往官网查看全部更新日志"}],"，按界面语言打开官网的更新日志页，可查看所有版本的更新内容。"]}]
+39:["$","$L58",null,{"as":"h2","id":"从关于页检查更新","children":"从关于页检查更新"}]
+3a:["$","p",null,{"children":["关于页的",["$","strong",null,{"children":"检查更新"}],"位于",["$","strong",null,{"children":"更新内容"}],"下方，与",["$","strong",null,{"children":"更新"}],"分组中的同名按钮一样立即检查一次，检查期间图标变为转圈。检查结束后："]}]
+3b:["$","ul",null,{"children":["\n",["$","li",null,{"children":"已是最新版本时，在窗口右下角提示。"}],"\n",["$","li",null,{"children":"检查失败时，在窗口右下角提示失败原因。"}],"\n",["$","li",null,{"children":["发现新版本时，直接打开更新对话框；窗口隐藏或已有其他对话框打开时，改为",["$","$L1c",null,{"href":"#%E6%96%B0%E7%89%88%E6%9C%AC%E7%9A%84%E6%8F%90%E7%A4%BA","children":"新版本的提示"}],"。"]}],"\n"]}]
+3c:["$","p",null,{"children":"已有新版本时，单击该按钮直接打开更新对话框，不再检查。开发构建跳过更新检查，不显示此按钮。"}]
+3d:["$","$L58",null,{"as":"h2","id":"安装更新","children":"安装更新"}]
+3e:["$","p",null,{"children":["单击",["$","strong",null,{"children":"重启并更新"}],"开始安装，需要管理员授权。安装期间 Argus 将退出，安装程序仅显示进度条；完成后自动以标准权限重新启动 Argus，并回到原来的页面。从托盘隐藏状态开始的更新，重新启动后仍保留在托盘。取消管理员授权时不安装，更新仍可稍后安装。"]}]
+3f:["$","p",null,{"children":["已安装特权服务时，安装程序在同一次管理员授权中一并更新服务。启用了任务管理器替换时，替换保持开启，所用的界面和启动器也随之更新到新版本。安装程序未能更新服务时，更新后首次启动时询问是否更新服务，见",["$","$L1c",null,{"href":"/argus/docs/guide/settings/permissions/","children":"权限"}],"。"]}]
+40:["$","p",null,{"children":["安装包缓存在 ",["$","code",null,{"children":"%LOCALAPPDATA%\\dev.argus.taskmanager\\updates"}],"，重启时校验缓存，安装前再次验签，安装完成后清理缓存。"]}]
+41:["$","p",null,{"children":["程序文件被其他软件占用时，安装器会显示占用进程、错误码及诊断日志路径；退出相关程序后单击",["$","strong",null,{"children":"重试"}],"即可继续，单击",["$","strong",null,{"children":"取消"}],"保留旧程序。"]}]
+42:["$","$L58",null,{"as":"h2","id":"更新后显示的内容","children":"更新后显示的内容"}]
+43:["$","p",null,{"children":["更新后首次打开窗口时，Argus 显示更新前后的版本号及其间的变化。托盘启动、首次引导或任务管理器替换入口会将说明延后到合适的显示时机。关闭",["$","strong",null,{"children":"更新后显示更新内容"}],"后，右下角改为简短提示。"]}]
+44:["$","p",null,{"children":["需要重读时，单击",["$","strong",null,{"children":"查看本版本更新"}],"、关于页的",["$","strong",null,{"children":"更新内容"}],"或状态栏左端的版本号。"]}]
+45:["$","$L58",null,{"as":"h2","id":"star-提醒","children":"Star 提醒"}]
+46:["$","p",null,{"children":[["$","strong",null,{"children":"Star 提醒"}],"默认开启，每天至多在窗口右下角显示一次卡片，邀请在 GitHub 上为 Argus 点亮 Star（不访问网络）。单击",["$","strong",null,{"children":"前往 GitHub"}]," 或",["$","strong",null,{"children":"不再提醒"}],"可关闭此项，也可在本分组的开关中随时重新开启。"]}]
+47:["$","$L58",null,{"as":"h2","id":"旧版升级与数据","children":"旧版升级与数据"}]
+48:["$","p",null,{"children":"从 v0.5.0 及之后版本升级时，应用设置、界面偏好与日志均保留；v0.6.0 及之后版本写下的历史文件可继续查看。v0.5.0 写下的历史文件无法查看，升级前如需保留，先退出 Argus 并备份历史文件夹。"}]
+49:["$","div",null,{"className":"flex gap-2 my-4 rounded-xl border bg-fd-card p-3 ps-1 text-sm text-fd-card-foreground","style":{"--callout-color":"var(--color-fd-warning, var(--color-fd-muted))"},"children":[["$","div",null,{"role":"none","className":"w-0.5 bg-(--callout-color)/50 rounded-sm"}],["$","$L59",null,{"icon":{"name":"triangle-exclamation-point","size":24,"node":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3","key":"wmoenq"}],["path",{"d":"M12 9v4","key":"juzpu7"}],["path",{"d":"M12 17h.01","key":"p32p05"}]],"aliases":["alert-triangle","triangle-alert"]},"className":"size-5 -me-0.5 fill-(--callout-color) text-fd-card"}],["$","div",null,{"className":"flex flex-col gap-2 min-w-0 flex-1","children":[["$","p",null,{"className":"font-medium my-0!","children":"警告"}],["$","div",null,{"className":"text-fd-muted-foreground prose-no-margin empty:hidden","children":[["$","p",".1",{"children":["降级到旧版 Argus 前，先备份 ",["$","code",".1",{"children":"%APPDATA%\\dev.argus.taskmanager\\settings.json"}]," 与历史目录：旧版无法读取新版历史与进程观察文件，且旧版保存设置时会丢弃新版新增的配置项（如新增的监控阈值）。"]}]]}]]}]]}]
+4a:["$","p",null,{"children":["实现细节见",["$","$L1c",null,{"href":"/argus/docs/architecture/host/","children":"原生宿主"}],"。"]}]
+4b:["$","div",null,{"className":"flex flex-row flex-wrap items-center justify-between gap-4 empty:hidden","children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":["最后更新于 ","2026 年 12 月 21 日"]}],false]}]
+4c:["$","script","script-0",{"src":"/argus/_next/static/chunks/1_xpo5h84a6o5.js","async":true}]
+4d:["$","script","script-1",{"src":"/argus/_next/static/chunks/1nm1ateju6f89.js","async":true}]
+4e:["$","$L5a",null,{"children":["$","$54",null,{"name":"Next.MetadataOutlet","children":"$@5b"}]}]
+57:true
+a:300
+5b:null
+a:C
+8:"$undefined"
+56:"$undefined"
+4f:"$undefined"

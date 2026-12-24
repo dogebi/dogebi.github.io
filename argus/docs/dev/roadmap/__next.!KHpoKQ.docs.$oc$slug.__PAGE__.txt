@@ -1,0 +1,58 @@
+4:"$Sreact.fragment"
+5:"/argus/_next/static/chunks/3pj85pjrbyixo.js"
+6:I[678681,["$5"],"default"]
+7:I[142076,["$5"],"default"]
+c:"/argus/_next/static/chunks/3l1ee9ixcl131.js"
+d:"/argus/_next/static/chunks/35-h_hzw64n_e.js"
+e:"/argus/_next/static/chunks/1aijt39t0rgz6.js"
+f:"/argus/_next/static/chunks/2hquvzljcoga1.js"
+10:"/argus/_next/static/chunks/04z-g_pqdn44g.js"
+11:"/argus/_next/static/chunks/07ll50m1i34vf.js"
+12:"/argus/_next/static/chunks/2w5ptrx_6po3p.js"
+13:"/argus/_next/static/chunks/273gopt-h206a.js"
+14:"/argus/_next/static/chunks/1_xpo5h84a6o5.js"
+15:"/argus/_next/static/chunks/1nm1ateju6f89.js"
+16:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:"MarkdownCopyButton"
+18:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$17"]
+19:"ViewOptionsPopover"
+1a:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1c:I[677817,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"default"]
+1d:I[317096,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"Heading"]
+2c:"ViewportBoundary"
+2d:I[926908,["$5"],"$2c"]
+2e:"MetadataBoundary"
+2f:I[926908,["$5"],"$2e"]
+30:"$Sreact.suspense"
+31:I[316493,["$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[["$","$L16",null,{"toc":[{"depth":2,"url":"#平台与硬件","title":"平台与硬件"},{"depth":2,"url":"#界面与操作","title":"界面与操作"},{"depth":2,"url":"#依赖维护","title":"依赖维护"}],"className":"layout:[--fd-toc-width:--spacing(76)]","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Argus\",\"item\":\"https://argustask.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"开发版\",\"item\":\"https://argustask.com/docs/dev/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"路线图\",\"item\":\"https://argustask.com/docs/dev/roadmap/\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"@id\":\"https://argustask.com/docs/dev/roadmap/#article\",\"headline\":\"路线图\",\"description\":\"本页列出计划中的工作，按平台与硬件、界面与操作、依赖维护分组。现有功能与使用方法见使用指南，已发布的版本变化见更新日志。\",\"url\":\"https://argustask.com/docs/dev/roadmap/\",\"inLanguage\":\"zh-CN\",\"dateModified\":\"2026-12-22\",\"isPartOf\":{\"@id\":\"https://argustask.com/#website\"},\"about\":{\"@id\":\"https://argustask.com/#software\"}}"}}],["$","span",null,{"id":"路线图"}],["$","h1",null,{"className":"text-[1.75rem] leading-[1.3] font-bold sm:text-[2rem]","children":"路线图"}],false,["$","div",null,{"className":"mb-6 flex flex-row flex-wrap items-center gap-2 border-b pb-6","children":[["$","$L18",null,{"markdownUrl":"/argus/llms.mdx/docs/dev/roadmap/content.md"}],["$","$L1a",null,{"markdownUrl":"/argus/llms.mdx/docs/dev/roadmap/content.md","githubUrl":"https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/docs/roadmap.md","pageUrl":"https://argustask.com/docs/dev/roadmap/"}]]}],["$","$L1b",null,{"className":"docs-prose flex-1 text-fd-foreground/90","children":[[["$","p",null,{"children":["本页列出计划中的工作，按平台与硬件、界面与操作、依赖维护分组。现有功能与使用方法见",["$","$L1c",null,{"href":"/argus/docs/dev/guide/","children":"使用指南"}],"，已发布的版本变化见",["$","$L1c",null,{"href":"https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/changelog/zh-CN.md","children":"更新日志"}],"。"]}],"\n",["$","$L1d",null,{"as":"h2","id":"平台与硬件","children":"平台与硬件"}],"\n",["$","ul",null,{"className":"contains-task-list","children":["\n",["$","li",null,{"className":"task-list-item","children":[["$","input",null,{"type":"checkbox","disabled":true}]," ",["$","strong",null,{"children":"macOS 支持"}],"：",["$","code",null,{"children":"argus-core"}]," 领域模型、",["$","code",null,{"children":"argus-view-logic"}]," 与 ",["$","code",null,{"children":"argus-app"}]," 已完成平台解耦并通过 ",["$","code",null,{"children":"aarch64-apple-darwin"}]," 编译检查。后续复用 GPUI 界面与应用层服务，适配 macOS 采集、进程控制、托盘、快捷键、权限和分发。"]}],"\n",["$","li",null,{"className":"task-list-item","children":[["$","input",null,{"type":"checkbox","disabled":true}]," ",["$","strong",null,{"children":"更多磁盘协议"}],"：现有支持包括 NVMe 控制器／设备级查询回退，ATA／SATA、USB-SAT、SCSI／SAS 与 USB→NVMe 桥接查询，主流 SATA SSD 映射，以及 SATA／PATA HDD 的运行与扇区统计。后续扩展其余型号与固件的 SMART 属性解释，核对尚未确定的主机计数单位，按实测扩充 USB 桥接型号表，并支持需要厂商专用命令的 RAID 控制器与 USB RAID 硬盘盒。"]}],"\n",["$","li",null,{"className":"task-list-item","children":[["$","input",null,{"type":"checkbox","disabled":true}]," ",["$","strong",null,{"children":"厂商存储驱动管理的磁盘"}],"：由 Intel RST／VMD、厂商 NVMe 或 RAID 驱动管理的磁盘暂不查询温度与 NVMe 健康日志。按驱动及版本确认查询能够正常返回后，对确认的范围开放。"]}],"\n",["$","li",null,{"className":"task-list-item","children":[["$","input",null,{"type":"checkbox","disabled":true}]," ",["$","strong",null,{"children":"旧款 Intel 核显"}],"：在已支持的 Comet Lake S/H 基础上，按型号扩展寄存器布局，并核对驱动频率和实测基准时钟的来源。"]}],"\n",["$","li",null,{"className":"task-list-item","children":[["$","input",null,{"type":"checkbox","disabled":true}]," ",["$","strong",null,{"children":"Granite Ridge 与 Raphael 核显功耗"}],"：核对图形电源域的传感器和单位，用分别施加于 CPU 与核显的负载验证读数，再为 PCI 设备 ",["$","code",null,{"children":"1002:13C0"}],"（Granite Ridge）与 ",["$","code",null,{"children":"1002:164E"}],"（Raphael）提供瓦数。"]}],"\n",["$","li",null,{"className":"task-list-item","children":["$L1e"," ","$L1f","：官方签名模块提供温度、频率或功耗读数后，再为 ARM64 开放内核传感器开关。目前的情况如下：","\n","$L20","\n"]}],"\n","$L21","\n","$L22","\n"]}],"\n","$L23","\n","$L24","\n","$L25","\n","$L26"],false]}],"$L27"]}],["$L28","$L29"],"$L2a"]}],"p":"$@2b","v":null,"s":"$a"}}]]
+3:[["children",{"s":{"n":"slug","t":"oc","k":"dev/roadmap","s":[]},"h":64,"d":{"r":["$","$4","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+2:[["children",{"s":"docs","c":"$Q3"}]]
+1:[["children",{"s":"(zh)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L2d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f7","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0a0b0d","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L2f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$30",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"路线图 · 开发版 · Argus 文档"}],["$","meta","1",{"name":"description","content":"本页列出计划中的工作，按平台与硬件、界面与操作、依赖维护分组。现有功能与使用方法见使用指南，已发布的版本变化见更新日志。"}],["$","link","2",{"rel":"canonical","href":"https://argustask.com/docs/roadmap/"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"https://argustask.com/llms.mdx/docs/dev/roadmap/content.md"}],["$","meta","4",{"property":"og:title","content":"路线图 · 开发版 · Argus 文档"}],["$","meta","5",{"property":"og:description","content":"本页列出计划中的工作，按平台与硬件、界面与操作、依赖维护分组。现有功能与使用方法见使用指南，已发布的版本变化见更新日志。"}],["$","meta","6",{"property":"og:url","content":"https://argustask.com/docs/dev/roadmap/"}],["$","meta","7",{"property":"og:site_name","content":"Argus"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","10",{"property":"og:image:alt","content":"Argus 窗口中的进程列表"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"property":"article:modified_time","content":"2026-12-22"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"路线图 · 开发版 · Argus 文档"}],["$","meta","15",{"name":"twitter:description","content":"本页列出计划中的工作，按平台与硬件、界面与操作、依赖维护分组。现有功能与使用方法见使用指南，已发布的版本变化见更新日志。"}],["$","meta","16",{"name":"twitter:image","content":"https://argustask.com/assets/preview-zh-dark.png"}],["$","meta","17",{"name":"twitter:image:alt","content":"Argus 窗口中的进程列表"}],["$","link","18",{"rel":"icon","href":"/argus/assets/argus.svg","type":"image/svg+xml"}],["$","$L31","19",{}]]}]}],null]}],null]}],"p":"$@32","v":null,"s":"$a"}},"u":"$@33","b":"TLHlkOPbsrqqs1RhYvVZ7"}
+34:I[317820,["$c","$d","$e","$f","$10","$11","$12","$13","$14","$15"],"EditOnGitHub"]
+35:I[926908,["$5"],"OutletBoundary"]
+1e:["$","input",null,{"type":"checkbox","disabled":true}]
+1f:["$","strong",null,{"children":"ARM64 内核传感器"}]
+20:["$","ul",null,{"children":["\n",["$","li",null,{"children":["PawnIO 驱动提供 ARM64 版本，但 Argus ",["$","$L1c",null,{"href":"/argus/docs/dev/architecture/privileged-service/sensors/#pawnio-%E6%A8%A1%E5%9D%97","children":"内嵌的签名模块"}],"均限定在 x64 上加载。"]}],"\n",["$","li",null,{"children":["截至 PawnIO.Modules 0.2.12，官方唯一的 ARM64 模块 ARMMSR 仅允许读取处理器标识寄存器 ",["$","code",null,{"children":"MIDR_EL1"}],"，不提供温度、频率或功耗。"]}],"\n"]}]
+21:["$","li",null,{"className":"task-list-item","children":[["$","input",null,{"type":"checkbox","disabled":true}]," ",["$","strong",null,{"children":"内存控制器与温度"}],"：在",["$","$L1c",null,{"href":"/argus/docs/dev/architecture/core/hardware/#%E5%86%85%E5%AD%98%E6%8E%A7%E5%88%B6%E5%99%A8","children":"现有适配范围"}],"外补充更多处理器的时序布局。主板提供可靠映射时，将温度传感器与内存插槽对应。"]}]
+22:["$","li",null,{"className":"task-list-item","children":[["$","input",null,{"type":"checkbox","disabled":true}]," ",["$","strong",null,{"children":"其他消费级硬件"}],"：按已确认的接口和传感器布局扩展 2010 年以来的机型。",["$","$L1c",null,{"href":"/argus/docs/dev/guide/hardware-support/supported/","children":"支持的硬件"}],"列出当前覆盖范围，尚未覆盖的机型可",["$","$L1c",null,{"href":"/argus/docs/dev/guide/hardware-support/","children":"提交适配数据"}],"。"]}]
+23:["$","$L1d",null,{"as":"h2","id":"界面与操作","children":"界面与操作"}]
+24:["$","ul",null,{"className":"contains-task-list","children":["\n",["$","li",null,{"className":"task-list-item","children":[["$","input",null,{"type":"checkbox","disabled":true}]," ",["$","strong",null,{"children":"扩展全局快捷键"}],"：评估区分左右修饰键、纯修饰键及双主键组合的输入方案，验证管理员窗口在前台时的行为与全局输入延迟。当前规则见",["$","$L1c",null,{"href":"/argus/docs/dev/design/hotkey/","children":"全局快捷键"}],"。"]}],"\n"]}]
+25:["$","$L1d",null,{"as":"h2","id":"依赖维护","children":"依赖维护"}]
+26:["$","ul",null,{"className":"contains-task-list","children":["\n",["$","li",null,{"className":"task-list-item","children":[["$","input",null,{"type":"checkbox","disabled":true}]," ",["$","strong",null,{"children":"迁移停维护的间接依赖"}],"：后续处理 ",["$","code",null,{"children":"paste"}]," 与 ",["$","code",null,{"children":"ttf-parser"}],"，保留现有 GPUI 行为，并复核字体、图标、交互与性能。当前引入路径和候选方案见",["$","$L1c",null,{"href":"/argus/docs/dev/development/security/#%E5%81%9C%E7%BB%B4%E6%8A%A4%E4%BE%9D%E8%B5%96%E7%9A%84%E5%90%8E%E7%BB%AD%E8%BF%81%E7%A7%BB","children":"依赖与安全维护"}],"。"]}],"\n"]}]
+27:["$","div",null,{"className":"flex flex-row flex-wrap items-center justify-between gap-4 empty:hidden","children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":["最后更新于 ","2026 年 12 月 22 日"]}],["$","$L34",null,{"href":"https://github.com/Ray-lea/Argus/edit/main/docs/roadmap.md"}]]}]
+28:["$","script","script-0",{"src":"/argus/_next/static/chunks/1_xpo5h84a6o5.js","async":true}]
+29:["$","script","script-1",{"src":"/argus/_next/static/chunks/1nm1ateju6f89.js","async":true}]
+2a:["$","$L35",null,{"children":["$","$30",null,{"name":"Next.MetadataOutlet","children":"$@36"}]}]
+33:true
+a:300
+36:null
+a:C
+8:"$undefined"
+32:"$undefined"
+2b:"$undefined"

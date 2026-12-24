@@ -1,0 +1,6 @@
+Contact: https://github.com/Ray-lea/Argus/security/advisories/new
+Contact: mailto:security@argustask.com
+Expires: 2027-12-09T03:01:26Z
+Canonical: https://argustask.com/.well-known/security.txt
+Policy: https://argustask.com/security/
+Preferred-Languages: zh, en
