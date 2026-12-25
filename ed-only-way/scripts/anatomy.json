@@ -1,0 +1,120 @@
+{
+  "p": {
+    "ko": "자동 분해는 4분 51초·1920×1080(30fps) 영상을 13개 샷(평균 22.4초)으로 나눴다. 전환은 점프 7·컷 4·디졸브 1·시작 1이다. 화면 유형은 3D 렌더 98% + 코드/템플릿 2%로 추정됐고 신뢰도는 0.43이다. 다만 이 영상은 회색 배경 앞 화자의 토킹헤드에 텍스트 오버레이(수식·카드·챕터 카드)가 얹힌 구성이라, 이 자동 판별은 픽셀 통계만 본 추정이고 실제와 다르다 — 참고용으로만 적는다. 자막 파일은 283줄, 음성 비중 0.48, 배경음악은 없다고 판정됐다(비중 0.07, 챕터 카드 구간에서만 잡힘). 템포 추정값은 없고 효과음 후보 120개(팝 39·휘슬 41·딩 37 등, 미확정)가 검출됐다. 평균 음량 −18.0 dB·피크 0.0 dB·침묵 비율 6.2%다.",
+    "en": "The automatic breakdown split the 4:51, 1920×1080 (30 fps) video into 13 shots (22.4 s average): 7 jumps, 4 cuts, 1 dissolve and a start transition. Material was estimated as 3D render 98% + code/template 2% at confidence 0.43. But this video is a talking head on a grey backdrop with text overlays (equations, cards, chapter cards), so that classifier is reading pixel statistics only and is wrong here — treat it as a hint. The caption file has 283 lines; audio shows voice ratio 0.48, no music (ratio 0.07, only during chapter cards), no tempo estimate and 120 sound-effect candidates (pop 39, whoosh 41, ding 37, …; unconfirmed). Mean loudness −18.0 dB, peak 0.0 dB, silence 6.2%.",
+    "zh": "自动分解把 4 分 51 秒、1920×1080（30fps）的视频切成 13 个镜头（平均 22.4 秒）：跳切 7、切 4、叠化 1、开场 1。画面类型估计为 3D 渲染 98% + 代码/模板 2%，置信度 0.43。但这段视频其实是灰色背景前的口播人物加上文字叠加（公式、卡片、章节卡），这个自动判别只看像素统计，因此并不准确——仅供参考。字幕文件共 283 条；音频中人声占比 0.48，判定为无音乐（占比 0.07，只在章节卡时出现），没有节拍估计，检出 120 个音效候选（pop 39、whoosh 41、ding 37 等，未确认）。平均响度 −18.0 dB，峰值 0.0 dB，静音 6.2%。",
+    "ja": "自動分解は 4 分 51 秒・1920×1080（30fps）の動画を 13 カット（平均 22.4 秒）に分けた。転換はジャンプ 7・カット 4・ディゾルブ 1・開始 1。画面タイプは 3D 描画 98% ＋ コード/テンプレート 2%、信頼度 0.43 と推定された。ただしこの動画は灰色背景の前の話し手（トーキングヘッド）にテキストオーバーレイ（数式・カード・チャプターカード）が重なる構成で、この自動判定はピクセル統計だけの推定なので当たっていない——参考程度に記す。字幕ファイルは 283 行、音声の声の比率 0.48、音楽はなしと判定（比率 0.07、チャプターカードの区間のみ）。テンポの推定値はなく、効果音候補 120 個（pop 39・whoosh 41・ding 37 など、未確定）が検出された。平均ラウドネス −18.0 dB・ピーク 0.0 dB・無音比率 6.2%。"
+  },
+  "note": {
+    "ko": "자동 분류는 참고용입니다. 구간 경계는 화면의 CHAPTER 1/2 카드와 오버레이 전환을 함께 보고 필자가 나눴습니다.",
+    "en": "The automatic classifier is only a hint. Section boundaries were set by the author from the on-screen CHAPTER 1/2 cards and the overlay transitions.",
+    "zh": "自动分类仅供参考。分段由作者结合画面上的 CHAPTER 1/2 卡片与叠加转场划分。",
+    "ja": "自動分類は参考程度です。区間は画面の CHAPTER 1/2 カードとオーバーレイの切り替わりを見て筆者が区切りました。"
+  },
+  "rows": {
+    "ko": [
+      [
+        "길이 / 해상도",
+        "4:51 · 1920×1080 · 30fps · h264/aac"
+      ],
+      [
+        "샷 수",
+        "13 (평균 22.4초)"
+      ],
+      [
+        "전환",
+        "점프 7 · 컷 4 · 디졸브 1 · 시작 1"
+      ],
+      [
+        "화면 유형 (자동 추정)",
+        "3D 렌더 98% + 코드/템플릿 2% (신뢰도 0.43 — 토킹헤드 영상이라 실제와 다름, 참고용)"
+      ],
+      [
+        "자막 / 오버레이",
+        "자동 자막 283줄 (플랫폼 VTT 기준) · 정적 그래픽 오버레이(수식·카드·챕터 카드)"
+      ],
+      [
+        "소리",
+        "음성 비중 0.48 · 배경음악 없음(비중 0.07) · 템포 추정 없음 · 효과음 후보 120(미확정) · 평균 −18.0 dB · 피크 0.0 dB"
+      ]
+    ],
+    "en": [
+      [
+        "Length / resolution",
+        "4:51 · 1920×1080 · 30 fps · h264/aac"
+      ],
+      [
+        "Shots",
+        "13 (22.4 s average)"
+      ],
+      [
+        "Transitions",
+        "jump 7 · cut 4 · dissolve 1 · start 1"
+      ],
+      [
+        "Material (auto estimate)",
+        "3D render 98% + code/template 2% (confidence 0.43 — a talking-head video, so this is not the truth; hint only)"
+      ],
+      [
+        "Subtitles / overlays",
+        "283 auto-caption cues (platform VTT) · static graphic overlays (equations, cards, chapter cards)"
+      ],
+      [
+        "Audio",
+        "voice 0.48 · no music (0.07) · no tempo estimate · 120 SFX candidates (unconfirmed) · mean −18.0 dB · peak 0.0 dB"
+      ]
+    ],
+    "zh": [
+      [
+        "长度 / 分辨率",
+        "4:51 · 1920×1080 · 30fps · h264/aac"
+      ],
+      [
+        "镜头数",
+        "13（平均 22.4 秒）"
+      ],
+      [
+        "转场",
+        "跳切 7 · 切 4 · 叠化 1 · 开场 1"
+      ],
+      [
+        "画面类型（自动估计）",
+        "3D 渲染 98% + 代码/模板 2%（置信度 0.43——口播视频，与实际不符，仅供参考）"
+      ],
+      [
+        "字幕 / 叠加",
+        "自动字幕 283 条（平台 VTT）· 静态图形叠加（公式、卡片、章节卡）"
+      ],
+      [
+        "声音",
+        "人声占比 0.48 · 无背景音乐（0.07）· 无节拍估计 · 音效候选 120（未确认）· 平均 −18.0 dB · 峰值 0.0 dB"
+      ]
+    ],
+    "ja": [
+      [
+        "長さ / 解像度",
+        "4:51 · 1920×1080 · 30fps · h264/aac"
+      ],
+      [
+        "カット数",
+        "13（平均 22.4 秒）"
+      ],
+      [
+        "転換",
+        "ジャンプ 7 · カット 4 · ディゾルブ 1 · 開始 1"
+      ],
+      [
+        "画面タイプ（自動推定）",
+        "3D 描画 98% ＋ コード/テンプレート 2%（信頼度 0.43——トーキングヘッド動画なので実際とは異なる、参考程度）"
+      ],
+      [
+        "字幕 / オーバーレイ",
+        "自動字幕 283 行（プラットフォームの VTT）· 静的グラフィックのオーバーレイ（数式・カード・チャプターカード）"
+      ],
+      [
+        "音",
+        "声の比率 0.48 · 音楽なし（0.07）· テンポ推定なし · 効果音候補 120（未確定）· 平均 −18.0 dB · ピーク 0.0 dB"
+      ]
+    ]
+  }
+}
