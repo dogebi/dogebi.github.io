@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電話を代わりに取る 番号接続から韓国語文字起こしまで · 내 전화를 대신 받는 AI 비서, 처음부터 만들기 | 번호 연결부터 한국어 전사까지</title>
+<meta name="description" content="電話が来るとエージェントが先に出て会話し、必要なら本人の携帯へ転送し、通話が終われば内容を文章で残す。動画は実際に使っているシステムを例に、番号接続（SIP）から Asterisk 交換機、リアルタイム音声モデル、韓国語文字起こしモデルの比較、固有名詞の用語帳、ファインチューニングの順序までを辿る。">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/ai-phone-assistant/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/ai-phone-assistant/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/ai-phone-assistant/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/ai-phone-assistant/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/ai-phone-assistant/">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>動画解体ノート / 2026.12.25</span>
+    <span class="right">
+      <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+      <span class="langs"><a class="" href="../ko/">KO</a><a class="" href="../en/">EN</a><a class="" href="../zh/">中文</a><a class="on" href="">日本語</a></span>
+    </span>
+  </div>
+</div>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">動画解体 · 音声エージェント</p>
+      <h1>電話を代わりに取る<br>AI アシスタントをゼロから —<br><em>番号接続から韓国語文字起こしまで</em></h1>
+      <p class="lede">電話が来るとエージェントが先に出て会話し、必要なら本人の携帯へ転送し、通話が終われば内容を文章で残す。動画は実際に使っているシステムを例に、番号接続（SIP）から Asterisk 交換機、リアルタイム音声モデル、韓国語文字起こしモデルの比較、固有名詞の用語帳、ファインチューニングの順序までを辿る。</p>
+    </div>
+    <dl class="hero-meta">
+      <dt>公開</dt><dd>2026.12.24 · 長さ 6:04</dd>
+      <dt>テーマ</dt><dd>SIP 接続 · 音声エージェント · 韓国語 STT</dd>
+      <dt>src</dt><dd>단테<br>「내 전화를 대신 받는 AI 비서, 처음부터 만들기 | 번호 연결부터 한국어 전사까지」</dd>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+
+<aside class="toc">
+  <div class="toc-title">目次</div>
+  <a href="#s1">ひと目で</a><a href="#s2">何を作るか</a><a href="#s3">番号と交換機</a><a href="#s4">リアルタイム音声モデル</a><a href="#s5">エージェントの動作と操作画面</a><a href="#s6">韓国語文字起こしモデルの選択</a><a href="#s7">電話音質テストと弱点</a><a href="#s8">固有名詞の用語帳</a><a href="#s9">ファインチューニングとモデル差し替え</a><a href="#s10">照合と限界</a><a href="#s11">動画の解剖</a><a href="#s12">全文スクリプト</a>
+</aside>
+
+<main>
+
+<section id="s1">
+  <h2><span class="num">01</span>ひと目で</h2>
+  <p>構成は七段階。番号 → 交換機 → リアルタイム音声 → 文字起こし → 用語帳 → モデル差し替え。論点は二つに絞られる。電話に出るリアルタイムモデルと、通話を文章にする文字起こしモデルは別の仕事だということ。そして業務に合わせる順序は、用語帳 → モデル差し替え → ファインチューニングだということ。</p>
+  <div class="kpis"><div class="kpi"><span class="v">6:04</span><span class="k">動画の長さ · チャプター 9 個</span></div><div class="kpi"><span class="v">2.67%</span><span class="k">Cohere Transcribe 2 Nano の FLEURS 韓国語 CER（Cohere 自社計測）</span></div><div class="kpi"><span class="v">0.6–0.95 秒</span><span class="k">2 コア CPU で Nano が録音 1 秒を処理した時間（合成音声 6 本）</span></div><div class="kpi"><span class="v">80</span><span class="k">用語帳の上限 · 人名は 100 人</span></div></div>
+  <p class="small">数値はすべて発話と画面グラフィックからの引用。文字起こしの比較テストは実際の通話ではなく、合成音声 6 本（韓国語 5・英語 1）による小さな標本だ。</p>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>何を作るか</h2>
+  <p>作るのは電話を代わりに取るエージェントだ。電話が来るとエージェントが先に出て会話し、必要なら本人の携帯へすぐ転送し、通話が終われば内容を文章に整えて記録として残す。</p>
+  <p>例は筆者が実際に使っているシステム。画面に出る通話記録は仮想データだと説明欄に書かれている。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 230" role="img" aria-label="一通の電話が処理される流れ" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">一通の電話が処理される流れ</text><rect x="24" y="70" width="164" height="62" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="106" y="106" font-size="13" text-anchor="middle" fill="var(--ink)">着信</text><path d="M190 101 L208 101" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="210" y="70" width="164" height="62" rx="8" fill="var(--accent)" stroke="var(--rule)"/><text x="292" y="106" font-size="13" text-anchor="middle" fill="var(--paper)">エージェントが会話</text><path d="M376 101 L394 101" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="396" y="70" width="164" height="62" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="478" y="106" font-size="13" text-anchor="middle" fill="var(--ink)">必要なら携帯へ</text><path d="M562 101 L580 101" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="582" y="70" width="164" height="62" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="664" y="106" font-size="13" text-anchor="middle" fill="var(--ink)">通話後 → 文章で記録</text><text x="24" y="208" font-size="12.5" fill="var(--accent-2)">AI 名乗りと緊急番号ブロックはコードで固定</text></svg><p class="chartcap">図の再構成 — 一通の電話が処理される流れ</p></div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>番号と交換機</h2>
+  <p>最初に必要なのは電話番号だ。業者の名前より大事な条件が一つある。SIP アカウントか SIP トランクを出してくれるところであること。そうでないと電話を自分のサーバーで受けられない。</p>
+  <p>新規番号はインターネット電話の事業者で開通する。筆者はアメリカ番号を作って Twilio を使っており、韓国の番号接続はまだ自分では試していないと言う。韓国では 070 番号を出す事業者のうち、個人でも SIP 接続できるかを先に聞くよう勧める。すでに使っているインターネット電話があれば、その事業者に同じ質問をすればよい。</p>
+  <p>使い慣れた携帯番号をそのまま活かすなら、着信転送を使う。自分の番号にかかってきた電話を新しく作った番号へ転送する。応答がないときだけ転送する方式もあるので、通信会社に確認するよう付け加える。</p>
+  <p>番号が用意できたら交換機だ。Linux サーバー 1 台で Asterisk を動かし、AudioSocket で通話音声を Python のコードへリアルタイムに渡す。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 190" role="img" aria-label="番号から Python コードまで" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">番号から Python コードまで</text><rect x="24" y="64" width="122" height="50" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="85" y="94" font-size="13" text-anchor="middle" fill="var(--ink)">電話番号</text><path d="M148 89 L170 89" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="172" y="64" width="122" height="50" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="233" y="94" font-size="13" text-anchor="middle" fill="var(--ink)">SIP 接続</text><path d="M296 89 L318 89" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="320" y="64" width="122" height="50" rx="8" fill="var(--accent)" stroke="var(--rule)"/><text x="381" y="94" font-size="13" text-anchor="middle" fill="var(--paper)">Asterisk</text><path d="M444 89 L466 89" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="468" y="64" width="122" height="50" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="529" y="94" font-size="13" text-anchor="middle" fill="var(--ink)">AudioSocket</text><path d="M592 89 L614 89" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="616" y="64" width="122" height="50" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="677" y="94" font-size="13" text-anchor="middle" fill="var(--ink)">Python コード</text><text x="24" y="166" font-size="12.5" fill="var(--accent-2)">SIP アカウントか SIP トランクを出せる番号でないとサーバーで受けられない</text></svg><p class="chartcap">図の再構成 — 番号から Python コードまで</p></div>
+  <h3>番号をつなぐ三つのケース</h3>
+  <div class="tablewrap"><table>
+    <tbody><tr><td><b>新規番号</b></td><td>インターネット電話事業者で開通。SIP アカウント・トランクの可否を確認。筆者はアメリカ番号（Twilio）。</td></tr><tr><td><b>既存のインターネット電話</b></td><td>使っている事業者に同じ SIP の質問をする。</td></tr><tr><td><b>使っている携帯番号</b></td><td>着信転送で新しい番号へ。応答がないときだけ転送する方式もある。</td></tr></tbody>
+  </table></div>
+  <p class="note">注 — 韓国の番号接続は、動画の時点で筆者自身まだ試していないと明言されている。</p>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>リアルタイム音声モデル</h2>
+  <p>音声を聞いて答える頭脳は二通りだ。文字起こし・言語モデル・音声合成をつなぐ組み立て式と、聞いて・考えて・話すことを一度に処理する一体型。</p>
+  <p>組み立て式は枠ごとにモデルを替えられるが、応答が少し遅くなることがある。筆者はリアルタイムの会話に一体型の Gemini Live をつないだ。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 250" role="img" aria-label="組み立て式と一体型" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">組み立て式と一体型</text><rect x="24" y="56" width="344" height="120" rx="10" fill="var(--paper-2)" stroke="var(--rule)"/><text x="44" y="84" font-size="13" font-weight="600" fill="var(--ink)">文字起こし → 言語モデル → 音声合成</text><rect x="44" y="104" width="92" height="44" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="90" y="131" font-size="13" text-anchor="middle" fill="var(--ink)">STT</text><rect x="150" y="104" width="92" height="44" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="196" y="131" font-size="13" text-anchor="middle" fill="var(--ink)">LLM</text><rect x="256" y="104" width="92" height="44" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="302" y="131" font-size="13" text-anchor="middle" fill="var(--ink)">TTS</text><text x="44" y="168" font-size="11.5" fill="var(--ink-3)">枠ごとに替えられるが少し遅い</text><rect x="392" y="56" width="344" height="120" rx="10" fill="var(--accent)" opacity="0.94"/><text x="412" y="84" font-size="13" font-weight="600" fill="var(--paper)">Gemini Live</text><text x="412" y="112" font-size="12.5" fill="var(--paper)">聞いて考えて話すのを一度に</text><circle cx="560" cy="146" r="14" fill="var(--paper)" opacity="0.25"/><path d="M552 146 q4 -9 8 0 q4 9 8 0" stroke="var(--paper)" stroke-width="2" fill="none"/></svg><p class="chartcap">図の再構成 — 組み立て式と一体型</p></div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>エージェントの動作と操作画面</h2>
+  <p>エージェントに与える動作は、ARS のキーパッド番号を押す・本人に転送する・通話を切る、の三つ。逆に AI であることを名乗ることと緊急番号をブロックすることはコードで固定しておく。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 210" role="img" aria-label="エージェントができる動作" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">エージェントができる動作</text><rect x="24" y="56" width="224" height="84" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><circle cx="52" cy="86" r="14" fill="var(--accent)"/><text x="52" y="91" font-size="12" text-anchor="middle" fill="var(--paper)">1</text><text x="76" y="92" font-size="13" fill="var(--ink)">ARS キーパッドの数字を押す</text><rect x="268" y="56" width="224" height="84" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><circle cx="296" cy="86" r="14" fill="var(--accent)"/><text x="296" y="91" font-size="12" text-anchor="middle" fill="var(--paper)">2</text><text x="320" y="92" font-size="13" fill="var(--ink)">本人へ転送</text><rect x="512" y="56" width="224" height="84" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><circle cx="540" cy="86" r="14" fill="var(--accent)"/><text x="540" y="91" font-size="12" text-anchor="middle" fill="var(--paper)">3</text><text x="564" y="92" font-size="13" fill="var(--ink)">通話を切る</text><text x="24" y="188" font-size="12.5" fill="var(--accent-2)">コードで固定：AI 名乗り · 緊急番号ブロック</text></svg><p class="chartcap">図の再構成 — エージェントができる三つの動作</p></div>
+  <p>ここにウェブ画面を乗せると実用性が大きく上がる。リアルタイムの会話を見ながらエージェントにだけこっそり指示を送れ、自分で出たいときは引き継ぎを押す。自分の携帯が鳴り、1 を押せばすぐつながる。</p>
+  <p>急な電話用の VIP と、取り決めた合言葉もある。合言葉はモデルには渡さず、コードが直接検知する。</p>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>韓国語文字起こしモデルの選択</h2>
+  <p>まず分けるべきものがある。通話中にリアルタイムで聞くのは Gemini Live だ。別の文字起こしモデルは、留守番電話や通話録音をあとで文章にするときに使う。</p>
+  <p>筆者は Linux サーバーの CPU でも軽く動く韓国語文字起こしモデルを探した。まず公開されている FLEURS 韓国語の文字誤り率（CER）を見た。Cohere が自社で測って公開した数値で、いちばん大きい Cohere Transcribe 2 が 2.28% と最も低かった。</p>
+  <p>目を引いたのは Nano だ。最大モデルの 4 分の 1 もない大きさ（20 億に対し 4.5 億パラメータ）なのに、誤り率は Whisper large と 2.7% 前後でほぼ同じだった。</p>
+  <div class="chartwrap"><svg viewBox="0 0 880 330" role="img" aria-label="FLEURS 韓国語文字誤り率（CER、低いほど良い）" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">FLEURS 韓国語文字誤り率（CER、低いほど良い）</text><text x="24" y="52" font-size="11.5" fill="var(--accent-2)">出所：Cohere モデルカード · Cohere 自社計測</text><line x1="258" y1="70" x2="258" y2="238" stroke="var(--rule)"/><text x="258" y="256" font-size="11" text-anchor="middle" fill="var(--ink-3)">0%</text><line x1="368" y1="70" x2="368" y2="238" stroke="var(--rule)"/><text x="368" y="256" font-size="11" text-anchor="middle" fill="var(--ink-3)">1%</text><line x1="478" y1="70" x2="478" y2="238" stroke="var(--rule)"/><text x="478" y="256" font-size="11" text-anchor="middle" fill="var(--ink-3)">2%</text><line x1="588" y1="70" x2="588" y2="238" stroke="var(--rule)"/><text x="588" y="256" font-size="11" text-anchor="middle" fill="var(--ink-3)">3%</text><text x="244" y="104" font-size="12.5" text-anchor="end" fill="var(--ink)">Cohere Transcribe 2</text><rect x="258" y="84" width="250.8" height="26" rx="4" fill="var(--accent)"/><text x="516.8" y="103" font-size="12.5" font-weight="600" fill="var(--ink)">2.28%</text><text x="244" y="146" font-size="12.5" text-anchor="end" fill="var(--ink)">Cohere Transcribe 2 Nano</text><rect x="258" y="126" width="293.7" height="26" rx="4" fill="var(--accent-2)"/><text x="559.7" y="145" font-size="12.5" font-weight="600" fill="var(--ink)">2.67%</text><text x="244" y="188" font-size="12.5" text-anchor="end" fill="var(--ink)">Whisper large-v3-turbo</text><rect x="258" y="168" width="294.8" height="26" rx="4" fill="var(--track)"/><text x="560.8" y="187" font-size="12.5" font-weight="600" fill="var(--ink)">2.68%</text><text x="244" y="230" font-size="12.5" text-anchor="end" fill="var(--ink)">Whisper large-v3</text><rect x="258" y="210" width="295.9" height="26" rx="4" fill="var(--track)"/><text x="561.9" y="229" font-size="12.5" font-weight="600" fill="var(--ink)">2.69%</text><text x="700" y="72" font-size="11.5" fill="var(--ink-3)">モデルサイズ（パラメータ）</text><rect x="700" y="84" width="72" height="12" rx="3" fill="var(--accent)"/><text x="700" y="116" font-size="12" fill="var(--ink)">20 億</text><rect x="700" y="140" width="18" height="12" rx="3" fill="var(--accent-2)"/><text x="700" y="172" font-size="12" fill="var(--ink)">4.5 億</text><text x="700" y="190" font-size="11" fill="var(--ink-3)">4 分の 1 未満</text></svg><p class="chartcap">図の再構成 — FLEURS 韓国語文字誤り率（低いほど良い。出所：Cohere モデルカード · Cohere 自社計測）</p></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>モデル</th><th>FLEURS CER</th><th>パラメータ</th></tr></thead>
+    <tbody><tr><td>Cohere Transcribe 2</td><td>2.28%</td><td>20 億</td></tr><tr><td>Cohere Transcribe 2 Nano</td><td>2.67%</td><td>4.5 億（4 分の 1 未満）</td></tr><tr><td>Whisper large-v3-turbo</td><td>2.68%</td><td>—</td></tr><tr><td>Whisper large-v3</td><td>2.69%</td><td>—</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>電話音質テストと弱点</h2>
+  <p>公開数値だけでは選べないので、自分でテストを回した。ただし実際の通話録音ではなく、合成音声 6 本（韓国語 5、英語 1）を 8kHz の電話音質に落とし、雑音を混ぜた小さなテストだ。</p>
+  <p>2 コア CPU のサーバーで回すと差は明らかだった。Whisper small は録音 1 秒あたり 1.3 秒から 3 秒かかり、「국민은행」を「국민은 행」のように分かち書きする誤りを出した。</p>
+  <p>Whisper turbo は 3.5 秒から 8 秒かかった。銀行の文は完璧だったが、宅配メッセージでは最初の一文が丸ごと抜けた。</p>
+  <p>一方 Cohere Nano は録音 1 秒あたり 0.6 秒から 0.95 秒で、録音時間より早く終わった。韓国の人名と数字も総じて最も正確で、Apache 2.0 ライセンスで使いやすいこともあり Nano を選んだ。</p>
+  <div class="chartwrap"><svg viewBox="0 0 940 330" role="img" aria-label="録音 1 秒あたりの処理時間（短いほど速い）" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">録音 1 秒あたりの処理時間（短いほど速い）</text><text x="24" y="52" font-size="11.5" fill="var(--accent-2)">合成音声 6 本 · 実際の通話ではない · 小標本</text><line x1="230" y1="70" x2="230" y2="240" stroke="var(--rule)"/><text x="230" y="258" font-size="11" text-anchor="middle" fill="var(--ink-3)">0s</text><line x1="300" y1="70" x2="300" y2="240" stroke="var(--rule)"/><text x="300" y="258" font-size="11" text-anchor="middle" fill="var(--ink-3)">2s</text><line x1="370" y1="70" x2="370" y2="240" stroke="var(--rule)"/><text x="370" y="258" font-size="11" text-anchor="middle" fill="var(--ink-3)">4s</text><line x1="440" y1="70" x2="440" y2="240" stroke="var(--rule)"/><text x="440" y="258" font-size="11" text-anchor="middle" fill="var(--ink-3)">6s</text><line x1="510" y1="70" x2="510" y2="240" stroke="var(--rule)"/><text x="510" y="258" font-size="11" text-anchor="middle" fill="var(--ink-3)">8s</text><text x="216" y="103" font-size="12.5" text-anchor="end" fill="var(--ink)">Whisper small</text><rect x="275.5" y="84" width="59.5" height="26" rx="4" fill="var(--track)"/><text x="343.0" y="103" font-size="12.5" font-weight="600" fill="var(--ink)">1.3–3s</text><text x="620" y="103" font-size="10.5" fill="var(--ink-3)">誤り：「국민은행」→「국민은 행」</text><text x="216" y="151" font-size="12.5" text-anchor="end" fill="var(--ink)">Whisper turbo</text><rect x="352.5" y="132" width="157.5" height="26" rx="4" fill="var(--track)"/><text x="518.0" y="151" font-size="12.5" font-weight="600" fill="var(--ink)">3.5–8s</text><text x="620" y="151" font-size="10.5" fill="var(--ink-3)">銀行の文は完璧 · 宅配の最初の一文が抜落</text><text x="216" y="199" font-size="12.5" text-anchor="end" fill="var(--ink)">Cohere Transcribe 2 Nano</text><rect x="251.0" y="180" width="12.2" height="26" rx="4" fill="var(--accent)"/><text x="271.2" y="199" font-size="12.5" font-weight="600" fill="var(--ink)">0.6–0.95s</text><text x="620" y="199" font-size="10.5" fill="var(--ink-3)">韓国の人名・数字が最も正確</text><line x1="265" y1="64" x2="265" y2="246" stroke="var(--accent)" stroke-width="1.4"/><text x="271" y="70" font-size="11" fill="var(--accent)">録音より速い</text></svg><p class="chartcap">図の再構成 — 録音 1 秒あたりの処理時間（短いほど速い。合成音声 6 本 · 実際の通話ではない · 小標本）</p></div>
+  <h3>弱点</h3>
+  <ul><li>韓国語の文に英語の名前が混ざると的外れな結果になった。</li><li>CJ のような英語略語は三つのモデルすべてで弱かった。</li><li>なにより Nano は固有名詞リストを直接渡す機能に対応していない。</li></ul>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>固有名詞の用語帳</h2>
+  <p>Nano は語彙リストを受け取れないが、固有名詞はどうするか。答えは用語帳を別に置くこと。固有名詞や業務用語を、読みと意味のメモまで一緒に貯めていく。上限 80 件、人名は 100 人、超えたら役に立たないものから外す。</p>
+  <p>たとえば「지후」という名前がいつも「지우」と聞き取られるなら、用語帳に書き留める。</p>
+  <p>更新経路は二つ。Telegram で直接教えたり消したりでき（/learn · /forget）、通話が終わると直した文字起こしをもとに 5 分ごとに確認し、Gemini Flash が用語帳を書き直すこともある。</p>
+  <p>この用語帳は二か所で使われる。次の通話のリアルタイムモデルのプロンプトに入り、通話後の文字起こしを直すときにも参照される。モデルを再学習するのではなく参照資料だけを変えるので、次の通話からすぐ反映される。もちろん聞き間違いを減らすだけで、完全にはなくせない。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 300" role="img" aria-label="用語帳を更新する二つの経路" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">用語帳を更新する二つの経路</text><rect x="24" y="60" width="168" height="66" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="108" y="89" font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① 通話</text><text x="108" y="108" font-size="11.5" text-anchor="middle" fill="var(--ink-3)">録音 · 留守番電話</text><rect x="222" y="60" width="138" height="66" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="291" y="89" font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② 文字起こし</text><text x="291" y="108" font-size="11.5" text-anchor="middle" fill="var(--ink-3)">Nano</text><rect x="390" y="60" width="168" height="66" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="474" y="89" font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 直した文字起こし</text><text x="474" y="108" font-size="11.5" text-anchor="middle" fill="var(--ink-3)">聞き間違えた語を修正</text><path d="M194 93 L220 93" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><path d="M362 93 L388 93" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="580" y="60" width="156" height="66" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="658" y="89" font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 用語帳</text><text x="658" y="108" font-size="11.5" text-anchor="middle" fill="var(--ink-3)">語 · 読み · 意味</text><path d="M560 93 L578 93" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="222" y="186" width="178" height="62" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="311" y="213" font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Telegram</text><text x="311" y="232" font-size="11.5" text-anchor="middle" fill="var(--ink-3)">/learn · /forget</text><path d="M402 217 C 470 217, 540 180, 578 129" fill="none" stroke="var(--accent-2)" stroke-width="1.6" marker-end="url(#ah)"/><text x="24" y="278" font-size="12" fill="var(--ink-3)">5 分ごとに確認 · Gemini Flash が書き直す</text></svg><p class="chartcap">図の再構成 — 用語帳の二つの更新経路</p></div>
+  <h3>用語帳の例（画面グラフィック）</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>語</th><th>読み</th><th>意味 · メモ</th></tr></thead>
+    <tbody><tr><td>지후</td><td>[지후]</td><td>人名 · 「지우」と聞き違える</td></tr><tr><td>가온물산</td><td>[가온물산]</td><td>取引先名（架空）</td></tr><tr><td>발주서</td><td>[발주서]</td><td>注文内容を書いた文書</td></tr></tbody>
+  </table></div>
+  <p>安全装置もある。電話をかけてきた人の言葉でルールが変わっては困るので、公開コードではこの機能は既定でオフ、話し方や振る舞いのルールは本人の承認があって初めて反映される。</p>
+</section>
+
+<section id="s9">
+  <h2><span class="num">09</span>ファインチューニングとモデル差し替え</h2>
+  <p>ファインチューニングはいつやるのか。筆者はまず、まだ自分ではやっていないと断り、決めておいた順序だけを整理する。一つ目が先ほどの用語帳、二つ目が設定を変えてより良いモデルへ乗り換えること、それでも同じ種類を間違え続けるときだけ三つ目としてファインチューニングを考える。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 240" role="img" aria-label="業務に合わせる三つの段階" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">業務に合わせる三つの段階</text><rect x="24" y="114" width="224" height="76" rx="8" fill="var(--accent)" stroke="var(--rule)"/><text x="40" y="144" font-size="13.5" font-weight="600" fill="var(--paper)">① 用語帳の更新</text><text x="40" y="166" font-size="11.5" fill="var(--paper)">次の通話からすぐ</text><rect x="268" y="84" width="224" height="106" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="284" y="114" font-size="13.5" font-weight="600" fill="var(--ink)">② より良いモデルへ差し替え</text><text x="284" y="136" font-size="11.5" fill="var(--ink-3)">設定を変えるだけ</text><rect x="512" y="54" width="224" height="136" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="528" y="84" font-size="13.5" font-weight="600" fill="var(--ink)">③ ファインチューニング</text><text x="528" y="106" font-size="11.5" fill="var(--ink-3)">同じ誤りが続くときだけ</text><text x="24" y="226" font-size="11.5" fill="var(--accent-2)">※ ファインチューニングは未実施 · 計画と方法のみ</text></svg><p class="chartcap">図の再構成 — 業務に合わせる三つの段階（ファインチューニングは未実施）</p></div>
+  <p>教材は通話録音と、人が直した文字起こしの組だ。筆者は直した文字起こしを元の録音と別に保存しておき、将来数百件たまれば学習データに使えると言う。LoRA のような方式で、学習のあいだだけ GPU を借りて回せばよい。むろん録音は相手に事前に伝え、個人情報は伏せる必要がある。</p>
+  <p>その前に良いモデルが出てきたら差し替えるほうがずっと速い。設定ファイルにリアルタイム会話モデル・用語帳整理モデル・文字起こしモデルの名前が別々に入っていて、同じ系列なら名前を変えるだけで済む。ただし OpenAI Realtime のように他社のリアルタイムモデルへ移るなら接続コードも変える必要がある。</p>
+  <p>どのモデルを替えるにしても、替える前と同じ録音の束で前後を比べるべきだと強調する。</p>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>照合と限界</h2>
+  <p>動画が示した出所の層と、このページを書くときに確認した限界を分けて記す。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>項目</th><th>出所の層</th><th>確認・限界</th></tr></thead>
+    <tbody><tr><td>FLEURS 韓国語 CER：Nano 2.67%、Whisper large 2.69%</td><td>Cohere モデルカード · Cohere 自社計測（動画引用）</td><td>ベンダー自社計測。第三者による再現ではない</td></tr><tr><td>処理時間 0.6–0.95 秒 vs 1.3–8 秒</td><td>筆者の 2 コア CPU テスト</td><td>合成音声 6 本（韓 5・英 1）、8kHz＋雑音、実際の通話ではない</td></tr><tr><td>Nano 4.5 億 vs 20 億パラメータ</td><td>Cohere モデルカード（画面グラフィック）</td><td>大きさの比較。画面表記のまま</td></tr><tr><td>番号・SIP・着信転送の手順</td><td>筆者の経験（アメリカ番号を使用）</td><td>韓国の番号接続は筆者も未検証</td></tr><tr><td>用語帳 80 件・人名 100 人・5 分ごとに更新</td><td>筆者の実装設定</td><td>公開サンプルリポジトリの値</td></tr><tr><td>ファインチューニングの順序と方法</td><td>筆者の計画</td><td>未実施 — 動画内で明言</td></tr></tbody>
+  </table></div>
+  <p class="small">注 — 画面の通話記録は仮想データ、ナレーションは筆者の声の合成、アイコンとサムネイルは ComfyUI で作成したと説明欄にある。サンプルリポジトリ：github.com/dante01yoon/ai-phone-assistant。</p>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>動画の解剖</h2>
+  <p>自動分解は 6 分 04 秒・1920×1080（30fps）の動画を 53 カット（平均 6.9 秒、最長 31.3 秒）に分けた。転換はカット 14・ディゾルブ 23・フェード 15。画面タイプはコード/テンプレート描画 100%、信頼度 0.85 と推定された。実際にこの動画は暗い背景でスライドと図が入れ替わる解説画面なので、この推定は当たっている。字幕（VTT）は 205 行、音声は声の比率 0.51・音楽 0.56、推定テンポ 126 BPM、効果音候補 33 個（pop 20・ding 11・whoosh 2、未確定）。平均ラウドネス −16.6 dB、ピーク −1.9 dB。今回の分解は OCR・パッケージング段階がセグメンテーションエラーで止まったため、字幕数はプラットフォームの自動字幕ファイルから数えた。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>項目</th><th>値</th></tr></thead>
+    <tbody><tr><td>長さ / 解像度</td><td>6:04 · 1920×1080 · 30fps · h264/aac</td></tr><tr><td>カット数</td><td>53（平均 6.9 秒 · 最長 31.3 秒）</td></tr><tr><td>転換</td><td>カット 14 · ディゾルブ 23 · フェード 15 · 開始 1</td></tr><tr><td>画面タイプ（自動推定）</td><td>コード/テンプレート描画 100%（信頼度 0.85——スライド解説型）</td></tr><tr><td>字幕 / オーバーレイ</td><td>自動字幕 205 行（プラットフォームの VTT）</td></tr><tr><td>音</td><td>声の比率 0.51 · 音楽 0.56 · 推定テンポ 126 BPM · 効果音候補 33（未確定）· 平均 −16.6 dB · ピーク −1.9 dB</td></tr></tbody>
+  </table></div>
+  <h3>区間タイムライン</h3>
+  <div class="timeline"><div class="tl-row"><span class="tl-time">00:00</span><div><div class="tl-title">何を作るか — 受話・会話・携帯への転送・記録の要約</div></div></div><div class="tl-row"><span class="tl-time">00:26</span><div><div class="tl-title">番号と交換機 — SIP アカウント・トランク、Asterisk + AudioSocket</div></div></div><div class="tl-row"><span class="tl-time">01:17</span><div><div class="tl-title">リアルタイム音声モデル — 組み立て式と一体型、Gemini Live</div></div></div><div class="tl-row"><span class="tl-time">01:37</span><div><div class="tl-title">動作と操作画面 — キーパッド・本人転送・切断、AI 名乗りと緊急番号ブロック</div></div></div><div class="tl-row"><span class="tl-time">02:06</span><div><div class="tl-title">韓国語文字起こしの選択 — FLEURS CER、Nano と Whisper</div></div></div><div class="tl-row"><span class="tl-time">02:43</span><div><div class="tl-title">電話音質テスト — 合成音声 6 本、処理時間と弱点</div></div></div><div class="tl-row"><span class="tl-time">03:43</span><div><div class="tl-title">固有名詞の用語帳 — 80 件・100 人、Telegram、安全装置</div></div></div><div class="tl-row"><span class="tl-time">04:40</span><div><div class="tl-title">ファインチューニングと差し替え — 用語帳 → 差し替え → 学習</div></div></div><div class="tl-row"><span class="tl-time">05:43</span><div><div class="tl-title">まとめ — 全体の流れとサンプルコード</div></div></div></div>
+  <p class="small">自動分類は参考程度です。区間は動画の 9 チャプター（説明欄のタイムスタンプ）と画面の切り替わりを見て筆者が区切りました。</p>
+</section>
+
+<section id="s12">
+  <h2><span class="num">12</span>全文スクリプト</h2>
+  <p>自動字幕を段落ごとに整理した原文（韓国語）。誤認識があるので本文と照らして読んでください。</p>
+  <details class="script">
+    <summary>スクリプトを開く</summary>
+    <div id="scriptBody"><p>전화 받는 에이전트, 어떻게 만들까요? 한번 만들어보겠습니다. 우리가 만들 건 이런 겁니다. 전화가 오면 에이전트가 먼저 받아서 대화를 하고, 필요하면 내 휴대폰으로 바로 넘겨줍니다. 통화가 끝나면 대화 내용을 글로 정리해서 기록까지 남기죠. 오늘은 제가 실제로 만들어 쓰는 시스템을 예시로 삼아서, 번호 연결부터 한국어 전사, 그리고 업무에 맞게 다듬는 방법까지 차근차근 짚어보겠습니다. 제일 먼저 필요한 건 전화번호입니다. 어느 업체든 상관없는데, 조건이 하나 있어요. SIP 계정이나 SIP 트렁크를 열어 주는 곳이어야 합니다. 그래야 전화를 우리 서버로 받을 수 있거든요. 새 번호를 만든다면 인터넷 전화 업체에서 개통하면 됩니다. 저는 미국 번호로 만들어서 Twilio를 쓰고 있고, 한국은 아직 직접 연결해 보지 않았어요. 한국에서는 070 번호를 주는 업체 중에, 개인도 SIP 연결이 되는지 먼저 물어보세요. 이미 쓰는 인터넷 전화가 있다면 그 업체에 똑같이 물어보면 됩니다.</p><p>쓰던 휴대폰 번호를 그대로 살리고 싶다면 착신전환을 쓰세요. 내 번호로 온 전화를 방금 만든 번호로 넘기는 겁니다. 안 받을 때만 넘기는 방식도 있으니 통신사에 확인해 보세요. 번호가 준비되면 다음은 교환기입니다. 리눅스 서버 한 대에 Asterisk라는 교환기를 띄우고, AudioSocket으로 통화 음성을 Python 코드에 실시간으로 넘겨줍니다. 이제 그 음성을 듣고 대답할 두뇌가 필요합니다. 선택지는 두 가지예요. 받아쓰기와 언어 모델, 음성 합성을 이어 붙이는 조립식과, 듣고 생각하고 말하는 걸 한 번에 처리하는 일체형입니다. 조립식은 칸마다 모델을 바꿀 수 있지만 응답이 조금 느려질 수 있어요. 저는 실시간 대화에 일체형인 Gemini Live를 붙였습니다. 다음은 에이전트에게 줄 동작입니다. ARS 키패드 번호 누르기, 주인에게 연결, 그리고 통화 끊기예요. 반대로 AI임을 밝히는 것과 긴급번호 차단은 코드로 고정해 둡니다. 여기에 웹 화면을 얹으면 실용성이 확 올라가요.</p><p>실시간 대화를 보면서 에이전트에게만 몰래 지시를 보낼 수 있고, 직접 받고 싶으면 넘겨받기를 누릅니다. 내 폰이 울리고 1번을 누르면 바로 연결되죠. 급한 전화용 VIP와 약속한 암호도 있는데, 암호는 모델에 주지 않고 코드가 직접 감지합니다. 이제 이 영상의 핵심으로 들어가 보겠습니다. 바로 한국어 전사입니다. 여기서 하나를 꼭 구분해야 해요. 통화하는 동안 실시간으로 듣는 건 Gemini Live가 합니다. 별도의 전사 모델은 음성사서함이나 통화 녹음을 나중에 글로 바꿀 때 쓰는 거예요. 저는 리눅스 서버 CPU에서도 가볍게 돌아갈 한국어 전사 모델을 찾았습니다. 공개된 FLEURS 한국어 글자 오류율을 먼저 봤는데요. Cohere가 직접 측정해 공개한 수치인데, 제일 큰 Cohere Transcribe 2가 가장 낮았습니다. 눈에 띈 건 Nano예요. 제일 큰 모델보다 크기는 4분의 1도 안 되는데, Whisper large와 오류율은 둘 다 2.7% 정도로 거의 같았습니다.</p><p>공개 수치만 보고 고를 수는 없어서, 직접 테스트를 돌려봤습니다. 다만 실제 통화 녹음이 아니라 합성 음성 6개, 한국어 5개와 영어 1개를 8kHz 전화 음질로 낮추고 잡음을 섞은 작은 테스트입니다. 2코어 CPU 서버에서 돌려보니 차이가 확 났어요. Whisper small은 녹음 1초당 1.3초에서 3초 걸렸고, "국민은행"을 "국민은 행"처럼 띄어 쓰는 오타가 났습니다. Whisper turbo는 3.5초에서 8초까지 걸렸고, 은행 문장은 완벽했지만 택배 메시지에서 첫 문장이 통째로 빠졌어요. 반면 Cohere Nano는 녹음 1초당 0.6초에서 0.95초로, 녹음 시간보다 빨리 끝났습니다. 한국어 이름과 숫자도 전반적으로 가장 정확했고, Apache 2.0 라이선스라 쓰기도 편해서 Nano를 골랐습니다. 물론 약점도 분명합니다. 한국어 문장에 영어 이름이 섞이면 엉뚱하게 나왔고, CJ 같은 영문 약어는 세 모델 다 약했어요. 무엇보다 Nano는 고유명사 단어 목록을 직접 넣어주는 기능을 지원하지 않습니다.</p><p>Nano가 단어 목록을 못 받는데, 고유명사는 어떻게 챙길까요? 여기서 단어장을 따로 둡니다. 고유명사나 업무 용어를 발음과 뜻 메모까지 같이 쌓아 두는 거예요. 최대 80개, 사람은 100명까지 저장하고, 넘치면 덜 쓸모 있는 것부터 뺍니다. 예를 들어 "지후"라는 이름을 자꾸 "지우"로 듣는다면 단어장에 적어두는 식이죠. 업데이트 경로는 두 가지입니다. Telegram으로 직접 가르치거나 지울 수 있고요. 통화가 끝나면 고친 전사를 근거로 5분마다 확인해서 Gemini Flash가 단어장을 다시 써 주기도 합니다. 이 단어장은 두 군데에 쓰입니다. 다음 통화 때 실시간 모델 프롬프트에 들어가고, 통화 뒤 전사를 고칠 때도 참고해요. 모델을 재학습하는 게 아니라 참고 자료만 바꾸는 거라 다음 통화부터 바로 반영됩니다. 물론 잘못 듣는 일을 줄여주는 것이지 완전히 없애진 못합니다. 안전장치도 중요해요. 전화 건 사람의 말로 규칙이 바뀌면 안 되니까, 공개 코드에서는 이 기능이 기본 꺼짐이고, 말투나 행동 규칙은 주인이 승인해야 반영됩니다.</p><p>그러면 파인튜닝은 언제 해야 할까요? 먼저 분명히 말씀드리면, 저는 아직 파인튜닝을 하지 않았습니다. 지금 말씀드리는 건 제가 세워둔 순서와 방법이에요. 첫 번째는 방금 본 단어장입니다. 두 번째는 설정을 바꿔서 더 좋은 모델로 갈아타는 거예요. 그래도 똑같은 유형을 계속 틀릴 때, 그때 세 번째로 파인튜닝을 고려합니다. 파인튜닝에 필요한 재료는 통화 녹음과 사람이 고친 전사의 짝입니다. 저는 고친 전사를 원본과 따로 저장해 두고 있어서, 나중에 수백 건쯤 모이면 학습 데이터로 쓸 수 있어요. LoRA 같은 방식으로, 학습할 때만 GPU를 잠깐 빌려서 돌리면 됩니다. 물론 녹음은 상대에게 미리 알려야 하고, 개인정보는 가려서 써야 해요. 그전에 더 좋은 모델이 나오면 교체하는 게 훨씬 빠릅니다. 설정 파일에 실시간 대화 모델, 단어장 정리 모델, 전사 모델 이름이 각각 따로 들어가 있어요. 같은 계열이면 이름만 바꾸면 끝납니다. 다만 OpenAI Realtime처럼 다른 회사 실시간 모델로 넘어가려면 연결 코드도 같이 바꿔야 해요.</p><p>어떤 모델을 바꾸든, 바꾸기 전에는 꼭 같은 녹음 묶음을 돌려서 전후 결과를 비교해 봐야 합니다. 정리하면, 전화번호와 교환기에 실시간 음성 모델을 붙이고, 전사 모델과 단어장으로 내 업무에 맞게 다듬어 가는 게 전화 에이전트를 만드는 큰 흐름입니다. 제가 예시로 보여드린 실제 코드 보실 분들은 설명란 링크에서 보시면 됩니다. 감사합니다.</p></div>
+  </details>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>元動画: <a href="https://youtu.be/ySCjU3OssZE" target="_blank" rel="noopener">단테</a><br>
+      動画解体 · 整理: dogebi · 2026.12.25</div>
+    <div>数値は発話と画面グラフィックの引用で、測定・検証していません。AI 生成判定は自動推定で参考程度です。<br>本ページは元動画の発話と構成を要約した二次ノートです。画像はすべて SVG で描き直した再構成で、動画フレームや人物写真は使っていません。権利者の申し出があれば即時に取下げます。</div>
+  </div>
+</footer>
+
+<script src="../theme.js" defer></script>
+</body>
+</html>

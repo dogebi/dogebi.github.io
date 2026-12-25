@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>替我接电话的 从号码接入到韩语转写 · 내 전화를 대신 받는 AI 비서, 처음부터 만들기 | 번호 연결부터 한국어 전사까지</title>
+<meta name="description" content="电话打进来，智能体先接起并对话，需要时转接到本人的手机，通话结束后把内容整理成文字记录。视频以作者实际在用的系统为例子，从号码接入（SIP）、Asterisk 交换机的接入、实时语音模型，到韩语转写模型对比、专有名词词表，再到微调的顺序。">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/ai-phone-assistant/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/ai-phone-assistant/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/ai-phone-assistant/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/ai-phone-assistant/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/ai-phone-assistant/">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>视频拆解笔记 / 2026.12.25</span>
+    <span class="right">
+      <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+      <span class="langs"><a class="" href="../ko/">KO</a><a class="" href="../en/">EN</a><a class="on" href="">中文</a><a class="" href="../ja/">日本語</a></span>
+    </span>
+  </div>
+</div>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">视频拆解 · 语音智能体</p>
+      <h1>替我接电话的<br>AI 助手，从零搭建：<br><em>从号码接入到韩语转写</em></h1>
+      <p class="lede">电话打进来，智能体先接起并对话，需要时转接到本人的手机，通话结束后把内容整理成文字记录。视频以作者实际在用的系统为例子，从号码接入（SIP）、Asterisk 交换机的接入、实时语音模型，到韩语转写模型对比、专有名词词表，再到微调的顺序。</p>
+    </div>
+    <dl class="hero-meta">
+      <dt>发布</dt><dd>2026.12.24 · 时长 6:04</dd>
+      <dt>主题</dt><dd>SIP 接入 · 语音智能体 · 韩语 STT</dd>
+      <dt>src</dt><dd>단테<br>「내 전화를 대신 받는 AI 비서, 처음부터 만들기 | 번호 연결부터 한국어 전사까지」</dd>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+
+<aside class="toc">
+  <div class="toc-title">目录</div>
+  <a href="#s1">一眼看</a><a href="#s2">要做的是什么</a><a href="#s3">号码与交换机</a><a href="#s4">实时语音模型</a><a href="#s5">智能体的动作与控制台</a><a href="#s6">挑选韩语转写模型</a><a href="#s7">电话音质测试与弱点</a><a href="#s8">专有名词词表</a><a href="#s9">微调与模型替换</a><a href="#s10">交叉验证与局限</a><a href="#s11">视频解剖</a><a href="#s12">全部文字稿</a>
+</aside>
+
+<main>
+
+<section id="s1">
+  <h2><span class="num">01</span>一眼看</h2>
+  <p>一共七步：号码 → 交换机 → 实时语音 → 转写 → 词表 → 模型替换。视频的论点收束到两处：接电话的实时模型，和把通话变成文字的转写模型，是两件不同的事；而适配业务的顺序是词表 → 模型替换 → 微调。</p>
+  <div class="kpis"><div class="kpi"><span class="v">6:04</span><span class="k">视频时长 · 9 个章节</span></div><div class="kpi"><span class="v">2.67%</span><span class="k">Cohere Transcribe 2 Nano 的 FLEURS 韩语字符错误率（Cohere 自行测量）</span></div><div class="kpi"><span class="v">0.6–0.95 秒</span><span class="k">2 核 CPU 上 Nano 处理每 1 秒录音所需时间（合成语音 6 条）</span></div><div class="kpi"><span class="v">80</span><span class="k">词表上限条数 · 人名上限 100 个</span></div></div>
+  <p class="small">所有数字都取自口播与画面图形。转写测试的样本很小，是 6 条合成语音（韩语 5、英语 1），并非真实通话。</p>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>要做的是什么</h2>
+  <p>要做的是一个替你接电话的智能体。电话打进来，智能体先接起并对话，需要时直接转接到我的手机，通话结束后把内容整理成文字记录留存。</p>
+  <p>例子里是作者实际在用的系统。简介里说明画面中的通话记录是虚拟数据。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 230" role="img" aria-label="一通电话的处理流程" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">一通电话的处理流程</text><rect x="24" y="70" width="164" height="62" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="106" y="106" font-size="13" text-anchor="middle" fill="var(--ink)">来电接入</text><path d="M190 101 L208 101" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="210" y="70" width="164" height="62" rx="8" fill="var(--accent)" stroke="var(--rule)"/><text x="292" y="106" font-size="13" text-anchor="middle" fill="var(--paper)">智能体对话</text><path d="M376 101 L394 101" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="396" y="70" width="164" height="62" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="478" y="106" font-size="13" text-anchor="middle" fill="var(--ink)">需要时转我手机</text><path d="M562 101 L580 101" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="582" y="70" width="164" height="62" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="664" y="106" font-size="13" text-anchor="middle" fill="var(--ink)">通话结束 → 文字记录</text><text x="24" y="208" font-size="12.5" fill="var(--accent-2)">声明 AI 与拦截紧急号码写死在代码里</text></svg><p class="chartcap">图的重绘 — 一通电话在系统里的流向</p></div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>号码与交换机</h2>
+  <p>最先需要的是电话号码。有一条比服务商名字更重要的条件：必须能开通 SIP 账号或 SIP 中继，这样电话才能落到我们自己的服务器上。</p>
+  <p>新号码在互联网电话服务商开通。作者用美国号码（Twilio），并且说韩国号码他还没有亲自接通过。在韩国，要先向提供 070 号码的服务商问清楚个人能否开 SIP；已经有互联网电话的，也向同一家服务商问同样的问题。</p>
+  <p>想保留正在用的手机号码，就用呼叫转移：把打到自己号码的来电转到新号码上。也有仅无人接听时才转移的方式，需要向运营商确认。</p>
+  <p>号码准备好之后是交换机：在一台 Linux 服务器上运行 Asterisk，用 AudioSocket 把通话音频实时交给 Python 代码。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 190" role="img" aria-label="从号码到 Python 代码" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">从号码到 Python 代码</text><rect x="24" y="64" width="122" height="50" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="85" y="94" font-size="13" text-anchor="middle" fill="var(--ink)">电话号码</text><path d="M148 89 L170 89" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="172" y="64" width="122" height="50" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="233" y="94" font-size="13" text-anchor="middle" fill="var(--ink)">SIP 接入</text><path d="M296 89 L318 89" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="320" y="64" width="122" height="50" rx="8" fill="var(--accent)" stroke="var(--rule)"/><text x="381" y="94" font-size="13" text-anchor="middle" fill="var(--paper)">Asterisk</text><path d="M444 89 L466 89" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="468" y="64" width="122" height="50" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="529" y="94" font-size="13" text-anchor="middle" fill="var(--ink)">AudioSocket</text><path d="M592 89 L614 89" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="616" y="64" width="122" height="50" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="677" y="94" font-size="13" text-anchor="middle" fill="var(--ink)">Python 代码</text><text x="24" y="166" font-size="12.5" fill="var(--accent-2)">服务商必须能给 SIP 账号或 SIP 中继，电话才能落到服务器</text></svg><p class="chartcap">图的重绘 — 从号码到 Python 代码</p></div>
+  <h3>接号码的三种情况</h3>
+  <div class="tablewrap"><table>
+    <tbody><tr><td><b>新号码</b></td><td>在互联网电话服务商开通，确认能给 SIP 账号/中继。作者用美国号码（Twilio）。</td></tr><tr><td><b>已有互联网电话</b></td><td>向原服务商问同样的 SIP 接入问题。</td></tr><tr><td><b>正在用的手机号</b></td><td>用呼叫转移到新号码；也有仅未接时才转移的方式。</td></tr></tbody>
+  </table></div>
+  <p class="note">注 — 视频明确说明，作者在录制时还没有亲自接通韩国号码。</p>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>实时语音模型</h2>
+  <p>负责听和答的“大脑”有两条路：把语音识别、语言模型、语音合成串起来的拼装式，以及一次完成听、想、说的一体式。</p>
+  <p>拼装式每个环节都能换模型，但回复可能略慢。作者在实时对话里接的是一体式的 Gemini Live。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 250" role="img" aria-label="拼装式与一体式" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">拼装式与一体式</text><rect x="24" y="56" width="344" height="120" rx="10" fill="var(--paper-2)" stroke="var(--rule)"/><text x="44" y="84" font-size="13" font-weight="600" fill="var(--ink)">语音识别 → 语言模型 → 语音合成</text><rect x="44" y="104" width="92" height="44" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="90" y="131" font-size="13" text-anchor="middle" fill="var(--ink)">STT</text><rect x="150" y="104" width="92" height="44" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="196" y="131" font-size="13" text-anchor="middle" fill="var(--ink)">LLM</text><rect x="256" y="104" width="92" height="44" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="302" y="131" font-size="13" text-anchor="middle" fill="var(--ink)">TTS</text><text x="44" y="168" font-size="11.5" fill="var(--ink-3)">每个环节都能换模型，但稍慢</text><rect x="392" y="56" width="344" height="120" rx="10" fill="var(--accent)" opacity="0.94"/><text x="412" y="84" font-size="13" font-weight="600" fill="var(--paper)">Gemini Live</text><text x="412" y="112" font-size="12.5" fill="var(--paper)">听、想、说一次完成</text><circle cx="560" cy="146" r="14" fill="var(--paper)" opacity="0.25"/><path d="M552 146 q4 -9 8 0 q4 9 8 0" stroke="var(--paper)" stroke-width="2" fill="none"/></svg><p class="chartcap">图的重绘 — 拼装式与一体式</p></div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>智能体的动作与控制台</h2>
+  <p>交给智能体的动作是：按 ARS 键盘数字、转接给主人、挂断。反过来，声明自己是 AI、拦截紧急号码，这些是写死在代码里的。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 210" role="img" aria-label="智能体能做的动作" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">智能体能做的动作</text><rect x="24" y="56" width="224" height="84" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><circle cx="52" cy="86" r="14" fill="var(--accent)"/><text x="52" y="91" font-size="12" text-anchor="middle" fill="var(--paper)">1</text><text x="76" y="92" font-size="13" fill="var(--ink)">按 ARS 键盘数字</text><rect x="268" y="56" width="224" height="84" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><circle cx="296" cy="86" r="14" fill="var(--accent)"/><text x="296" y="91" font-size="12" text-anchor="middle" fill="var(--paper)">2</text><text x="320" y="92" font-size="13" fill="var(--ink)">转接给主人</text><rect x="512" y="56" width="224" height="84" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><circle cx="540" cy="86" r="14" fill="var(--accent)"/><text x="540" y="91" font-size="12" text-anchor="middle" fill="var(--paper)">3</text><text x="564" y="92" font-size="13" fill="var(--ink)">挂断</text><text x="24" y="188" font-size="12.5" fill="var(--accent-2)">写死在代码里：声明 AI · 拦截紧急号码</text></svg><p class="chartcap">图的重绘 — 智能体能做的三个动作</p></div>
+  <p>再加一个网页界面，实用性会大幅提升：能一边看实时对话，一边只给智能体偷偷下指令；想自己接，就按“接管”。我的手机响，按 1 立刻接通。</p>
+  <p>还有用于紧急来电的 VIP 和约定的暗号。暗号不交给模型，由代码直接识别。</p>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>挑选韩语转写模型</h2>
+  <p>先要分清两件事。通话中实时听的是 Gemini Live。单独的转写模型，是事后把语音留言或通话录音转成文字时才用的。</p>
+  <p>作者要找的是能在 Linux 服务器 CPU 上轻量运行的韩语转写模型。先看公开的 FLEURS 韩语字符错误率（CER）。这是 Cohere 自行测量并公开的数字，其中最大的 Cohere Transcribe 2 最低，为 2.28%。</p>
+  <p>亮点是 Nano。它不到最大模型体积的四分之一（4.5 亿对 20 亿参数），错误率却与 Whisper large 都在 2.7% 左右，几乎相同。</p>
+  <div class="chartwrap"><svg viewBox="0 0 880 330" role="img" aria-label="FLEURS 韩语字符错误率（CER，越低越好）" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">FLEURS 韩语字符错误率（CER，越低越好）</text><text x="24" y="52" font-size="11.5" fill="var(--accent-2)">来源：Cohere 模型卡 · Cohere 自行测量</text><line x1="258" y1="70" x2="258" y2="238" stroke="var(--rule)"/><text x="258" y="256" font-size="11" text-anchor="middle" fill="var(--ink-3)">0%</text><line x1="368" y1="70" x2="368" y2="238" stroke="var(--rule)"/><text x="368" y="256" font-size="11" text-anchor="middle" fill="var(--ink-3)">1%</text><line x1="478" y1="70" x2="478" y2="238" stroke="var(--rule)"/><text x="478" y="256" font-size="11" text-anchor="middle" fill="var(--ink-3)">2%</text><line x1="588" y1="70" x2="588" y2="238" stroke="var(--rule)"/><text x="588" y="256" font-size="11" text-anchor="middle" fill="var(--ink-3)">3%</text><text x="244" y="104" font-size="12.5" text-anchor="end" fill="var(--ink)">Cohere Transcribe 2</text><rect x="258" y="84" width="250.8" height="26" rx="4" fill="var(--accent)"/><text x="516.8" y="103" font-size="12.5" font-weight="600" fill="var(--ink)">2.28%</text><text x="244" y="146" font-size="12.5" text-anchor="end" fill="var(--ink)">Cohere Transcribe 2 Nano</text><rect x="258" y="126" width="293.7" height="26" rx="4" fill="var(--accent-2)"/><text x="559.7" y="145" font-size="12.5" font-weight="600" fill="var(--ink)">2.67%</text><text x="244" y="188" font-size="12.5" text-anchor="end" fill="var(--ink)">Whisper large-v3-turbo</text><rect x="258" y="168" width="294.8" height="26" rx="4" fill="var(--track)"/><text x="560.8" y="187" font-size="12.5" font-weight="600" fill="var(--ink)">2.68%</text><text x="244" y="230" font-size="12.5" text-anchor="end" fill="var(--ink)">Whisper large-v3</text><rect x="258" y="210" width="295.9" height="26" rx="4" fill="var(--track)"/><text x="561.9" y="229" font-size="12.5" font-weight="600" fill="var(--ink)">2.69%</text><text x="700" y="72" font-size="11.5" fill="var(--ink-3)">模型大小（参数）</text><rect x="700" y="84" width="72" height="12" rx="3" fill="var(--accent)"/><text x="700" y="116" font-size="12" fill="var(--ink)">20 亿</text><rect x="700" y="140" width="18" height="12" rx="3" fill="var(--accent-2)"/><text x="700" y="172" font-size="12" fill="var(--ink)">4.5 亿</text><text x="700" y="190" font-size="11" fill="var(--ink-3)">不到四分之一</text></svg><p class="chartcap">图的重绘 — FLEURS 韩语字符错误率（越低越好，来源：Cohere 模型卡 · Cohere 自行测量）</p></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>模型</th><th>FLEURS CER</th><th>参数量</th></tr></thead>
+    <tbody><tr><td>Cohere Transcribe 2</td><td>2.28%</td><td>20 亿</td></tr><tr><td>Cohere Transcribe 2 Nano</td><td>2.67%</td><td>4.5 亿（不到四分之一）</td></tr><tr><td>Whisper large-v3-turbo</td><td>2.68%</td><td>—</td></tr><tr><td>Whisper large-v3</td><td>2.69%</td><td>—</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>电话音质测试与弱点</h2>
+  <p>只看公开数字还不够，于是作者自己跑了一次测试。不过不是真实通话录音，而是 6 条合成语音（韩语 5、英语 1）降到 8kHz 电话音质并混入噪声的小测试。</p>
+  <p>在 2 核 CPU 服务器上差距很明显。Whisper small 每 1 秒录音要 1.3 到 3 秒，还把“국민은행”写成了带空格的“국민은 행”。</p>
+  <p>Whisper turbo 要 3.5 到 8 秒。银行那句完全正确，但在快递短信里整句第一句被漏掉了。</p>
+  <p>Cohere Nano 则是每 1 秒录音 0.6 到 0.95 秒，比录音本身还快。韩语人名和数字整体最准，加上 Apache 2.0 许可使用方便，于是选了 Nano。</p>
+  <div class="chartwrap"><svg viewBox="0 0 940 330" role="img" aria-label="每 1 秒录音的处理时间（越短越快）" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">每 1 秒录音的处理时间（越短越快）</text><text x="24" y="52" font-size="11.5" fill="var(--accent-2)">合成语音 6 条 · 非真实通话 · 小样本</text><line x1="230" y1="70" x2="230" y2="240" stroke="var(--rule)"/><text x="230" y="258" font-size="11" text-anchor="middle" fill="var(--ink-3)">0s</text><line x1="300" y1="70" x2="300" y2="240" stroke="var(--rule)"/><text x="300" y="258" font-size="11" text-anchor="middle" fill="var(--ink-3)">2s</text><line x1="370" y1="70" x2="370" y2="240" stroke="var(--rule)"/><text x="370" y="258" font-size="11" text-anchor="middle" fill="var(--ink-3)">4s</text><line x1="440" y1="70" x2="440" y2="240" stroke="var(--rule)"/><text x="440" y="258" font-size="11" text-anchor="middle" fill="var(--ink-3)">6s</text><line x1="510" y1="70" x2="510" y2="240" stroke="var(--rule)"/><text x="510" y="258" font-size="11" text-anchor="middle" fill="var(--ink-3)">8s</text><text x="216" y="103" font-size="12.5" text-anchor="end" fill="var(--ink)">Whisper small</text><rect x="275.5" y="84" width="59.5" height="26" rx="4" fill="var(--track)"/><text x="343.0" y="103" font-size="12.5" font-weight="600" fill="var(--ink)">1.3–3s</text><text x="620" y="103" font-size="10.5" fill="var(--ink-3)">错字：“국민은행” → “국민은 행”</text><text x="216" y="151" font-size="12.5" text-anchor="end" fill="var(--ink)">Whisper turbo</text><rect x="352.5" y="132" width="157.5" height="26" rx="4" fill="var(--track)"/><text x="518.0" y="151" font-size="12.5" font-weight="600" fill="var(--ink)">3.5–8s</text><text x="620" y="151" font-size="10.5" fill="var(--ink-3)">银行句完美 · 快递首句整句漏掉</text><text x="216" y="199" font-size="12.5" text-anchor="end" fill="var(--ink)">Cohere Transcribe 2 Nano</text><rect x="251.0" y="180" width="12.2" height="26" rx="4" fill="var(--accent)"/><text x="271.2" y="199" font-size="12.5" font-weight="600" fill="var(--ink)">0.6–0.95s</text><text x="620" y="199" font-size="10.5" fill="var(--ink-3)">韩语人名、数字最准</text><line x1="265" y1="64" x2="265" y2="246" stroke="var(--accent)" stroke-width="1.4"/><text x="271" y="70" font-size="11" fill="var(--accent)">比录音还快</text></svg><p class="chartcap">图的重绘 — 每 1 秒录音的处理时间（越短越快，合成语音 6 条 · 非真实通话 · 小样本）</p></div>
+  <h3>弱点</h3>
+  <ul><li>韩语句子里混入英文名字时会错得离谱。</li><li>CJ 这类英文缩写三个模型都弱。</li><li>更重要的是，Nano 不支持直接传入专有名词表。</li></ul>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>专有名词词表</h2>
+  <p>Nano 不能接收词表，那专有名词怎么办？答案是把词表单独放一份。把专有名词和业务术语连同发音、含义备注一起积累起来。上限 80 条、人名 100 个，超出就先删较没用的。</p>
+  <p>比如名字“지후”老是被听成“지우”，就把它记进词表。</p>
+  <p>更新有两条路径：在 Telegram 里直接教或删（/learn · /forget）；通话结束后依据修正过的转录每 5 分钟检查一次，由 Gemini Flash 重写词表。</p>
+  <p>词表用在两处：下一次通话的实时模型提示里，以及通话后修正转录时作参考。这不是重新训练模型，只是换了参考资料，所以从下一次通话就生效。当然它能减少听错，但无法完全消除。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 300" role="img" aria-label="词表的两条更新路径" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">词表的两条更新路径</text><rect x="24" y="60" width="168" height="66" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="108" y="89" font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① 通话</text><text x="108" y="108" font-size="11.5" text-anchor="middle" fill="var(--ink-3)">录音 · 语音留言</text><rect x="222" y="60" width="138" height="66" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="291" y="89" font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② 转写</text><text x="291" y="108" font-size="11.5" text-anchor="middle" fill="var(--ink-3)">Nano</text><rect x="390" y="60" width="168" height="66" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="474" y="89" font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 修正后的转录</text><text x="474" y="108" font-size="11.5" text-anchor="middle" fill="var(--ink-3)">改掉听错的词</text><path d="M194 93 L220 93" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><path d="M362 93 L388 93" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="580" y="60" width="156" height="66" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="658" y="89" font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 词表</text><text x="658" y="108" font-size="11.5" text-anchor="middle" fill="var(--ink-3)">词 · 发音 · 含义</text><path d="M560 93 L578 93" stroke="var(--rule)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/><rect x="222" y="186" width="178" height="62" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="311" y="213" font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Telegram</text><text x="311" y="232" font-size="11.5" text-anchor="middle" fill="var(--ink-3)">/learn · /forget</text><path d="M402 217 C 470 217, 540 180, 578 129" fill="none" stroke="var(--accent-2)" stroke-width="1.6" marker-end="url(#ah)"/><text x="24" y="278" font-size="12" fill="var(--ink-3)">每 5 分钟检查 · Gemini Flash 重写</text></svg><p class="chartcap">图的重绘 — 词表的两条更新路径</p></div>
+  <h3>词表示例（画面图形）</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>词</th><th>发音</th><th>含义 · 备注</th></tr></thead>
+    <tbody><tr><td>지후</td><td>[지후]</td><td>人名 · 常被听成“지우”</td></tr><tr><td>가온물산</td><td>[가온물산]</td><td>客户名称（虚拟）</td></tr><tr><td>발주서</td><td>[발주서]</td><td>记录订单内容的文件</td></tr></tbody>
+  </table></div>
+  <p>安全也重要：不能因为来电者说了什么就改变规则，所以公开代码里这个功能默认关闭，语气与行为规则必须由主人批准才生效。</p>
+</section>
+
+<section id="s9">
+  <h2><span class="num">09</span>微调与模型替换</h2>
+  <p>什么时候该微调？作者先说明他还没有做微调，只讲自己定下的顺序：第一是刚讲的词表，第二是改设置换更好的模型，如果同类型错误反复出现，才在第三步考虑微调。</p>
+  <div class="chartwrap"><svg viewBox="0 0 760 240" role="img" aria-label="贴合业务的三个步骤" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs><text x="24" y="30" font-size="15" fill="var(--ink-3)">贴合业务的三个步骤</text><rect x="24" y="114" width="224" height="76" rx="8" fill="var(--accent)" stroke="var(--rule)"/><text x="40" y="144" font-size="13.5" font-weight="600" fill="var(--paper)">① 更新词表</text><text x="40" y="166" font-size="11.5" fill="var(--paper)">下一次通话就生效</text><rect x="268" y="84" width="224" height="106" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="284" y="114" font-size="13.5" font-weight="600" fill="var(--ink)">② 换更好的模型</text><text x="284" y="136" font-size="11.5" fill="var(--ink-3)">只改设置</text><rect x="512" y="54" width="224" height="136" rx="8" fill="var(--paper-2)" stroke="var(--rule)"/><text x="528" y="84" font-size="13.5" font-weight="600" fill="var(--ink)">③ 微调</text><text x="528" y="106" font-size="11.5" fill="var(--ink-3)">同类型错误反复出现时</text><text x="24" y="226" font-size="11.5" fill="var(--accent-2)">※ 微调尚未执行 · 只整理了计划与方法</text></svg><p class="chartcap">图的重绘 — 贴合业务的三个步骤（微调尚未执行）</p></div>
+  <p>微调的材料是通话录音与人工修正过的转录所成的配对。作者把修正后的转录跟原始录音分开保存，将来攒到几百条就能当训练数据。用 LoRA 之类的方法，训练时临时租 GPU 跑一下就行。当然录音要提前告知对方，个人信息也要脱敏。</p>
+  <p>在那之前先出了更好的模型，直接替换要快得多。配置文件里实时对话模型、词表整理模型、转写模型的名字各自分开，只要同系列改个名字就行。不过换成别家公司的实时模型（例如 OpenAI Realtime），连接代码也得一起改。</p>
+  <p>无论换哪个模型，更换之前一定用同一批录音跑一遍，比较前后结果。</p>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>交叉验证与局限</h2>
+  <p>把视频点明的来源层次，与写这页时记下的局限分开列。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>项目</th><th>来源层次</th><th>核对 / 局限</th></tr></thead>
+    <tbody><tr><td>FLEURS 韩语 CER：Nano 2.67%、Whisper large 2.69%</td><td>Cohere 模型卡 · Cohere 自行测量（视频引用）</td><td>厂商自测，非第三方复现</td></tr><tr><td>处理时间 0.6–0.95 秒 vs 1.3–8 秒</td><td>作者在 2 核 CPU 上的测试</td><td>合成语音 6 条（韩 5 · 英 1），8kHz+噪声，非真实通话</td></tr><tr><td>Nano 4.5 亿 vs 20 亿参数</td><td>Cohere 模型卡（画面图形）</td><td>体积对比，按画面标注</td></tr><tr><td>号码、SIP、呼叫转移的步骤</td><td>作者经验（使用美国号码）</td><td>韩国号码接入作者也未验证</td></tr><tr><td>词表 80 条 · 人名 100 个 · 每 5 分钟更新</td><td>作者的实现设置</td><td>依公开示例仓库的取值</td></tr><tr><td>微调的顺序与方法</td><td>作者的计划</td><td>尚未执行——视频中已说明</td></tr></tbody>
+  </table></div>
+  <p class="small">注 — 画面里的通话记录是虚拟数据；旁白是作者声音合成；图标与缩略图用 ComfyUI 制作（见简介）。示例仓库：github.com/dante01yoon/ai-phone-assistant。</p>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>视频解剖</h2>
+  <p>自动分解把 6 分 04 秒、1920×1080（30fps）的视频切成 53 个镜头（平均 6.9 秒，最长 31.3 秒）：切/跳切 14、叠化 23、淡入淡出 15。画面类型估计为代码/模板渲染 100%，置信度 0.85——这次是准确的，视频确实是深色背景上不断切换的幻灯片与示意图。字幕（VTT）共 205 条；音频中人声占比 0.51、音乐 0.56、估计节拍 126 BPM、检出 33 个音效候选（pop 20、ding 11、whoosh 2，未确认）。平均响度 −16.6 dB、峰值 −1.9 dB。本次分解的 OCR/打包阶段因分割错误中止，所以字幕数量取自平台自动字幕文件。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>项目</th><th>值</th></tr></thead>
+    <tbody><tr><td>长度 / 分辨率</td><td>6:04 · 1920×1080 · 30fps · h264/aac</td></tr><tr><td>镜头数</td><td>53（平均 6.9 秒 · 最长 31.3 秒）</td></tr><tr><td>转场</td><td>切 14 · 叠化 23 · 淡入淡出 15 · 开场 1</td></tr><tr><td>画面类型（自动估计）</td><td>代码/模板渲染 100%（置信度 0.85——幻灯片讲解型）</td></tr><tr><td>字幕 / 叠加</td><td>自动字幕 205 条（平台 VTT）</td></tr><tr><td>声音</td><td>人声占比 0.51 · 音乐 0.56 · 估计节拍 126 BPM · 音效候选 33（未确认）· 平均 −16.6 dB · 峰值 −1.9 dB</td></tr></tbody>
+  </table></div>
+  <h3>分段年表</h3>
+  <div class="timeline"><div class="tl-row"><span class="tl-time">00:00</span><div><div class="tl-title">做什么——接听、对话、转接手机、整理记录</div></div></div><div class="tl-row"><span class="tl-time">00:26</span><div><div class="tl-title">号码与交换机——SIP 账号/中继，Asterisk + AudioSocket</div></div></div><div class="tl-row"><span class="tl-time">01:17</span><div><div class="tl-title">实时语音模型——拼装式对一体式，Gemini Live</div></div></div><div class="tl-row"><span class="tl-time">01:37</span><div><div class="tl-title">动作与控制台——键盘、转接主人、挂断，AI 告知与拦截紧急号码</div></div></div><div class="tl-row"><span class="tl-time">02:06</span><div><div class="tl-title">挑选韩语转写——FLEURS CER，Nano 与 Whisper</div></div></div><div class="tl-row"><span class="tl-time">02:43</span><div><div class="tl-title">电话音质测试——合成语音 6 条，耗时与弱点</div></div></div><div class="tl-row"><span class="tl-time">03:43</span><div><div class="tl-title">专有名词词表——80 条、100 人、Telegram、安全措施</div></div></div><div class="tl-row"><span class="tl-time">04:40</span><div><div class="tl-title">微调与替换——词表 → 替换 → 微调</div></div></div><div class="tl-row"><span class="tl-time">05:43</span><div><div class="tl-title">总结——整体流程与示例代码</div></div></div></div>
+  <p class="small">自动分类仅供参考。分段由作者结合简介中的 9 个章节时间戳与画面转场划分。</p>
+</section>
+
+<section id="s12">
+  <h2><span class="num">12</span>全部文字稿</h2>
+  <p>按段落整理的自动字幕原文（韩语）。存在误听，请与正文对照阅读。</p>
+  <details class="script">
+    <summary>展开文字稿</summary>
+    <div id="scriptBody"><p>전화 받는 에이전트, 어떻게 만들까요? 한번 만들어보겠습니다. 우리가 만들 건 이런 겁니다. 전화가 오면 에이전트가 먼저 받아서 대화를 하고, 필요하면 내 휴대폰으로 바로 넘겨줍니다. 통화가 끝나면 대화 내용을 글로 정리해서 기록까지 남기죠. 오늘은 제가 실제로 만들어 쓰는 시스템을 예시로 삼아서, 번호 연결부터 한국어 전사, 그리고 업무에 맞게 다듬는 방법까지 차근차근 짚어보겠습니다. 제일 먼저 필요한 건 전화번호입니다. 어느 업체든 상관없는데, 조건이 하나 있어요. SIP 계정이나 SIP 트렁크를 열어 주는 곳이어야 합니다. 그래야 전화를 우리 서버로 받을 수 있거든요. 새 번호를 만든다면 인터넷 전화 업체에서 개통하면 됩니다. 저는 미국 번호로 만들어서 Twilio를 쓰고 있고, 한국은 아직 직접 연결해 보지 않았어요. 한국에서는 070 번호를 주는 업체 중에, 개인도 SIP 연결이 되는지 먼저 물어보세요. 이미 쓰는 인터넷 전화가 있다면 그 업체에 똑같이 물어보면 됩니다.</p><p>쓰던 휴대폰 번호를 그대로 살리고 싶다면 착신전환을 쓰세요. 내 번호로 온 전화를 방금 만든 번호로 넘기는 겁니다. 안 받을 때만 넘기는 방식도 있으니 통신사에 확인해 보세요. 번호가 준비되면 다음은 교환기입니다. 리눅스 서버 한 대에 Asterisk라는 교환기를 띄우고, AudioSocket으로 통화 음성을 Python 코드에 실시간으로 넘겨줍니다. 이제 그 음성을 듣고 대답할 두뇌가 필요합니다. 선택지는 두 가지예요. 받아쓰기와 언어 모델, 음성 합성을 이어 붙이는 조립식과, 듣고 생각하고 말하는 걸 한 번에 처리하는 일체형입니다. 조립식은 칸마다 모델을 바꿀 수 있지만 응답이 조금 느려질 수 있어요. 저는 실시간 대화에 일체형인 Gemini Live를 붙였습니다. 다음은 에이전트에게 줄 동작입니다. ARS 키패드 번호 누르기, 주인에게 연결, 그리고 통화 끊기예요. 반대로 AI임을 밝히는 것과 긴급번호 차단은 코드로 고정해 둡니다. 여기에 웹 화면을 얹으면 실용성이 확 올라가요.</p><p>실시간 대화를 보면서 에이전트에게만 몰래 지시를 보낼 수 있고, 직접 받고 싶으면 넘겨받기를 누릅니다. 내 폰이 울리고 1번을 누르면 바로 연결되죠. 급한 전화용 VIP와 약속한 암호도 있는데, 암호는 모델에 주지 않고 코드가 직접 감지합니다. 이제 이 영상의 핵심으로 들어가 보겠습니다. 바로 한국어 전사입니다. 여기서 하나를 꼭 구분해야 해요. 통화하는 동안 실시간으로 듣는 건 Gemini Live가 합니다. 별도의 전사 모델은 음성사서함이나 통화 녹음을 나중에 글로 바꿀 때 쓰는 거예요. 저는 리눅스 서버 CPU에서도 가볍게 돌아갈 한국어 전사 모델을 찾았습니다. 공개된 FLEURS 한국어 글자 오류율을 먼저 봤는데요. Cohere가 직접 측정해 공개한 수치인데, 제일 큰 Cohere Transcribe 2가 가장 낮았습니다. 눈에 띈 건 Nano예요. 제일 큰 모델보다 크기는 4분의 1도 안 되는데, Whisper large와 오류율은 둘 다 2.7% 정도로 거의 같았습니다.</p><p>공개 수치만 보고 고를 수는 없어서, 직접 테스트를 돌려봤습니다. 다만 실제 통화 녹음이 아니라 합성 음성 6개, 한국어 5개와 영어 1개를 8kHz 전화 음질로 낮추고 잡음을 섞은 작은 테스트입니다. 2코어 CPU 서버에서 돌려보니 차이가 확 났어요. Whisper small은 녹음 1초당 1.3초에서 3초 걸렸고, "국민은행"을 "국민은 행"처럼 띄어 쓰는 오타가 났습니다. Whisper turbo는 3.5초에서 8초까지 걸렸고, 은행 문장은 완벽했지만 택배 메시지에서 첫 문장이 통째로 빠졌어요. 반면 Cohere Nano는 녹음 1초당 0.6초에서 0.95초로, 녹음 시간보다 빨리 끝났습니다. 한국어 이름과 숫자도 전반적으로 가장 정확했고, Apache 2.0 라이선스라 쓰기도 편해서 Nano를 골랐습니다. 물론 약점도 분명합니다. 한국어 문장에 영어 이름이 섞이면 엉뚱하게 나왔고, CJ 같은 영문 약어는 세 모델 다 약했어요. 무엇보다 Nano는 고유명사 단어 목록을 직접 넣어주는 기능을 지원하지 않습니다.</p><p>Nano가 단어 목록을 못 받는데, 고유명사는 어떻게 챙길까요? 여기서 단어장을 따로 둡니다. 고유명사나 업무 용어를 발음과 뜻 메모까지 같이 쌓아 두는 거예요. 최대 80개, 사람은 100명까지 저장하고, 넘치면 덜 쓸모 있는 것부터 뺍니다. 예를 들어 "지후"라는 이름을 자꾸 "지우"로 듣는다면 단어장에 적어두는 식이죠. 업데이트 경로는 두 가지입니다. Telegram으로 직접 가르치거나 지울 수 있고요. 통화가 끝나면 고친 전사를 근거로 5분마다 확인해서 Gemini Flash가 단어장을 다시 써 주기도 합니다. 이 단어장은 두 군데에 쓰입니다. 다음 통화 때 실시간 모델 프롬프트에 들어가고, 통화 뒤 전사를 고칠 때도 참고해요. 모델을 재학습하는 게 아니라 참고 자료만 바꾸는 거라 다음 통화부터 바로 반영됩니다. 물론 잘못 듣는 일을 줄여주는 것이지 완전히 없애진 못합니다. 안전장치도 중요해요. 전화 건 사람의 말로 규칙이 바뀌면 안 되니까, 공개 코드에서는 이 기능이 기본 꺼짐이고, 말투나 행동 규칙은 주인이 승인해야 반영됩니다.</p><p>그러면 파인튜닝은 언제 해야 할까요? 먼저 분명히 말씀드리면, 저는 아직 파인튜닝을 하지 않았습니다. 지금 말씀드리는 건 제가 세워둔 순서와 방법이에요. 첫 번째는 방금 본 단어장입니다. 두 번째는 설정을 바꿔서 더 좋은 모델로 갈아타는 거예요. 그래도 똑같은 유형을 계속 틀릴 때, 그때 세 번째로 파인튜닝을 고려합니다. 파인튜닝에 필요한 재료는 통화 녹음과 사람이 고친 전사의 짝입니다. 저는 고친 전사를 원본과 따로 저장해 두고 있어서, 나중에 수백 건쯤 모이면 학습 데이터로 쓸 수 있어요. LoRA 같은 방식으로, 학습할 때만 GPU를 잠깐 빌려서 돌리면 됩니다. 물론 녹음은 상대에게 미리 알려야 하고, 개인정보는 가려서 써야 해요. 그전에 더 좋은 모델이 나오면 교체하는 게 훨씬 빠릅니다. 설정 파일에 실시간 대화 모델, 단어장 정리 모델, 전사 모델 이름이 각각 따로 들어가 있어요. 같은 계열이면 이름만 바꾸면 끝납니다. 다만 OpenAI Realtime처럼 다른 회사 실시간 모델로 넘어가려면 연결 코드도 같이 바꿔야 해요.</p><p>어떤 모델을 바꾸든, 바꾸기 전에는 꼭 같은 녹음 묶음을 돌려서 전후 결과를 비교해 봐야 합니다. 정리하면, 전화번호와 교환기에 실시간 음성 모델을 붙이고, 전사 모델과 단어장으로 내 업무에 맞게 다듬어 가는 게 전화 에이전트를 만드는 큰 흐름입니다. 제가 예시로 보여드린 실제 코드 보실 분들은 설명란 링크에서 보시면 됩니다. 감사합니다.</p></div>
+  </details>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>原视频: <a href="https://youtu.be/ySCjU3OssZE" target="_blank" rel="noopener">단테</a><br>
+      视频拆解 · 整理: dogebi · 2026.12.25</div>
+    <div>数字引自口播与画面图形，未作测量与验证。自动 AI 生成判定仅供参考。<br>本页是对原视频口播与结构的二次笔记。所有图均为 SVG 重绘，未使用视频帧与人物照片。原作者如要求，会立即下架。</div>
+  </div>
+</footer>
+
+<script src="../theme.js" defer></script>
+</body>
+</html>

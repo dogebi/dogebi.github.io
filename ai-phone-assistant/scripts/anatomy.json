@@ -1,0 +1,120 @@
+{
+  "p": {
+    "ko": "자동 분해 결과는 6분 4초·1920×1080(30fps) 영상을 53개 샷(평균 6.9초, 최장 31.3초)으로 나눴다. 전환은 점프/컷 14·디졸브 23·페이드 15다. 화면 유형은 코드/템플릿 렌더 100%로 추정됐고 신뢰도는 0.85다. 실제로 영상은 검은 배경에 슬라이드와 도식이 바뀌는 설명형 화면이라 이 추정은 이번에는 맞는다. 자막(VTT) 205줄, 음성 비중 0.51, 배경음악 0.56, 추정 템포 126 BPM, 효과음 후보 33개(팝 20·딩 11·휘슬 2, 미확정)가 검출됐다. 평균 음량 −16.6 dB·피크 −1.9 dB. 이번 분해는 OCR·패키징 단계가 세그멘테이션 오류로 끝나지 않아, 자막 수치는 플랫폼 자동 자막 파일 기준이다.",
+    "en": "The automatic shot breakdown split the 6:04, 1920×1080 (30 fps) video into 53 shots (6.9 s average, 31.3 s longest): 14 cuts, 23 dissolves, 15 fades. Material was estimated as code/template render 100% at confidence 0.85 — and here that is right, because the video really is a slide-and-diagram explainer on a dark backdrop. The caption file has 205 cues; audio shows voice ratio 0.51, music 0.56, estimated tempo 126 BPM and 33 sound-effect candidates (pop 20, ding 11, whoosh 2; unconfirmed). Mean loudness −16.6 dB, peak −1.9 dB. The OCR/packaging pass of this decomposition aborted on a segmentation error, so the caption figure comes from the platform's caption file.",
+    "zh": "自动分解把 6 分 04 秒、1920×1080（30fps）的视频切成 53 个镜头（平均 6.9 秒，最长 31.3 秒）：切/跳切 14、叠化 23、淡入淡出 15。画面类型估计为代码/模板渲染 100%，置信度 0.85——这次是准确的，视频确实是深色背景上不断切换的幻灯片与示意图。字幕（VTT）共 205 条；音频中人声占比 0.51、音乐 0.56、估计节拍 126 BPM、检出 33 个音效候选（pop 20、ding 11、whoosh 2，未确认）。平均响度 −16.6 dB、峰值 −1.9 dB。本次分解的 OCR/打包阶段因分割错误中止，所以字幕数量取自平台自动字幕文件。",
+    "ja": "自動分解は 6 分 04 秒・1920×1080（30fps）の動画を 53 カット（平均 6.9 秒、最長 31.3 秒）に分けた。転換はカット 14・ディゾルブ 23・フェード 15。画面タイプはコード/テンプレート描画 100%、信頼度 0.85 と推定された。実際にこの動画は暗い背景でスライドと図が入れ替わる解説画面なので、この推定は当たっている。字幕（VTT）は 205 行、音声は声の比率 0.51・音楽 0.56、推定テンポ 126 BPM、効果音候補 33 個（pop 20・ding 11・whoosh 2、未確定）。平均ラウドネス −16.6 dB、ピーク −1.9 dB。今回の分解は OCR・パッケージング段階がセグメンテーションエラーで止まったため、字幕数はプラットフォームの自動字幕ファイルから数えた。"
+  },
+  "note": {
+    "ko": "자동 분류는 참고용입니다. 구간 경계는 영상의 9개 챕터(설명란 타임스탬프)와 화면 전환을 함께 보고 필자가 나눴습니다.",
+    "en": "The automatic classifier is only a hint. Section boundaries were set by the author from the video's nine description chapters and the on-screen transitions.",
+    "zh": "自动分类仅供参考。分段由作者结合简介中的 9 个章节时间戳与画面转场划分。",
+    "ja": "自動分類は参考程度です。区間は動画の 9 チャプター（説明欄のタイムスタンプ）と画面の切り替わりを見て筆者が区切りました。"
+  },
+  "rows": {
+    "ko": [
+      [
+        "길이 / 해상도",
+        "6:04 · 1920×1080 · 30fps · h264/aac"
+      ],
+      [
+        "샷 수",
+        "53 (평균 6.9초 · 최장 31.3초)"
+      ],
+      [
+        "전환",
+        "컷 14 · 디졸브 23 · 페이드 15 · 시작 1"
+      ],
+      [
+        "화면 유형 (자동 추정)",
+        "코드/템플릿 렌더 100% (신뢰도 0.85 — 슬라이드 설명형)"
+      ],
+      [
+        "자막 / 오버레이",
+        "자동 자막 205줄 (플랫폼 VTT 기준)"
+      ],
+      [
+        "소리",
+        "음성 비중 0.51 · 배경음악 0.56 · 추정 템포 126 BPM · 효과음 후보 33(미확정) · 평균 −16.6 dB · 피크 −1.9 dB"
+      ]
+    ],
+    "en": [
+      [
+        "Length / resolution",
+        "6:04 · 1920×1080 · 30 fps · h264/aac"
+      ],
+      [
+        "Shots",
+        "53 (6.9 s avg · 31.3 s longest)"
+      ],
+      [
+        "Transitions",
+        "cut 14 · dissolve 23 · fade 15 · start 1"
+      ],
+      [
+        "Material (auto estimate)",
+        "code/template render 100% (confidence 0.85 — slide explainer)"
+      ],
+      [
+        "Subtitles / overlays",
+        "205 auto-caption cues (platform VTT)"
+      ],
+      [
+        "Audio",
+        "voice 0.51 · music 0.56 · tempo ~126 BPM · 33 SFX candidates (unconfirmed) · mean −16.6 dB · peak −1.9 dB"
+      ]
+    ],
+    "zh": [
+      [
+        "长度 / 分辨率",
+        "6:04 · 1920×1080 · 30fps · h264/aac"
+      ],
+      [
+        "镜头数",
+        "53（平均 6.9 秒 · 最长 31.3 秒）"
+      ],
+      [
+        "转场",
+        "切 14 · 叠化 23 · 淡入淡出 15 · 开场 1"
+      ],
+      [
+        "画面类型（自动估计）",
+        "代码/模板渲染 100%（置信度 0.85——幻灯片讲解型）"
+      ],
+      [
+        "字幕 / 叠加",
+        "自动字幕 205 条（平台 VTT）"
+      ],
+      [
+        "声音",
+        "人声占比 0.51 · 音乐 0.56 · 估计节拍 126 BPM · 音效候选 33（未确认）· 平均 −16.6 dB · 峰值 −1.9 dB"
+      ]
+    ],
+    "ja": [
+      [
+        "長さ / 解像度",
+        "6:04 · 1920×1080 · 30fps · h264/aac"
+      ],
+      [
+        "カット数",
+        "53（平均 6.9 秒 · 最長 31.3 秒）"
+      ],
+      [
+        "転換",
+        "カット 14 · ディゾルブ 23 · フェード 15 · 開始 1"
+      ],
+      [
+        "画面タイプ（自動推定）",
+        "コード/テンプレート描画 100%（信頼度 0.85——スライド解説型）"
+      ],
+      [
+        "字幕 / オーバーレイ",
+        "自動字幕 205 行（プラットフォームの VTT）"
+      ],
+      [
+        "音",
+        "声の比率 0.51 · 音楽 0.56 · 推定テンポ 126 BPM · 効果音候補 33（未確定）· 平均 −16.6 dB · ピーク −1.9 dB"
+      ]
+    ]
+  }
+}
