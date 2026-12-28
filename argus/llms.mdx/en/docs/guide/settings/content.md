@@ -4,7 +4,11 @@ This page covers the layout and general behavior of the Settings page. Settings,
 
 The left sidebar lists the full name of each section, sizing its width to the display language and font size. A search box at the top of the list filters settings on the page in real time (press Ctrl+F to focus it and Esc to clear). The sidebar highlights the current section as you scroll, and clicking a section jumps directly to it. In wide windows, settings content expands up to 960 px with remaining space centered on the sides; in narrow windows, it fills the available width.
 
-![Settings page: the left sidebar lists Language and appearance, Startup and tray, Keyboard shortcuts, Permissions, Animations, Data and history, AI access, Rules, and Updates, while the right pane displays Language and appearance options including Display language, Theme, and Navigation position](https://github.com/Ray-lea/Argus/raw/44461ebd2980238940e4406cdfa9691e69db6ed2/docs/images/guide/settings-en-light.png)
+![Settings page: the left sidebar lists Language and appearance, Startup and tray, Keyboard shortcuts, Permissions, Animations, Data and history, AI access, Rules, and Updates, while the right pane displays Language and appearance options including Display language, Theme, and Navigation position](https://github.com/Ray-lea/Argus/raw/93879341c36fbc234654d6594be4fe9e6bf06f84/docs/images/guide/settings-en-light.png)
+
+When opening a specific setting from another page, Argus clears the Settings search, scrolls to the target card, and briefly highlights it. If status text above it expands during the highlight, the page scrolls as needed to keep the card visible. Scrolling manually or choosing a different section stops this behavior.
+
+**Leak alert settings** on Processes opens **Resource leak alerts**. On History, **History settings** and **Open Settings** open **Record history**. **Install the privileged service** opens the **Privileged service** card under **Permissions**. Click **Install and enable** there to start installation.
 
 When a feature is off, settings that apply only while it is on collapse so the section shows just the toggle, expanding once turned on; searching still lists collapsed settings.
 
@@ -36,6 +40,7 @@ The following machine-, installation-, or privacy-specific items are excluded fr
 - **Start when signing in to Windows**, **Run as administrator**, and **Kernel sensors**
 - **Allow AI clients**
 - **Hardware acceleration** and **Rendering GPU**
+- Installed language plugins and the active language plugin
 - Screen positions of the main window and desktop monitor
 
 Click **Import…** and select a configuration file; Argus validates it and shows the version and time it was exported from. Click **Import and restart** to replace current settings and interface preferences with the file's configuration (resetting unlisted settings to defaults) and restart Argus to apply them. Files over 4 MiB, files from other programs, and files exported by a newer version of Argus cannot be imported.

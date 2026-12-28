@@ -6,7 +6,7 @@ url: "https://argustask.com/en/docs/development/performance/stress/"
 
 /
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Resource and Stress Testing
 
@@ -82,7 +82,7 @@ cargo test -p argus-service resource_soak_requests_disconnects_and_shutdown -- -
 
 Important
 
-`resource_soak_running_service_reads` requires an authorized service matching this build to be running.
+`resource_soak_running_service_reads` contacts the installed service directly. A service with client verification rejects the standalone test executable. To check pipe resource cleanup, use `resource_soak_requests_disconnects_and_shutdown` above.
 
 ```
 cargo test -p argus-service resource_soak_running_service_reads -- --ignored --nocapture --test-threads=1
@@ -92,13 +92,13 @@ This test directly requests fixed network, disk, and CPU sensor snapshots and re
 
 ### [Named pipe under slow reads](https://argustask.com/en/docs/development/performance/stress/#named-pipe-under-slow-reads)
 
-The following test uses an isolated pipe under standard privileges to simulate 0.9–1.2 second underlying reads, verifying concurrent replies, valid snapshots, Ping responsiveness, and sampling progress:
+The following test uses an isolated pipe with standard permissions. It holds three kinds of underlying reads in progress, checks that concurrent requests and Ping still receive replies and snapshots remain valid, and verifies that sampling advances when the reads finish.
 
 ```
 cargo test -p argus-service slow_native_reads_leave_the_pipe_responsive_and_keep_recent_snapshots -- --nocapture --test-threads=1
 ```
 
-Setting `ARGUS_SERVICE_SOAK_SECONDS=30` extends the run to 30 seconds and records request latencies, handles, and private commit; latency samples are bounded in count.
+Set `ARGUS_SERVICE_SOAK_SECONDS=30` for a timed 30-second run. Each underlying read takes 0.9–1.2 seconds. Every request must receive a reply within 500 ms. The test records request latency, handle count, and private commit with a fixed cap on latency samples.
 
 `cold_readers_coalesce_waiters_and_keep_ping_available` verifies pipe availability during cold reads. Cache expiration, idle overhead after stopping requests, and lease reclamation are covered by tests in the `snapshot` module.
 
@@ -152,7 +152,7 @@ Additional arguments for `pressure-native.mjs`:
 | `--observe <pid-list>` | Add read-only resource observation for additional processes |
 | `--service-test <argus-service-test-exe>` | Run four rounds of read-only stress tests against an existing service during the combined phase, recording timeouts, sensor state, and service resource counters |
 
-Last updated December 21, 2026
+Last updated December 27, 2026
 
 ### On this page
 

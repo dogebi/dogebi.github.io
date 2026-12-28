@@ -6,7 +6,7 @@ url: "https://argustask.com/en/docs/guide/settings/permissions/"
 
 /
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Permissions
 
@@ -44,9 +44,10 @@ The privileged service is installed manually and starts with Windows. Click **In
 
 - Process management:
   - End processes or process trees, while still blocking critical system processes.
-  - Set process priority, I/O priority, memory priority, and CPU cores (CPU Sets); turn Efficiency mode on or off; suspend or resume processes.
-  - Apply priority and Efficiency mode actions from automatic rules.
+  - Set process priority, I/O priority, memory priority, and CPU cores (CPU Sets and CPU affinity). Toggle Efficiency mode and suspend or resume processes.
+  - Apply automatic rules for priorities, Efficiency mode, and CPU cores.
 - Collection and queries:
+  - When the **User name** column is enabled, supply process account names that the current permissions cannot read.
   - Collect per-process network traffic when local collection is unavailable.
   - Collect per-process disk reads and writes when the system does not expose counters through standard process queries.
   - Perform read-only queries for ATA/SATA, USB-SAT, NVMe drives in USB enclosures, and SCSI/SAS disk identity and SMART health data on the disk details view.
@@ -55,15 +56,21 @@ The privileged service is installed manually and starts with Windows. Click **In
   - Start, stop, restart, and delete Windows services, and change their startup type.
   - Close IPv4 TCP connections.
 
-Each installation authorizes a single Windows account; another account must first uninstall the service with administrator permission and then install it again.
+Install the privileged service only for a trusted personal account. The service authorizes the Windows account that initiated installation, even if another administrator supplied credentials. To change the account, uninstall the service with administrator approval and install it from the new account.
 
 ### [Authorization scope](https://argustask.com/en/docs/guide/settings/permissions/#authorization-scope)
 
 Caution
 
-Install the privileged service only for a trusted account. Authorization applies machine-wide, and any standard desktop program running under the current account can invoke the service for the operations listed above.
+Once installed, Argus can perform the operations listed above without further confirmation. Stopping or deleting a service may affect security, monitoring, or backup software. Verify the source of Argus and review the target processes, services, and automatic rules.
 
-These operations include managing other users' processes, modifying Windows services, and querying process handles and resource counters. Critical system processes remain protected, and the service rejects calls from restricted tokens and AppContainers.
+The service accepts requests only from a verified copy of Argus running under the authorized account. Release services check the entire executable. The [development service](https://argustask.com/argus/en/docs/development/#development-privileged-service) also supports development session signatures. Launching a program through Argus grants it no service access.
+
+The installed and portable versions have the same scope. Even under a standard account, Argus can use some administrator privileges across the computer, including managing other users' processes, modifying Windows services, and querying process handles and resource counters.
+
+Critical system processes have extra protection. The service rejects other accounts, low-integrity processes, restricted tokens, and AppContainer tokens.
+
+The service runs in the background after Argus exits. To revoke access, [uninstall the service](https://argustask.com/en/docs/guide/settings/permissions/#uninstalling-the-service) under **Settings → Permissions → Privileged service**.
 
 ### [Risks of the portable version](https://argustask.com/en/docs/guide/settings/permissions/#risks-of-the-portable-version)
 
@@ -79,7 +86,9 @@ Before deleting the portable version's program file, run **Clean up system compo
 
 ### [Starting and updating the service](https://argustask.com/en/docs/guide/settings/permissions/#starting-and-updating-the-service)
 
-When the service is stopped, click **Start service**. When the protocol version is incompatible, click **Update service** to replace the service binary in the protected directory. Until the connection is restored, manual actions and rules run with Argus's own permissions, and service-dependent readings are temporarily unavailable.
+When stopped, click **Start service**. Older services start checking the calling application only after an update. After replacing a portable copy, or if Setup did not update the service, run the new Argus from a local disk and click **Update service**. Exit older instances and use the new version that matches the service.
+
+The service accepts applications only from local disks. If the protocol or executable differs, manual actions and rules use Argus's own permissions and readings that need the service remain unavailable. Separately built files can differ even at the same version.
 
 If a command disconnects or times out while executing, refresh the relevant page to verify the outcome before retrying.
 
@@ -111,7 +120,7 @@ When Windows runs out of ETW logger sessions or network provider subscriptions, 
 
 When slots run out, both the privileged service and an elevated Argus instance retry automatically. Once collection recovers, Argus establishes a counter baseline first so accumulated bytes do not appear as an artificial spike.
 
-Last updated December 21, 2026
+Last updated December 27, 2026
 
 ### On this page
 

@@ -2,13 +2,17 @@
 
 连接页列出 TCP 与 UDP 端点及其所属进程，可按端口搜索、按状态与协议筛选、断开 IPv4 TCP 连接，并可按应用分组。
 
-![连接页：每行显示所属进程、PID、协议、本地地址与端口、远程地址与端口和状态，按本地端口排序，前几行是正在监听的端口与 UDP 端点，其后是 Microsoft Edge、Visual Studio Code 与 QQ 已连接的 TCP 连接](https://github.com/Ray-lea/Argus/raw/44461ebd2980238940e4406cdfa9691e69db6ed2/docs/images/guide/connections-light.png)
+![连接页：每行显示所属进程、PID、协议、本地地址与端口、远程地址与端口和状态，按本地端口排序，前几行是正在监听的端口与 UDP 端点，其后是 Microsoft Edge、Visual Studio Code 与 QQ 已连接的 TCP 连接](https://github.com/Ray-lea/Argus/raw/93879341c36fbc234654d6594be4fe9e6bf06f84/docs/images/guide/connections-light.png)
 
 连接可添加备注或置顶，见[备注与置顶](https://argustask.com/docs/guide/#备注与置顶)；列表的复制方式见[复制](https://argustask.com/docs/guide/processes/#复制)，文字列的排序规则见[排序规则](https://argustask.com/docs/guide/processes/#排序规则)。
 
 ## 刷新与搜索
 
-页面可见时，连接页每 2 秒刷新 TCP / UDP 端点及其所属进程。搜索框可按端口或 PID 精确匹配，也可搜索进程名称、地址与备注；多个关键字可用 `|` 分隔。
+页面可见时，连接页每 2 秒刷新 TCP / UDP 端点及其所属进程。直接输入纯数字按端口或 PID 精确匹配，如 `80` 不会匹配端口 `8080`。使用 `port:80` 可查找以 `80` 开头的端口。数字字段 `pid:`、`lport:`（本地端口）、`rport:`（远程端口）也按前缀匹配。
+
+直接输入文本可搜索进程名、地址或备注，IPv6 地址中的冒号会保留。用 `name:`、`addr:`、`local:`、`remote:` 或 `note:` 可限定搜索范围。地址和端口分开存放，可用 `local:127.0.0.1 lport:8080` 同时查询两项。
+
+搜索框下方会提示字段以及 `proto:` 和 `state:` 的可选值。`proto:tcp` 同时匹配 IPv4 和 IPv6，`proto:tcp4` 或 `proto:tcp6` 可限定版本，UDP 同理。空格分隔的条件需要同时满足，用 `|` 分隔时满足任意一组即可。
 
 ## 筛选连接
 
@@ -16,7 +20,7 @@
 
 ## 转到进程与断开连接
 
-双击连接可转到所属进程。连接页支持断开 IPv4 TCP 连接。
+单击连接或应用分组行即可选中，再次单击该行可取消选择。双击连接可转到所属进程。连接页支持断开 IPv4 TCP 连接。
 
 ## 隐藏无所属进程的记录
 

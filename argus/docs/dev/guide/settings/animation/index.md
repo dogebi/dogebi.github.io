@@ -39,7 +39,7 @@ url: "https://argustask.com/docs/dev/guide/settings/animation/"
 
 ## 曲线动画
 
-**曲线动画**分为流畅、均衡、省电、关闭四档，也控制图表量程上限变化的过渡。各档的区别与开销见[曲线动画](https://argustask.com/docs/dev/design/charts/)。
+**曲线动画**分为流畅、均衡、省电、关闭四档，也控制图表量程上限和内存组成条的过渡。各档的区别与开销见[曲线动画](https://argustask.com/docs/dev/design/charts/)。
 
 ## 硬件加速
 

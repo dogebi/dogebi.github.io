@@ -6,7 +6,7 @@ url: "https://argustask.com/en/docs/development/performance/vm/"
 
 /
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Interaction Latency Comparison
 
@@ -108,7 +108,7 @@ Readiness checks cover the window body, viewport edges, and bottom region. Start
 
 Background wake uses Argus hidden to the system tray and Task Manager minimized, launching each app again to bring its window back. Cold-exit startup retains the natural state of the OS file cache. Both applications are sampled alternately once Windows updates have finished and load has stabilized.
 
-Last updated December 21, 2026
+Last updated December 22, 2026
 
 ### On this page
 

@@ -8,10 +8,12 @@ url: "https://argustask.com/ja/download/"
 
 無料・オープンソースの Windows タスク マネージャー。インストーラー版とポータブル版を用意しています。
 
-- [v0.9.2](https://github.com/Ray-lea/Argus/releases/tag/v0.9.2)
-- 公開日 2026年12月21日
+- [v0.10.0](https://github.com/Ray-lea/Argus/releases/tag/v0.10.0)
+- 公開日 2026年12月27日
 - Windows 10 / 11 · x64 · ARM64
 - AGPL-3.0
+
+公式ウェブサイトは **argustask.com** のみです。ほかのドメインや提携配布サイトはありません。
 
 ## インストーラー
 
@@ -21,21 +23,21 @@ url: "https://argustask.com/ja/download/"
 - スタートメニューに追加、Windows の設定からアンインストール
 - アプリ内更新、バックグラウンドダウンロード
 
-[インストーラーをダウンロード (x64) 15.3 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe)
+[インストーラーをダウンロード (x64) 13.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
-Argus_0.9.2_x64-setup.exe
-
-**SHA-256**
-
-`4a8300aa0024393802b7b45d343e3532ed9e901860906a0e5ab1279aa2fbbb38`
-
-[インストーラーをダウンロード (ARM64) 13.1 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64-setup.exe)
-
-Argus_0.9.2_arm64-setup.exe
+Argus_0.10.0_x64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
 **SHA-256**
 
-`7f093c6cca01d2ad90fedd7d7747d1cec885ff68b370a531422f794ffde9d596`
+`872e909567c4fe0d533a418aaf01860f4d293fd4fda1b6b18d30473e6765a82d`
+
+[インストーラーをダウンロード (ARM64) 12.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+Argus_0.10.0_arm64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+**SHA-256**
+
+`c6a71861e90906eeed46529c2225ba5aa342fd90136a409d16c00559747ef157`
 
 ## ポータブル版
 
@@ -43,21 +45,21 @@ Argus_0.9.2_arm64-setup.exe
 - インストール版と設定・履歴を共有
 - 新バージョンを通知、更新は手動
 
-[ポータブル版をダウンロード (x64) 60.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64.exe)
+[ポータブル版をダウンロード (x64) 40.8 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64.exe)
 
-Argus_0.9.2_x64.exe
-
-**SHA-256**
-
-`839be7cef06f5ce3321eb036329ff177396bd10995528fd63c2571c21d61eb1f`
-
-[ポータブル版をダウンロード (ARM64) 54.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64.exe)
-
-Argus_0.9.2_arm64.exe
+Argus_0.10.0_x64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64.exe)
 
 **SHA-256**
 
-`0375369c7f4e1148324c49e0c0088f4eb6b1fd41f7a40bdb796fa14bdf45732b`
+`8f7a86405e7ac0cd9d9dcf28151a664c95ab430f9cb5025bc734effc5550e3e4`
+
+[ポータブル版をダウンロード (ARM64) 34.1 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64.exe)
+
+Argus_0.10.0_arm64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64.exe)
+
+**SHA-256**
+
+`c01023cc7f25c80cca65866da7c79cc55a058b5b081ae99264af95b1e581734e`
 
 ## インストール後
 
@@ -70,16 +72,17 @@ Argus_0.9.2_arm64.exe
 3. ### いつでも開く
    Ctrl+Alt+Esc で表示・非表示を切り替えます。「設定 → 権限」で置き換えを有効にすると、Ctrl+Shift+Esc でも開けます。
 
-## v0.9.2 更新内容
+## v0.10.0 更新内容
 
-[更新履歴をすべて表示](https://argustask.com/argus/ja/changelog/#v0.9.2)
+[更新履歴をすべて表示](https://argustask.com/argus/ja/changelog/#v0.10.0)
 
-v0.9.2 では、プロセス名の横のマーク、デジタル署名の検証、プロセス ページの「分布」表示、タスク バー モニターの「2 段の曲線」スタイルを追加し、マウス ホイールとタッチパッドでのスクロールの操作感を改善しました。また、一部のマザーボードでカーネル センサーを有効にした後にシステムがフリーズするリスクを下げ、さまざまなタスク バーのレイアウトでのタスク バー モニターの位置を修正しました。特権サービスまたは AI アクセスを使用している場合は、先に「アップデート時の注意」をお読みください。
+v0.10.0 では、コアの図でプロセスごとに CPU コアを選び、プログラムの起動時にルールで自動適用できます。プロセス、サービス、スタートアップ、接続の各ページにフィールド検索を追加しました。デスクトップ モニターには「タイル」と「マトリックス」、タスク バー モニターにはコンパクト表示を追加し、どちらも別ウィンドウでプレビューを見ながら編集できます。 プロセス別の NPU 使用率の確認、コミュニティの言語プラグインの試用、更新プログラムのダウンロード再開にも対応しました。特権サービスを使用する場合や旧版から更新する場合は、先に「互換性のない変更」と「アップデート時の注意」をお読みください。
 
-新機能 16 · 修正 19
+新機能 19 · パフォーマンス 2 · 修正 26
 
 ### 過去のリリース
 
+- [v0.9.2](https://argustask.com/argus/ja/changelog/#v0.9.2) 2026年12月21日
 - [v0.9.1](https://argustask.com/argus/ja/changelog/#v0.9.1) 2026年12月17日
 - [v0.9.0](https://argustask.com/argus/ja/changelog/#v0.9.0) 2026年12月17日
 - [v0.8.0](https://argustask.com/argus/ja/changelog/#v0.8.0) 2026年12月7日
@@ -104,4 +107,4 @@ v0.9.2 では、プロセス名の横のマーク、デジタル署名の検証�
 
 確認済みの Windows バージョン、機能差、権限要件は、[互換性の説明](https://argustask.com/en/docs/dev/guide/hardware-data/#system-compatibility)（英語）を参照してください。
 
-[SHA256SUMS.txt](https://dl.argustask.com/v0.9.2/SHA256SUMS.txt) [GitHub のソースコード](https://github.com/Ray-lea/Argus)
+[SHA256SUMS.txt](https://dl.argustask.com/v0.10.0/SHA256SUMS.txt) [GitHub のソースコード](https://github.com/Ray-lea/Argus)

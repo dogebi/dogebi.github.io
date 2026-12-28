@@ -4,7 +4,7 @@ description: "This page describes CI workflows, commit message and version numbe
 url: "https://argustask.com/en/docs/development/release/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Commits and Releases
 
@@ -12,7 +12,7 @@ This page describes CI workflows, commit message and version number conventions,
 
 ## [Continuous Integration](https://argustask.com/en/docs/development/release/#continuous-integration)
 
-The following GitHub Actions workflows handle checks, releases, code signing verification, website deployment, comment protection, and issue triage. Windows builds and tests use stable MSVC Rust.
+The GitHub Actions workflows below handle checks, releases, code signing verification, website deployment, comment protection, and issue triage. Windows builds and tests use the MSVC Rust toolchain pinned in `.rust-version`. See [Upgrading Rust](https://argustask.com/en/docs/development/release/#upgrading-rust).
 
 | Workflow | Triggers | Purpose |
 | --- | --- | --- |
@@ -31,22 +31,39 @@ Before routine commits and branch pushes, run verification matching the scope of
 
 ### [check](https://argustask.com/en/docs/development/release/#check)
 
-[`check.yml`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/.github/workflows/check.yml) runs on pull requests, is invoked by `nightly.yml` and `release.yml`, and can be triggered manually from Actions or with `gh workflow run check.yml`. It checks:
+[`check.yml`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.github/workflows/check.yml) runs on pull requests, is invoked by `nightly.yml` and `release.yml`, and can be triggered manually from Actions or with `gh workflow run check.yml`. It checks:
 
 - Commit message format (pull requests only, including the PR title)
-- Dependency security audits: `pnpm audit --audit-level low` and `cargo audit`
+- Dependency audits with `pnpm audit --audit-level low` and `cargo audit`. See [Rust dependency audit](https://argustask.com/en/docs/development/release/#rust-dependency-audit).
 - Biome, documentation lint (`pnpm docs:lint`), locale checks, and script tests
 - rustfmt, x64 and ARM64 Clippy, and Rust tests
-- Clippy for `argus-core`, `argus-view-logic`, and `argus-app` targeting macOS; see [Toolchain and Release Profile](https://argustask.com/argus/en/docs/development/build/#toolchain-and-release-profile)
+- Clippy for `argus-plugin`, `argus-core`, `argus-view-logic`, and `argus-app` targeting macOS. See [Toolchain and Release Profile](https://argustask.com/argus/en/docs/development/build/#toolchain-and-release-profile).
+- [Dependency feature alignment](https://argustask.com/argus/en/docs/development/build/#dependency-feature-alignment) with the full workspace
 - Whether third-party notices are up to date
+
+#### [Check jobs](https://argustask.com/en/docs/development/release/#check-jobs)
+
+Separate jobs run in parallel for commit messages, dependency audits, locales and scripts (including rustfmt), Clippy (including dependency features and notices), and Rust tests. Each job reports its result even when another fails.
+
+Pull requests changing only documentation, the website, or issue forms skip Clippy and Rust tests. Other jobs still run. `scripts/ci-scope.mjs` uses the changed files and rules in `scripts/lib/ci-scope.mjs`. Changelogs are embedded in the executable, and Rust tests read `docs/guide/troubleshooting.md` and its English counterpart. These changes trigger all jobs. Nightly, release, and manual runs also execute all jobs.
+
+Rust tests use `--no-fail-fast` to report all failing test binaries in one run. Workflows that call `check.yml` continue only after every job passes.
+
+For first-time contributors, a maintainer must select **Approve and run** in Actions. If a pull request closes or merges before approval, the check appears as failed with no jobs or logs. The duration measures time awaiting approval. Approve the run before merging when results are needed.
+
+#### [Rust dependency audit](https://argustask.com/en/docs/development/release/#rust-dependency-audit)
+
+Workflows run `cargo audit` through `node scripts/cargo-audit.mjs`. The script downloads the x64 Linux binary published by RustSec and checks its SHA-256 digest before execution. A mismatch fails the audit.
+
+To upgrade cargo-audit, change both the version and digest in `scripts/lib/cargo-audit.mjs`. Both workflows use those values. On a development machine, run `cargo install cargo-audit --locked`, then `cargo audit`.
 
 ### [package](https://argustask.com/en/docs/development/release/#package)
 
-[`package.yml`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/.github/workflows/package.yml) can be run manually (`gh workflow run package.yml -f arch=arm64`) and is called by nightly. It builds unsigned test installers and portable executables directly on `windows-11-arm` or `windows-latest`, runs silent install/uninstall smoke tests, and uploads the artifacts to the workflow run.
+[`package.yml`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.github/workflows/package.yml) can be run manually (`gh workflow run package.yml -f arch=arm64`) and is called by nightly. It builds unsigned test installers and portable executables directly on `windows-11-arm` or `windows-latest`, runs silent install/uninstall smoke tests, and uploads the artifacts to the workflow run.
 
 ### [nightly](https://argustask.com/en/docs/development/release/#nightly)
 
-[`nightly.yml`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/.github/workflows/nightly.yml) runs daily at 18:23 UTC (02:23 Beijing time) and can be triggered manually with `gh workflow run nightly.yml`. Pushes to `main` do not trigger checks, so nightly validates `main` once per day.
+[`nightly.yml`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.github/workflows/nightly.yml) runs daily at 18:23 UTC (02:23 Beijing time) and can be triggered manually with `gh workflow run nightly.yml`. Pushes to `main` do not trigger checks, so nightly validates `main` once per day.
 
 Nightly also runs machine-mutating checks that require a disposable environment: each hosted runner job is ephemeral, runs elevated, and has UAC disabled.
 
@@ -56,16 +73,17 @@ Nightly jobs:
 
 | Job | Runner | Scope |
 | --- | --- | --- |
-| Check | `windows-latest` | Invokes `check.yml`, same as PR checks except commitlint |
+| Check | `windows-latest`, `ubuntu-latest` | Invoke `check.yml` with the pull request checks except commitlint |
 | Security audit | `ubuntu-latest` | Runs `pnpm audit` and `cargo audit` alone when `main` has not changed |
 | External links | `ubuntu-latest` | Checks external URLs in docs nightly with lychee (configured in `lychee.toml`) |
-| [Issue triage](https://argustask.com/en/docs/development/release/#issue-triage) | `ubuntu-latest` | Processes inactivity reminders and closures and locks old closed items nightly; updates the weekly maintenance digest every Monday |
+| [Issue triage](https://argustask.com/en/docs/development/release/#issue-triage) | `ubuntu-latest` | Remind and close inactive items, lock old closed items nightly, and publish a maintenance digest every Monday |
 | Package | `windows-latest`, `windows-11-arm` | Invokes `package.yml` to build unsigned installers and portable binaries for both architectures with install smoke checks |
 | [Upgrade](https://argustask.com/en/docs/development/release/#upgrade) | `windows-latest` | Runs `scripts/upgrade-smoke.mjs` to test in-place upgrade from the latest official release |
 | [Privileged Service and Task Manager Replacement](https://argustask.com/en/docs/development/release/#privileged-service-and-task-manager-replacement) | `windows-latest`, `windows-2022` | Runs `scripts/privileged-smoke.mjs` to verify the privileged service and Task Manager replacement |
-| [Live Tests](https://argustask.com/en/docs/development/release/#live-tests) | `windows-latest`, `windows-2022`, `windows-11-arm` | Runs `scripts/live-tests.mjs` for tests requiring a real machine |
-| ARM64 tests | `windows-11-arm` | Runs `cargo test --workspace` natively on ARM64 |
-| [UI Checks](https://argustask.com/en/docs/development/release/#ui-checks) | `windows-latest`, `windows-2022` | Runs `ui-smoke` and step files on debug builds |
+| Test binaries | `windows-latest` | Compile x64 test programs, a development build, and the window probe for live tests and UI checks |
+| [Live Tests](https://argustask.com/en/docs/development/release/#live-tests) | `windows-latest`, `windows-2022` | Run tests requiring a real machine with `scripts/live-tests.mjs` |
+| ARM64 tests | `windows-11-arm` | Run `cargo test --workspace`, all fuzz targets (30 seconds each with the run number as seed), and live tests natively on ARM64 |
+| [UI Checks](https://argustask.com/en/docs/development/release/#ui-checks) | `windows-latest`, `windows-2022` | Run `ui-smoke` and step files against a development build in four jobs per operating system |
 
 `windows-2022` represents the Windows 10 generation (build 20348, pre-24H2) to cover the legacy taskbar and older OS collection paths.
 
@@ -75,7 +93,7 @@ Reports, logs, and screenshots are retained as artifacts for 7 days, and the job
 
 `scripts/upgrade-smoke.mjs` verifies upgrades in order:
 
-1. Install the latest official release and run it once so it saves settings and writes history.
+1. Install and run the latest stable release once to save settings and write history. If that release is the commit under test, start from the preceding stable release.
 2. Install the nightly installer over it and launch.
 3. Verify settings were not reset, logs contain no panics, errors, or settings/history I/O failures, and the new version continues writing history.
 4. Uninstall.
@@ -86,25 +104,37 @@ Reports, logs, and screenshots are retained as artifacts for 7 days, and the job
 
 1. Install the privileged service for the current account, then update it.
 2. Delete the authorization record and repair it.
-3. Enable Task Manager replacement, confirm `taskmgr.exe` opens Argus, then restore Windows Task Manager.
-4. Remove the service using the uninstaller command and confirm both registration and service files are gone.
+3. Enable Task Manager replacement and verify that `taskmgr.exe` shows the resident window. Check process start events to confirm that the launcher ran without creating another UI process.
+4. Exit the resident instance and check that `taskmgr.exe` starts a UI copy. Wait for the launcher to exit before ending Argus, then restore Windows Task Manager.
+5. Remove the service with the uninstaller command and verify that the registration and service files are gone.
 
 #### [Live Tests](https://argustask.com/en/docs/development/release/#live-tests)
 
-`scripts/live-tests.mjs` runs `#[ignore]` tests that require a real machine by group (defined in `scripts/lib/live-tests.mjs`), covering live collection, scheduled tasks, Recycle Bin, self-spawned child processes, cross-volume history moves, and window activation on inactive desktops.
+`scripts/live-tests.mjs` runs groups of `#[ignore]` tests listed in `scripts/lib/live-tests.mjs`. They cover live collection, scheduled tasks, the Recycle Bin, test-owned child processes, cross-volume history moves, window activation on inactive desktops, and drawing while Desktop Window Manager exits. The groups also include long tests such as writing ten times the capacity of a process watch file.
 
 Because runners execute elevated with UAC off, groups requiring standard privileges or UAC are skipped with a reason and run instead under a standard account in a UAC-enabled VM. `windows-11-arm` has only one volume, so the cross-volume group is also skipped there.
+
+One `cargo test --no-run` builds all the binaries for the chosen groups. The script runs the binaries directly by group. Build and execution can run separately, so the test machine needs no Rust installation.
+
+```
+node scripts/live-tests.mjs --build-only <directory>   # Compile binaries into the directory.
+node scripts/live-tests.mjs --programs <directory>     # Run the binaries in the directory.
+```
+
+`--build-only` is safe on development machines because it only compiles. Some tests read files from the source tree, so `--programs` requires the same commit at the original build path. Groups using `argus.exe` also need `target/debug/argus.exe`. Nightly shares a single compilation across x64 live tests. On ARM64, live and regular tests build in the same job.
 
 #### [UI Checks](https://argustask.com/en/docs/development/release/#ui-checks)
 
 UI checks run `ui-smoke` and step files against a debug build. Runners have no GPU, use software rendering, and have different fonts from dev machines, so results are compared only against previous runs on the same runner rather than dev-machine screenshots.
+
+Each job downloads the same build. Test windows share the screen, so step files run sequentially per runner. On each OS, three runners divide the step files (`ui-steps.mjs --shard K/3`). A fourth runs `ui-smoke` and scroll-copy checks. Artifact names end in `smoke` or `steps-<number>`. Locate a step file with `node scripts/ui-steps.mjs --list --skip-recordings --shard K/3`.
 
 Adjustments on CI runners:
 
 - Windows.Graphics.Capture rejects test windows on runners, so the probe falls back to `PrintWindow` for static captures.
 - Recording step files are skipped (`ui-steps.mjs --skip-recordings`).
 - Pixel comparison between the two table-row drawing paths allows a channel tolerance of 2 (`--parity-tolerance 2`), as software rendering exhibits that variance after scrolling.
-- List scroll-copy pixel checks (`ui-smoke --scroll-copy`) run with `--software-rendering`, where copied glyphs can differ by up to two color levels at edges compared to freshly rasterized glyphs. After each scroll, the check waits until the UI is idle and two consecutive window captures match before comparing against a settled full redraw. Seven scenarios retain 112 screenshots for 56 comparisons.
+- List scroll-copy pixel checks (`ui-smoke --scroll-copy`) run with `--software-rendering`, where copied glyphs can differ by up to two color levels at edges compared to freshly rasterized glyphs. After each scroll, the check waits for an idle UI and two consecutive matching captures. It then compares with an equally stable full redraw. Eight scenarios retain 118 captures for 59 comparisons, including direct jumps with UI animations disabled.
 
 #### [Running in a Lab VM](https://argustask.com/en/docs/development/release/#running-in-a-lab-vm)
 
@@ -118,12 +148,12 @@ node scripts/live-tests.mjs [group...]   # --list lists all groups
 
 ### [release](https://argustask.com/en/docs/development/release/#release)
 
-[`release.yml`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/.github/workflows/release.yml) runs when a `v*` tag is pushed:
+[`release.yml`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.github/workflows/release.yml) runs when a `v*` tag is pushed:
 
 - Verifies the tag, version numbers, `changelog/zh-CN.md`, completed translations in other languages, and the update public key, confirming the tag is on `main`.
 - Runs `check.yml`.
-- Calls `signing.yml` to build and [sign the Windows executables](https://argustask.com/argus/en/docs/development/signing/) on native x64 and ARM64 runners and verify installed copies.
-- Verifies both Authenticode signatures on fresh runners, signs the installers for in-app updates, and verifies the update signatures and embedded versions. When [post-quantum public keys](https://argustask.com/en/docs/development/release/#post-quantum-signatures) are configured, also generates and verifies ML-DSA signatures.
+- In parallel, calls `signing.yml` to build and [sign Windows executables](https://argustask.com/argus/en/docs/development/signing/) on native x64 and ARM64 runners and verify the installed copies.
+- After checks and code signing pass, verifies Authenticode again on fresh runners for the installer and portable executable. It then signs installers with Minisign and [ML-DSA-65](https://argustask.com/en/docs/development/release/#post-quantum-signatures) and verifies both signatures and version numbers.
 - Runs silent install on each native architecture, verifies uninstall registry entries and package-type detection for installed files, running copies, and portable binaries, then silently uninstalls.
 - Signs and verifies the release notes shown in the update dialog.
 - Generates the dual-architecture update manifest.
@@ -132,27 +162,28 @@ node scripts/live-tests.mjs [group...]   # --list lists all groups
 
 ### [website](https://argustask.com/en/docs/development/release/#website)
 
-[`website.yml`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/.github/workflows/website.yml) can be run manually on `main` and is also invoked by `release.yml` after release publication. It builds docs and download pages from the published stable release, syncs both update manifests, and verifies public downloads, update manifests, website pages, and domain redirects; see [Website and Release Mirror](https://argustask.com/argus/en/docs/development/website/).
+[`website.yml`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.github/workflows/website.yml) can be run manually on `main` and is also invoked by `release.yml` after release publication. It builds docs and download pages from the published stable release, syncs both update manifests, and verifies public downloads, update manifests, website pages, and domain redirects; see [Website and Release Mirror](https://argustask.com/argus/en/docs/development/website/).
 
 ### [WinGet](https://argustask.com/en/docs/development/release/#winget)
 
-[`winget.yml`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/.github/workflows/winget.yml) can be run manually (supporting `dry_run` to generate and validate without submitting) and is also invoked by `release.yml` after an official stable release finishes when the repository variable `ARGUS_WINGET_PUBLISH=true` is set; pre-releases do not trigger this job.
+[`winget.yml`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.github/workflows/winget.yml) can be run manually (supporting `dry_run` to generate and validate without submitting) and is also invoked by `release.yml` after an official stable release finishes when the repository variable `ARGUS_WINGET_PUBLISH=true` is set; pre-releases do not trigger this job.
 
 The workflow reads `SHA256SUMS.txt` and the publication date from the published GitHub Release, invokes `scripts/packages.mjs` to generate 1.28.0 multi-file manifests, runs `winget validate` on `windows-latest`, and then opens or updates a pull request against `microsoft/winget-pkgs` from a dedicated bot account's fork. See [Publishing to WinGet](https://argustask.com/en/docs/development/release/#publishing-to-winget) for setup.
 
 ### [comment-guard](https://argustask.com/en/docs/development/release/#comment-guard)
 
-[`comment-guard.yml`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/.github/workflows/comment-guard.yml) inspects comments created or edited by external accounts on other users' issues, pull requests, or discussions (excluding org members, contributors, bots, and the thread author). The script detects malicious "download and execute" commands disguised as troubleshooting advice (such as `irm … | iex`, excluding quoted lines, security warnings, and official Scoop/uv/Chocolatey bootstrap commands). Matching comments are minimized and receive a one-time bilingual warning in place; false positives can be manually restored via **Unhide**.
+[`comment-guard.yml`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.github/workflows/comment-guard.yml) inspects comments created or edited by external accounts on other users' issues, pull requests, or discussions (excluding org members, contributors, bots, and the thread author). The script detects malicious "download and execute" commands disguised as troubleshooting advice (such as `irm … | iex`, excluding quoted lines, security warnings, and official Scoop/uv/Chocolatey bootstrap commands). Matching comments are minimized and receive a one-time bilingual warning in place; false positives can be manually restored via **Unhide**.
 
 Before matching commands, the script decodes HTML numeric character references, replacing null characters, surrogate code points, and out-of-range values with `U+FFFD` and continuing the check. Matching rules live in `scripts/lib/comment-guard.mjs`, and local verification runs via `node scripts/comment-guard.mjs <file>`.
 
 ### [issue-triage](https://argustask.com/en/docs/development/release/#issue-triage)
 
-[`issue-triage.yml`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/.github/workflows/issue-triage.yml) and the `triage` job in `nightly.yml` maintain status labels, respond to maintainer slash commands, and perform nightly sweeps via `scripts/lib/issue-triage.mjs` (sparse-checking out scripts only from the default branch and never executing PR code):
+[`issue-triage.yml`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.github/workflows/issue-triage.yml) and the `triage` job in `nightly.yml` maintain status labels, respond to maintainer slash commands, and perform nightly sweeps via `scripts/lib/issue-triage.mjs` (sparse-checking out scripts only from the default branch and never executing PR code):
 
 - **Status and check labels**: Automatically transitions `needs-triage`, `needs-info`, `waiting-for-author`, `confirmed`/`planned`, and closure resolution labels. Non-draft PRs touching UI, locales, or the website without screenshots or an exemption note receive `needs-screenshot`, and PRs adding new files that overlap with another open PR receive a comment notice.
-- **Maintainer slash commands**: Supports `/dup <number>`, `/info [logs|steps|diag|shot|perfmon]`, `/scope`, `/wontfix`, `/confirm`, and `/plan` in comments, reacting with `+1` on success and `confused` on failure.
-- **Nightly sweep and weekly digest**: Reminds and closes stale items awaiting author info (auto-reopening on activity within 30 days), locks closed items inactive for 90 days as `resolved`, and updates the weekly maintenance digest in Discussions **General** every Monday.
+- For new `hardware-support` issues, the workflow finds issues with the same hardware identifier, such as `amd-smu:004C0007`, in the title or identifier field. It comments with links and leaves the issue open. Use `confirmed` and `help wanted` for issues awaiting data to avoid the `needs-info` timeout.
+- Maintainers can comment with `/dup <number>`, `/info [logs|steps|diag|shot|perfmon|report]`, `/scope`, `/wontfix`, `/confirm`, or `/plan`. A `+1` reaction indicates success and `confused` indicates failure.
+- Nightly sweeps remind and close stale items awaiting replies, automatically reopening them on activity within 30 days. Closed items inactive for 90 days are locked as `resolved`. Every Monday the workflow posts a new comment to the maintenance digest discussion in **General**, creating it if needed. It skips duplicate posts on the same day.
 
 Pass `--dry-run` for local dry runs or backfills (requires `GH_TOKEN`):
 
@@ -164,7 +195,7 @@ node scripts/issue-triage.mjs backfill --repo Ray-lea/Argus --dry-run
 
 ### [issue-ai](https://argustask.com/en/docs/development/release/#issue-ai)
 
-[`issue-ai.yml`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/.github/workflows/issue-ai.yml) checks newly opened external issues (or manually specified issue numbers) for duplicates, correlates recent fix commits, and recommends area labels. Execution mode is controlled by the repository variable `ISSUE_AI_MODE` (`dry` writes job summaries only, `live` conditionally applies `area:*` labels and `possible-duplicate` comments, and unset skips execution) using the Secret `OPENAI_API_KEY`. Daily/monthly budgets, candidate filtering, and duplicate-chain resolution live in `scripts/lib/issue-ai.mjs`; the script never alters status labels or closes issues.
+[`issue-ai.yml`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.github/workflows/issue-ai.yml) checks newly opened external issues (or manually specified issue numbers) for duplicates, correlates recent fix commits, and recommends area labels. Execution mode is controlled by the repository variable `ISSUE_AI_MODE` (`dry` writes job summaries only, `live` conditionally applies `area:*` labels and `possible-duplicate` comments, and unset skips execution) using the Secret `OPENAI_API_KEY`. Daily/monthly budgets, candidate filtering, and duplicate-chain resolution live in `scripts/lib/issue-ai.mjs`; the script never alters status labels or closes issues.
 
 Local single-issue judgment and historical backtesting commands (omitting `--dry-run` calls OpenAI and incurs API usage; `apply` writes back to the repository when `ISSUE_AI_MODE=live`):
 
@@ -173,6 +204,30 @@ node scripts/issue-ai.mjs judge --repo Ray-lea/Argus --issue 412 --out target/is
 node scripts/issue-ai.mjs apply --repo Ray-lea/Argus --in target/issue-ai.json
 node scripts/issue-ai.mjs backtest --repo Ray-lea/Argus --sample dup:3,other:2 --dry-run
 ```
+
+### [Build cache](https://argustask.com/en/docs/development/release/#build-cache)
+
+Workflows use [rust-cache](https://github.com/Swatinem/rust-cache) for compiled dependencies. Repository crates rebuild on every run. The 10 GB GitHub cache allowance per repository includes CodeQL databases. GitHub evicts the least recently used entries first.
+
+- Only runs on `main` save caches, including nightly and manual runs on that branch. Pull request and tag runs read caches only. Caches they create would consume the same allowance and be reusable only on the same ref.
+- Jobs with identical cache contents share a `shared-key`.
+- After a successful build, workflows set `CACHE_ON_FAILURE` to `true` to save caches even if later checks fail. Failed builds skip saving because cache entries are immutable and incomplete results would persist until dependencies changed.
+- Release and signing jobs always build release binaries from scratch.
+- Installing pnpm dependencies directly is faster here, so workflows skip pnpm caching.
+
+### [Upgrading Rust](https://argustask.com/en/docs/development/release/#upgrading-rust)
+
+All workflows install the version in [`.rust-version`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.rust-version), keeping checks and release binaries independent of new Rust releases. Rust releases roughly every six weeks. To upgrade, follow these steps.
+
+1. Update the local toolchain and the build machine if configured.
+   ```
+   rustup update stable-x86_64-pc-windows-msvc
+   node scripts/remote.mjs setup rust
+   ```
+2. Set `.rust-version` to the version shown by `rustc --version`.
+3. Run `pnpm check` and address new Clippy findings.
+
+Each job rebuilds dependencies on the first run after an upgrade because the compiler version is part of its cache key. Raise the minimum version in `Cargo.toml` (`rust-version`) only when the code requires a newer feature.
 
 ## [Commit Messages](https://argustask.com/en/docs/development/release/#commit-messages)
 
@@ -279,9 +334,9 @@ When no version is specified, the next version is inferred from commits since th
 
 ### [Test Build Versions](https://argustask.com/en/docs/development/release/#test-build-versions)
 
-Builds from commits without a `v<version>` tag append SemVer build metadata consisting of commit count and short hash (for example, `0.3.4+583.g4c638d7`). The full version with metadata appears on the **About** page, status bar, **Settings → Updates**, diagnostic logs, and EXE file properties (with the commit count as the fourth numeric version component). Logic lives in `build-support/build-version.rs`.
+For commits without a `v<version>` tag, the build appends the commit count and short hash as SemVer build metadata, for example `0.9.2+2265.g48271ea`. The full version appears on the **About** page, status bar, **Settings → Updates**, diagnostic logs, and EXE file properties. The fourth numeric version component is the commit count. See `build-support/build-version.rs`.
 
-Build metadata does not affect version precedence, so test builds compare equal to `0.3.4`:
+Build metadata does not affect version precedence. In this example, these checks use `0.9.2`.
 
 - Update checks, privileged service version checks, and first-launch release notes are unaffected.
 - Installer uninstall entries use the release version.
@@ -289,7 +344,7 @@ Build metadata does not affect version precedence, so test builds compare equal 
 
 **Settings**, status bar tooltips, and **About** display Dev, Beta, or Stable based on the actual build; the update channel independently controls where future checks look. Installer UI, file properties, and installer filenames retain the full build identifier.
 
-Using `0.3.4+583.g4c638d7` preserves the same version precedence as `0.3.4`, whereas `0.3.4-583` would be a pre-release with lower precedence than `0.3.4`.
+`0.9.2+2265.g48271ea` has the same precedence as `0.9.2`. A pre-release such as `0.9.2-2265` has lower precedence than `0.9.2`.
 
 The release workflow clears `ARGUS_BUILD_METADATA` before building and verifies the EXE version after silent install. Local builds can also set this variable or leave it empty to omit metadata.
 
@@ -341,7 +396,7 @@ After deciding to cut a release and before running [Release Steps](https://argus
 
 Prepare in order:
 
-1. Code review: review all commits in the cycle for regressions, half-finished changes, leftover debug code, and out-of-sync docs; commit fixes by type. Request an independent review for large cycles.
+1. Review each change in the release cycle for regressions, incomplete work, leftover debugging code, and documentation gaps. Commit fixes separately by type. Request an independent review for broad changes. Run `node scripts/smu-upstream.mjs` and `node scripts/drivedb-upstream.mjs`. Resolve differences as described in [Check upstream layouts](https://argustask.com/argus/en/docs/development/hardware-support/#check-upstream-layouts) and [Check the smartmontools database](https://argustask.com/argus/en/docs/development/hardware-support/#check-the-smartmontools-database).
 2. Update documentation: update `docs/guide/` and `docs/architecture/` for behavior changes (shortcuts, settings, defaults, module responsibilities), and remove resolved entries from `docs/known-issues.md` and `docs/roadmap.md`. Then sync the English documentation in `docs-en/` against all `docs/` changes from the cycle.
 3. Verify READMEs: keep feature lists, shortcut tables, and system requirements aligned across all language editions. If the UI changed noticeably, regenerate previews, feature demos, and guide screenshots and inspect every language:
    ```
@@ -404,7 +459,7 @@ When `release.yml` finishes, the release is live on GitHub Releases.
 
 ### [Checks in the Release Workflow](https://argustask.com/en/docs/development/release/#checks-in-the-release-workflow)
 
-After pushing a tag, `release.yml` runs `check.yml` first. It covers the steps of `start.bat check`, the CI-only checks (see [check](https://argustask.com/en/docs/development/release/#check)), and the English Windows / administrator environment, so `start.bat check` is not run locally before a release, and `main` is not checked on CI separately. If the checks fail, fix the problem and re-tag; see [When the Release Workflow Fails](https://argustask.com/en/docs/development/release/#when-the-release-workflow-fails).
+After a tag push, `release.yml` verifies the tag and starts `check.yml` and code signing in parallel. Update signing and publication require both to succeed. If checks fail, signed binaries may exist only as artifacts of that run. `check.yml` covers `start.bat check`, [CI-only checks](https://argustask.com/en/docs/development/release/#check), and an English Windows environment with administrator rights. Skip a separate local `start.bat check` or CI run on `main` before release. If checks fail, fix the issue and replace the tag as described in [When the Release Workflow Fails](https://argustask.com/en/docs/development/release/#when-the-release-workflow-fails).
 
 The release commit touches only version files and `changelog/`, which `node scripts/release.mjs verify` checks locally before push.
 
@@ -479,7 +534,7 @@ Each GitHub Release contains:
 | `Argus_<version>_x64.exe`, `Argus_<version>_arm64.exe` | Portable main executables for x64 and ARM64 (`argus.exe`) |
 | `SHA256SUMS.txt` | SHA-256 checksums for the installers and portable executables above and for each language's release-notes file below, verifiable with `sha256sum -c SHA256SUMS.txt` |
 | `release-notes.<locale>.json` | Signed release notes for each language; 0.9.0 and later download the one for their UI language; see [Signing Release Notes](https://argustask.com/en/docs/development/release/#signing-release-notes) |
-| `latest.json`, `beta.json` | Dual-architecture in-app update manifests (`windows-x86_64` and `windows-aarch64`) with release notes attached, read by 0.8.0 and earlier; hosted on the latest stable release; see [Update Channels](https://argustask.com/en/docs/development/release/#update-channels) |
+| `latest.json`, `beta.json` | Dual-architecture manifests (`windows-x86_64` and `windows-aarch64`) on the latest stable release, with release notes for 0.8.0 and as a fallback for newer builds. See [Update Channels](https://argustask.com/en/docs/development/release/#update-channels) |
 | `latest-v2.json`, `beta-v2.json` | Manifests read by 0.9.0 and later, without release notes, listing each language's release-notes file instead; hosted on the latest stable release |
 
 Versions with a pre-release suffix are marked as Pre-release.
@@ -494,7 +549,7 @@ The installer installs into Program Files with administrator elevation, checks n
 
 1. Language bar: a top line matching README style with Simplified Chinese and English bolded and remaining languages linking to that tag's changelog entries.
 2. Release notes: complete "简体中文" and "English" sections.
-3. Download guide: automatically appends the [bilingual download guide](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/scripts/lib/release-downloads.md) with `{{version}}` replaced by the release version.
+3. Download guide: automatically appends the [bilingual download guide](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/scripts/lib/release-downloads.md) with `{{version}}` replaced by the release version.
 
 The download guide compares the recommended `setup` installer and portable EXE across usage, updates, shortcuts/uninstallation, and synchronization of the privileged service and Task Manager replacement. Both stable and pre-release versions share this generator, while in-app update notes continue to read from the changelog entries.
 
@@ -502,7 +557,7 @@ The download guide compares the recommended `setup` installer and portable EXE a
 
 In-app updates use keys managed separately from [Windows code signing](https://argustask.com/argus/en/docs/development/signing/).
 
-In-app updates install only packages signed with this key. The signature also covers the version number (the `version:` field in the trusted comment, re-verified before installation). This is unrelated to Authenticode and does not remove SmartScreen prompts.
+In-app updates require installers to pass both Minisign and [post-quantum signature verification](https://argustask.com/en/docs/development/release/#post-quantum-signatures). Both signatures bind the version. Minisign stores it in the trusted comment's `version:` field. The client verifies the signatures again before installation. Windows SmartScreen prompts are independent of these signatures.
 
 The repository keeps its existing release key, public key, and Actions Secrets without rotating keys. The release workflow maps Secrets to `ARGUS_SIGNING_PRIVATE_KEY` and `ARGUS_SIGNING_PRIVATE_KEY_PASSWORD`, read only inside the signer process. The signer expects the Base64 private key text, so the environment variable must hold the Base64 content.
 
@@ -517,7 +572,7 @@ The release workflow signs final installers with `argus-update-signer`, then ver
 Release notes displayed in the update dialog are signed the same way:
 
 1. `node scripts/release.mjs release-notes <version> <folder>` writes the release-notes JSON into the folder (without private keys).
-2. The signing step runs `argus-update-signer <version> <file…>` alongside the installers with the same key, signing every file in the folder and embedding the version in the trusted comment.
+2. The signing step runs `argus-update-signer <version> <file…>`. It uses the same two signing keys as the installers and produces both signatures for every file in the directory.
 3. `check-signature` verifies each signature (without private keys).
 4. `node scripts/release.mjs notes-envelopes <version> <folder> <output folder>` wraps each language's file with its signatures into the `release-notes.<locale>.json` that is published.
 
@@ -525,7 +580,7 @@ The folder holds two kinds of files:
 
 | File | Reader | Contents |
 | --- | --- | --- |
-| `release-notes.json` | 0.8.0 and earlier, through `argus` in `latest.json` and `beta.json` | Simplified Chinese entries, with full Traditional Chinese and English translations and the other languages in full or as summaries; at most 512 KiB |
+| `release-notes.json` | 0.8.0, through `argus` in `latest.json` and `beta.json` | Simplified Chinese entries, with full Traditional Chinese and English translations and the other languages in full or as summaries, up to 512 KiB |
 | `release-notes.<locale>.json` | 0.9.0 and later, downloaded for the UI language | Full entries in one language, up to 15 releases; at most 4 MiB |
 
 #### [Language Files and Fallback](https://argustask.com/en/docs/development/release/#language-files-and-fallback)
@@ -544,7 +599,7 @@ The other languages are first attached as summaries: the entry's introduction, p
 
 ### [Post-Quantum Signatures](https://argustask.com/en/docs/development/release/#post-quantum-signatures)
 
-Alongside Minisign (Ed25519), installers and release notes can carry ML-DSA-65 (FIPS 204) signatures. Once both are required, breaking either algorithm alone cannot forge an update (for example, quantum attacks on Ed25519 or a bug in ML-DSA). ML-DSA supplements rather than replaces Minisign, so existing clients continue verifying the existing public key.
+Installers and release notes each carry Minisign (Ed25519) and ML-DSA-65 (FIPS 204) signatures. The client requires both to be valid, so either signature still protects against forgery if the other algorithm or implementation fails. Missing or invalid installer signatures block installation. The client checks release notes independently and hides any that fail verification.
 
 ML-DSA signs a structured statement containing file kind (installer for a specific architecture or release notes), version number, and file SHA-512, with context string `argus-update-v1`. A signature therefore cannot be replayed across versions, architectures, or file kinds. `check-signature` also verifies the signature using Node's built-in OpenSSL as an independent implementation alongside the client's RustCrypto crate.
 
@@ -553,22 +608,22 @@ Post-quantum signing is controlled by:
 | Setting | Contents |
 | --- | --- |
 | `updater.pqPubkeys` in `resources/app.json` | Trusted ML-DSA public keys: primary key and offline backup key |
-| `updater.pqRequired` in `resources/app.json` | When `true`, clients reject updates missing a valid ML-DSA signature |
+| `updater.pqRequired` in `resources/app.json` | Currently `true`. Both the client and the official mirror build require a valid ML-DSA signature. |
 | Actions Secret `ARGUS_PQ_SIGNING_KEY` | Primary private key text; causes the signer to emit `<file>.pqsig` for each file |
 
-When `pqPubkeys` is empty, release and client behavior remain unchanged. Once public keys are configured, `check-signature` and `manifest` reject releases missing `.pqsig`.
+When `pqRequired` is `true`, `pqPubkeys` must contain a valid public key. `check-signature` and `manifest` stop if a release file lacks its `.pqsig`.
 
 #### [Phased Rollout](https://argustask.com/en/docs/development/release/#phased-rollout)
 
-Rollout spans two releases without disrupting updates for installed clients:
+The running client determines the verification rules. Earlier clients apply their existing rules when installing the first release that requires both signatures. Once installed, each subsequent update must pass both checks.
 
 | Phase | `resources/app.json` | Client | Release workflow |
 | --- | --- | --- | --- |
-| Before rollout | No `pqPubkeys` | Verifies Minisign only | Does not generate ML-DSA signatures |
-| Release N | Lists both public keys, `pqRequired: false` | Verifies ML-DSA and logs results only | Generates ML-DSA signatures; strictly verified by the new build |
-| Release N+1 onward | Sets `pqRequired: true` | Rejects updates missing or failing ML-DSA | Also strictly verified by published release N |
+| 0.7.0 and earlier | No `pqPubkeys` | Verify Minisign only | No ML-DSA signatures |
+| 0.8.0 through 0.9.2 | Both public keys, `pqRequired: false` | Verify ML-DSA and log the result only | Generate both signatures and verify both strictly in the new build and published versions supporting dual signatures |
+| After 0.9.2 | Both public keys, `pqRequired: true` | Require both signatures to pass | Verify both strictly in the new build and published channel versions |
 
-Maintainer rollout steps:
+When configuring post-quantum signatures for the first time, maintainers distribute public keys and enable verification in stages.
 
 1. Generate primary and backup keys on an offline machine (prints key ID and public key; refuses to overwrite existing files):
    ```
@@ -579,8 +634,8 @@ Maintainer rollout steps:
    ```
    gh secret set ARGUS_PQ_SIGNING_KEY < <primary-key-file>
    ```
-3. Add both public keys to `updater.pqPubkeys` and ship release N.
-4. Set `updater.pqRequired` to `true` in release N+1.
+3. Add both public keys in order to `updater.pqPubkeys`, set `updater.pqRequired` to `false`, and ship the client.
+4. Confirm that installers and release notes in both stable and beta channels pass both checks. Set `updater.pqRequired` to `true` in a subsequent release.
 
 #### [Key Storage and Rotation](https://argustask.com/en/docs/development/release/#key-storage-and-rotation)
 
@@ -598,11 +653,11 @@ Before uploading a Release, the workflow runs `node scripts/update-acceptance.mj
 
 `--split <manifest>` also gives `latest-v2.json`, which the new build verifies too, along with every `release-notes.<locale>.json` it lists.
 
-Next, the script fetches published `latest.json` and `beta.json`, downloads those versions' portable EXEs, and runs the same verification with them; 0.9.0 and later (including their pre-releases) also verify `latest-v2.json`. Versions 0.7.0 and earlier lack this command and verify Minisign only, so the script skips downloading and running them. Any failure aborts Release publication.
+Next, the script reads the published `latest.json` and `beta.json` manifests. If either channel points to a version before 0.8.0, the script fails before downloading any executable to avoid starting a build that lacks the verification command. It downloads the supported portable EXEs and runs the same checks. Versions 0.9.0 and later, including their pre-releases, also verify `latest-v2.json`. Any failure stops publication.
 
 Because `SHA256SUMS.txt` lives on the same Release as the EXE (so an attacker who could swap the EXE could swap the checksums too), before running any published EXE the script also requires all of the following, failing that version otherwise:
 
-- The matching installer passes `release.mjs check-signature` against `resources/app.json` using the channel manifest's version-bound signature.
+- The matching installer passes `release.mjs check-signature` using the public keys in `resources/app.json`. Both signatures come from the channel manifest and must bind the version.
 - `$PLUGINSDIR\argus-installer.exe` extracted from that installer via 7-Zip matches the portable EXE byte for byte.
 - The EXE's PE machine type matches the architecture.
 
@@ -616,7 +671,7 @@ Publishing a stable release updates all four manifests to point to that release 
 
 Clients on the Stable channel reject pre-release versions: if any source's `latest.json` returns a version with a pre-release suffix (for example, a misrouted beta manifest), that source fails its check regardless of whether the version is higher, equal, or lower than the installed version, rather than reporting "Argus is up to date". When **Download source** is **Automatic**, the client tries remaining sources; an already-downloaded update is not discarded due to a bad manifest, and startup never restores a cached pre-release on the Stable channel.
 
-When **Download source** is **Automatic**, the client tries GitHub, the Argus official mirror, and GitHub proxies in order. Proxies prefix the GitHub URL, while the official mirror uses versioned download URLs. Direct GitHub mode requests only GitHub URLs: if a manifest gives an official-mirror URL, it rewrites to the same version's GitHub URL, and any other host fails that source. See [Settings → Updates](https://argustask.com/argus/en/docs/guide/settings/updates/).
+With **Download source** set to **Automatic**, the client prefers a recent success on GitHub or the official mirror and tries proxies only if both fail. Proxies prefix GitHub URLs. The mirror uses versioned download URLs. In **GitHub only** mode, the client rewrites official mirror URLs to GitHub URLs for the same version and rejects other hosts. In **Official mirror only** mode, the updater rejects redirects. See [Settings → Updates](https://argustask.com/argus/en/docs/guide/settings/updates/).
 
 ### [Writing the Beta Manifest](https://argustask.com/en/docs/development/release/#writing-the-beta-manifest)
 
@@ -637,9 +692,9 @@ node scripts/publish-beta.mjs manifest-v2.json beta-v2.json
 
 Manifests are generated by `node scripts/release.mjs manifest` and include `version`, `pub_date`, and per-platform `platforms` entries (installer URL and signature).
 
-`argus.releaseNotes` and `argus.signature` hold the signed release-notes JSON and its signature (see [Signing Release Notes](https://argustask.com/en/docs/development/release/#signing-release-notes)), the only fields the update dialog of 0.8.0 and earlier reads. The `-v2` manifests (`manifest --split-notes <folder>`) have no `argus` and instead have `notes`: the locale tags for which `release-notes.<locale>.json` is published, in order of preference.
+The 0.8.0 update dialog reads the signed release notes and their signature from `argus.releaseNotes` and `argus.signature`. See [Signing Release Notes](https://argustask.com/en/docs/development/release/#signing-release-notes). The `-v2` manifests (`manifest --split-notes <folder>`) replace `argus` with `notes`, which lists the locale tags with published `release-notes.<locale>.json` files in order of preference.
 
-When `resources/app.json` lists post-quantum public keys, each `platforms` entry and `argus` also include `pqSignature` (the ML-DSA signature; see [Post-Quantum Signatures](https://argustask.com/en/docs/development/release/#post-quantum-signatures)). Older clients ignore this field; if it is not a string, clients treat the post-quantum signature as absent without affecting other fields in that entry.
+Each `platforms` entry, the earlier manifest's `argus` object, and each localized release notes file include `signature` and `pqSignature` for Minisign and [ML-DSA-65](https://argustask.com/en/docs/development/release/#post-quantum-signatures) respectively. The client treats a non-string `pqSignature` as missing and rejects the corresponding installer or hides the affected notes.
 
 ## [When a Critical Issue Is Found After Release](https://argustask.com/en/docs/development/release/#when-a-critical-issue-is-found-after-release)
 
@@ -679,7 +734,7 @@ Automatic checks run roughly 1 minute after startup and daily thereafter. Startu
 
 ### [Syncing Mirrors and Proxies](https://argustask.com/en/docs/development/release/#syncing-mirrors-and-proxies)
 
-When **Download source** is **Automatic**, clients try GitHub first and bypass proxies whenever GitHub is reachable, then try the official mirror and proxies.
+When withdrawing a release, update the manifests on GitHub and the official mirror together. Automatic mode can use a valid reply from either source. Clients on a single route depend on its manifest.
 
 After rolling back a release, redeploy the website to sync both manifests and purge edge cache for withdrawn files if necessary. If the release was already merged into `microsoft/winget-pkgs`, open a pull request there to remove that version's manifest; `ScoopInstaller/Extras` tracks the latest stable GitHub Release and updates automatically once a higher patch release ships.
 
@@ -719,7 +774,7 @@ When `vX.Y.W` has `latest-v2.json`, repeat these commands with it as the source,
 
 ## [Installer](https://argustask.com/en/docs/development/release/#installer)
 
-Installation and uninstallation are defined by two NSIS files. [`installer-template.nsi`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/packaging/windows/installer-template.nsi) defines install/uninstall flows, service refresh, and data cleanup, with `scripts/bundle.mjs` injecting metadata from `resources/app.json` and build paths. `packaging/windows/installer-ui.nsh` defines the UI pages; see [Pages and Appearance](https://argustask.com/en/docs/development/release/#pages-and-appearance).
+Installation and uninstallation are defined by two NSIS files. [`installer-template.nsi`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/packaging/windows/installer-template.nsi) defines install/uninstall flows, service refresh, and data cleanup, with `scripts/bundle.mjs` injecting metadata from `resources/app.json` and build paths. `packaging/windows/installer-ui.nsh` defines the UI pages; see [Pages and Appearance](https://argustask.com/en/docs/development/release/#pages-and-appearance).
 
 ### [Pages and Appearance](https://argustask.com/en/docs/development/release/#pages-and-appearance)
 
@@ -779,8 +834,8 @@ Scoop distributes the dual-architecture portable single-file executables (`Argus
 
 `scripts/packages.mjs generate` also produces the reference manifest `scoop/argus.json` conforming to `ScoopInstaller/Extras` conventions (4-space indentation, standard field ordering, SPDX license, and permission `notes`). `scripts/tests/packages.test.mjs` verifies release asset naming and `SHA256SUMS.txt` formatting so changes never break upstream auto-updates.
 
-Last updated December 21, 2026
+Last updated December 27, 2026
 
 ### On this page
 
-[Continuous Integration](https://argustask.com/en/docs/development/release/#continuous-integration) [check](https://argustask.com/en/docs/development/release/#check) [package](https://argustask.com/en/docs/development/release/#package) [nightly](https://argustask.com/en/docs/development/release/#nightly) [Upgrade](https://argustask.com/en/docs/development/release/#upgrade) [Privileged Service and Task Manager Replacement](https://argustask.com/en/docs/development/release/#privileged-service-and-task-manager-replacement) [Live Tests](https://argustask.com/en/docs/development/release/#live-tests) [UI Checks](https://argustask.com/en/docs/development/release/#ui-checks) [Running in a Lab VM](https://argustask.com/en/docs/development/release/#running-in-a-lab-vm) [release](https://argustask.com/en/docs/development/release/#release) [website](https://argustask.com/en/docs/development/release/#website) [WinGet](https://argustask.com/en/docs/development/release/#winget) [comment-guard](https://argustask.com/en/docs/development/release/#comment-guard) [issue-triage](https://argustask.com/en/docs/development/release/#issue-triage) [issue-ai](https://argustask.com/en/docs/development/release/#issue-ai) [Commit Messages](https://argustask.com/en/docs/development/release/#commit-messages) [Format](https://argustask.com/en/docs/development/release/#format) [Types and Scopes](https://argustask.com/en/docs/development/release/#types-and-scopes) [Breaking Changes](https://argustask.com/en/docs/development/release/#breaking-changes) [Checking Commit Messages](https://argustask.com/en/docs/development/release/#checking-commit-messages) [Version Numbers](https://argustask.com/en/docs/development/release/#version-numbers) [Version Inference](https://argustask.com/en/docs/development/release/#version-inference) [Test Build Versions](https://argustask.com/en/docs/development/release/#test-build-versions) [Changelog Content](https://argustask.com/en/docs/development/release/#changelog-content) [Attribution and Issue Links](https://argustask.com/en/docs/development/release/#attribution-and-issue-links) [Per-Language Changelogs](https://argustask.com/en/docs/development/release/#per-language-changelogs) [Pre-Release Preparation](https://argustask.com/en/docs/development/release/#pre-release-preparation) [Release Steps](https://argustask.com/en/docs/development/release/#release-steps) [Checks in the Release Workflow](https://argustask.com/en/docs/development/release/#checks-in-the-release-workflow) [What Local Verification Checks](https://argustask.com/en/docs/development/release/#what-local-verification-checks) [Undoing an Unpushed Release](https://argustask.com/en/docs/development/release/#undoing-an-unpushed-release) [When the Release Workflow Fails](https://argustask.com/en/docs/development/release/#when-the-release-workflow-fails) [Not Yet Published](https://argustask.com/en/docs/development/release/#not-yet-published) [Already Published](https://argustask.com/en/docs/development/release/#already-published) [Release Artifacts](https://argustask.com/en/docs/development/release/#release-artifacts) [Installed vs. Portable Version](https://argustask.com/en/docs/development/release/#installed-vs-portable-version) [GitHub Release Body](https://argustask.com/en/docs/development/release/#github-release-body) [Update Signing Keys](https://argustask.com/en/docs/development/release/#update-signing-keys) [Signing Installers](https://argustask.com/en/docs/development/release/#signing-installers) [Signing Release Notes](https://argustask.com/en/docs/development/release/#signing-release-notes) [Language Files and Fallback](https://argustask.com/en/docs/development/release/#language-files-and-fallback) [Translations in the Earlier Manifest](https://argustask.com/en/docs/development/release/#translations-in-the-earlier-manifest) [Post-Quantum Signatures](https://argustask.com/en/docs/development/release/#post-quantum-signatures) [Phased Rollout](https://argustask.com/en/docs/development/release/#phased-rollout) [Key Storage and Rotation](https://argustask.com/en/docs/development/release/#key-storage-and-rotation) [Pre-Release Acceptance Checks](https://argustask.com/en/docs/development/release/#pre-release-acceptance-checks) [Update Channels](https://argustask.com/en/docs/development/release/#update-channels) [Writing the Beta Manifest](https://argustask.com/en/docs/development/release/#writing-the-beta-manifest) [Manifest Contents](https://argustask.com/en/docs/development/release/#manifest-contents) [When a Critical Issue Is Found After Release](https://argustask.com/en/docs/development/release/#when-a-critical-issue-is-found-after-release) [Stopping Rollout](https://argustask.com/en/docs/development/release/#stopping-rollout) [Already-Downloaded Updates](https://argustask.com/en/docs/development/release/#already-downloaded-updates) [Syncing Mirrors and Proxies](https://argustask.com/en/docs/development/release/#syncing-mirrors-and-proxies) [Shipping a Patch Release](https://argustask.com/en/docs/development/release/#shipping-a-patch-release) [Rolling Back a Beta Release](https://argustask.com/en/docs/development/release/#rolling-back-a-beta-release) [Installer](https://argustask.com/en/docs/development/release/#installer) [Pages and Appearance](https://argustask.com/en/docs/development/release/#pages-and-appearance) [Upgrade and Install Modes](https://argustask.com/en/docs/development/release/#upgrade-and-install-modes) [Install Location Permissions](https://argustask.com/en/docs/development/release/#install-location-permissions) [Overwriting the Binary and File Locks](https://argustask.com/en/docs/development/release/#overwriting-the-binary-and-file-locks) [Installer Check Logs](https://argustask.com/en/docs/development/release/#installer-check-logs) [Publishing to WinGet](https://argustask.com/en/docs/development/release/#publishing-to-winget) [Publishing to Scoop](https://argustask.com/en/docs/development/release/#publishing-to-scoop)
+[Continuous Integration](https://argustask.com/en/docs/development/release/#continuous-integration) [check](https://argustask.com/en/docs/development/release/#check) [Check jobs](https://argustask.com/en/docs/development/release/#check-jobs) [Rust dependency audit](https://argustask.com/en/docs/development/release/#rust-dependency-audit) [package](https://argustask.com/en/docs/development/release/#package) [nightly](https://argustask.com/en/docs/development/release/#nightly) [Upgrade](https://argustask.com/en/docs/development/release/#upgrade) [Privileged Service and Task Manager Replacement](https://argustask.com/en/docs/development/release/#privileged-service-and-task-manager-replacement) [Live Tests](https://argustask.com/en/docs/development/release/#live-tests) [UI Checks](https://argustask.com/en/docs/development/release/#ui-checks) [Running in a Lab VM](https://argustask.com/en/docs/development/release/#running-in-a-lab-vm) [release](https://argustask.com/en/docs/development/release/#release) [website](https://argustask.com/en/docs/development/release/#website) [WinGet](https://argustask.com/en/docs/development/release/#winget) [comment-guard](https://argustask.com/en/docs/development/release/#comment-guard) [issue-triage](https://argustask.com/en/docs/development/release/#issue-triage) [issue-ai](https://argustask.com/en/docs/development/release/#issue-ai) [Build cache](https://argustask.com/en/docs/development/release/#build-cache) [Upgrading Rust](https://argustask.com/en/docs/development/release/#upgrading-rust) [Commit Messages](https://argustask.com/en/docs/development/release/#commit-messages) [Format](https://argustask.com/en/docs/development/release/#format) [Types and Scopes](https://argustask.com/en/docs/development/release/#types-and-scopes) [Breaking Changes](https://argustask.com/en/docs/development/release/#breaking-changes) [Checking Commit Messages](https://argustask.com/en/docs/development/release/#checking-commit-messages) [Version Numbers](https://argustask.com/en/docs/development/release/#version-numbers) [Version Inference](https://argustask.com/en/docs/development/release/#version-inference) [Test Build Versions](https://argustask.com/en/docs/development/release/#test-build-versions) [Changelog Content](https://argustask.com/en/docs/development/release/#changelog-content) [Attribution and Issue Links](https://argustask.com/en/docs/development/release/#attribution-and-issue-links) [Per-Language Changelogs](https://argustask.com/en/docs/development/release/#per-language-changelogs) [Pre-Release Preparation](https://argustask.com/en/docs/development/release/#pre-release-preparation) [Release Steps](https://argustask.com/en/docs/development/release/#release-steps) [Checks in the Release Workflow](https://argustask.com/en/docs/development/release/#checks-in-the-release-workflow) [What Local Verification Checks](https://argustask.com/en/docs/development/release/#what-local-verification-checks) [Undoing an Unpushed Release](https://argustask.com/en/docs/development/release/#undoing-an-unpushed-release) [When the Release Workflow Fails](https://argustask.com/en/docs/development/release/#when-the-release-workflow-fails) [Not Yet Published](https://argustask.com/en/docs/development/release/#not-yet-published) [Already Published](https://argustask.com/en/docs/development/release/#already-published) [Release Artifacts](https://argustask.com/en/docs/development/release/#release-artifacts) [Installed vs. Portable Version](https://argustask.com/en/docs/development/release/#installed-vs-portable-version) [GitHub Release Body](https://argustask.com/en/docs/development/release/#github-release-body) [Update Signing Keys](https://argustask.com/en/docs/development/release/#update-signing-keys) [Signing Installers](https://argustask.com/en/docs/development/release/#signing-installers) [Signing Release Notes](https://argustask.com/en/docs/development/release/#signing-release-notes) [Language Files and Fallback](https://argustask.com/en/docs/development/release/#language-files-and-fallback) [Translations in the Earlier Manifest](https://argustask.com/en/docs/development/release/#translations-in-the-earlier-manifest) [Post-Quantum Signatures](https://argustask.com/en/docs/development/release/#post-quantum-signatures) [Phased Rollout](https://argustask.com/en/docs/development/release/#phased-rollout) [Key Storage and Rotation](https://argustask.com/en/docs/development/release/#key-storage-and-rotation) [Pre-Release Acceptance Checks](https://argustask.com/en/docs/development/release/#pre-release-acceptance-checks) [Update Channels](https://argustask.com/en/docs/development/release/#update-channels) [Writing the Beta Manifest](https://argustask.com/en/docs/development/release/#writing-the-beta-manifest) [Manifest Contents](https://argustask.com/en/docs/development/release/#manifest-contents) [When a Critical Issue Is Found After Release](https://argustask.com/en/docs/development/release/#when-a-critical-issue-is-found-after-release) [Stopping Rollout](https://argustask.com/en/docs/development/release/#stopping-rollout) [Already-Downloaded Updates](https://argustask.com/en/docs/development/release/#already-downloaded-updates) [Syncing Mirrors and Proxies](https://argustask.com/en/docs/development/release/#syncing-mirrors-and-proxies) [Shipping a Patch Release](https://argustask.com/en/docs/development/release/#shipping-a-patch-release) [Rolling Back a Beta Release](https://argustask.com/en/docs/development/release/#rolling-back-a-beta-release) [Installer](https://argustask.com/en/docs/development/release/#installer) [Pages and Appearance](https://argustask.com/en/docs/development/release/#pages-and-appearance) [Upgrade and Install Modes](https://argustask.com/en/docs/development/release/#upgrade-and-install-modes) [Install Location Permissions](https://argustask.com/en/docs/development/release/#install-location-permissions) [Overwriting the Binary and File Locks](https://argustask.com/en/docs/development/release/#overwriting-the-binary-and-file-locks) [Installer Check Logs](https://argustask.com/en/docs/development/release/#installer-check-logs) [Publishing to WinGet](https://argustask.com/en/docs/development/release/#publishing-to-winget) [Publishing to Scoop](https://argustask.com/en/docs/development/release/#publishing-to-scoop)

@@ -11,4 +11,4 @@
 | 应用内更新 | reqwest、系统 TLS、Minisign、ML-DSA-65 | 系统 TLS 下载清单与程序包，内置公钥校验 Minisign 版本签名及 ML-DSA-65 后量子签名（见[后量子签名](https://argustask.com/docs/development/release/#后量子签名)） |
 | 构建与发布 | Rust stable（MSVC）、NSIS、Node.js、pnpm | 构建 Windows x64/ARM64 程序与安装包（跨平台层检查 macOS），Node/pnpm 运行开发与发布脚本 |
 
-Rust 依赖版本见 [Cargo.lock](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/Cargo.lock)，脚本依赖见 [pnpm-lock.yaml](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/pnpm-lock.yaml)，构建命令见[开发指南](https://argustask.com/docs/development/)。
+Rust 依赖版本见 [Cargo.lock](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/Cargo.lock)，脚本依赖见 [pnpm-lock.yaml](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/pnpm-lock.yaml)，构建命令见[开发指南](https://argustask.com/docs/development/)。

@@ -4,7 +4,7 @@ description: "This page lists the languages, frameworks, platform interfaces, an
 url: "https://argustask.com/en/docs/architecture/tech-stack/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Tech Stack
 
@@ -19,6 +19,6 @@ This page lists the languages, frameworks, platform interfaces, and tools used i
 | In-app updates | reqwest, system TLS, Minisign, ML-DSA-65 | Downloads manifests and packages over system TLS, verifying Minisign version-bound signatures and ML-DSA-65 post-quantum signatures against embedded public keys (see [Post-Quantum Signatures](https://argustask.com/argus/en/docs/development/release/#post-quantum-signatures)) |
 | Build and release | Rust stable (MSVC), NSIS, Node.js, pnpm | Builds Windows x64/ARM64 binaries and installers (cross-platform layers are checked against macOS); Node/pnpm runs development and release scripts |
 
-For Rust dependency versions, see [Cargo.lock](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/Cargo.lock); for script dependencies, see [pnpm-lock.yaml](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/pnpm-lock.yaml); for build commands, see the [Development Guide](https://argustask.com/argus/en/docs/development/).
+For Rust dependency versions, see [Cargo.lock](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/Cargo.lock); for script dependencies, see [pnpm-lock.yaml](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/pnpm-lock.yaml); for build commands, see the [Development Guide](https://argustask.com/argus/en/docs/development/).
 
-Last updated December 21, 2026
+Last updated December 22, 2026

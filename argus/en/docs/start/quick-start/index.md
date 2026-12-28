@@ -4,7 +4,7 @@ description: "This guide walks through downloading, installing, and launching Ar
 url: "https://argustask.com/en/docs/start/quick-start/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Quick start
 
@@ -23,12 +23,12 @@ Argus can also be used without installing: the portable version is a single exec
 
 ## [Complete the welcome guide](https://argustask.com/en/docs/start/quick-start/#complete-the-welcome-guide)
 
-On first launch, Argus opens the welcome guide to configure the essentials:
+On first launch, the welcome guide lists the official website and GitHub repository as download sources, then walks through these settings.
 
-1. Display language and theme.
+1. Display language and theme. Click **Browse community plugins** to find more languages on GitHub. See [Community language plugins](https://argustask.com/argus/en/docs/guide/community-language-plugins/) for installation steps.
 2. Navigation position, interface animations, chart animations, and refresh rate.
 3. Starting when signing in to Windows, keeping Argus running in the background when closed, and the shortcut to show or hide the window.
-4. Tray icon style, plus whether to enable the taskbar monitor and desktop monitor.
+4. Tray icon style and metric, and whether to turn on the taskbar and desktop monitors.
 5. Automatic update checks, release notifications, update channel, and download source.
 6. Optional running as administrator, privileged service, and kernel sensors.
 7. Whether to replace Windows Task Manager with Argus.
@@ -86,15 +86,15 @@ While running, Argus records a frame of readings every 5 seconds and keeps 30 da
 
 ## [Keep running in the background](https://argustask.com/en/docs/start/quick-start/#keep-running-in-the-background)
 
-By default, closing the window leaves Argus in the notification area (system tray) so sampling, history recording, and rules keep working. The tray icon defaults to the app icon; changing it to **Trend**, **Share**, **Number**, or **Runner** in the welcome guide or on the **Components** page displays live CPU usage in the tray. Press Ctrl+Alt+Esc anytime to show or hide the window.
+By default, closing the window keeps Argus in the system tray. Sampling, history, and rules continue to run. The tray uses the app icon by default. In the welcome guide or on the **Components** page, select **Trend**, **Share**, **Number**, or **Runner**. Under **Metric to show**, choose CPU, memory, GPU, GPU memory, or disk active time. NPU is also available when detected. Press Ctrl+Alt+Esc to show or hide the window.
 
 ## [Frequently asked questions](https://argustask.com/en/docs/start/quick-start/#frequently-asked-questions)
 
 Here are common questions when getting started with Argus.
 
-For other questions, ask in [GitHub Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a) or follow the [Contributing guide](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/.github/CONTRIBUTING.md) to report a bug.
+For other questions, ask in [GitHub Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a) or follow the [Contributing guide](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.github/CONTRIBUTING.md) to report a bug.
 
-Last updated December 21, 2026
+Last updated December 27, 2026
 
 ### On this page
 

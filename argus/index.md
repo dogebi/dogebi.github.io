@@ -10,11 +10,13 @@ url: "https://argustask.com/"
 
 Argus 用 Rust 直接读取 Windows 原生接口，界面由 GPU 绘制。进程、性能、服务、启动项、网络连接与文件占用，集中在一个流畅的窗口里。
 
-[下载 Windows 版](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [免安装版与校验值](https://argustask.com/argus/download/)
+[下载 Windows 版](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [免安装版与校验值](https://argustask.com/argus/download/)
 
-[**v0.9.2** 发布于 2026年12月21日 · 查看更新内容](https://argustask.com/changelog/#v0.9.2)
+[**v0.10.0** 发布于 2026年12月27日 · 查看更新内容](https://argustask.com/changelog/#v0.10.0)
 
-Windows 10 / 11 · x64 · ARM64 · 安装版 15.3 MiB · 开源 · AGPL-3.0
+Windows 10 / 11 · x64 · ARM64 · 安装版 13.2 MiB · 开源 · AGPL-3.0
+
+**argustask.com** 是唯一官网，没有其他域名，也未与任何第三方网站合作分发。
 
 赞助商 [成为赞助商 →](mailto:contact@argustask.com)
 
@@ -23,24 +25,22 @@ Windows 10 / 11 · x64 · ARM64 · 安装版 15.3 MiB · 开源 · AGPL-3.0
 ## 界面演示
 
 - ![进程页从按应用视图切换到进程树，再搜索 code，筛选出 Visual Studio Code 及其子进程](https://argustask.com/assets/feature-stills/processes-zh-CN-light.svg)![进程页从按应用视图切换到进程树，再搜索 code，筛选出 Visual Studio Code 及其子进程](https://argustask.com/assets/feature-stills/processes-zh-CN-dark.svg)
-  **进程**：按应用、进程树、列表或分布查看，支持搜索、排序与结束进程树；可多选批量结束或调整优先级与 CPU 核心，支持进程检查（句柄、模块、线程），并在名称旁标出 32 位、未签名、未响应与疑似资源泄漏的程序。
+  **进程**：按应用、进程树、列表或分布查看，支持按多个字段组合搜索、按用户名等列排序与结束进程树；可多选批量结束或调整优先级与 CPU 核心，支持进程检查（句柄、模块、线程），并在名称旁标出 32 位、未签名、未响应与疑似资源泄漏的程序。
 - ![性能页显示 CPU 利用率、速度、温度与功耗，以及每个性能核与能效核的曲线](https://argustask.com/assets/feature-stills/performance-zh-CN-light.svg)![性能页显示 CPU 利用率、速度、温度与功耗，以及每个性能核与能效核的曲线](https://argustask.com/assets/feature-stills/performance-zh-CN-dark.svg)
-  **性能**：CPU 每核心、频率、温度与功耗，网络速率，以及内存、磁盘（SMART）与显卡详情
+  **性能**：CPU 各核心负载、频率、温度与功耗，网络速率、NPU 利用率，以及内存、磁盘（SMART）与显卡详情
 - ![在历史页的时间范围列表中选择 3 天，再先后单击曲线上的两个时段，下方列出各时段最忙的进程](https://argustask.com/assets/feature-stills/history-zh-CN-light.svg)![在历史页的时间范围列表中选择 3 天，再先后单击曲线上的两个时段，下方列出各时段最忙的进程](https://argustask.com/assets/feature-stills/history-zh-CN-dark.svg)
   **历史回溯**：选择时间范围后单击曲线上的任意时刻，查看当时最忙的进程
 - ![将表格文件拖入窗口后，对话框列出占用它的 Excel 与资源管理器，并结束其中一个进程](https://argustask.com/assets/feature-stills/files-zh-CN-light.svg)![将表格文件拖入窗口后，对话框列出占用它的 Excel 与资源管理器，并结束其中一个进程](https://argustask.com/assets/feature-stills/files-zh-CN-dark.svg)
   **文件占用**：将文件或文件夹拖入窗口，列出占用它的进程
-- ![右键单击 HandBrake，将优先级设为低，再开启效率模式](https://argustask.com/assets/feature-stills/rules-zh-CN-light.svg)![右键单击 HandBrake，将优先级设为低，再开启效率模式](https://argustask.com/assets/feature-stills/rules-zh-CN-dark.svg)
-  **右键调整**：设置优先级、开启效率模式，或添加规则在每次启动时应用
 - ![在连接页搜索 8080，找到监听该端口与连接该端口的进程，并断开连接](https://argustask.com/assets/feature-stills/ports-zh-CN-light.svg)![在连接页搜索 8080，找到监听该端口与连接该端口的进程，并断开连接](https://argustask.com/assets/feature-stills/ports-zh-CN-dark.svg)
   **连接与端口**：按端口查找连接及所属进程，可直接断开
 
 横屏查看完整的桌面预览
 
-- GitHub 星标 **35k** 截至 12月24日
-- 下载次数 **445,247** GitHub Releases 累计
-- 正式版本 **14** 首个版本发布于 10月16日
-- 提交次数 **20** 开发始于 12月22日
+- GitHub 星标 **41k** 截至 12月28日
+- 下载次数 **536,927** GitHub Releases 累计
+- 正式版本 **15** 首个版本发布于 10月16日
+- 提交次数 **284** 开发始于 12月22日
 
 为排查而生的任务管理器。从单击到画面出现只需几十毫秒，曲线随屏幕刷新率流动；端口、文件占用、每进程磁盘读写、磁盘健康和最近 30 天的历史，均可在同一窗口查看。
 
@@ -118,10 +118,19 @@ AI 客户端可能把查询结果发送给其使用的模型服务，开启前�
 
 ## 持续更新
 
-自 2026年10月16日 发布首个版本以来，已发布 14 个正式版本。每个版本的变更均记录在更新日志中。
+自 2026年10月16日 发布首个版本以来，已发布 15 个正式版本。每个版本的变更均记录在更新日志中。
 
-1. [v0.9.2](https://argustask.com/argus/changelog/#v0.9.2) 2026年12月21日
+1. [v0.10.0](https://argustask.com/argus/changelog/#v0.10.0) 2026年12月27日
    最新
+   v0.10.0 可以在核心图上为进程选择 CPU 核心，也可以用规则在程序启动时自动应用。进程、服务、启动与连接页新增按字段搜索。桌面监控新增“磁贴”与“矩阵”样式，任务栏监控新增紧凑布局，两个监控都可在独立窗口中边改边看。 本版还支持查看进程的 NPU 利用率、试用社区语言插件和断点续传更新安装包。使用特权服务或从旧版升级时，请先阅读“破坏性变更”和“升级提示”。
+   - 进程分组
+   - 按字段搜索
+   - 进程列与资源值
+   - 复制进程信息
+   - 取消选择
+   - CPU 核心与进程规则
+   新功能 19 · 性能 2 · 修复 26
+2. [v0.9.2](https://argustask.com/argus/changelog/#v0.9.2) 2026年12月21日
    v0.9.2 新增进程名称旁的标识、数字签名校验、进程页的“分布”视图与任务栏监控的“双排曲线”样式，并改善了滚轮与触控板的滚动手感。本版还降低了部分主板开启内核传感器后整机卡死的风险，并修复了多种任务栏布局下任务栏监控的位置。使用特权服务或 AI 访问时，请先阅读“升级提示”。
    - 进程名称旁的标识
    - 历史与进程观察中的标识
@@ -130,22 +139,13 @@ AI 客户端可能把查询结果发送给其使用的模型服务，开启前�
    - 滚动与触控板手势
    - 历史页的键盘操作
    新功能 16 · 修复 19
-2. [v0.9.1](https://argustask.com/argus/changelog/#v0.9.1) 2026年12月17日
+3. [v0.9.1](https://argustask.com/argus/changelog/#v0.9.1) 2026年12月17日
    任务栏监控与新版任务栏：较新的 Windows 11 把通知图标与时钟放进了任务栏按钮所在的区域。
    - 任务栏监控与新版任务栏
    - 任务栏监控时有时无
    - 管理员运行与免安装版
    - 界面偏好保存
    修复 4
-3. [v0.9.0](https://argustask.com/argus/changelog/#v0.9.0) 2026年12月17日
-   v0.9.0 在性能页新增内存与 GPU 详情，可按插槽对比内存参数、查看实时内存时序与温度，以及显卡传感器、功耗曲线、限频时长与 PCIe 链路。磁盘详情支持读取 USB 连接模式与部分 USB 硬盘盒中 NVMe 硬盘的健康信息。进程页新增进程检查窗口、混合架构处理器的 CPU 核心（CPU 集）设置、关注的进程、浏览器子进程任务描述，并在按应用视图中列出任务栏窗口。 本版还支持设置与组件页搜索、配置文件导入与导出、隐藏托盘图标、任务栏监控偏移与拖动调整位置、监控文字粗细与自定义配色，新增更多监控读数与阈值，并加入土耳其语、巴西葡萄牙语、希伯来语、乌克兰语与阿拉伯语界面（希伯来语与阿拉伯语采用从右到左镜像布局）。历史记录与进程观察改用新的列式压缩格式，磁盘与内存占用大幅降低，查询更快。 使用特权服务或需要与旧版共用历史目录时，请先阅读“升级提示”。各项功能的详细用法可前往文档站查看。
-   - 内存详情
-   - GPU 详情
-   - USB 与外接磁盘详情
-   - Intel 与主板传感器
-   - 性能页设备名称
-   - 进程检查
-   新功能 23 · 性能 6 · 修复 22
 
 [完整更新日志](https://argustask.com/argus/changelog/) [GitHub Releases](https://github.com/Ray-lea/Argus/releases)
 
@@ -155,8 +155,8 @@ Argus 以 AGPL-3.0 许可在 GitHub 开源。代码、问题与发布记录全�
 
 [Ray-lea / Argus](https://github.com/Ray-lea/Argus) 快速、现代、信息丰富的 Windows 任务管理器
 
-- 34,831 星标
-- 1,136 复刻
+- 40,760 星标
+- 1,322 复刻
 - AGPL-3.0
 
 - Rust
@@ -169,9 +169,9 @@ Argus 以 AGPL-3.0 许可在 GitHub 开源。代码、问题与发布记录全�
 
 ### 持续开发
 
-自 12月22日开始开发以来提交 20 次。
+自 12月22日开始开发以来提交 284 次。
 
-12月22日 12月23日
+12月22日 12月28日
 
 ### 从源码构建
 
@@ -190,7 +190,7 @@ start.bat build
 
 ### 交流与反馈
 
-- [**QQ 群 453803497** 反馈问题、提出建议或交流使用心得](https://qm.qq.com/q/97YqJAQRNK)
+- [**QQ 群 1102367945** 反馈问题、提出建议或交流使用心得](https://qm.qq.com/q/vDZcqepGZU)
 - [**官方 Discord 服务器** 提问交流、反馈问题与分享使用心得](https://discord.gg/DUJzvrTNDq)
 - [**Telegram 频道** 获取版本更新与项目动态](https://t.me/argustask)
 - [**GitHub 问题** 报告缺陷或提出功能建议](https://github.com/Ray-lea/Argus/issues/new/choose)
@@ -266,6 +266,6 @@ Windows 不直接提供处理器温度。在“设置 → 权限”开启内核�
 
 免费开源。安装版在后台下载更新，安装前校验更新签名。
 
-[下载安装版](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [免安装版与校验值](https://argustask.com/argus/download/)
+[下载安装版](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [免安装版与校验值](https://argustask.com/argus/download/)
 
-v0.9.2 · Windows 10 22H2（内部版本 19045）及以上版本（含 Windows 11），支持 x64 与 ARM64 架构 · [使用文档](https://argustask.com/argus/docs/)
+v0.10.0 · Windows 10 22H2（内部版本 19045）及以上版本（含 Windows 11），支持 x64 与 ARM64 架构 · [使用文档](https://argustask.com/argus/docs/)

@@ -12,7 +12,7 @@ url: "https://argustask.com/docs/development/gpui/"
 
 `start.bat` 通过 `scripts/desktop.mjs` 启动 GPUI 开发实例，`start.bat build` 通过 `scripts/build.mjs` 构建发行版。
 
-界面代码在 [`src-gpui/src/frontend`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/src-gpui/src/frontend)。应用元数据、色板、字体、动画参数和快捷键表在 [`resources`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/resources)。
+界面代码在 [`src-gpui/src/frontend`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/src-gpui/src/frontend)。应用元数据、色板、字体、动画参数和快捷键表在 [`resources`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/resources)。
 
 采样、存储和系统操作由后台 Rust 模块执行。界面按快照时间更新读数，动画帧平移已有曲线纹理。
 

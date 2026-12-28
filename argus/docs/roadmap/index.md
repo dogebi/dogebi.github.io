@@ -6,7 +6,7 @@ url: "https://argustask.com/docs/roadmap/"
 
 # 路线图
 
-本页列出计划中的工作，按平台与硬件、界面与操作、依赖维护分组。现有功能与使用方法见[使用指南](https://argustask.com/docs/guide/)，已发布的版本变化见[更新日志](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/changelog/zh-CN.md)。
+本页列出计划中的工作，按平台与硬件、界面与操作、依赖维护分组。现有功能与使用方法见[使用指南](https://argustask.com/docs/guide/)，已发布的版本变化见[更新日志](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/changelog/zh-CN.md)。
 
 ## 平台与硬件
 
@@ -16,10 +16,10 @@ url: "https://argustask.com/docs/roadmap/"
 - [ ] **旧款 Intel 核显**：在已支持的 Comet Lake S/H 基础上，按型号扩展寄存器布局，并核对驱动频率和实测基准时钟的来源。
 - [ ] **Granite Ridge 与 Raphael 核显功耗**：核对图形电源域的传感器和单位，用分别施加于 CPU 与核显的负载验证读数，再为 PCI 设备 `1002:13C0`（Granite Ridge）与 `1002:164E`（Raphael）提供瓦数。
 - [ ] **ARM64 内核传感器**：官方签名模块提供温度、频率或功耗读数后，再为 ARM64 开放内核传感器开关。目前的情况如下：
-  - PawnIO 驱动提供 ARM64 版本，但 Argus [内嵌的签名模块](https://argustask.com/docs/architecture/privileged-service/#pawnio-模块)均限定在 x64 上加载。
+  - PawnIO 驱动提供 ARM64 版本，但 Argus [内嵌的签名模块](https://argustask.com/docs/architecture/privileged-service/sensors/#pawnio-模块)均限定在 x64 上加载。
   - 截至 PawnIO.Modules 0.2.12，官方唯一的 ARM64 模块 ARMMSR 仅允许读取处理器标识寄存器 `MIDR_EL1`，不提供温度、频率或功耗。
 - [ ] **内存控制器与温度**：在[现有适配范围](https://argustask.com/docs/architecture/core/hardware/#内存控制器)外补充更多处理器的时序布局。主板提供可靠映射时，将温度传感器与内存插槽对应。
-- [ ] **其他消费级硬件**：按已确认的接口和传感器布局扩展 2010 年以来的机型。[硬件数据](https://argustask.com/docs/guide/hardware-data/)列出当前覆盖范围。
+- [ ] **其他消费级硬件**：按已确认的接口和传感器布局扩展 2010 年以来的机型。[支持的硬件](https://argustask.com/docs/guide/hardware-support/supported/)列出当前覆盖范围，尚未覆盖的机型可[提交适配数据](https://argustask.com/docs/guide/hardware-support/)。
 
 ## 界面与操作
 

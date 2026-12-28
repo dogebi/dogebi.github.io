@@ -4,7 +4,7 @@ The window uses GPUI Kit's `TitleBar` and native Windows window management. This
 
 ## Material and backdrop
 
-Windows 11 22H2 (build 22621) and later use Mica by default; Windows 11 21H2, Windows 10, or systems where OS version detection fails use an opaque background. Mica capability detection shares the exact same version boundary as the renderer's `DWMWA_SYSTEMBACKDROP_TYPE` so no transparent surface is left when the backdrop API is unavailable. Window theme stays synchronized with the UI palette; color definitions are in [Theme configuration](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/resources/theme.json).
+Windows 11 22H2 (build 22621) and later use Mica by default; Windows 11 21H2, Windows 10, or systems where OS version detection fails use an opaque background. Mica capability detection shares the exact same version boundary as the renderer's `DWMWA_SYSTEMBACKDROP_TYPE` so no transparent surface is left when the backdrop API is unavailable. Window theme stays synchronized with the UI palette; color definitions are in [Theme configuration](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/resources/theme.json).
 
 The Windows launch flag `--opaque-window` selects an opaque HWND-bound swap chain where Argus draws the theme background itself. Systems supporting Mica retain it by default. Both window modes blend chart fills over their background before display.
 
@@ -26,6 +26,14 @@ Visible composited windows keep their previous device's composition target and l
 
 Software rendering devices also use chart compositing layers; see [Compositing under software rendering](https://argustask.com/en/docs/dev/design/charts/#compositing-under-software-rendering). Startup diagnostic logs record `hardware_acceleration` and `graphics_adapter`, and adapter entries include `software`.
 
+## Partial redraws and image clarity
+
+Partial redraws reuse unchanged pixels in swap chain buffers. A filter that writes to the buffer during presentation can repeatedly process the same static text and icons. They gradually blur until that region is redrawn.
+
+Before the first full-frame submission, the hardware renderer copies the top-left 160 × 64 pixels. It samples the same buffer when it returns and compares both RGB samples without blocking subsequent draws. It then releases the samples. A device replacement restarts the check.
+
+If the pixels changed, the renderer redraws the entire frame and switches to a DirectComposition bitmap on the same GPU for subsequent submissions. For an HWND swap chain or if bitmap submission fails, it restores the entire buffer from clean rendered content after every flip. The `Back buffer changed during presentation` diagnostic entry records whether the renderer used the bitmap.
+
 ## Fallback to another device on window creation failure
 
 If the renderer fails to initialize on the current device when creating a window, the window opens on another device instead of exiting the app. On hybrid-GPU laptops whose display is wired to the integrated GPU, the system may still list a render-only discrete GPU first, and certain drivers have removed the device immediately after creation (`DXGI_ERROR_DEVICE_REMOVED`). On device removal, Argus recreates the device on the same GPU model and retries once. If it still fails, that adapter is excluded for the rest of the run and Argus tries the next GPU in system order and then WARP.
@@ -40,7 +48,7 @@ Controls are separated by scope:
 
 - **Title bar**: holds only the brand mark, current page search box, and window caption buttons.
 - **Page bar**: holds page controls, the **Find window’s process** button, and the **More actions** menu.
-- **Status bar**: places pause and refresh rate next to the refresh status display, and shows update notices via the version badge. When labeled indicators and the refresh status no longer fit on one row, the status bar keeps only their icons while tightening padding and spacing; fit is computed from text widths and does not depend on the previous frame's layout.
+- The **status bar** shows update notices on the version badge. Refresh controls offer pause and interval selection. Measured text widths reserve room for uptime and unresponsive warnings. Other readings appear only when each fits in full. When space runs short, refresh controls and permission badges collapse to icons and spacing shrinks. Clicking a system reading opens its details.
 
 Separating them prevents buttons clustered in the title bar from fragmenting the drag region or forcing controls and the search box to wrap when the window narrows.
 
@@ -72,7 +80,7 @@ Tabs morph between text and icons: width follows a 250 ms easing curve while tex
 
 ## Window sizing and restoration
 
-Default launch size is 1000×680 and minimum client size across all pages is 640×480 in logical pixels, both defined in [Application configuration](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/resources/app.json). Windows adds window borders when computing minimum tracking size.
+Default launch size is 1000×680 and minimum client size across all pages is 640×480 in logical pixels, both defined in [Application configuration](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/resources/app.json). Windows adds window borders when computing minimum tracking size.
 
 The minimum width matches the narrowest common snap region: half of a 1920×1080 screen at 150% display scaling and one-third at 100% display scaling are both 640 logical pixels wide. Narrower windows can show only a few lines of content. UI scaling does not change the minimum window size; at 150% UI scaling a minimum-sized window has a 427×320 layout space, where the sidebar narrows, the **Performance** page under side navigation collapses its device list, and the page bar enters the compact levels described above.
 
@@ -81,6 +89,12 @@ When saved window bounds exist, the saved size is restored. If the primary monit
 When restoring window bounds or maximized state, native size notifications can arrive synchronously inside a UI update. Those notifications are coalesced until the update finishes, at which point the latest client size and scale factor are read to re-lay out and paint the full window; normal drag resizing still updates synchronously.
 
 On cold launch through the Task Manager replacement entry point, the main window is created hidden and then restored to its saved position. Restoring a maximized window uses non-activating minimize and restore; on restore, the drawing buffer updates to the actual client area (reusing the existing buffer if dimensions match) so layout and paint bounds stay aligned.
+
+## Secondary windows
+
+Features that need space and benefit from comparison with the main window have their own windows. These include process rules and the [monitor editors](https://argustask.com/en/docs/dev/architecture/frontend/#monitor-editors). They use the main window's material, theme, scaling and window controls. The 40 px title bar shows the icon and title. It omits the always-on-top control.
+
+On first open, the secondary window centers over the main window and fits within the monitor's work area. Subsequent requests activate the existing window. Minimizing the main window leaves secondary windows alone. Hiding it to the tray closes them.
 
 ## Activation and always on top
 
@@ -103,6 +117,8 @@ While dragging the page bar's **Find window’s process** crosshair, the main wi
 Native window messages drive sampling cadence and chart scheduling. Continuous rendering pauses when minimized or hidden to the system tray, and a fresh snapshot is requested upon restore.
 
 On the next vblank, the frame clock invalidates only windows that requested a new frame: those with dirty views, running animations, or unpresented output. Chart animations below native refresh rate (such as **Balanced** mode) count down display periods on the clock thread via `FrameDemand::request_after_vblanks` to skip intermediate vblanks, while any newly arriving immediate request can advance to the very next period.
+
+When a session locks or a display turns off, Windows still reports visible windows and `Present` may never return `DXGI_STATUS_OCCLUDED`. The host calls `set_desktop_unseen` in response to session and power notifications. The frame clock treats all windows as hidden, as it does for other virtual desktops. It releases chart layers and retains pending frame requests. Incoming samples update data only. Unlocking or turning the display back on wakes the clock immediately. The next vertical synchronization draws the latest content.
 
 Visible windows whose content has not changed no longer receive `WM_PAINT` on every refresh; the frame clock thread sleeps and checks device state only once per second. A window currently painting still gets invalidated if a vblank passes mid-paint, so frames taking longer than one refresh start the next frame immediately upon completion.
 
@@ -136,7 +152,7 @@ On Mica windows, the dialog backdrop linearly animates its dimness over 167 ms. 
 
 From the first panel opening until the last panel closes, the window keeps the same layer stack. On close, the panel and scrim begin fading together, with the panel removed after 100 ms; once the scrim finishes fading to full transparency, the window returns to normal rendering.
 
-Panel scale timing is documented in [Native frontend](https://argustask.com/en/docs/dev/architecture/frontend/#dialogs-and-input), and layered rendering in [Windows renderer patches](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/vendor/gpui_renderer_d3d11/ARGUS-PATCHES.md).
+Panel scale timing is documented in [Native frontend](https://argustask.com/en/docs/dev/architecture/frontend/#dialogs-and-input), and layered rendering in [Windows renderer patches](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/vendor/gpui_renderer_d3d11/ARGUS-PATCHES.md).
 
 Nested panels share one scrim. Closing an upper panel leaves the underlying panel at its existing dimness. Reversing mid-fade continues from that frame's current dimness at the same rate. Opaque windows draw the fade directly over the page. Mica windows lacking layered compositing use a fixed scrim and restore brightness when the last panel disappears. With **Interface animations** off, panels and the scrim appear and disappear immediately.
 

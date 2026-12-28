@@ -4,7 +4,7 @@ description: "This page outlines Argus's UI design principles, covering informat
 url: "https://argustask.com/en/docs/design/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Design principles
 
@@ -18,7 +18,7 @@ The interface follows these principles:
 - **Units**: capacities and byte rates default to base 1024 using KB and MB labels; the **Byte units** setting can switch to IEC symbols (KiB, MiB) or base 1000. Bit rates always use base 1000. Disk and I/O use bytes per second, network uses the unit configured in **Network speed unit**, and the network performance page displays both units.
 - **List interaction**: hovering over the process list or opening a menu or confirmation dialog holds row positions while values continue updating. Once sorting resumes, rows sort by the active column and direction.
 - **Window and typography**: Windows 11 uses Mica and the system accent color, and the title bar supports system Snap Layouts. The UI uses Segoe UI Variable and Microsoft YaHei UI.
-- **Motion**: when switching pages, opening dialogs, or reflowing chart grids, elements transition from their current positions to their targets. When a feature toggle collapses or expands its dependent settings, the card height follows the Fluent motion curve while its contents fade and slide, and neighboring cards close in smoothly without abrupt jumps. Live charts scroll by sample time and reuse cached textures. Rendering changes are checked for overhead according to [Performance measurement](https://argustask.com/argus/en/docs/development/performance/).
+- **Motion** follows each element from its current position to its target during page switches, dialog transitions and chart grid reflows. On the Processes page the details pane fades in and out in place. Switching between selected rows keeps both the list and pane stationary. When a setting expands or collapses its dependent options, the card height follows the Fluent motion curve. Its contents fade and slide while neighboring cards move smoothly. Live charts scroll by sample time and reuse cached textures. See [Performance measurement](https://argustask.com/argus/en/docs/development/performance/) for rendering overhead checks.
 - **Keyboard**: Ctrl+1–9 switch pages, Ctrl+Tab and Ctrl+Shift+Tab cycle to the next or previous page, arrow keys select or expand items, Enter opens details, and Ctrl+F searches. For additional shortcuts, see [Keyboard controls](https://argustask.com/argus/en/docs/guide/#keyboard-controls).
 
-Last updated December 21, 2026
+Last updated December 27, 2026

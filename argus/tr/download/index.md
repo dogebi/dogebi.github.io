@@ -8,10 +8,12 @@ url: "https://argustask.com/tr/download/"
 
 Windows için ücretsiz, açık kaynaklı görev yöneticisi; yükleyici veya taşınabilir çalıştırılabilir dosya olarak sunulur.
 
-- [v0.9.2](https://github.com/Ray-lea/Argus/releases/tag/v0.9.2)
-- Yayımlandı 21 Ara 2026
+- [v0.10.0](https://github.com/Ray-lea/Argus/releases/tag/v0.10.0)
+- Yayımlandı 27 Ara 2026
 - Windows 10 / 11 · x64 · ARM64
 - AGPL-3.0
+
+**argustask.com** tek resmî web sitesidir; başka alan adı veya dağıtım ortağı yoktur.
 
 ## Yükleyici
 
@@ -21,21 +23,21 @@ Windows için ücretsiz, açık kaynaklı görev yöneticisi; yükleyici veya ta
 - Başlat menüsü kısayolu, Windows Ayarları'ndan kaldırma
 - Uygulama içi güncellemeler, arka planda indirilir
 
-[Yükleyiciyi indir (x64) 15.3 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe)
+[Yükleyiciyi indir (x64) 13.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
-Argus_0.9.2_x64-setup.exe
-
-**SHA-256**
-
-`4a8300aa0024393802b7b45d343e3532ed9e901860906a0e5ab1279aa2fbbb38`
-
-[Yükleyiciyi indir (ARM64) 13.1 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64-setup.exe)
-
-Argus_0.9.2_arm64-setup.exe
+Argus_0.10.0_x64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
 **SHA-256**
 
-`7f093c6cca01d2ad90fedd7d7747d1cec885ff68b370a531422f794ffde9d596`
+`872e909567c4fe0d533a418aaf01860f4d293fd4fda1b6b18d30473e6765a82d`
+
+[Yükleyiciyi indir (ARM64) 12.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+Argus_0.10.0_arm64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+**SHA-256**
+
+`c6a71861e90906eeed46529c2225ba5aa342fd90136a409d16c00559747ef157`
 
 ## Taşınabilir
 
@@ -43,21 +45,21 @@ Argus_0.9.2_arm64-setup.exe
 - Yükleyiciyle ayarları ve geçmişi paylaşır
 - Yeni sürümleri bildirir; el ile güncellenir
 
-[Taşınabilir sürümü indir (x64) 60.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64.exe)
+[Taşınabilir sürümü indir (x64) 40.8 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64.exe)
 
-Argus_0.9.2_x64.exe
-
-**SHA-256**
-
-`839be7cef06f5ce3321eb036329ff177396bd10995528fd63c2571c21d61eb1f`
-
-[Taşınabilir sürümü indir (ARM64) 54.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64.exe)
-
-Argus_0.9.2_arm64.exe
+Argus_0.10.0_x64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64.exe)
 
 **SHA-256**
 
-`0375369c7f4e1148324c49e0c0088f4eb6b1fd41f7a40bdb796fa14bdf45732b`
+`8f7a86405e7ac0cd9d9dcf28151a664c95ab430f9cb5025bc734effc5550e3e4`
+
+[Taşınabilir sürümü indir (ARM64) 34.1 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64.exe)
+
+Argus_0.10.0_arm64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64.exe)
+
+**SHA-256**
+
+`c01023cc7f25c80cca65866da7c79cc55a058b5b081ae99264af95b1e581734e`
 
 ## Kurulumdan sonra
 
@@ -70,16 +72,17 @@ Argus_0.9.2_arm64.exe
 3. ### İstediğiniz zaman açın
    Ctrl+Alt+Esc pencereyi gösterir veya gizler. Ayarlar → İzinler'de değiştirme açıkken Ctrl+Shift+Esc de Argus'u açar.
 
-## v0.9.2 Yenilikler
+## v0.10.0 Yenilikler
 
-[Tam değişiklik günlüğü](https://argustask.com/argus/tr/changelog/#v0.9.2)
+[Tam değişiklik günlüğü](https://argustask.com/argus/tr/changelog/#v0.10.0)
 
-v0.9.2, işlem adlarının yanına işaretler, dijital imza doğrulaması, İşlemler sayfasına “Dağılım” görünümü ve görev çubuğu izleyicisine “İki satır eğri” stilini ekler; fare tekerleği ve dokunmatik yüzeyle kaydırma hissini de iyileştirir. Bu sürüm ayrıca bazı anakartlarda çekirdek sensörleri açıldıktan sonra tüm sistemin donma riskini azaltır ve çeşitli görev çubuğu düzenlerinde görev çubuğu izleyicisinin konumunu düzeltir. Ayrıcalıklı hizmeti veya yapay zekâ erişimini kullanıyorsanız önce “Yükseltme notları”nı okuyun.
+v0.10.0 ile çekirdek haritasında bir işlemin kullanacağı CPU çekirdeklerini seçebilir ve program başladığında bu seçimi bir kuralla otomatik olarak uygulayabilirsiniz. İşlemler, Hizmetler, Başlangıç ve Bağlantılar sayfalarında alana göre arama yapabilirsiniz. Masaüstü izleyicisine “Kutucuklar” ve “Matris” stilleri, görev çubuğu izleyicisine kompakt düzen eklendi. Her iki izleyicinin de ayrı bir düzenleme penceresi ve canlı önizlemesi var. Artık işlemlerin NPU kullanımını görebilir, topluluğun dil eklentilerini deneyebilir ve yarım kalan güncelleme indirmelerini sürdürebilirsiniz. Ayrıcalıklı hizmeti kullanıyorsanız veya eski bir sürümden yükseltiyorsanız önce “Uyumsuz değişiklikler” ve “Yükseltme notları” bölümlerini okuyun.
 
-Yeni özellikler 16 · Düzeltmeler 19
+Yeni özellikler 19 · Performans 2 · Düzeltmeler 26
 
 ### Önceki sürümler
 
+- [v0.9.2](https://argustask.com/argus/tr/changelog/#v0.9.2) 21 Ara 2026
 - [v0.9.1](https://argustask.com/argus/tr/changelog/#v0.9.1) 17 Ara 2026
 - [v0.9.0](https://argustask.com/argus/tr/changelog/#v0.9.0) 17 Ara 2026
 - [v0.8.0](https://argustask.com/argus/tr/changelog/#v0.8.0) 7 Ara 2026
@@ -104,4 +107,4 @@ Yeni özellikler 16 · Düzeltmeler 19
 
 Test edilmiş Windows sürümleri, özellik farkları ve izin gereksinimleri için [uyumluluk](https://argustask.com/en/docs/dev/guide/hardware-data/#system-compatibility) (İngilizce) bölümüne bakın.
 
-[SHA256SUMS.txt](https://dl.argustask.com/v0.9.2/SHA256SUMS.txt) [GitHub'daki kaynak kodu](https://github.com/Ray-lea/Argus)
+[SHA256SUMS.txt](https://dl.argustask.com/v0.10.0/SHA256SUMS.txt) [GitHub'daki kaynak kodu](https://github.com/Ray-lea/Argus)

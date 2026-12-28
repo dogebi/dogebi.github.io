@@ -47,7 +47,7 @@
 
 每个章节围绕一个主题。同一标题下的段落、列表、表格与代码块合计超过 8 个时，按主题拆分出下一级标题。
 
-页面不罗列指向同一部分其他页面的链接，例如“本节的其他页面”“下一步”这类列表：官网的侧栏与 GitHub 的文件目录已经显示页面的结构。正文中指向具体内容的引用照常写，例如 `权限的范围见[权限](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/docs/development/settings/permissions.md)`。
+页面不罗列指向同一部分其他页面的链接，例如“本节的其他页面”“下一步”这类列表：官网的侧栏与 GitHub 的文件目录已经显示页面的结构。正文中指向具体内容的引用照常写，例如 `权限的范围见[权限](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/docs/development/settings/permissions.md)`。
 
 ### 子页面
 
@@ -124,6 +124,8 @@
 表格用于多个条目在相同属性上的比较或查阅，至少 3 行，宜为 2–5 列。只有两项内容或每项只有一个属性时，用段落或列表。
 
 表格前用一句话说明表格的内容。首列放条目的名称，表头用简短的名词。
+
+首列宜在 20 字以内，内容较长的列放在后面。一行包含多个型号、文件或参数时，把共同的名称或数值放在首列，清单放在后面的列；确需列在首列时用顿号分隔，官网在标点处换行。
 
 单元格只写短语或一句话，宜在 40 字以内，不超过 80 字。单元格中不放列表、多个段落、代码块和 `<br>` 换行。某一项需要较长的说明时，表格中只写摘要，在表格后另起段落或小节说明，并从单元格链接过去。
 
@@ -220,7 +222,7 @@ CPU 温度优先取自处理器的内部传感器，这需要开启**内核传�
 界面截图按深浅两种主题各提供一张。使用指南的截图放在 `docs/images/guide/`，由 `node scripts/guide-shots.mjs` 生成；介绍整个窗口时使用 README 的预览图（`docs/images/screenshot-*.png`）。`<picture>` 前后各空一行，`<source>` 写深色主题的图片，`<img>` 写浅色主题的图片与替代文字，路径相对于当前页面：
 
 ```html
-![历史页：CPU 使用率与 CPU 温度两条曲线，下方的进程表列出最新的进程](https://github.com/Ray-lea/Argus/raw/44461ebd2980238940e4406cdfa9691e69db6ed2/docs/images/guide/history-light.png)
+![历史页：CPU 使用率与 CPU 温度两条曲线，下方的进程表列出最新的进程](https://github.com/Ray-lea/Argus/raw/93879341c36fbc234654d6594be4fe9e6bf06f84/docs/images/guide/history-light.png)
 ```
 
 截图的写法：
@@ -278,7 +280,7 @@ CPU 温度优先取自处理器的内部传感器，这需要开启**内核传�
 
 ## 链接与图片
 
-仓库内的页面用相对路径链接，指向 `.md` 文件和章节锚点，例如 `[更新](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/docs/development/settings.md#更新)`。外部链接使用 `https://`。
+仓库内的页面用相对路径链接，指向 `.md` 文件和章节锚点，例如 `[更新](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/docs/development/settings.md#更新)`。外部链接使用 `https://`。
 
 链接文字写目标页面或章节的名称，不写“这里”“此处”“链接”。同一段中指向同一目标的链接只保留第一个。
 

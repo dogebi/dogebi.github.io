@@ -12,7 +12,7 @@ url: "https://argustask.com/docs/dev/architecture/privileged-service/sensors/"
 
 ## PawnIO 模块
 
-模块固定为 PawnIO.Modules 0.2.12，编译时嵌入 9 个签名二进制。Intel 处理器使用 IntelMSR、IntelMCHBAR 与 IntelPCHThermal；AMD 处理器使用 AMDFamily10、AMDFamily17 与 RyzenSMU。主板与内存使用 LpcIO、SmbusI801 与 SmbusPIIX4。[PawnIO 模块目录](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/crates/argus-service/vendor/pawnio) 包含固定 SHA-256、上游版本、完整对应源码及 LGPL 许可证。许可生成脚本同时检查文件摘要。
+模块固定为 PawnIO.Modules 0.2.12，编译时嵌入 9 个签名二进制。Intel 处理器使用 IntelMSR、IntelMCHBAR 与 IntelPCHThermal；AMD 处理器使用 AMDFamily10、AMDFamily17 与 RyzenSMU。主板与内存使用 LpcIO、SmbusI801 与 SmbusPIIX4。[PawnIO 模块目录](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/crates/argus-service/vendor/pawnio) 包含固定 SHA-256、上游版本、完整对应源码及 LGPL 许可证。许可生成脚本同时检查文件摘要。
 
 CPU 调用仅包含寄存器读取及固定的 SMU 表定位、刷新和读取。IntelMSR 自 0.2.12 起允许写入温度目标、睿频与 Uncore 倍率上限等寄存器，服务只调用其读取入口。IntelPCHThermal 只读且没有输入，由模块按芯片组型号选择寄存器，服务按返回的寄存器类型换算。SMN 与 SMU 的访问通过 `Global\Access_PCI` 与其他监控工具协调，等待不超过 20 ms。模块本身具有的其他入口不向 IPC 开放。
 
@@ -70,9 +70,9 @@ Intel 服务器与 HEDT 平台（X99、X299、W790 及对应的至强）不扫�
 
 两种处理器单次最多读取 256 个逻辑处理器。AMD 的采集线程按处理器组逐个设置并恢复亲和性，循环预算为 500 ms；仅在单插槽配置读取节点 0，未知的 CCD / 电压布局不猜测。
 
-Intel 封装温度、功耗、功耗限制及 Ring 指标由独立线程固定在组 0 的逻辑处理器 0 读取。每个逻辑处理器使用独立工作线程，在首次读取时绑定对应处理器，后续读取保持亲和性；最多覆盖 256 个逻辑处理器。各线程按请求刷新，65 秒无请求释放模块与亲和性，失效读数在 3 秒后清空。
+Intel 封装温度、功耗、功耗限制及 Ring 指标由独立线程固定在组 0 的逻辑处理器 0 读取。每个逻辑处理器使用独立工作线程，在首次读取时绑定对应处理器，后续读取保持亲和性；最多覆盖 256 个逻辑处理器。各线程按请求刷新，65 秒无请求释放模块与亲和性，失效读数在 3 秒后清空。当后台采样间隔超过 3 秒缓存期时，服务并行唤醒已过期的空闲核心线程并在有界时间内等待完整每核读数，已在运行中停滞的线程直接跳过。
 
-合并时按物理核心组织数据，SMT 有效频率与 C0 活动率仅在全部兄弟线程都有有效读数时求均值。某个线程的初次迁移发生延迟时，其余核心与封装读数继续刷新。
+合并时按物理核心组织数据，SMT 有效频率与 C0 活动率仅在全部兄弟线程都有有效读数时求均值。某个线程的初次迁移或读取发生延迟时，其余核心与封装读数继续刷新。
 
 ## 宿主的轮询
 
@@ -82,7 +82,7 @@ Intel 封装温度、功耗、功耗限制及 Ring 指标由独立线程固定�
 
 ## SMU 与主板传感器
 
-SMU 只按内嵌的 73 个精确版本布局解析（位于 [CPU 布局目录](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/crates/argus-service/vendor/cpu-layouts)），未知版本不套用相邻版本。字段经有限值与单位范围校验，总线繁忙时最多复用 3 秒内读数，APU 暂态拒绝更新时短暂等待后重试一次。周期读数只返回解析后的字段，完整表仅由[原始表采样](https://argustask.com/docs/dev/architecture/privileged-service/sensors/#原始表采样)返回；物理地址不进入 IPC。大型 Threadripper 表仅读取首个 4 KiB 页面。每核能量按物理核心计数，APERF／MPERF 按逻辑处理器采样后合并，SMT 共享功耗不重复相加。
+SMU 只按内嵌的 73 个精确版本布局解析（位于 [CPU 布局目录](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/crates/argus-service/vendor/cpu-layouts)），未知版本不套用相邻版本。字段经有限值与单位范围校验，总线繁忙时最多复用 3 秒内读数，APU 暂态拒绝更新时短暂等待后重试一次。周期读数只返回解析后的字段，完整表仅由[原始表采样](https://argustask.com/docs/dev/architecture/privileged-service/sensors/#原始表采样)返回；物理地址不进入 IPC。大型 Threadripper 表仅读取首个 4 KiB 页面。每核能量按物理核心计数，APERF／MPERF 按逻辑处理器采样后合并，SMT 共享功耗不重复相加。
 
 Granite Ridge `0x00620205`（双 CCD 16 槽位）、`0x00620105`（单 CCD 8 槽位）、单 CCD Raphael `0x00540104`（8 槽位）与 6 核 Vermeer `0x00380905` 各自独立映射。`0x00620205` 不套用 `0x00621202` 头部与供电布局，不把 FIT 当实时频率，区分 SoC 设定电压与 SVI3 遥测电压，也不显示未经确认的 EDC/VRM/L3 候选。
 
@@ -115,7 +115,7 @@ Super I/O 芯片检测、内存条传感器扫描与芯片组温度读取都访�
 
 每个服务进程首次执行其中一类探测前，服务先把探测名称写入受保护目录的 `sensor-probes.json`（先写入并刷新 `sensor-probes.new`，再替换原文件），写入磁盘后才等待总线锁并访问硬件；写入文件不在持有总线锁时进行。创建、写入或替换失败时，本次不执行该探测：主板 Super I/O 检测与芯片组温度在本服务进程内不再尝试，内存条传感器扫描在下次扫描时重新写入记录后再试，其他传感器照常读取。
 
-3 分钟从取得总线锁、实际开始探测时算起。等待总线锁期间，每次采样重新请求，记录一直保留；不再请求满 3 分钟的记录被清除，之后取得总线锁时须重新写入记录才能探测。探测开始后机器继续运行 3 分钟，或服务正常停止（包括关机），该记录即清除。
+3 分钟从取得总线锁、实际开始探测时算起。等待总线锁期间，每次采样重新请求，记录一直保留；不再请求满 3 分钟的记录被清除，之后取得总线锁时须重新写入记录才能探测。探测开始后机器继续运行 3 分钟，或服务正常停止（包括关机），该记录即清除。服务停止时仍在进行的读取不再写入记录，也不再开始新的探测。
 
 服务启动后读到未清除的记录，说明上一个服务进程在探测后不久异常结束。同一版本此后跳过该探测，日志依次记录 `sensor probe preceded an unclean stop` 与 `sensor probe skipped`。等待总线锁期间或探测开始后 3 分钟内断电或系统崩溃，同样会使该探测被跳过。
 

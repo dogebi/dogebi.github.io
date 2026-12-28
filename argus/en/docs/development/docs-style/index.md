@@ -4,7 +4,7 @@ description: "This page defines the taxonomy, page structure, prose style, forma
 url: "https://argustask.com/en/docs/development/docs-style/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Documentation Style Guide
 
@@ -132,6 +132,8 @@ Procedural step rules:
 Use tables to compare or look up multiple items sharing the same attributes—at least 3 rows and ideally 2–5 columns. For only two items or single-attribute items, use paragraphs or a list.
 
 Introduce every table with a sentence stating what it shows. Put the item name in the first column and use short nouns for headers.
+
+Keep the first column within about 20 Chinese characters and place longer columns later. For rows listing several models, files, or arguments, put the shared name or value first and the list in a later column. When a list must appear first, separate items with commas so the website can wrap at punctuation.
 
 Keep cells to a phrase or a single sentence (in Chinese source docs, ideally within 40 characters, hard limit 80). Never put lists, multiple paragraphs, code blocks, or `<br>` line breaks inside table cells. If an item needs a longer explanation, put a summary in the cell, add a paragraph or subsection after the table, and link to it from the cell.
 
@@ -329,7 +331,7 @@ For tables, wrap the entire table with paired disable/enable comments—comments
 <!-- markdownlint-enable argus-table-cell-length -->
 ```
 
-Last updated December 21, 2026
+Last updated December 27, 2026
 
 ### On this page
 

@@ -4,11 +4,11 @@ description: "This page lists planned work grouped by platform and hardware, int
 url: "https://argustask.com/en/docs/roadmap/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Roadmap
 
-This page lists planned work grouped by platform and hardware, interface and interaction, and dependency maintenance. See the [User guide](https://argustask.com/argus/en/docs/guide/) for current features and usage, and the [Changelog](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/changelog/en-US.md) for released changes.
+This page lists planned work grouped by platform and hardware, interface and interaction, and dependency maintenance. See the [User guide](https://argustask.com/argus/en/docs/guide/) for current features and usage, and the [Changelog](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/changelog/en-US.md) for released changes.
 
 ## [Platform and hardware](https://argustask.com/en/docs/roadmap/#platform-and-hardware)
 
@@ -18,10 +18,10 @@ This page lists planned work grouped by platform and hardware, interface and int
 - **Older Intel integrated GPUs**: Building on existing Comet Lake S/H support, expand register layouts per model and verify sources for driver frequencies and measured reference clocks.
 - **Granite Ridge and Raphael integrated GPU power**: Verify the graphics power-domain sensors and units, validate readings under workloads applied separately to the CPU and integrated GPU, and then expose wattage for PCI devices `1002:13C0` (Granite Ridge) and `1002:164E` (Raphael).
 - **ARM64 kernel sensors**: Enable the kernel sensors toggle on ARM64 once officially signed modules provide temperature, frequency, or power readings. Current status:
-  - The PawnIO driver provides an ARM64 build, but the [signed modules embedded](https://argustask.com/argus/en/docs/architecture/privileged-service/#pawnio-modules) in Argus are all restricted to loading on x64.
+  - PawnIO provides an ARM64 driver. The [signed modules](https://argustask.com/argus/en/docs/architecture/privileged-service/sensors/#pawnio-modules) embedded in Argus load only on x64.
   - As of PawnIO.Modules 0.2.12, the only official ARM64 module, ARMMSR, only allows reading the processor identification register `MIDR_EL1` and does not provide temperature, frequency, or power readings.
 - **Memory controller and temperature**: Add timing layouts for more processors beyond the [current coverage](https://argustask.com/argus/en/docs/architecture/core/hardware/#memory-controller). Map temperature sensors to memory slots when motherboards provide a reliable mapping.
-- **Other consumer hardware**: Expand coverage for hardware released since 2010 based on confirmed interfaces and sensor layouts. See [Hardware data sources and limits](https://argustask.com/argus/en/docs/guide/hardware-data/) for current coverage.
+- **Other consumer hardware**. Extend coverage of models released since 2010 as interfaces and sensor layouts are confirmed. Check [Supported hardware](https://argustask.com/argus/en/docs/guide/hardware-support/supported/) for current coverage or [submit a hardware report](https://argustask.com/argus/en/docs/guide/hardware-support/).
 
 ## [Interface and interaction](https://argustask.com/en/docs/roadmap/#interface-and-interaction)
 
@@ -31,7 +31,7 @@ This page lists planned work grouped by platform and hardware, interface and int
 
 - **Migrate unmaintained indirect dependencies**: Address `paste` and `ttf-parser` while preserving existing GPUI behavior and re-verifying fonts, icons, interaction, and performance. See [Dependencies and security maintenance](https://argustask.com/argus/en/docs/development/security/#migrating-unmaintained-dependencies) for current dependency paths and candidate replacements.
 
-Last updated December 21, 2026
+Last updated December 27, 2026
 
 ### On this page
 

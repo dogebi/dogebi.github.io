@@ -40,7 +40,7 @@ Argus 中的同类操作与系统任务管理器保持一致。例如效率模�
 
 空闲电脑为 AMD Ryzen 9 9950X 台式机（3840×2160，150% 缩放，165 Hz），测量期间整机 CPU 占用约 12%。繁忙电脑为 Intel Core i5-13500HX 笔记本（3200×1800，125% 缩放，100 Hz），测量期间照常运行其他程序，整机 CPU 占用约 76%。
 
-两台均为 Windows 11 26H2，运行同一个 Argus 发布构建（0.8.0+1736）与系统自带的任务管理器，两者均以管理员身份运行。窗口客户区均为 1240×800 DIP，CPU 性能页均显示总体利用率。页面切换、启动与恢复每项测 6 次，排序与选中另一行各测 12 次。测量方法与原始数据见[首页实测数据的说明](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/website/src/data/README.md)。
+两台均为 Windows 11 26H2，运行同一个 Argus 发布构建（0.8.0+1736）与系统自带的任务管理器，两者均以管理员身份运行。窗口客户区均为 1240×800 DIP，CPU 性能页均显示总体利用率。页面切换、启动与恢复每项测 6 次，排序与选中另一行各测 12 次。测量方法与原始数据见[首页实测数据的说明](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/website/src/data/README.md)。
 
 ## 功能对比
 
@@ -58,7 +58,7 @@ Argus 中的同类操作与系统任务管理器保持一致。例如效率模�
 | 资源泄漏 | 标出可能泄漏句柄或残留进程的程序 | 无 |
 | 常驻显示 | 托盘图标、悬停卡片、桌面监控与任务栏监控 | 无桌面与任务栏监控 |
 | 自动规则 | 程序每次启动时自动套用优先级等设置 | 无 |
-| 界面语言 | 14 种，可独立于 Windows 的显示语言选择 | 跟随 Windows 的显示语言 |
+| 界面语言 | 15 种，可独立于 Windows 的显示语言选择，另可添加[语言插件](https://argustask.com/docs/guide/settings/language-plugins/) | 跟随 Windows 的显示语言 |
 | 获取方式 | 下载安装版或免安装版 | 随 Windows 提供 |
 
 各功能的用法见[使用指南](https://argustask.com/docs/guide/)，读数的来源与限制见[硬件数据的来源与限制](https://argustask.com/docs/guide/hardware-data/)。

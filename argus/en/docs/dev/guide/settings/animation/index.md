@@ -6,7 +6,7 @@ url: "https://argustask.com/en/docs/dev/guide/settings/animation/"
 
 /
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Animations
 
@@ -43,7 +43,7 @@ This setting applies only while **Window transitions** is on. Turning off **Wind
 
 ## [Chart animations](https://argustask.com/en/docs/dev/guide/settings/animation/#chart-animations)
 
-**Chart animations** offers four presets—Smooth, Balanced, Power saving, and Off—and also governs scale-ceiling transitions on charts. For differences and overhead across presets, see [Chart animations](https://argustask.com/argus/en/docs/dev/design/charts/).
+**Chart animations** offers Smooth, Balanced, Power saving, and Off. This setting also controls transitions in the upper chart limit and the memory composition bar. For differences and overhead, see [Chart animations](https://argustask.com/argus/en/docs/dev/design/charts/).
 
 ## [Hardware acceleration](https://argustask.com/en/docs/dev/guide/settings/animation/#hardware-acceleration)
 
@@ -62,7 +62,7 @@ On multi-GPU computers, **Rendering GPU** selects which GPU draws the interface,
 
 On hybrid-graphics laptops, picking the integrated GPU keeps interface rendering off the discrete GPU; if the selected GPU is disconnected or unavailable, the list labels it "(unavailable)" and automatically falls back to another available GPU. While **Hardware acceleration** is off, this setting collapses while preserving the chosen GPU so it resumes once hardware acceleration turns back on.
 
-Last updated December 22, 2026
+Last updated December 27, 2026
 
 [Edit on GitHub](https://github.com/Ray-lea/Argus/edit/main/docs-en/guide/settings/animation.md)
 

@@ -6,7 +6,7 @@ url: "https://argustask.com/en/docs/development/gpui/probe/"
 
 /
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Probe Commands and Related Tests
 
@@ -58,13 +58,15 @@ The following tests and tools verify UI platform paths or generate UI assets:
 | Test or tool | Purpose |
 | --- | --- |
 | `cargo test -p argus --test touch_input` | Verify touch pointer-ID reuse, capture loss, multi-touch, tap, double-tap, swipe cancellation, message reentrancy, and long-press menus |
-| [`touch-input.json`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/tools/window-probe/steps/touch-input.json) | Verify process tree, long-press targets after re-sorting, menus, charts, page scrolling at 150% UI scale, and scrollbar drag and cancel in an isolated window |
+| [`touch-input.json`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/tools/window-probe/steps/touch-input.json) | Verify process tree, long-press targets after re-sorting, menus, charts, page scrolling at 150% UI scale, and scrollbar drag and cancel in an isolated window |
+| [`cpu-sensors.json`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/tools/window-probe/steps/cpu-sensors.json) | Check CPU sensor groups, independent horizontal scrolling in each table, and vertical page scrolling through `inspectLayout.performance.sensorScroll` |
 | `cargo test -p argus --test image_atlas_edges` | Read back GPU rendering in an always-hidden window to check all four edges of upscaled, downscaled, translucent, and single-texel images |
 | `cargo test -p argus --test display_reentry` | Verify display-callback reentrancy during window updates, coalesced consecutive notifications, nested native message loops, and deferred handling after window close |
 | `cargo test -p argus --test frame_reentry` | Verify that frame requests arriving during an app update are deferred until after the update without dropping queued next-frame callbacks |
 | `cargo test -p argus --test frame_reentry_native` | Hide and re-show an off-screen, non-activated window inside an app update and verify that frame-by-frame self-rescheduling animations continue running |
 | `cargo run -p argus --example display_reentry` | Send `WM_DISPLAYCHANGE` inside a hidden window's initialization callback to verify the real Windows message path |
 | `tools/window-probe/steps/backdrop-fallback.json` | Simulate Windows 11 21H2 backdrop capability detection and verify solid-color fallback in light and dark themes |
+| [`taskbar-font.json`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/tools/window-probe/steps/taskbar-font.json) | Switch taskbar monitor fonts and layouts. Check `editor.settingsScrolls` to see whether all appearance settings fit the default window. |
 | `pnpm test:startup` | Run the dev script on an isolated Windows desktop to check window visibility for default launch and `--hidden` |
 | `pnpm test:hold` | Run the dev script with a hidden isolated instance to check that file changes during hold do not trigger rebuilds, releasing triggers a single rebuild, and subsequent changes rebuild immediately |
 
@@ -72,7 +74,7 @@ The following tests and tools verify UI platform paths or generate UI assets:
 
 For usage and generation rules of the README preview and user-guide screenshot scripts, see [README Assets](https://argustask.com/argus/en/docs/development/#readme-assets) and [User Guide Screenshots](https://argustask.com/argus/en/docs/development/#user-guide-screenshots).
 
-Last updated December 21, 2026
+Last updated December 27, 2026
 
 ### On this page
 

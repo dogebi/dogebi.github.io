@@ -6,7 +6,7 @@ url: "https://argustask.com/en/docs/development/performance/scenarios/"
 
 /
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # UI Comparison Scenarios
 
@@ -95,9 +95,9 @@ Append `--software-rendering` to turn off **Hardware acceleration** in the test 
 
 ## [List scroll copy](https://argustask.com/en/docs/development/performance/scenarios/#list-scroll-copy)
 
-`--scroll-copy` scrolls the process list step by step with the mouse wheel under a fixed fixture while the pointer rests over the list so the hovered row changes. Coverage includes light and dark themes, the details pane, and 125% and 150% UI scaling.
+`--scroll-copy` scrolls the process list one mouse wheel step at a time using a fixed snapshot. The pointer stays over the list as the hovered row changes. Coverage includes both themes, the details pane, 125% and 150% interface scaling, and direct jumps with animations off.
 
-After each scroll step, the script captures the window, forces a full redraw, and captures again; both must match pixel for pixel, allowing up to 2 channel levels on glyph edges under software rendering. Every case must include frames rendered via scroll copy.
+After each scroll, the script captures the window, forces a full redraw, and captures again. Both images must match pixel for pixel, allowing two color levels at glyph edges in software rendering. Each animated case must include frames rendered by copying. Direct jumps must have none.
 
 The `gpu-scroll-copy` diagnostic event records moved primitive count, offset, and clipped draw count for each scroll-copy frame. `copiedPixels` is the pixel count copied to the display buffer during shifting, and `drawnPixels` is the redrawn pixel count. `changePixels` is the area of the changed region in that frame, and `savedPixels` is the pixel count actually written back to the cache; both can be used to verify cache reuse during vertical list scrolling and horizontal page slide-ins.
 
@@ -137,7 +137,7 @@ The `freezeChartGroups` test control freezes chart animations by group, and an e
 
 While frozen, sample refreshes continue updating readings. When groups share a drawing suffix, freezing one group may still paint static primitives in that suffix; interpret results alongside commit counts, dirty area, and composition records.
 
-Last updated December 21, 2026
+Last updated December 27, 2026
 
 ### On this page
 

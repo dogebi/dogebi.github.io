@@ -4,7 +4,7 @@ description: "This page lists known limitations in the current version of Argus 
 url: "https://argustask.com/en/docs/dev/known-issues/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Known issues
 
@@ -23,13 +23,12 @@ Known limitations by feature:
   - **Workaround**: Submit a false-positive report to the security software vendor, or click **Restore Windows Task Manager** in **Settings → Permissions** and use the global shortcut (Ctrl+Alt+Esc by default) to open Argus instead. See [Antivirus interference](https://argustask.com/argus/en/docs/dev/guide/settings/task-manager/#antivirus-interference).
 - **Files outside the install location**: Regardless of where Argus is installed, the binaries for the privileged service, running as administrator, and kernel sensors are stored in Program Files where only administrators can modify them, and are created only when those features are enabled.
   - **Cause**: These binaries run as SYSTEM or administrator without prompting each time.
-  - **Location**: `Argus Privileged` and the shared `PawnIO` driver in Program Files. `Argus Runtime` and `Argus Sensor Setup` from v0.5 and earlier are moved into `Argus Privileged` after upgrading.
+  - **Location**: `Argus Privileged` and the shared `PawnIO` driver in Program Files.
   - **Running copy**: When running as administrator is enabled or Argus is launched through Task Manager replacement, these copies are executed.
   - **Install folder**: When installed outside Program Files, the installer restricts the install folder so only administrators can modify it; if a location cannot be protected this way, Setup explains why before installing. See [Risks of the portable version](https://argustask.com/argus/en/docs/dev/guide/settings/permissions/#risks-of-the-portable-version).
 - **Per-process network traffic**: Requires an available local ETW session or an authorized privileged service. Readings from the service are relayed in the background and typically trail local sampling by one refresh cycle. When neither source is available, the UI hides the network column.
 - **History**: Records the busiest processes at each moment by CPU, memory, I/O, disk, GPU, and network usage — about 20 per frame by default, changeable in **Settings → Data and history** to about 40 or all active processes. Use the **Processes** page to look up other currently running processes. See [History](https://argustask.com/argus/en/docs/dev/guide/#history) for recording intervals.
-- **History upgraded from v0.5.0**: History files written by v0.5.0 cannot be viewed, and continuing to record on the day of the upgrade overwrites that day's old file. History from v0.6.0 and later is unaffected. Back up the history folder before upgrading if you need to keep it. See [Upgrading from older versions and data](https://argustask.com/argus/en/docs/dev/guide/settings/updates/#upgrading-from-older-versions-and-data).
-- **Update signatures**: The current version verifies ML-DSA-65 post-quantum signatures, but only logs the result to the diagnostic log; whether an update is installed still depends on the Minisign signature and version number. See [Proxies and signature verification](https://argustask.com/argus/en/docs/dev/guide/settings/updates/#proxies-and-signature-verification).
+- Versions 0.8.0 through 0.9.2 log the ML-DSA-65 result and use the Minisign signature and version to decide whether to install an update. Once a version requiring both signatures is installed, [dual signature verification](https://argustask.com/argus/en/docs/dev/guide/settings/updates/#proxies-and-signature-verification) applies to subsequent updates.
 - **Global shortcuts**: Matched as a set of modifier keys plus one primary key; left and right modifier keys are treated as the same key. See [Key combination rules](https://argustask.com/argus/en/docs/dev/guide/settings/shortcuts/#key-combination-rules) for recording rules and reserved combinations.
 - **NVIDIA Instant Replay**: An application profile preset in the NVIDIA driver matches `argus.exe` by file name, so NVIDIA App treats the Argus main program as a game, and showing the Argus window starts recording while Instant Replay is on. See [NVIDIA Instant Replay records automatically or Argus crashes on launch](https://argustask.com/argus/en/docs/dev/guide/troubleshooting/#nvidia-instant-replay-records-automatically-or-argus-crashes-on-launch) for how to handle it.
 - **Hardware sensors**: Coverage depends on the hardware model, firmware, and drivers. Per-core AMD temperatures require mapped SMU fields, and motherboard fans are displayed by hardware channel number. See [Hardware data sources and limits](https://argustask.com/argus/en/docs/dev/guide/hardware-data/) for data sources and supported models.
@@ -38,6 +37,6 @@ Known limitations by feature:
   - **Cause**: Queries for temperature and NVMe health information are handled directly by the storage controller driver. Some vendor drivers hang without returning, freeze the entire system, or corrupt kernel memory and cause a blue screen, so Argus only sends these two query types to built-in Windows storage drivers (`stornvme`, `storahci`, `atapi`).
   - **Driver in use**: The `disk: N; bus=…; storage driver=…` line in the diagnostic log lists the driver used by each disk. See the [Roadmap](https://argustask.com/argus/en/docs/dev/roadmap/) for rollout plans.
 
-Last updated December 22, 2026
+Last updated December 27, 2026
 
 [Edit on GitHub](https://github.com/Ray-lea/Argus/edit/main/docs-en/known-issues.md)

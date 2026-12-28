@@ -6,7 +6,7 @@ url: "https://argustask.com/en/docs/guide/settings/shortcuts/"
 
 /
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Keyboard shortcuts
 
@@ -54,7 +54,7 @@ Conflict warnings and key mapping during recording work as follows:
 
 **View shortcuts** under **Keyboard shortcuts** opens the full key reference, including the configured global shortcut, page switching, temporary pause, process actions, and history chart controls; press Esc to close the dialog.
 
-Last updated December 21, 2026
+Last updated December 22, 2026
 
 ### On this page
 

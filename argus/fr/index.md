@@ -10,11 +10,13 @@ Remplace le Gestionnaire des tâches `Ctrl` `Shift` `Esc` ouvre Argus
 
 Argus interroge directement Windows en Rust et dessine sa fenêtre sur le GPU. Processus, performances, services, démarrage, connexions réseau et fichiers utilisés sont réunis dans une interface fluide.
 
-[Télécharger pour Windows](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [Version portable et sommes de contrôle](https://argustask.com/argus/fr/download/)
+[Télécharger pour Windows](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [Version portable et sommes de contrôle](https://argustask.com/argus/fr/download/)
 
-[**v0.9.2** Publié le 21 déc. 2026 · Nouveautés](https://argustask.com/fr/changelog/#v0.9.2)
+[**v0.10.0** Publié le 27 déc. 2026 · Nouveautés](https://argustask.com/fr/changelog/#v0.10.0)
 
-Windows 10 / 11 · x64 · ARM64 · installateur de 15.3 MiB · Open source · AGPL-3.0
+Windows 10 / 11 · x64 · ARM64 · installateur de 13.2 MiB · Open source · AGPL-3.0
+
+**argustask.com** est le seul site officiel, sans autre domaine ni partenaire de distribution.
 
 Sponsors [Devenir sponsor →](mailto:contact@argustask.com)
 
@@ -23,24 +25,22 @@ Sponsors [Devenir sponsor →](mailto:contact@argustask.com)
 ## Démonstration de l’interface
 
 - ![La page Processus passe de l’affichage par application à l’arborescence, puis une recherche de code ne garde que Visual Studio Code et ses processus enfants](https://argustask.com/assets/feature-stills/processes-fr-light.svg)![La page Processus passe de l’affichage par application à l’arborescence, puis une recherche de code ne garde que Visual Studio Code et ses processus enfants](https://argustask.com/assets/feature-stills/processes-fr-dark.svg)
-  **Processus** : affichage par application, arborescence, liste ou répartition ; rechercher, trier et terminer une arborescence entière. Arrêt ou changement de priorité groupé, choix des cœurs du CPU et inspection du processus (handles, modules, threads). Des marques à côté du nom signalent les programmes 32 bits, non signés ou qui ne répondent pas, ainsi que les fuites de ressources.
+  **Processus** : affichage par application, arborescence, liste ou répartition. Combiner des champs de recherche, trier par nom d’utilisateur ou autre colonne et terminer une arborescence entière. Arrêt ou changement de priorité groupé, choix des cœurs du CPU et inspection du processus (handles, modules, threads). Des marques à côté du nom signalent les programmes 32 bits, non signés ou qui ne répondent pas, ainsi que les fuites de ressources.
 - ![La page Performances affiche l’utilisation, la vitesse, la température et la puissance du CPU, avec un graphique par cœur P et E](https://argustask.com/assets/feature-stills/performance-fr-light.svg)![La page Performances affiche l’utilisation, la vitesse, la température et la puissance du CPU, avec un graphique par cœur P et E](https://argustask.com/assets/feature-stills/performance-fr-dark.svg)
-  **Performances** : charge par cœur, vitesse, température et puissance du CPU, débit réseau, ainsi que détails de la mémoire, des disques (SMART) et du GPU
+  **Performances** : charge par cœur, vitesse, température et puissance du CPU, débit réseau, utilisation du NPU et détails de la mémoire, des disques (SMART) et du GPU
 - ![Sur la page Historique, la plage 3 jours est choisie dans la liste, puis deux périodes du graphique sont sélectionnées tour à tour ; les processus les plus chargés de chacune s’affichent dessous](https://argustask.com/assets/feature-stills/history-fr-light.svg)![Sur la page Historique, la plage 3 jours est choisie dans la liste, puis deux périodes du graphique sont sélectionnées tour à tour ; les processus les plus chargés de chacune s’affichent dessous](https://argustask.com/assets/feature-stills/history-fr-dark.svg)
   **Historique** : après le choix d’une plage, un clic sur un instant du graphique affiche les processus les plus chargés à ce moment-là
 - ![Après le dépôt d’un classeur sur la fenêtre, une boîte de dialogue indique qu’Excel et l’Explorateur Windows l’utilisent, et l’un d’eux est terminé](https://argustask.com/assets/feature-stills/files-fr-light.svg)![Après le dépôt d’un classeur sur la fenêtre, une boîte de dialogue indique qu’Excel et l’Explorateur Windows l’utilisent, et l’un d’eux est terminé](https://argustask.com/assets/feature-stills/files-fr-dark.svg)
   **Fichiers utilisés** : déposer un fichier ou un dossier sur la fenêtre affiche les processus qui l’utilisent
-- ![Un clic droit sur HandBrake règle sa priorité sur Basse, puis active le mode d’efficacité](https://argustask.com/assets/feature-stills/rules-fr-light.svg)![Un clic droit sur HandBrake règle sa priorité sur Basse, puis active le mode d’efficacité](https://argustask.com/assets/feature-stills/rules-fr-dark.svg)
-  **Menu contextuel** : définir la priorité, activer le mode d’efficacité ou ajouter une règle appliquée à chaque démarrage
 - ![Une recherche de 8080 dans la page Connexions trouve le processus à l’écoute sur ce port et celui qui y est connecté, puis la connexion est fermée](https://argustask.com/assets/feature-stills/ports-fr-light.svg)![Une recherche de 8080 dans la page Connexions trouve le processus à l’écoute sur ce port et celui qui y est connecté, puis la connexion est fermée](https://argustask.com/assets/feature-stills/ports-fr-dark.svg)
   **Connexions et ports** : trouver les connexions et leurs processus par port, et les fermer
 
 Tournez le téléphone pour voir le bureau entier
 
-- Étoiles GitHub **35k** Au 24 déc.
-- Téléchargements **445 247** Depuis GitHub Releases
-- Versions **14** Depuis 16 oct.
-- Commits **20** Depuis 22 déc.
+- Étoiles GitHub **41k** Au 28 déc.
+- Téléchargements **536 927** Depuis GitHub Releases
+- Versions **15** Depuis 16 oct.
+- Commits **284** Depuis 22 déc.
 
 Conçu pour trouver l’origine des problèmes. Les pages apparaissent en quelques dizaines de millisecondes et les courbes suivent l’écran. Ports, fichiers utilisés, I/O par processus, état des disques et 30 jours d’historique sont accessibles au même endroit.
 
@@ -118,10 +118,19 @@ Le chemin du programme est celui qu’affiche la carte des Paramètres ; pour 
 
 ## En amélioration continue
 
-14 versions depuis la première publication le 16 oct. 2026. Chaque modification figure dans l’historique.
+15 versions depuis la première publication le 16 oct. 2026. Chaque modification figure dans l’historique.
 
-1. [v0.9.2](https://argustask.com/argus/fr/changelog/#v0.9.2) 21 déc. 2026
+1. [v0.10.0](https://argustask.com/argus/fr/changelog/#v0.10.0) 27 déc. 2026
    Dernière version
+   La version v0.10.0 permet de choisir sur une carte les cœurs du CPU à affecter à un processus et d’appliquer ce choix par une règle au démarrage du programme. La recherche par champ arrive dans Processus, Services, Démarrage et Connexions. Le moniteur de bureau propose les styles « Vignettes » et « Matrice », et celui de la barre des tâches une disposition compacte. Chacun dispose de sa propre fenêtre d’édition avec aperçu en direct. Vous pouvez aussi consulter l’utilisation du NPU par processus, essayer les extensions de langue de la communauté et reprendre les téléchargements de mises à jour. Si vous utilisez le service privilégié ou passez d’une ancienne version à celle-ci, lisez d’abord « Changements incompatibles » et « Remarques sur la mise à jour ».
+   - Groupement des processus
+   - Recherche par champ
+   - Colonnes et valeurs des ressources
+   - Copie des informations du processus
+   - Désélection d’une ligne
+   - Cœurs du CPU et règles des processus
+   Nouvelles fonctionnalités 19 · Performances 2 · Corrections 26
+2. [v0.9.2](https://argustask.com/argus/fr/changelog/#v0.9.2) 21 déc. 2026
    La version v0.9.2 ajoute des indicateurs à côté des noms de processus, la vérification des signatures numériques, la vue « Répartition » dans Processus et le style « Courbes sur deux lignes » pour le moniteur de barre des tâches, et rend le défilement à la molette et au pavé tactile plus agréable. Cette version réduit aussi le risque de blocage complet de l’ordinateur après l’activation des capteurs du noyau sur certaines cartes mères, et corrige la position du moniteur de barre des tâches dans plusieurs dispositions de la barre des tâches. Si vous utilisez le service privilégié ou l’accès IA, lisez d’abord « Remarques sur la mise à jour ».
    - Indicateurs à côté des noms de processus
    - Indicateurs dans l’Historique et l’observation des processus
@@ -130,22 +139,13 @@ Le chemin du programme est celui qu’affiche la carte des Paramètres ; pour 
    - Défilement et gestes du pavé tactile
    - Utilisation du clavier dans l’Historique
    Nouvelles fonctionnalités 16 · Corrections 19
-2. [v0.9.1](https://argustask.com/argus/fr/changelog/#v0.9.1) 17 déc. 2026
+3. [v0.9.1](https://argustask.com/argus/fr/changelog/#v0.9.1) 17 déc. 2026
    Moniteur de barre des tâches sur la nouvelle barre des tâches: Les versions récentes de Windows 11 placent les icônes de notification et l’horloge dans la même zone que les boutons de la barre des tâches.
    - Moniteur de barre des tâches sur la nouvelle barre des tâches
    - Moniteur qui apparaît et disparaît
    - Exécution en tant qu’administrateur et version portable
    - Enregistrement des préférences de l’interface
    Corrections 4
-3. [v0.9.0](https://argustask.com/argus/fr/changelog/#v0.9.0) 17 déc. 2026
-   La version v0.9.0 ajoute des vues détaillées pour la mémoire et le GPU dans Performances, permettant de comparer les paramètres mémoire par emplacement et de consulter les timings mémoire actuels et les températures, ainsi que les capteurs GPU, les courbes de puissance, les durées de réduction d’horloge et la liaison PCIe. Les détails de disque lisent le mode de liaison USB ainsi que l’état de santé des SSD NVMe logés dans certains boîtiers USB. La page Processus accueille une fenêtre d’inspection des processus, le réglage des cœurs du CPU (jeux de CPU) sur les processeurs à architecture hybride, les processus suivis et la description des tâches des sous-processus de navigateur, tout en listant les fenêtres de la barre des tâches dans la vue Applications. Cette version prend également en charge la recherche dans Paramètres et Composants, l’importation et l’exportation de fichiers de configuration, le masquage de l’icône dans la zone de notification, le décalage et le déplacement par glisser-déposer du moniteur de barre des tâches, la graisse du texte et les couleurs personnalisées des moniteurs, ainsi que de nouvelles mesures et de nouveaux seuils. L’interface s’enrichit du turc, du portugais brésilien, de l’hébreu, de l’ukrainien et de l’arabe (avec une disposition en miroir de droite à gauche pour l’hébreu et l’arabe). L’historique et l’observation des processus adoptent un nouveau format compressé en colonnes qui réduit fortement l’empreinte sur disque et en mémoire tout en accélérant les requêtes. Si vous utilisez le service privilégié ou partagez le dossier d’historique avec une version antérieure, lisez d’abord la rubrique « Remarques sur la mise à jour ». L’utilisation détaillée de chaque fonctionnalité est décrite sur le site de documentation (en anglais).
-   - Détails de la mémoire
-   - Détails du GPU
-   - Détails des disques USB et externes
-   - Capteurs Intel et carte mère
-   - Noms des périphériques dans Performances
-   - Inspection des processus
-   Nouvelles fonctionnalités 23 · Performances 6 · Corrections 22
 
 [Historique complet](https://argustask.com/argus/fr/changelog/) [GitHub Releases](https://github.com/Ray-lea/Argus/releases)
 
@@ -155,8 +155,8 @@ Argus est développé publiquement sur GitHub sous AGPL-3.0. Le code, les signal
 
 [Ray-lea / Argus](https://github.com/Ray-lea/Argus) Un gestionnaire des tâches Windows rapide, moderne et complet
 
-- 34 831 étoiles
-- 1 136 forks
+- 40 760 étoiles
+- 1 322 forks
 - AGPL-3.0
 
 - Rust
@@ -169,9 +169,9 @@ Argus est développé publiquement sur GitHub sous AGPL-3.0. Le code, les signal
 
 ### Développement continu
 
-20 commits depuis le début du développement le 22 déc..
+284 commits depuis le début du développement le 22 déc..
 
-22 déc. 23 déc.
+22 déc. 28 déc.
 
 ### Compiler depuis les sources
 
@@ -265,6 +265,6 @@ Le service privilégié, « Exécuter en tant qu’administrateur » et les 
 
 Gratuit et open source. La version installée télécharge les mises à jour en arrière-plan et vérifie leur signature avant installation.
 
-[Télécharger l’installateur](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [Version portable et sommes de contrôle](https://argustask.com/argus/fr/download/)
+[Télécharger l’installateur](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [Version portable et sommes de contrôle](https://argustask.com/argus/fr/download/)
 
-v0.9.2 · Windows 10 22H2, build 19045, ou version ultérieure, y compris Windows 11 ; architectures x64 et ARM64. · [Documentation](https://argustask.com/en/docs/)
+v0.10.0 · Windows 10 22H2, build 19045, ou version ultérieure, y compris Windows 11 ; architectures x64 et ARM64. · [Documentation](https://argustask.com/en/docs/)

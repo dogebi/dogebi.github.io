@@ -34,7 +34,7 @@ Switching pages, sorting and selecting another row take Argus no more than 90 ms
 
 The idle PC is an AMD Ryzen 9 9950X desktop (3840×2160, 150% scaling, 165 Hz) with about 12% CPU in use during the runs; the busy PC is an Intel Core i5-13500HX laptop (3200×1800, 125% scaling, 100 Hz) that kept running its usual programs, with about 76% CPU in use.
 
-Both run Windows 11 26H2, the same Argus release build (0.8.0+1736) and their own Windows Task Manager, both programs as administrator, with a 1240×800 DIP client area and the CPU performance page showing overall utilization. Page switches, launches and restores were measured 6 times each, sorting and row selection 12 times each. See [homepage benchmark data notes](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/website/src/data/README.md) for methodology and raw data.
+Both run Windows 11 26H2, the same Argus release build (0.8.0+1736) and their own Windows Task Manager, both programs as administrator, with a 1240×800 DIP client area and the CPU performance page showing overall utilization. Page switches, launches and restores were measured 6 times each, sorting and row selection 12 times each. See [homepage benchmark data notes](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/website/src/data/README.md) for methodology and raw data.
 
 ## Feature comparison
 
@@ -52,7 +52,7 @@ The table below highlights differences in information and actions between the tw
 | Resource leaks | Highlights programs that may be leaking handles or leaving stray processes | Not available |
 | Persistent monitors | Tray icon, hover card, desktop monitor, and taskbar monitor | No desktop or taskbar monitor |
 | Automatic rules | Automatically applies priority and other settings each time a program starts | Not available |
-| Display language | 14 languages, selectable independently of Windows display language | Follows Windows display language |
+| Display language | 15 built-in languages independent of Windows, plus [language plugins](https://argustask.com/en/docs/dev/guide/settings/language-plugins/) | Follows Windows display language |
 | Availability | Download installed or portable version | Included with Windows |
 
 See the [User guide](https://argustask.com/en/docs/dev/guide/) for how each feature works and [Hardware data sources and limits](https://argustask.com/en/docs/dev/guide/hardware-data/) for data sources and limitations.

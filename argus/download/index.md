@@ -8,10 +8,12 @@ url: "https://argustask.com/download/"
 
 免费开源的 Windows 任务管理器，提供安装版与免安装版。
 
-- [v0.9.2](https://github.com/Ray-lea/Argus/releases/tag/v0.9.2)
-- 2026年12月21日发布
+- [v0.10.0](https://github.com/Ray-lea/Argus/releases/tag/v0.10.0)
+- 2026年12月27日发布
 - Windows 10 / 11 · x64 · ARM64
 - AGPL-3.0
+
+**argustask.com** 是唯一官网，没有其他域名，也未与任何第三方网站合作分发。
 
 ## 安装版
 
@@ -21,21 +23,21 @@ url: "https://argustask.com/download/"
 - 创建开始菜单快捷方式，可在 Windows 设置中卸载
 - 支持应用内更新，新版本在后台下载
 
-[下载安装版 (x64) 15.3 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe)
+[下载安装版 (x64) 13.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
-Argus_0.9.2_x64-setup.exe
-
-**SHA-256**
-
-`4a8300aa0024393802b7b45d343e3532ed9e901860906a0e5ab1279aa2fbbb38`
-
-[下载安装版 (ARM64) 13.1 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64-setup.exe)
-
-Argus_0.9.2_arm64-setup.exe
+Argus_0.10.0_x64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
 **SHA-256**
 
-`7f093c6cca01d2ad90fedd7d7747d1cec885ff68b370a531422f794ffde9d596`
+`872e909567c4fe0d533a418aaf01860f4d293fd4fda1b6b18d30473e6765a82d`
+
+[下载安装版 (ARM64) 12.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+Argus_0.10.0_arm64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+**SHA-256**
+
+`c6a71861e90906eeed46529c2225ba5aa342fd90136a409d16c00559747ef157`
 
 ## 免安装版
 
@@ -43,21 +45,21 @@ Argus_0.9.2_arm64-setup.exe
 - 与安装版共用设置和历史数据
 - 检查新版本，从发布页手动更新
 
-[下载免安装版 (x64) 60.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64.exe)
+[下载免安装版 (x64) 40.8 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64.exe)
 
-Argus_0.9.2_x64.exe
-
-**SHA-256**
-
-`839be7cef06f5ce3321eb036329ff177396bd10995528fd63c2571c21d61eb1f`
-
-[下载免安装版 (ARM64) 54.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64.exe)
-
-Argus_0.9.2_arm64.exe
+Argus_0.10.0_x64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64.exe)
 
 **SHA-256**
 
-`0375369c7f4e1148324c49e0c0088f4eb6b1fd41f7a40bdb796fa14bdf45732b`
+`8f7a86405e7ac0cd9d9dcf28151a664c95ab430f9cb5025bc734effc5550e3e4`
+
+[下载免安装版 (ARM64) 34.1 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64.exe)
+
+Argus_0.10.0_arm64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64.exe)
+
+**SHA-256**
+
+`c01023cc7f25c80cca65866da7c79cc55a058b5b081ae99264af95b1e581734e`
 
 ## 安装之后
 
@@ -70,16 +72,17 @@ Argus_0.9.2_arm64.exe
 3. ### 随时呼出
    按 Ctrl+Alt+Esc 显示或隐藏窗口；在“设置 → 权限”开启替换后，Ctrl+Shift+Esc 也会打开 Argus。
 
-## v0.9.2 更新内容
+## v0.10.0 更新内容
 
-[完整更新日志](https://argustask.com/argus/changelog/#v0.9.2)
+[完整更新日志](https://argustask.com/argus/changelog/#v0.10.0)
 
-v0.9.2 新增进程名称旁的标识、数字签名校验、进程页的“分布”视图与任务栏监控的“双排曲线”样式，并改善了滚轮与触控板的滚动手感。本版还降低了部分主板开启内核传感器后整机卡死的风险，并修复了多种任务栏布局下任务栏监控的位置。使用特权服务或 AI 访问时，请先阅读“升级提示”。
+v0.10.0 可以在核心图上为进程选择 CPU 核心，也可以用规则在程序启动时自动应用。进程、服务、启动与连接页新增按字段搜索。桌面监控新增“磁贴”与“矩阵”样式，任务栏监控新增紧凑布局，两个监控都可在独立窗口中边改边看。 本版还支持查看进程的 NPU 利用率、试用社区语言插件和断点续传更新安装包。使用特权服务或从旧版升级时，请先阅读“破坏性变更”和“升级提示”。
 
-新功能 16 · 修复 19
+新功能 19 · 性能 2 · 修复 26
 
 ### 历史版本
 
+- [v0.9.2](https://argustask.com/argus/changelog/#v0.9.2) 2026年12月21日
 - [v0.9.1](https://argustask.com/argus/changelog/#v0.9.1) 2026年12月17日
 - [v0.9.0](https://argustask.com/argus/changelog/#v0.9.0) 2026年12月17日
 - [v0.8.0](https://argustask.com/argus/changelog/#v0.8.0) 2026年12月7日
@@ -104,4 +107,4 @@ v0.9.2 新增进程名称旁的标识、数字签名校验、进程页的“分�
 
 已验证的系统版本、功能差异与权限要求详见[兼容范围](https://argustask.com/docs/dev/guide/hardware-data/#%E7%B3%BB%E7%BB%9F%E5%85%BC%E5%AE%B9%E8%8C%83%E5%9B%B4)。
 
-[SHA256SUMS.txt](https://dl.argustask.com/v0.9.2/SHA256SUMS.txt) [GitHub 源代码](https://github.com/Ray-lea/Argus)
+[SHA256SUMS.txt](https://dl.argustask.com/v0.10.0/SHA256SUMS.txt) [GitHub 源代码](https://github.com/Ray-lea/Argus)

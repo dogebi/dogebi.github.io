@@ -10,11 +10,13 @@ Sustituye al Administrador de tareas `Ctrl` `Shift` `Esc` abre Argus
 
 Argus consulta Windows directamente con Rust y dibuja su ventana mediante la GPU. Procesos, rendimiento, servicios, inicio, conexiones y archivos en uso se reúnen en una interfaz fluida.
 
-[Descargar para Windows](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [Versión portátil y verificaciones](https://argustask.com/argus/es/download/)
+[Descargar para Windows](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [Versión portátil y verificaciones](https://argustask.com/argus/es/download/)
 
-[**v0.9.2** Publicado el 21 dic 2026 · Novedades](https://argustask.com/es/changelog/#v0.9.2)
+[**v0.10.0** Publicado el 27 dic 2026 · Novedades](https://argustask.com/es/changelog/#v0.10.0)
 
-Windows 10 / 11 · x64 · ARM64 · instalador de 15.3 MiB · Código abierto · AGPL-3.0
+Windows 10 / 11 · x64 · ARM64 · instalador de 13.2 MiB · Código abierto · AGPL-3.0
+
+**argustask.com** es el único sitio web oficial, sin otros dominios ni socios de distribución.
 
 Patrocinadores [Ser patrocinador →](mailto:contact@argustask.com)
 
@@ -23,24 +25,22 @@ Patrocinadores [Ser patrocinador →](mailto:contact@argustask.com)
 ## Demostración de la interfaz
 
 - ![La página Procesos pasa de la vista de aplicaciones al árbol de procesos; después, una búsqueda de code deja Visual Studio Code y sus procesos secundarios](https://argustask.com/assets/feature-stills/processes-es-light.svg)![La página Procesos pasa de la vista de aplicaciones al árbol de procesos; después, una búsqueda de code deja Visual Studio Code y sus procesos secundarios](https://argustask.com/assets/feature-stills/processes-es-dark.svg)
-  **Procesos**: vistas por aplicación, árbol de procesos, lista o distribución; buscar, ordenar y finalizar árboles completos. Permite finalizar varios procesos o cambiar su prioridad a la vez, elegir núcleos de CPU e inspeccionar identificadores, módulos e hilos. Junto al nombre se marcan los programas de 32 bits, sin firma o que no responden, y las posibles fugas de recursos.
+  **Procesos**: vistas por aplicación, árbol de procesos, lista o distribución. Permite combinar campos de búsqueda, ordenar por nombre de usuario u otras columnas y finalizar árboles completos. Permite finalizar varios procesos o cambiar su prioridad a la vez, elegir núcleos de CPU e inspeccionar identificadores, módulos e hilos. Junto al nombre se marcan los programas de 32 bits, sin firma o que no responden, y las posibles fugas de recursos.
 - ![La página Rendimiento muestra el uso, la velocidad, la temperatura y la potencia de la CPU, con un gráfico por cada núcleo P y E](https://argustask.com/assets/feature-stills/performance-es-light.svg)![La página Rendimiento muestra el uso, la velocidad, la temperatura y la potencia de la CPU, con un gráfico por cada núcleo P y E](https://argustask.com/assets/feature-stills/performance-es-dark.svg)
-  **Rendimiento**: carga por núcleo, velocidad, temperatura y potencia de la CPU, tráfico de red y detalles de memoria, discos (SMART) y GPU
+  **Rendimiento**: carga por núcleo, velocidad, temperatura y potencia de la CPU, tráfico de red y detalles de memoria, discos (SMART) y GPU, además del uso de la NPU
 - ![En la página Historial se elige 3 días en la lista de intervalos y luego se hace clic en dos periodos del gráfico; debajo aparecen los procesos más ocupados de cada uno](https://argustask.com/assets/feature-stills/history-es-light.svg)![En la página Historial se elige 3 días en la lista de intervalos y luego se hace clic en dos periodos del gráfico; debajo aparecen los procesos más ocupados de cada uno](https://argustask.com/assets/feature-stills/history-es-dark.svg)
   **Historial**: tras elegir un intervalo, al hacer clic en un momento del gráfico se muestran los procesos más ocupados
 - ![Al arrastrar una hoja de cálculo a la ventana, un cuadro de diálogo indica que la utilizan Excel y el Explorador de Windows, y se finaliza uno de ellos](https://argustask.com/assets/feature-stills/files-es-light.svg)![Al arrastrar una hoja de cálculo a la ventana, un cuadro de diálogo indica que la utilizan Excel y el Explorador de Windows, y se finaliza uno de ellos](https://argustask.com/assets/feature-stills/files-es-dark.svg)
   **Archivos en uso**: al arrastrar un archivo o carpeta a la ventana se muestran los procesos que lo utilizan
-- ![Se hace clic con el botón derecho en HandBrake, se establece la prioridad Baja y se activa el modo de eficiencia](https://argustask.com/assets/feature-stills/rules-es-light.svg)![Se hace clic con el botón derecho en HandBrake, se establece la prioridad Baja y se activa el modo de eficiencia](https://argustask.com/assets/feature-stills/rules-es-dark.svg)
-  **Menú contextual**: establecer la prioridad, activar el modo de eficiencia o añadir una regla para cada inicio
 - ![Una búsqueda de 8080 en la página Conexiones encuentra el proceso que escucha en el puerto y el que está conectado a él, y se cierra la conexión](https://argustask.com/assets/feature-stills/ports-es-light.svg)![Una búsqueda de 8080 en la página Conexiones encuentra el proceso que escucha en el puerto y el que está conectado a él, y se cierra la conexión](https://argustask.com/assets/feature-stills/ports-es-dark.svg)
   **Conexiones y puertos**: buscar conexiones y sus procesos por puerto, y cerrarlas
 
 Gire el teléfono para ver el escritorio completo
 
-- Estrellas en GitHub **35k** A fecha de 24 dic
-- Descargas **445.247** Desde GitHub Releases
-- Versiones **14** Desde 16 oct
-- Commits **20** Desde 22 dic
+- Estrellas en GitHub **41k** A fecha de 28 dic
+- Descargas **536.927** Desde GitHub Releases
+- Versiones **15** Desde 16 oct
+- Commits **284** Desde 22 dic
 
 Diseñado para localizar problemas. Las páginas aparecen en decenas de milisegundos y las gráficas siguen el ritmo de la pantalla. Puertos, archivos en uso, I/O por proceso, salud del disco y 30 días de historial, en un solo lugar.
 
@@ -118,10 +118,19 @@ La ruta del programa es la que muestra la tarjeta de Configuración; en la versi
 
 ## En mejora continua
 
-14 versiones desde la primera, publicada el 16 oct 2026. Cada cambio queda registrado.
+15 versiones desde la primera, publicada el 16 oct 2026. Cada cambio queda registrado.
 
-1. [v0.9.2](https://argustask.com/argus/es/changelog/#v0.9.2) 21 dic 2026
+1. [v0.10.0](https://argustask.com/argus/es/changelog/#v0.10.0) 27 dic 2026
    Más reciente
+   La versión v0.10.0 permite elegir los núcleos de CPU de un proceso en el mapa de núcleos y aplicar la selección mediante reglas al iniciar el programa. Procesos, Servicios, Inicio y Conexiones admiten búsquedas por campo. El monitor de escritorio incorpora los estilos «Mosaicos» y «Matriz», y el monitor en la barra de tareas ofrece un diseño compacto. Cada monitor tiene su propia ventana de edición con vista previa en directo. También puede consultar el uso de la NPU por proceso, probar complementos de idioma de la comunidad y reanudar la descarga de actualizaciones. Si utiliza el servicio privilegiado o actualiza desde una versión anterior, lea primero «Cambios incompatibles» y «Notas de actualización».
+   - Agrupación de procesos
+   - Búsqueda por campos
+   - Columnas y valores de recursos
+   - Copiar datos del proceso
+   - Anular la selección
+   - Núcleos de CPU y reglas de procesos
+   Nuevas funciones 19 · Rendimiento 2 · Correcciones 26
+2. [v0.9.2](https://argustask.com/argus/es/changelog/#v0.9.2) 21 dic 2026
    La versión v0.9.2 añade marcas junto a los nombres de los procesos, la comprobación de firmas digitales, la vista «Distribución» en Procesos y el estilo «Curvas en dos filas» del monitor en la barra de tareas, y mejora el desplazamiento con la rueda del ratón y el panel táctil. Esta versión también reduce el riesgo de que el equipo se bloquee por completo al activar los sensores del kernel en algunas placas base, y corrige la posición del monitor en la barra de tareas en varias disposiciones de la barra. Si utiliza el servicio privilegiado o el acceso de IA, lea primero «Notas de actualización».
    - Marcas junto a los nombres
    - Marcas en Historial y en la observación de procesos
@@ -130,22 +139,13 @@ La ruta del programa es la que muestra la tarjeta de Configuración; en la versi
    - Desplazamiento y gestos del panel táctil
    - Teclado en Historial
    Nuevas funciones 16 · Correcciones 19
-2. [v0.9.1](https://argustask.com/argus/es/changelog/#v0.9.1) 17 dic 2026
+3. [v0.9.1](https://argustask.com/argus/es/changelog/#v0.9.1) 17 dic 2026
    Monitor en la barra de tareas nueva: Las versiones recientes de Windows 11 colocan los iconos de notificación y el reloj en la misma zona que los botones de la barra de tareas.
    - Monitor en la barra de tareas nueva
    - Monitor que aparece y desaparece
    - Ejecución como administrador y versión portátil
    - Guardado de preferencias de la interfaz
    Correcciones 4
-3. [v0.9.0](https://argustask.com/argus/es/changelog/#v0.9.0) 17 dic 2026
-   La versión v0.9.0 incorpora vistas detalladas de memoria y GPU en Rendimiento para comparar parámetros de memoria por ranura y consultar las temporizaciones y temperaturas de la memoria en tiempo real, así como los sensores de GPU, las curvas de potencia, el tiempo de reducción de reloj y el enlace PCIe. Los detalles de disco muestran el modo de conexión USB y leen los datos de estado de unidades NVMe en determinadas cajas USB. Procesos añade una ventana para inspeccionar procesos, la selección de núcleos de CPU (conjuntos de CPU) en procesadores híbridos, procesos destacados, descripciones de tareas de subprocesos del navegador y filas para las ventanas de la barra de tareas en la vista «Aplicaciones». Esta versión también incorpora búsqueda en Configuración y Componentes, importación y exportación de ajustes, ocultación del icono de la bandeja, desplazamiento y ajuste arrastrando de la posición del monitor en la barra de tareas, grosor del texto y colores personalizados en los monitores, además de nuevas lecturas y umbrales. La interfaz suma turco, portugués de Brasil, hebreo, ucraniano y árabe, con disposición invertida de derecha a izquierda en hebreo y árabe. El historial y la observación de procesos adoptan un nuevo formato columnar comprimido que reduce de forma notable el uso de disco y memoria y acelera las consultas. Si utiliza el servicio privilegiado o comparte la carpeta del historial con versiones anteriores, lea primero «Notas de actualización». El sitio de documentación (en inglés) explica en detalle el uso de cada función.
-   - Detalles de memoria
-   - Detalles de GPU
-   - Detalles de discos USB y externos
-   - Sensores de Intel y de la placa base
-   - Nombres de dispositivo en Rendimiento
-   - Inspección de procesos
-   Nuevas funciones 23 · Rendimiento 6 · Correcciones 22
 
 [Registro completo](https://argustask.com/argus/es/changelog/) [GitHub Releases](https://github.com/Ray-lea/Argus/releases)
 
@@ -155,8 +155,8 @@ Argus se desarrolla públicamente en GitHub bajo AGPL-3.0. El código, las incid
 
 [Ray-lea / Argus](https://github.com/Ray-lea/Argus) Un administrador de tareas de Windows rápido, moderno y completo
 
-- 34.831 estrellas
-- 1136 bifurcaciones
+- 40.760 estrellas
+- 1322 bifurcaciones
 - AGPL-3.0
 
 - Rust
@@ -169,9 +169,9 @@ Argus se desarrolla públicamente en GitHub bajo AGPL-3.0. El código, las incid
 
 ### Desarrollo continuo
 
-20 commits desde el inicio del desarrollo el 22 dic.
+284 commits desde el inicio del desarrollo el 22 dic.
 
-22 dic 23 dic
+22 dic 28 dic
 
 ### Compilar desde el código fuente
 
@@ -265,6 +265,6 @@ El servicio privilegiado, «Ejecutar como administrador» y los sensores del ker
 
 Gratis y de código abierto. La versión instalada descarga actualizaciones en segundo plano y verifica su firma antes de instalarlas.
 
-[Descargar instalador](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [Versión portátil y verificaciones](https://argustask.com/argus/es/download/)
+[Descargar instalador](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [Versión portátil y verificaciones](https://argustask.com/argus/es/download/)
 
-v0.9.2 · Windows 10 22H2 —compilación 19045— o posterior, incluido Windows 11; arquitecturas x64 y ARM64. · [Documentation](https://argustask.com/en/docs/)
+v0.10.0 · Windows 10 22H2 —compilación 19045— o posterior, incluido Windows 11; arquitecturas x64 y ARM64. · [Documentation](https://argustask.com/en/docs/)

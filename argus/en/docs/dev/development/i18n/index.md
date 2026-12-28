@@ -4,7 +4,7 @@ description: "This page describes the locale catalog structure, how to add, use,
 url: "https://argustask.com/en/docs/dev/development/i18n/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Internationalization
 
@@ -12,11 +12,13 @@ This page describes the locale catalog structure, how to add, use, and validate 
 
 ## [Locale Catalogs](https://argustask.com/en/docs/dev/development/i18n/#locale-catalogs)
 
-The UI, system tray, native errors, and installer share the catalogs in [`locales`](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/locales). `zh-CN` is the source locale; `zh-TW`, `en-US`, `es-ES`, `de-DE`, `ja-JP`, `ko-KR`, `fr-FR`, `ru-RU`, `tr-TR`, `pt-BR`, `he-IL`, `uk-UA`, and `ar-SA` provide translations in the same namespaces.
+The UI, system tray, native errors, and installer share the catalogs in [`locales`](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/locales). `zh-CN` is the source locale; `zh-TW`, `en-US`, `es-ES`, `de-DE`, `ja-JP`, `ko-KR`, `fr-FR`, `ru-RU`, `tr-TR`, `pt-BR`, `he-IL`, `uk-UA`, `ar-SA`, and `it-IT` provide translations in the same namespaces.
 
 User-visible text is maintained across all language directories; logs, panics, and code comments are written in English.
 
-Desktop startup registers embedded resources for every language. A language's UI catalog is parsed lazily on first lookup and reused for subsequent lookups and when switching back.
+Build scripts use `build-support/packed-text.rs` to compress catalogs and embed them in the executable. Languages share one key table and store only strings in table order. `argus-core` embeds `native.json`. `argus-view-logic` embeds the UI files. Add new catalog file names to the list in `crates/argus-view-logic/build.rs`.
+
+The desktop registers UI catalogs at startup. The first lookup for a language decompresses it. Later lookups and switches back to that language reuse its index.
 
 ### [Key Names](https://argustask.com/en/docs/dev/development/i18n/#key-names)
 
@@ -32,7 +34,7 @@ Installer strings live in `installer.json` and are converted into NSIS `LangStri
 
 Changelogs have one file per UI language (`changelog/<locale>.md`), translated entry by entry from Simplified Chinese; section headings are defined in `resources/changelog.json`.
 
-The About page displays the language version compiled into the application. The update dialog prefers the matching translation shipped with that release; if missing, Traditional Chinese falls back to Simplified Chinese, other languages fall back to English, and if English is also missing, Chinese is shown.
+The About page displays the embedded changelog for the current language. Changelogs and license text are stored compressed and decompressed on first use. The update dialog prefers the matching translation supplied with that release. Traditional Chinese falls back to Simplified Chinese. Other languages fall back to English and then Chinese.
 
 Languages for the website and repository README files are maintained separately.
 
@@ -41,7 +43,8 @@ Languages for the website and repository README files are maintained separately.
 When adding new strings, use `locale-keys.mjs` to write all languages at once:
 
 1. Create a strings file: a JSON mapping each new key to text for every language. Prefix keys with the filename, such as `tasks.explorer.note`.
-2. Run `node scripts/locale-keys.mjs add <strings-file>`.
+2. If a new key falls outside the groups in `resources/plugin-policy.json`, classify it in that file first. See [Strings that plugins can replace](https://argustask.com/en/docs/dev/development/i18n/#strings-that-plugins-can-replace).
+3. Run `node scripts/locale-keys.mjs add <strings-file>`.
 
 Strings file conventions:
 
@@ -50,7 +53,7 @@ Strings file conventions:
 
 The command writes the key at the same position in every language file and then runs `pnpm i18n`. Nothing is written if any language is missing; if validation fails, the files are restored.
 
-To remove keys, run `node scripts/locale-keys.mjs remove <key>...` to delete them from all languages.
+To delete keys from every language, run `node scripts/locale-keys.mjs remove <key>…`. First remove entries in `resources/plugin-policy.json` that apply only to those keys, or validation will fail.
 
 Translation rules:
 
@@ -76,6 +79,20 @@ The component library `gpui-component` has its own catalog containing only Engli
 When `catalog::set_locale` sets the UI language, it passes the same language tag to the component library, falling back to English for languages absent from the library's catalog. Text input context menus are built by `widgets::input` using `common.edit` strings and cover all languages.
 
 When using components with built-in labels, pass strings from `locales` as well.
+
+## [Strings that plugins can replace](https://argustask.com/en/docs/dev/development/i18n/#strings-that-plugins-can-replace)
+
+`i18n::text`, `format`, and `format_count` first consult the [language plugin](https://argustask.com/argus/en/docs/dev/development/plugins/), then follow the built-in lookup order in [Key Names](https://argustask.com/en/docs/dev/development/i18n/#key-names). Explicit language lookups through `text_in` and `format_in` bypass plugins.
+
+With a plugin active, `i18n::locale()` returns the fallback language used for changelogs, website links, [system messages](https://argustask.com/en/docs/dev/development/i18n/#system-messages), and built-in component text. The displayed language tag from `i18n::shown_tag()` controls sorting, fonts, and text direction. Code caching translated text should store `i18n::revision()` and rebuild when it changes. The fallback locale alone can stay the same across plugin changes.
+
+`resources/plugin-policy.json` classifies each key as replaceable (`open`) or protected (`protected`). `pnpm i18n` requires a classification for each new key.
+
+- A trailing dot denotes a group of keys. Other entries name one key. The longest matching entry wins.
+- Under the appropriate reason in `protected`, include text for granting access, deleting items, ending processes, running tasks, and reporting trust or privilege status. Include text embedded in these prompts.
+- Add lists split on spaces, such as month names, to `sameWordCount`.
+
+When in doubt, protect the key. Review every use before opening a protected key to plugin translations.
 
 ## [System Messages](https://argustask.com/en/docs/dev/development/i18n/#system-messages)
 
@@ -106,6 +123,7 @@ Locale changes are checked with `pnpm i18n`, and layout is verified with test wi
 - Month counts
 - Consistency between language registrations in the native layer, desktop UI, and installer and the directories in `locales/`
 - Fixed terminology and units across the application and website
+- Classification of each key as replaceable by a language plugin or protected
 
 Han character and language-name checks follow these rules:
 
@@ -133,9 +151,9 @@ To add a new language, make the following changes, where `<tag>` is the locale t
 1. Add translations for all namespaces under `locales/<tag>/` matching `zh-CN`, including the installer font `ArgusFace` in `installer.json` and the 12 `monthNames` in `format.json`.
 2. Add `languageName.<tagWithoutHyphen>` to `common.json` in every language, using the new language's native name. **Settings → Language and appearance → Display language** and the welcome guide list languages from `Locale::ALL` using this name.
 3. Register the language name, changelog title, and section headings in `resources/changelog.json`. Create `changelog/<tag>.md` with entries matching Simplified Chinese, and add the language to the language list at the top of every changelog file.
-4. In `crates/argus-core/src/i18n.rs`, add the variant and its `serde(rename)` tag to `Locale`, and update `ALL`, `tag`, and `catalog` (embedding `native.json`). In the same file, recognize the primary Windows LANGID in `from_langid` and add CLDR cardinal plural rules in `plural`.
-5. Register the desktop catalog with `register!` in `crates/argus-view-logic/src/catalog.rs`.
-6. Embed the language's changelog in `source` in `src-gpui/src/frontend/release_notes.rs`, and map its website language directory in `website_page` in `crates/argus-app/src/commands.rs`. Website languages are maintained separately in `website/src/lib/languages.ts`.
+4. In `crates/argus-core/src/i18n.rs`, add the `Locale` variant and its `serde(rename)` tag. Update `ALL` and `tag`. Recognize the primary language of the Windows LANGID in `from_langid` and add CLDR cardinal plural rules in `plural`.
+5. Add the language to `LANGUAGES` in `build-support/packed-text.rs` in the same order as the `Locale` variants. The build embeds catalogs and changelogs from this list.
+6. Map the language to its changelog in `source` in `src-gpui/src/frontend/release_notes.rs`. Set its website language directory in `website_page` in `crates/argus-app/src/commands.rs`. Website languages are maintained separately in `website/src/lib/languages.ts`.
 7. Map the tag to the uppercase NSIS language name (such as `RUSSIAN`) in `installerLanguages` in `scripts/lib/installer-locales.mjs`, and add `!insertmacro MUI_LANGUAGE` for the same language in `packaging/windows/installer-template.nsi`.
 8. Add the language to the language list in `.github/ISSUE_TEMPLATE/translation.yml`.
 9. Run `pnpm i18n`, then verify layout across all pages with a fixture snapshot; see [Reviewing Window Layout](https://argustask.com/en/docs/dev/development/i18n/#reviewing-window-layout).
@@ -181,7 +199,9 @@ When the UI language is Hebrew or Arabic, the overall layout is mirrored: child 
 
 All three helpers live in `src-gpui/src/frontend/mirror.rs`. Text inside `physical` preserves its original alignment; single-sided borders and rounded corners (`border_l`, `rounded_l`) mirror to the opposite side.
 
-Table rows rendered by the component library itself (when assistive technology reads the window or while dragging columns) position cells by column left offsets and are mirrored within the row by `render_tr` via `Window::mirror_roots_in`. Overview band cards stay left-to-right internally so text sits over the faded earlier portion of the curve while the latest readings remain visible on the right. Left-to-right layouts are unaffected; comparing against English or Chinese screenshots with `compare-shots.mjs` after changes should match pixel for pixel. Settings paths in Hebrew translations use `←` as the separator and straight quotation marks; translations describing screen directions (such as "top-left corner") refer to the mirrored positions.
+When assistive technology reads the window or a user drags a column, the component library draws table rows using each column’s left offset. `render_tr` mirrors them within each row through `Window::mirror_roots_in`. Single-line cell text (`CellText`) calculates its position outside the layout engine and chooses a side based on the interface direction.
+
+Overview band cards remain left-to-right internally. Text sits over the faded, older part of the curve, leaving the latest readings visible on the right. After a change, English or Chinese captures should match pixel for pixel in `compare-shots.mjs`. Hebrew settings paths use `←` and straight quotation marks. Translate directions such as “top-left corner” according to their mirrored positions.
 
 ## [Plurals](https://argustask.com/en/docs/dev/development/i18n/#plurals)
 
@@ -191,12 +211,12 @@ Plural forms are selected from the raw numeric `count` using CLDR cardinal rules
 | --- | --- |
 | Chinese, Japanese, Korean | `other` |
 | English, German, Turkish | `one`, `other` |
-| Spanish, French, Brazilian Portuguese | `one`, `many`, `other` |
+| Spanish, French, Brazilian Portuguese, Italian | `one`, `many`, `other` |
 | Russian, Ukrainian | `one`, `few`, `many`, `other` |
 | Hebrew | `one`, `two`, `other` |
 | Arabic | `zero`, `one`, `two`, `few`, `many`, `other` |
 
-`many` covers exact integer multiples of a million in French, Spanish, and Brazilian Portuguese. Russian and Ukrainian distinguish 1, 2–4, 5–20, and trailing digits such as 21 and 22, using `other` when a fractional part is present.
+`many` covers exact integer multiples of a million in French, Spanish, Brazilian Portuguese, and Italian. Russian and Ukrainian distinguish endings such as 1, 2–4, 5–20, 21, and 22. Fractional values use `other`.
 
 In French, Brazilian Portuguese, Russian, and Ukrainian, `one` covers multiple values, so translations must retain `{count}`.
 
@@ -232,7 +252,7 @@ Shortcut recording captures the virtual key and modifiers from the main window's
 
 ## [Glossary](https://argustask.com/en/docs/dev/development/i18n/#glossary)
 
-This section specifies fixed abbreviations, identifiers, and units. The application, website, and UI demos share the following rules, and READMEs and changelogs follow the same conventions. The machine-readable manifest lives in [`resources/terminology.json`](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/resources/terminology.json), checked by [`terminology.mjs`](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/scripts/lib/terminology.mjs) and wired into `pnpm i18n` and website copy tests.
+This section specifies fixed abbreviations, identifiers, and units. The application, website, and UI demos share the following rules, and READMEs and changelogs follow the same conventions. The machine-readable manifest lives in [`resources/terminology.json`](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/resources/terminology.json), checked by [`terminology.mjs`](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/scripts/lib/terminology.mjs) and wired into `pnpm i18n` and website copy tests.
 
 | Category | Fixed notation |
 | --- | --- |
@@ -262,10 +282,10 @@ Exceptions for full natural-language phrases are recorded by key in `localizedPh
 
 Translations of common UI terms in each language follow `locales/<locale>/` directly and are no longer duplicated manually on this page; full sentences inflect grammatically, buttons use imperative phrasing, and success notices use completed phrasing.
 
-Last updated December 22, 2026
+Last updated December 27, 2026
 
 [Edit on GitHub](https://github.com/Ray-lea/Argus/edit/main/docs-en/development/i18n.md)
 
 ### On this page
 
-[Locale Catalogs](https://argustask.com/en/docs/dev/development/i18n/#locale-catalogs) [Key Names](https://argustask.com/en/docs/dev/development/i18n/#key-names) [Installer Strings](https://argustask.com/en/docs/dev/development/i18n/#installer-strings) [Changelogs](https://argustask.com/en/docs/dev/development/i18n/#changelogs) [Adding Strings](https://argustask.com/en/docs/dev/development/i18n/#adding-strings) [Using Strings in the UI](https://argustask.com/en/docs/dev/development/i18n/#using-strings-in-the-ui) [System Messages](https://argustask.com/en/docs/dev/development/i18n/#system-messages) [Validating Strings](https://argustask.com/en/docs/dev/development/i18n/#validating-strings) [Running Automated Checks](https://argustask.com/en/docs/dev/development/i18n/#running-automated-checks) [Reviewing Window Layout](https://argustask.com/en/docs/dev/development/i18n/#reviewing-window-layout) [Adding a Language](https://argustask.com/en/docs/dev/development/i18n/#adding-a-language) [Interface Language](https://argustask.com/en/docs/dev/development/i18n/#interface-language) [Right-to-Left](https://argustask.com/en/docs/dev/development/i18n/#right-to-left) [Plurals](https://argustask.com/en/docs/dev/development/i18n/#plurals) [Regional Formatting](https://argustask.com/en/docs/dev/development/i18n/#regional-formatting) [Numbers and Dates](https://argustask.com/en/docs/dev/development/i18n/#numbers-and-dates) [History Chart Times](https://argustask.com/en/docs/dev/development/i18n/#history-chart-times) [Input](https://argustask.com/en/docs/dev/development/i18n/#input) [Glossary](https://argustask.com/en/docs/dev/development/i18n/#glossary)
+[Locale Catalogs](https://argustask.com/en/docs/dev/development/i18n/#locale-catalogs) [Key Names](https://argustask.com/en/docs/dev/development/i18n/#key-names) [Installer Strings](https://argustask.com/en/docs/dev/development/i18n/#installer-strings) [Changelogs](https://argustask.com/en/docs/dev/development/i18n/#changelogs) [Adding Strings](https://argustask.com/en/docs/dev/development/i18n/#adding-strings) [Using Strings in the UI](https://argustask.com/en/docs/dev/development/i18n/#using-strings-in-the-ui) [Strings that plugins can replace](https://argustask.com/en/docs/dev/development/i18n/#strings-that-plugins-can-replace) [System Messages](https://argustask.com/en/docs/dev/development/i18n/#system-messages) [Validating Strings](https://argustask.com/en/docs/dev/development/i18n/#validating-strings) [Running Automated Checks](https://argustask.com/en/docs/dev/development/i18n/#running-automated-checks) [Reviewing Window Layout](https://argustask.com/en/docs/dev/development/i18n/#reviewing-window-layout) [Adding a Language](https://argustask.com/en/docs/dev/development/i18n/#adding-a-language) [Interface Language](https://argustask.com/en/docs/dev/development/i18n/#interface-language) [Right-to-Left](https://argustask.com/en/docs/dev/development/i18n/#right-to-left) [Plurals](https://argustask.com/en/docs/dev/development/i18n/#plurals) [Regional Formatting](https://argustask.com/en/docs/dev/development/i18n/#regional-formatting) [Numbers and Dates](https://argustask.com/en/docs/dev/development/i18n/#numbers-and-dates) [History Chart Times](https://argustask.com/en/docs/dev/development/i18n/#history-chart-times) [Input](https://argustask.com/en/docs/dev/development/i18n/#input) [Glossary](https://argustask.com/en/docs/dev/development/i18n/#glossary)

@@ -4,7 +4,7 @@ description: "This page describes how the global shortcut is registered and reco
 url: "https://argustask.com/en/docs/dev/design/hotkey/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Global shortcut
 
@@ -12,11 +12,11 @@ This page describes how the global shortcut is registered and recorded, along wi
 
 ## [Recording and registration](https://argustask.com/en/docs/dev/design/hotkey/#recording-and-registration)
 
-The Windows host calls `RegisterHotKey` on the main window to register the show/hide combination and receives notifications via `WM_HOTKEY`. The host and settings page share [Key and reserved combinations table](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/resources/hotkey-table.json) and [Validation test cases](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/src-gpui/tests/hotkey-cases.json).
+The Windows host registers the show/hide combination on the main window via `RegisterHotKey` and receives `WM_HOTKEY` notifications. The host and settings page share the [table of keys and reserved combinations](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/resources/hotkey-table.json), the parsing and rejection rules in `hotkey.rs` and the [validation cases](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/src-gpui/tests/hotkey-cases.json). Only the settings page prompts for confirmation.
 
-[`hotkey.rs`](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/src-gpui/src/hotkey.rs) translates primary keys from the shared table into Windows virtual-key codes and decides when to register or unregister; [`shell/hotkey.rs`](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/src-gpui/src/shell/hotkey.rs) registers them on the main window with `MOD_NOREPEAT`. When changing combinations, the new combination is registered first, and the old one is unregistered only after saving settings succeeds; if saving fails, the new registration is rolled back. At startup, the saved combination is restored from settings.
+[`hotkey.rs`](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/src-gpui/src/hotkey.rs) checks whether the combination is allowed, converts the table's primary key to a Windows virtual-key code and decides when to register or unregister. [`shell/hotkey.rs`](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/src-gpui/src/shell/hotkey.rs) registers it on the main window with `MOD_NOREPEAT`. Argus registers a new combination before saving the settings. It releases the old registration on success or rolls back the new one on failure. Startup restores the saved combination.
 
-The settings page passes GPUI key names, current-layout characters, and modifiers to [`Recording`](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/src-gpui/src/frontend/recorder.rs), which maps them to primary keys in the shared table. Left and right modifiers share flags. Modifiers are pressed before the primary key, and releasing the primary key commits the combination.
+The settings page passes GPUI key names, current-layout characters, and modifiers to [`Recording`](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/src-gpui/src/frontend/recorder.rs), which maps them to primary keys in the shared table. Left and right modifiers share flags. Modifiers are pressed before the primary key, and releasing the primary key commits the combination.
 
 During recording, the existing shortcut is suspended and key auto-repeat is ignored. Holding only modifier keys for 1.5 seconds shows a hint that the primary key may already be claimed by another program. Registration resumes when recording finishes or is canceled; the host also resumes registration if the window hides or suspension reaches 60 seconds.
 
@@ -38,7 +38,7 @@ The following findings were measured on Windows 11 (build 26300). Tests injected
 
 Shift+A, Ctrl+C, Ctrl+1, Alt+Space, and Alt+PrintScreen all register successfully. Alt+F4, Alt+Tab, Ctrl+Esc, Ctrl+Shift+Esc, unmodified F12, and most Win+letter combinations return `ERROR_HOTKEY_ALREADY_REGISTERED`.
 
-Last updated December 22, 2026
+Last updated December 27, 2026
 
 [Edit on GitHub](https://github.com/Ray-lea/Argus/edit/main/docs-en/design/hotkey.md)
 

@@ -6,7 +6,7 @@ url: "https://argustask.com/en/docs/dev/architecture/core/operations/"
 
 /
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # System operations
 
@@ -21,7 +21,7 @@ Failures are returned as unlocalized structured `ActionError` values and transla
 - End a process or process tree
 - Set priority
 - Set I/O priority (`ProcessIoPriority`, very low, low, and normal only) and memory priority (`ProcessMemoryPriority`)
-- Set CPU sets (`SetProcessDefaultCpuSets`) on hybrid processors: all cores, P-cores only, or E-cores only; unavailable on other processors, and combinations set by other programs (`Custom`) cannot be set
+- Set [available cores](https://argustask.com/en/docs/dev/architecture/core/operations/#available-cores) with CPU Sets and CPU affinity
 - Toggle efficiency mode (EcoQoS plus low priority, matching Windows Task Manager)
 - Suspend and resume a process (calling `NtSuspendProcess` / `NtResumeProcess` once and waiting up to 250 ms to confirm thread state)
 
@@ -30,6 +30,19 @@ Operations are rejected in the following cases:
 - Ending and suspending block critical system processes.
 - Suspending also rejects `dwm.exe` and the Argus privileged service.
 - Processes frozen by Windows (`IsFrozen` in `PROCESS_EXTENDED_BASIC_INFORMATION`, such as background packaged apps) are rejected for both suspend and resume.
+
+### [Available cores](https://argustask.com/en/docs/dev/architecture/core/operations/#available-cores)
+
+`set_cores` applies `CoreChange` to the process's default CPU Sets (`SetProcessDefaultCpuSets`) and affinity, then reads back the resulting `CoreLimits`. Omitting an item leaves that setting unchanged. An explicit empty item removes the restriction. `Processors` represents the selection with one mask per processor group. An empty selection means unrestricted.
+
+Validation rejects affinity spanning multiple groups and requests for nonexistent logical processors. Windows reports success even for nonexistent CPU Set IDs, so Argus validates the request before applying it.
+
+- Single-group systems use `SetProcessAffinityMask`. On multi-group systems `NtSetInformationProcess(ProcessAffinityMask)` receives a `GROUP_AFFINITY` to allow choosing another group.
+- Setting affinity confines the process to one group. Removing that restriction restores all processors in that group. Other groups become available again on process restart.
+- A job object's restrictions can leave affinity unchanged even when `SetProcessAffinityMask` succeeds. The UI compares the requested and actual cores to report the effective limits.
+- When both restrictions apply, threads run on their intersection. An empty intersection gives affinity precedence.
+
+Setting CPU Sets requires `PROCESS_SET_LIMITED_INFORMATION`. Affinity requires `PROCESS_SET_INFORMATION`.
 
 ### [Memory dumps](https://argustask.com/en/docs/dev/architecture/core/operations/#memory-dumps)
 
@@ -49,7 +62,11 @@ Before launching, the target process instance is opened and verified with full a
 
 ### [Automatic rules](https://argustask.com/en/docs/dev/architecture/core/operations/#automatic-rules)
 
-`rules.rs` is the rule engine: it matches by executable name, applies once when a new process appears, and shrinks the seen-instance set after process bursts. `apply_with` lets the host's background thread choose either the local or service executor; when no valid rules are enabled, the host uses an atomic flag to skip per-cycle target construction and worker wakeups. Rules are re-evaluated when rules or privilege sources change, and the engine tracks applied, access-denied, and other failure counts separately.
+`rules.rs` matches executable names, applies rules once to each new process and shrinks the set of seen instances after process bursts. `apply_with` lets the host's background thread choose the local or service executor. When no valid rules are enabled, an atomic flag skips per-cycle target construction and worker wakeups. Changes to rules or privilege sources trigger re-evaluation. The engine counts successful, constrained, access-denied and other failed operations separately.
+
+Rules apply efficiency mode, CPU priority, I/O priority, memory priority and CPU cores in that order. Each step verifies the process instance. A failed step leaves subsequent actions eligible.
+
+`rules/cores.rs` records selections in `CoreChoice` by meaning. These include performance, efficiency or low-power efficiency cores, a large cache, an L3 cache by ordinal or a processor group. At execution time they resolve to logical processors on the current CPU. Individual selections also store the processor name and logical processor count. Both must match. If the target group is absent, the rule skips only the core setting. An unrecognized value, such as one from a newer version, means “No change” and leaves the other settings in the file usable.
 
 ## [Services, startup items, and sessions](https://argustask.com/en/docs/dev/architecture/core/operations/#services-startup-items-and-sessions)
 
@@ -68,6 +85,8 @@ When the registry value differs from the SCM's current value, the list shows the
 ### [Startup items](https://argustask.com/en/docs/dev/architecture/core/operations/#startup-items)
 
 `startup.rs`, `startup/packaged.rs`, and `startup/scheduled.rs` read four kinds of startup items: registry Run keys, Startup folders (resolving `.lnk` shortcuts), current-account packaged app startup tasks, and non-system scheduled tasks with logon, boot, or time triggers. The list displays the program name, packaged app localized name, or script task name while preserving the original entry identifier or task path; a scheduled task's `triggers` keeps the trigger types (boot, logon, time, daily, weekly, monthly) for display in the UI and AI access.
+
+A Run command retains up to the Windows command-line limit of 32,767 characters. Values larger than 4 MiB display only their name. For unquoted commands Argus follows `CreateProcess` by trying each prefix ending before a space as the executable name, up to 260 characters.
 
 `startup/scheduled.rs` traverses the Task Scheduler folder tree via `ITaskService` with standard permissions, skipping the `\Microsoft\Windows` tree and tasks under `\Microsoft` that run Windows system components. It keeps only tasks with at least one enabled logon (`TASK_TRIGGER_LOGON`), boot (`TASK_TRIGGER_BOOT`), or time (`TASK_TRIGGER_TIME`, `TASK_TRIGGER_DAILY`, and so on) trigger and an executable action. Current user, all users, SYSTEM, and other users are distinguished by principal and trigger scope.
 
@@ -99,10 +118,10 @@ Argus's own session is signed out last using `ExitWindowsEx`; other sessions are
 
 `handles.rs` enumerates system File handles on demand, duplicating each handle and querying its type and name via `NtQueryObject`. Files are matched by file ID (including hard links), and directories and their descendants are matched on path boundaries. Enumeration runs only in a helper process and streams progress and matches; `HandleSummary` returns structured `HandleScanIssue` and `HandleFailure` values rather than pre-translating text in the collector or service process.
 
-Last updated December 22, 2026
+Last updated December 27, 2026
 
 [Edit on GitHub](https://github.com/Ray-lea/Argus/edit/main/docs-en/architecture/core/operations.md)
 
 ### On this page
 
-[Process actions](https://argustask.com/en/docs/dev/architecture/core/operations/#process-actions) [Memory dumps](https://argustask.com/en/docs/dev/architecture/core/operations/#memory-dumps) [Just-in-time debugger](https://argustask.com/en/docs/dev/architecture/core/operations/#just-in-time-debugger) [Automatic rules](https://argustask.com/en/docs/dev/architecture/core/operations/#automatic-rules) [Services, startup items, and sessions](https://argustask.com/en/docs/dev/architecture/core/operations/#services-startup-items-and-sessions) [Services](https://argustask.com/en/docs/dev/architecture/core/operations/#services) [Startup items](https://argustask.com/en/docs/dev/architecture/core/operations/#startup-items) [User sessions](https://argustask.com/en/docs/dev/architecture/core/operations/#user-sessions) [File locks](https://argustask.com/en/docs/dev/architecture/core/operations/#file-locks)
+[Process actions](https://argustask.com/en/docs/dev/architecture/core/operations/#process-actions) [Available cores](https://argustask.com/en/docs/dev/architecture/core/operations/#available-cores) [Memory dumps](https://argustask.com/en/docs/dev/architecture/core/operations/#memory-dumps) [Just-in-time debugger](https://argustask.com/en/docs/dev/architecture/core/operations/#just-in-time-debugger) [Automatic rules](https://argustask.com/en/docs/dev/architecture/core/operations/#automatic-rules) [Services, startup items, and sessions](https://argustask.com/en/docs/dev/architecture/core/operations/#services-startup-items-and-sessions) [Services](https://argustask.com/en/docs/dev/architecture/core/operations/#services) [Startup items](https://argustask.com/en/docs/dev/architecture/core/operations/#startup-items) [User sessions](https://argustask.com/en/docs/dev/architecture/core/operations/#user-sessions) [File locks](https://argustask.com/en/docs/dev/architecture/core/operations/#file-locks)

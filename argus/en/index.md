@@ -10,11 +10,13 @@ Replaces Task Manager `Ctrl` `Shift` `Esc` opens Argus
 
 Argus reads Windows directly in Rust and draws its window on the GPU. Processes, performance, services, startup apps, network connections and file locks share one fluid window.
 
-[Download for Windows](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [Portable and checksums](https://argustask.com/argus/en/download/)
+[Download for Windows](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [Portable and checksums](https://argustask.com/argus/en/download/)
 
-[**v0.9.2** Released Dec 21, 2026 · What's new](https://argustask.com/en/changelog/#v0.9.2)
+[**v0.10.0** Released Dec 27, 2026 · What's new](https://argustask.com/en/changelog/#v0.10.0)
 
-Windows 10 / 11 · x64 · ARM64 · installer 15.3 MiB · Open source · AGPL-3.0
+Windows 10 / 11 · x64 · ARM64 · installer 13.2 MiB · Open source · AGPL-3.0
+
+**argustask.com** is the only official website, with no other domains or distribution partners.
 
 Sponsors [Become a sponsor →](mailto:contact@argustask.com)
 
@@ -23,24 +25,22 @@ Sponsors [Become a sponsor →](mailto:contact@argustask.com)
 ## Interface demo
 
 - ![The Processes page switches from the apps view to the process tree; a search for code then leaves Visual Studio Code and its child processes](https://argustask.com/assets/feature-stills/processes-en-light.svg)![The Processes page switches from the apps view to the process tree; a search for code then leaves Visual Studio Code and its child processes](https://argustask.com/assets/feature-stills/processes-en-dark.svg)
-  **Processes**: browse by app, process tree, list, or distribution; search, sort, and end a whole tree. Select multiple processes to end them or change priority together, choose CPU cores, and inspect handles, modules, and threads. Badges next to names mark 32-bit, unsigned, and unresponsive programs and suspected resource leaks.
+  **Processes**: browse by app, process tree, list, or distribution. Combine search fields, sort by user name or other columns and end a whole tree. Select multiple processes to end them or change priority together, choose CPU cores, and inspect handles, modules, and threads. Badges next to names mark 32-bit, unsigned, and unresponsive programs and suspected resource leaks.
 - ![The Performance page shows CPU utilization, speed, temperature, and power, with a chart for each P-core and E-core](https://argustask.com/assets/feature-stills/performance-en-light.svg)![The Performance page shows CPU utilization, speed, temperature, and power, with a chart for each P-core and E-core](https://argustask.com/assets/feature-stills/performance-en-dark.svg)
-  **Performance**: per-core CPU load, speed, temperature, and power, network throughput, plus memory, disk (SMART), and GPU details
+  **Performance**: per-core CPU load, speed, temperature and power, network throughput, NPU usage and details for memory, disks (SMART) and GPUs
 - ![On the History page, 3 days is chosen from the time range list, then two periods on the chart are clicked in turn, and the busiest processes in each are listed below](https://argustask.com/assets/feature-stills/history-en-light.svg)![On the History page, 3 days is chosen from the time range list, then two periods on the chart are clicked in turn, and the busiest processes in each are listed below](https://argustask.com/assets/feature-stills/history-en-dark.svg)
   **History**: choose a time range and click any moment on the chart to see the busiest processes at that time
 - ![A spreadsheet is dropped onto the window; a dialog lists Excel and Windows Explorer as using it, and one of them is ended](https://argustask.com/assets/feature-stills/files-en-light.svg)![A spreadsheet is dropped onto the window; a dialog lists Excel and Windows Explorer as using it, and one of them is ended](https://argustask.com/assets/feature-stills/files-en-dark.svg)
   **File locks**: drop a file or folder onto the window to list the processes using it
-- ![HandBrake is right-clicked, its priority is set to Low, and then Efficiency mode is turned on](https://argustask.com/assets/feature-stills/rules-en-light.svg)![HandBrake is right-clicked, its priority is set to Low, and then Efficiency mode is turned on](https://argustask.com/assets/feature-stills/rules-en-dark.svg)
-  **Context menu**: set priority, turn on Efficiency mode, or add a rule that applies at every start
 - ![A search for 8080 on the Connections page finds the process listening on the port and the one connected to it, and the connection is closed](https://argustask.com/assets/feature-stills/ports-en-light.svg)![A search for 8080 on the Connections page finds the process listening on the port and the one connected to it, and the connection is closed](https://argustask.com/assets/feature-stills/ports-en-dark.svg)
   **Connections and ports**: find connections and their processes by port, and close them
 
 Turn your phone sideways to see the full desktop
 
-- GitHub stars **35k** As of Dec 24
-- Downloads **445,247** From GitHub Releases
-- Releases **14** Since Oct 16
-- Commits **20** Since Dec 22
+- GitHub stars **41k** As of Dec 28
+- Downloads **536,927** From GitHub Releases
+- Releases **15** Since Oct 16
+- Commits **284** Since Dec 22
 
 Made for finding what is wrong. Pages appear within tens of milliseconds and curves move with the display; ports, file locks, per-process disk I/O, disk health and 30 days of history are available in one place.
 
@@ -118,10 +118,19 @@ The program path is the one shown on the settings card; for the portable version
 
 ## Always improving
 
-14 releases since the first on Oct 16, 2026. Every change is recorded in the changelog.
+15 releases since the first on Oct 16, 2026. Every change is recorded in the changelog.
 
-1. [v0.9.2](https://argustask.com/argus/en/changelog/#v0.9.2) Dec 21, 2026
+1. [v0.10.0](https://argustask.com/argus/en/changelog/#v0.10.0) Dec 27, 2026
    Latest
+   v0.10.0 lets you pick CPU cores for a process on a core map and apply the selection automatically when a program starts. You can search by field in Processes, Services, Startup and Connections. The desktop monitor adds “Tiles” and “Matrix” styles, and the taskbar monitor adds a compact layout. Each monitor now has its own editor with a live preview. You can also view NPU usage by process, try community language plugins and resume interrupted update downloads. If you use the privileged service or are upgrading from an earlier version, read “Breaking changes” and “Upgrading” first.
+   - Process grouping
+   - Search by field
+   - Process columns and resource values
+   - Copying process details
+   - Deselecting a row
+   - CPU cores and process rules
+   Features 19 · Performance 2 · Fixes 26
+2. [v0.9.2](https://argustask.com/argus/en/changelog/#v0.9.2) Dec 21, 2026
    v0.9.2 adds marks beside process names, digital signature verification, the “Distribution” view on Processes and the “Two-row curves” style for the taskbar monitor, and makes mouse wheel and touchpad scrolling feel better. This release also lowers the risk of a full system freeze after turning on kernel sensors on some motherboards, and fixes the taskbar monitor's position on several taskbar layouts. If you use the privileged service or AI access, read “Upgrading” first.
    - Marks beside process names
    - Marks in History and process observation
@@ -130,22 +139,13 @@ The program path is the one shown on the settings card; for the portable version
    - Scrolling and touchpad gestures
    - Keyboard use on History
    Features 16 · Fixes 19
-2. [v0.9.1](https://argustask.com/argus/en/changelog/#v0.9.1) Dec 17, 2026
+3. [v0.9.1](https://argustask.com/argus/en/changelog/#v0.9.1) Dec 17, 2026
    Taskbar monitor on the newer taskbar: Newer Windows 11 builds place the notification icons and the clock in the same area as the taskbar buttons.
    - Taskbar monitor on the newer taskbar
    - Taskbar monitor appearing and disappearing
    - Run as administrator and the portable version
    - Saving interface preferences
    Fixes 4
-3. [v0.9.0](https://argustask.com/argus/en/changelog/#v0.9.0) Dec 17, 2026
-   v0.9.0 adds memory and GPU details on Performance to compare memory specifications by slot and view live memory timings and temperatures, alongside GPU sensors, power curves, clock slowdown time and PCIe link status. Disk details now report USB connection modes and NVMe drive health inside supported USB enclosures. Processes adds a process inspector window, CPU core (CPU Set) assignment on hybrid processors, featured processes and task descriptions for browser subprocesses, and lists taskbar windows in the Apps view. This release also adds search on Settings and Components, settings import and export, an option to hide the tray icon, taskbar monitor offsets with drag positioning, font weight and custom colors for monitors, additional monitor readings and thresholds, and Turkish, Brazilian Portuguese, Hebrew, Ukrainian and Arabic interfaces (with right-to-left mirrored layouts for Hebrew and Arabic). History and process observation now use a columnar compressed format that greatly reduces disk and memory usage and speeds up queries. Read “Upgrading” first if using the privileged service or sharing a history folder with an older version. Visit the documentation site for detailed usage of each feature.
-   - Memory details
-   - GPU details
-   - USB and external disk details
-   - Intel and motherboard sensors
-   - Device names on Performance
-   - Process inspector
-   Features 23 · Performance 6 · Fixes 22
 
 [Full changelog](https://argustask.com/argus/en/changelog/) [GitHub Releases](https://github.com/Ray-lea/Argus/releases)
 
@@ -155,8 +155,8 @@ Argus is developed in the open on GitHub under AGPL-3.0. Code, issues and releas
 
 [Ray-lea / Argus](https://github.com/Ray-lea/Argus) A fast, modern, information-rich Windows task manager
 
-- 34,831 stars
-- 1,136 forks
+- 40,760 stars
+- 1,322 forks
 - AGPL-3.0
 
 - Rust
@@ -169,9 +169,9 @@ Argus is developed in the open on GitHub under AGPL-3.0. Code, issues and releas
 
 ### Built in the open
 
-20 commits since development began on Dec 22.
+284 commits since development began on Dec 22.
 
-Dec 22 Dec 23
+Dec 22 Dec 28
 
 ### Build from source
 
@@ -265,6 +265,6 @@ The privileged service, “Run as administrator” and kernel sensors run as SYS
 
 Free and open source. The installer downloads updates in the background and verifies each signature before installing.
 
-[Download installer](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [Portable and checksums](https://argustask.com/argus/en/download/)
+[Download installer](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [Portable and checksums](https://argustask.com/argus/en/download/)
 
-v0.9.2 · Windows 10 version 22H2 (build 19045) or later, including Windows 11 (x64 and ARM64) · [Documentation](https://argustask.com/argus/en/docs/)
+v0.10.0 · Windows 10 version 22H2 (build 19045) or later, including Windows 11 (x64 and ARM64) · [Documentation](https://argustask.com/argus/en/docs/)

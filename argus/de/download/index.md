@@ -8,10 +8,12 @@ url: "https://argustask.com/de/download/"
 
 Ein kostenloser Open-Source-Task-Manager für Windows, verfügbar als Installationsprogramm oder portable ausführbare Datei.
 
-- [v0.9.2](https://github.com/Ray-lea/Argus/releases/tag/v0.9.2)
-- Veröffentlicht 21. Dez. 2026
+- [v0.10.0](https://github.com/Ray-lea/Argus/releases/tag/v0.10.0)
+- Veröffentlicht 27. Dez. 2026
 - Windows 10 / 11 · x64 · ARM64
 - AGPL-3.0
+
+**argustask.com** ist die einzige offizielle Website, ohne weitere Domains oder Vertriebspartner.
 
 ## Installationspaket
 
@@ -21,21 +23,21 @@ Empfohlen
 - Startmenüverknüpfung, Deinstallation über Windows-Einstellungen
 - Updates in der Anwendung, Downloads im Hintergrund
 
-[Installationspaket herunterladen (x64) 15.3 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe)
+[Installationspaket herunterladen (x64) 13.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
-Argus_0.9.2_x64-setup.exe
-
-**SHA-256**
-
-`4a8300aa0024393802b7b45d343e3532ed9e901860906a0e5ab1279aa2fbbb38`
-
-[Installationspaket herunterladen (ARM64) 13.1 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64-setup.exe)
-
-Argus_0.9.2_arm64-setup.exe
+Argus_0.10.0_x64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
 **SHA-256**
 
-`7f093c6cca01d2ad90fedd7d7747d1cec885ff68b370a531422f794ffde9d596`
+`872e909567c4fe0d533a418aaf01860f4d293fd4fda1b6b18d30473e6765a82d`
+
+[Installationspaket herunterladen (ARM64) 12.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+Argus_0.10.0_arm64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+**SHA-256**
+
+`c6a71861e90906eeed46529c2225ba5aa342fd90136a409d16c00559747ef157`
 
 ## Portable Version
 
@@ -43,21 +45,21 @@ Argus_0.9.2_arm64-setup.exe
 - Gemeinsame Einstellungen und Verlauf mit der installierten Version
 - Hinweise auf neue Versionen; manuelle Aktualisierung
 
-[Portable Version herunterladen (x64) 60.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64.exe)
+[Portable Version herunterladen (x64) 40.8 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64.exe)
 
-Argus_0.9.2_x64.exe
-
-**SHA-256**
-
-`839be7cef06f5ce3321eb036329ff177396bd10995528fd63c2571c21d61eb1f`
-
-[Portable Version herunterladen (ARM64) 54.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64.exe)
-
-Argus_0.9.2_arm64.exe
+Argus_0.10.0_x64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64.exe)
 
 **SHA-256**
 
-`0375369c7f4e1148324c49e0c0088f4eb6b1fd41f7a40bdb796fa14bdf45732b`
+`8f7a86405e7ac0cd9d9dcf28151a664c95ab430f9cb5025bc734effc5550e3e4`
+
+[Portable Version herunterladen (ARM64) 34.1 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64.exe)
+
+Argus_0.10.0_arm64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64.exe)
+
+**SHA-256**
+
+`c01023cc7f25c80cca65866da7c79cc55a058b5b081ae99264af95b1e581734e`
 
 ## Nach der Installation
 
@@ -70,16 +72,17 @@ In wenigen Schritten jederzeit per Tastenkürzel erreichbar.
 3. ### Jederzeit öffnen
    Ctrl+Alt+Esc zeigt oder verbirgt das Fenster. Mit aktivierter Ersetzung unter Einstellungen → Berechtigungen öffnet auch Ctrl+Shift+Esc Argus.
 
-## v0.9.2 Neuerungen
+## v0.10.0 Neuerungen
 
-[Vollständiges Änderungsprotokoll](https://argustask.com/argus/de/changelog/#v0.9.2)
+[Vollständiges Änderungsprotokoll](https://argustask.com/argus/de/changelog/#v0.10.0)
 
-Version v0.9.2 ergänzt Kennzeichen neben Prozessnamen, die Prüfung digitaler Signaturen, die Ansicht „Verteilung“ auf der Prozessseite und den Stil „Zweizeilige Kurven“ für die Taskleistenanzeige und verbessert das Scrollgefühl mit Mausrad und Touchpad. Außerdem senkt diese Version auf einigen Motherboards das Risiko, dass der gesamte Rechner nach dem Einschalten der Kernelsensoren einfriert, und korrigiert die Position der Taskleistenanzeige bei verschiedenen Taskleisten-Layouts. Wenn Sie den privilegierten Dienst oder den KI-Zugriff verwenden, lesen Sie zuerst „Hinweise zur Aktualisierung“.
+In v0.10.0 können Sie CPU-Kerne für einen Prozess in der Kernübersicht auswählen und die Zuweisung beim Programmstart automatisch per Regel anwenden. In Prozesse, Dienste, Autostart und Verbindungen können Sie nach Feldern suchen. Die Desktopanzeige bietet die neuen Stile „Kacheln“ und „Matrix“, die Taskleistenanzeige ein kompaktes Layout. Beide Anzeigen haben ein eigenes Bearbeitungsfenster mit Livevorschau. Diese Version zeigt auch die NPU-Auslastung je Prozess an. Sie können Sprach-Plug-ins aus der Community ausprobieren und unterbrochene Update-Downloads fortsetzen. Wenn Sie den privilegierten Dienst verwenden oder von einer älteren Version wechseln, lesen Sie bitte zuerst „Inkompatible Änderungen“ und „Hinweise zur Aktualisierung“.
 
-Neue Funktionen 16 · Fehlerbehebungen 19
+Neue Funktionen 19 · Leistung 2 · Fehlerbehebungen 26
 
 ### Frühere Versionen
 
+- [v0.9.2](https://argustask.com/argus/de/changelog/#v0.9.2) 21. Dez. 2026
 - [v0.9.1](https://argustask.com/argus/de/changelog/#v0.9.1) 17. Dez. 2026
 - [v0.9.0](https://argustask.com/argus/de/changelog/#v0.9.0) 17. Dez. 2026
 - [v0.8.0](https://argustask.com/argus/de/changelog/#v0.8.0) 7. Dez. 2026
@@ -104,4 +107,4 @@ Frühere Versionen sind auf GitHub verfügbar.
 
 Geprüfte Windows-Versionen, Funktionsunterschiede und erforderliche Berechtigungen beschreibt die [Kompatibilitätsübersicht](https://argustask.com/en/docs/dev/guide/hardware-data/#system-compatibility) auf Englisch.
 
-[SHA256SUMS.txt](https://dl.argustask.com/v0.9.2/SHA256SUMS.txt) [Quellcode auf GitHub](https://github.com/Ray-lea/Argus)
+[SHA256SUMS.txt](https://dl.argustask.com/v0.10.0/SHA256SUMS.txt) [Quellcode auf GitHub](https://github.com/Ray-lea/Argus)

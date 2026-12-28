@@ -8,10 +8,12 @@ url: "https://argustask.com/ru/download/"
 
 Бесплатный диспетчер задач с открытым исходным кодом для Windows, доступный в виде установщика и портативного файла.
 
-- [v0.9.2](https://github.com/Ray-lea/Argus/releases/tag/v0.9.2)
-- Опубликовано 21 дек. 2026 г.
+- [v0.10.0](https://github.com/Ray-lea/Argus/releases/tag/v0.10.0)
+- Опубликовано 27 дек. 2026 г.
 - Windows 10 / 11 · x64 · ARM64
 - AGPL-3.0
+
+Официальный сайт — только **argustask.com**. Других доменов и дистрибьюторов нет.
 
 ## Установщик
 
@@ -21,21 +23,21 @@ url: "https://argustask.com/ru/download/"
 - Ярлык в меню «Пуск», удаление через параметры Windows
 - Обновления из приложения с фоновой загрузкой
 
-[Скачать установщик (x64) 15.3 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe)
+[Скачать установщик (x64) 13.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
-Argus_0.9.2_x64-setup.exe
-
-**SHA-256**
-
-`4a8300aa0024393802b7b45d343e3532ed9e901860906a0e5ab1279aa2fbbb38`
-
-[Скачать установщик (ARM64) 13.1 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64-setup.exe)
-
-Argus_0.9.2_arm64-setup.exe
+Argus_0.10.0_x64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
 **SHA-256**
 
-`7f093c6cca01d2ad90fedd7d7747d1cec885ff68b370a531422f794ffde9d596`
+`872e909567c4fe0d533a418aaf01860f4d293fd4fda1b6b18d30473e6765a82d`
+
+[Скачать установщик (ARM64) 12.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+Argus_0.10.0_arm64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+**SHA-256**
+
+`c6a71861e90906eeed46529c2225ba5aa342fd90136a409d16c00559747ef157`
 
 ## Портативная версия
 
@@ -43,21 +45,21 @@ Argus_0.9.2_arm64-setup.exe
 - Общие настройки и история с установленной версией
 - Уведомляет о новых версиях; обновляется вручную
 
-[Скачать портативную версию (x64) 60.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64.exe)
+[Скачать портативную версию (x64) 40.8 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64.exe)
 
-Argus_0.9.2_x64.exe
-
-**SHA-256**
-
-`839be7cef06f5ce3321eb036329ff177396bd10995528fd63c2571c21d61eb1f`
-
-[Скачать портативную версию (ARM64) 54.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64.exe)
-
-Argus_0.9.2_arm64.exe
+Argus_0.10.0_x64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64.exe)
 
 **SHA-256**
 
-`0375369c7f4e1148324c49e0c0088f4eb6b1fd41f7a40bdb796fa14bdf45732b`
+`8f7a86405e7ac0cd9d9dcf28151a664c95ab430f9cb5025bc734effc5550e3e4`
+
+[Скачать портативную версию (ARM64) 34.1 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64.exe)
+
+Argus_0.10.0_arm64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64.exe)
+
+**SHA-256**
+
+`c01023cc7f25c80cca65866da7c79cc55a058b5b081ae99264af95b1e581734e`
 
 ## После установки
 
@@ -70,16 +72,17 @@ Argus_0.9.2_arm64.exe
 3. ### Открывайте в любой момент
    Ctrl+Alt+Esc показывает или скрывает окно. После включения замены в Параметры → Разрешения Argus открывается и по Ctrl+Shift+Esc.
 
-## v0.9.2 Что нового
+## v0.10.0 Что нового
 
-[Полная история изменений](https://argustask.com/argus/ru/changelog/#v0.9.2)
+[Полная история изменений](https://argustask.com/argus/ru/changelog/#v0.10.0)
 
-В версии v0.9.2 добавлены метки рядом с именами процессов, проверка цифровой подписи, представление «Распределение» на странице «Процессы» и стиль «Кривые в две строки» для монитора на панели задач, а также улучшена прокрутка колесом мыши и сенсорной панелью. Кроме того, снижен риск зависания всего компьютера после включения датчиков ядра на некоторых материнских платах и исправлено положение монитора на панели задач при разных раскладках панели задач. Если вы используете привилегированную службу или доступ для ИИ, сначала прочтите раздел «Примечания к обновлению».
+В v0.10.0 можно выбрать ядра CPU для процесса на схеме и автоматически применять выбор при запуске программы с помощью правила. На страницах «Процессы», «Службы», «Автозагрузка» и «Подключения» появился поиск по полям. Для монитора на рабочем столе добавлены стили «Плитки» и «Матрица», для монитора на панели задач — компактный вид. Каждый монитор можно настроить в отдельном окне с предпросмотром. Теперь можно видеть загрузку NPU по процессам, пробовать языковые плагины сообщества и возобновлять загрузку установщика обновлений. Если вы используете привилегированную службу или переходите с прежних версий, сначала прочитайте разделы «Несовместимые изменения» и «Примечания к обновлению».
 
-Новые возможности 16 · Исправления 19
+Новые возможности 19 · Производительность 2 · Исправления 26
 
 ### Предыдущие версии
 
+- [v0.9.2](https://argustask.com/argus/ru/changelog/#v0.9.2) 21 дек. 2026 г.
 - [v0.9.1](https://argustask.com/argus/ru/changelog/#v0.9.1) 17 дек. 2026 г.
 - [v0.9.0](https://argustask.com/argus/ru/changelog/#v0.9.0) 17 дек. 2026 г.
 - [v0.8.0](https://argustask.com/argus/ru/changelog/#v0.8.0) 7 дек. 2026 г.
@@ -104,4 +107,4 @@ Argus_0.9.2_arm64.exe
 
 Проверенные версии Windows, различия функций и требования к правам описаны в [документации по совместимости](https://argustask.com/en/docs/dev/guide/hardware-data/#system-compatibility) на английском.
 
-[SHA256SUMS.txt](https://dl.argustask.com/v0.9.2/SHA256SUMS.txt) [Исходный код на GitHub](https://github.com/Ray-lea/Argus)
+[SHA256SUMS.txt](https://dl.argustask.com/v0.10.0/SHA256SUMS.txt) [Исходный код на GitHub](https://github.com/Ray-lea/Argus)

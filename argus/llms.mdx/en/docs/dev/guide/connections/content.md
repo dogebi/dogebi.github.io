@@ -2,13 +2,17 @@
 
 The Connections page lists TCP and UDP endpoints and their owning processes, with exact port search, status and protocol filters, IPv4 TCP disconnection, and grouping by app.
 
-![Connections page: each row shows the owning process, PID, protocol, local address and port, remote address and port, and state, sorted by local port, with listening ports and UDP endpoints at the top followed by established TCP connections for Microsoft Edge, Visual Studio Code, and QQ](https://github.com/Ray-lea/Argus/raw/214d10cf08586d63051ca07678e06bd9f8fe63e9/docs/images/guide/connections-en-light.png)
+![Connections page: each row shows the owning process, PID, protocol, local address and port, remote address and port, and state, sorted by local port, with listening ports and UDP endpoints at the top followed by established TCP connections for Microsoft Edge, Visual Studio Code, and QQ](https://github.com/Ray-lea/Argus/raw/8b25d72cd360efe37383d2962844a4bc42a4bc18/docs/images/guide/connections-en-light.png)
 
 Connections support notes and pinning; see [Notes and pinning](https://argustask.com/en/docs/dev/guide/#notes-and-pinning). For copying list rows, see [Copying](https://argustask.com/en/docs/dev/guide/processes/#copying); for text-column sorting rules, see [Sorting rules](https://argustask.com/en/docs/dev/guide/processes/#sorting-rules).
 
 ## Refresh and Search
 
-While visible, the Connections page refreshes TCP and UDP endpoints and their owning processes every 2 seconds. The search box supports exact port or PID matching, and also searches process names, addresses, and notes; separate multiple keywords with `|`.
+While visible, Connections refreshes TCP and UDP endpoints and their owning processes every two seconds. Plain numbers match exact ports or PIDs, so `80` excludes port `8080`. Use `port:80` for ports starting with `80`. The numeric fields `pid:`, `lport:` (local port), and `rport:` (remote port) also match prefixes.
+
+Plain text searches process names, addresses, and notes. Colons in IPv6 addresses are preserved. Use `name:`, `addr:`, `local:`, `remote:`, or `note:` to narrow the search. Addresses and ports are separate fields. Combine them with `local:127.0.0.1 lport:8080`.
+
+The search box suggests fields and values for `proto:` and `state:`. Use `proto:tcp` for both IP versions or `proto:tcp4` and `proto:tcp6` for one version. UDP works the same way. All space-separated conditions must match. Use `|` to allow any matching group.
 
 ## Filtering Connections
 
@@ -16,7 +20,7 @@ Click ⌄ at the right edge of the **State** column header to choose **All**, **
 
 ## Going to Process and Disconnecting
 
-Double-click a connection to jump to its owning process. The Connections page supports closing IPv4 TCP connections.
+Click a connection or app group to select it and click again to deselect. Double-click a connection to jump to its owning process. The Connections page supports closing IPv4 TCP connections.
 
 ## Hiding Entries Without an Owning Process
 

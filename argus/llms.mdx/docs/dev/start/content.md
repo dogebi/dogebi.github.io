@@ -6,7 +6,7 @@ Argus 是一款开源的 Windows 任务管理器，用于查看和管理进程�
 
 Argus 的目标是快速、现代、信息丰富：多数页面切换与排序的耗时只有系统任务管理器的几分之一，见[响应速度](https://argustask.com/docs/dev/start/comparison/#响应速度)。它覆盖系统任务管理器的常用功能，并补充历史记录、硬件传感器、磁盘健康、网络连接与文件占用等信息，适合日常查看资源占用，也适合排查卡顿、发热与资源泄漏。
 
-界面使用 Mica 材质，跟随 Windows 的强调色与深浅主题，图表曲线随屏幕刷新率连续移动。界面提供简体中文、繁体中文、英文、西班牙文、德文、日文、韩文、法文、俄文、土耳其文、巴西葡萄牙文、乌克兰文、阿拉伯文与希伯来文 14 种语言，另可添加第三方的[语言插件](https://argustask.com/docs/dev/guide/settings/language-plugins/)。
+界面使用 Mica 材质，跟随 Windows 的强调色与深浅主题，图表曲线随屏幕刷新率连续移动。界面提供简体中文、繁体中文、英文、西班牙文、德文、日文、韩文、法文、俄文、土耳其文、巴西葡萄牙文、意大利文、乌克兰文、阿拉伯文与希伯来文 15 种语言，另可添加第三方的[语言插件](https://argustask.com/docs/dev/guide/settings/language-plugins/)。
 
 ## 主要功能
 
@@ -21,7 +21,7 @@ Argus 的目标是快速、现代、信息丰富：多数页面切换与排序�
 | 连接 | 按端口查找连接及所属进程，可直接断开连接 | [连接页](https://argustask.com/docs/dev/guide/connections/) |
 | 文件占用 | 把文件或文件夹拖入窗口，列出占用它的进程 | [文件占用](https://argustask.com/docs/dev/guide/#文件占用) |
 | 进程调整 | 设置优先级、开启效率模式，或添加在每次启动时套用的规则 | [进程页](https://argustask.com/docs/dev/guide/processes/) |
-| 托盘与监控 | 托盘图标实时显示 CPU 占用；桌面监控与任务栏监控常驻显示读数 | [常驻、托盘与快捷键](https://argustask.com/docs/dev/guide/resident-mode/) |
+| 托盘与监控 | 托盘图标可显示 CPU、内存等指标，桌面监控与任务栏监控常驻显示读数 | [常驻、托盘与快捷键](https://argustask.com/docs/dev/guide/resident-mode/) |
 | 替换任务管理器 | 替换系统任务管理器，按 Ctrl+Shift+Esc 打开 Argus | [替换系统任务管理器](https://argustask.com/docs/dev/guide/settings/task-manager/) |
 | 应用内更新 | 稳定版与测试版两个通道，后台下载，可查看更新内容 | [安装与更新](https://argustask.com/docs/dev/start/install/) |
 
@@ -38,8 +38,8 @@ Argus 以标准权限即可查看全部进程。需要管理员权限的操作�
 
 CPU 的内部传感器（例如每个核心的温度与电压）需要开启**内核传感器**，它依赖特权服务与签名的 PawnIO 驱动。各类读数的来源与限制见[硬件数据的来源与限制](https://argustask.com/docs/dev/guide/hardware-data/)。
 
-设置保存在 `%APPDATA%\dev.argus.taskmanager`，历史记录与诊断日志保存在 `%LOCALAPPDATA%\dev.argus.taskmanager`。Argus 联网的场合与数据处理方式见[隐私策略](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/PRIVACY.md)。
+设置保存在 `%APPDATA%\dev.argus.taskmanager`，历史记录与诊断日志保存在 `%LOCALAPPDATA%\dev.argus.taskmanager`。Argus 联网的场合与数据处理方式见[隐私策略](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/PRIVACY.md)。
 
 ## 许可与名称
 
-Argus 以 [GNU Affero General Public License 第 3 版或任何更高版本](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/LICENSE)（AGPL-3.0-or-later）发布，源代码托管在 [GitHub](https://github.com/Ray-lea/Argus)。名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。
+Argus 以 [GNU Affero General Public License 第 3 版或任何更高版本](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/LICENSE)（AGPL-3.0-or-later）发布，源代码托管在 [GitHub](https://github.com/Ray-lea/Argus)。名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。

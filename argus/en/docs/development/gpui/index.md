@@ -4,7 +4,7 @@ description: "This page describes the code structure and platform boundaries of 
 url: "https://argustask.com/en/docs/development/gpui/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # GPUI Development
 
@@ -14,7 +14,7 @@ This page describes the code structure and platform boundaries of the native GPU
 
 `start.bat` launches the GPUI development instance via `scripts/desktop.mjs`, and `start.bat build` builds the release binary via `scripts/build.mjs`.
 
-UI code lives in [`src-gpui/src/frontend`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/src-gpui/src/frontend). Application metadata, palettes, fonts, animation parameters, and shortcut tables live in [`resources`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/resources).
+UI code lives in [`src-gpui/src/frontend`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/src-gpui/src/frontend). Application metadata, palettes, fonts, animation parameters, and shortcut tables live in [`resources`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/resources).
 
 Sampling, storage, and system operations run in background Rust modules. The UI updates readings on snapshot timestamps while animation frames translate existing chart textures.
 
@@ -70,7 +70,7 @@ UI changes are verified against isolated test instances: the window probe in `to
 
 `vendor/gpui`, `vendor/gpui_platform_windows`, and `vendor/gpui_renderer_d3d11` are snapshots of the crates.io packages of the same names with local patches applied. For patch script usage, setting up the upstream branch in a fresh clone, and upgrading upstream, see [Vendored GPUI Patches and Upgrades](https://argustask.com/argus/en/docs/development/gpui/vendor/).
 
-Last updated December 21, 2026
+Last updated December 22, 2026
 
 ### On this page
 

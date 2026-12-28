@@ -4,7 +4,7 @@ description: "Latest documentation on the main branch, including unreleased chan
 url: "https://argustask.com/en/docs/dev/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Argus documentation
 
@@ -20,8 +20,8 @@ The development edition tracks the main branch and includes unreleased changes. 
 
 ## More pages
 
-[Roadmap](https://argustask.com/argus/en/docs/dev/roadmap/) [Known issues](https://argustask.com/argus/en/docs/dev/known-issues/)
+[Roadmap](https://argustask.com/argus/en/docs/dev/roadmap/) [Features outside the roadmap](https://argustask.com/argus/en/docs/dev/not-planned/) [Known issues](https://argustask.com/argus/en/docs/dev/known-issues/)
 
-Last updated December 22, 2026
+Last updated December 27, 2026
 
 [Edit on GitHub](https://github.com/Ray-lea/Argus/edit/main/docs-en/README.md)

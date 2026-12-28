@@ -12,7 +12,7 @@ url: "https://argustask.com/docs/dev/architecture/privileged-service/pawnio/"
 
 ## 安装包的下载与校验
 
-固定包为 [PawnIO 2.2.0](https://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0)，地址、大小与 SHA-256 存于[安装包清单](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/crates/argus-service/vendor/pawnio/installer.json)。下载仅允许 HTTPS 及固定 GitHub 发布域名，大小与完整摘要匹配后，再通过 WinVerifyTrust 验证签名和证书吊销状态。
+固定包为 [PawnIO 2.2.0](https://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0)，地址、大小与 SHA-256 存于[安装包清单](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/crates/argus-service/vendor/pawnio/installer.json)。下载仅允许 HTTPS 及固定 GitHub 发布域名，大小与完整摘要匹配后，再通过 WinVerifyTrust 验证签名和证书吊销状态。
 
 ## 安装与启动
 
@@ -54,7 +54,7 @@ PawnIO 的设备名与服务名固定，一个系统只能有一份。外设或�
 
 ## 已运行驱动的复用
 
-已运行的 PawnIO 优先通过固定版本 IOCTL 核验实际设备：达到最低版本、PnP 设备正常且服务复查仍在运行时，直接复用。标准权限宿主从已认证的特权服务 `Ping` 回复中取得可选的 `sensor_driver_version`；旧服务省略该字段时沿用驱动文件预检，新旧回复兼容。
+已运行的 PawnIO 优先通过固定版本 IOCTL 核验实际设备。达到最低版本、PnP 设备正常且服务复查仍在运行时，直接复用。标准权限宿主从已认证的特权服务 `Ping` 回复中取得 `sensor_driver_version`。回复未提供驱动版本时，宿主预检驱动文件。
 
 复用过程不读取或加载磁盘上的驱动文件，不修改系统目录权限；日志分别记录设备版本和文件版本。设备禁用、待重启或复查时已停止，均保留对应错误。
 

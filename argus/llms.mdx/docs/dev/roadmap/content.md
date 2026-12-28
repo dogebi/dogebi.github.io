@@ -1,6 +1,6 @@
 # 路线图
 
-本页列出计划中的工作，按平台与硬件、界面与操作、依赖维护分组。现有功能与使用方法见[使用指南](https://argustask.com/docs/dev/guide/)，已发布的版本变化见[更新日志](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/changelog/zh-CN.md)。
+本页列出计划中的工作，按平台与硬件、界面与操作、依赖维护分组。现有功能与使用方法见[使用指南](https://argustask.com/docs/dev/guide/)，已发布的版本变化见[更新日志](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/changelog/zh-CN.md)。
 
 ## 平台与硬件
 

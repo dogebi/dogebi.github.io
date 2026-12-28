@@ -6,7 +6,7 @@ url: "https://argustask.com/en/docs/dev/guide/settings/task-manager/"
 
 /
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Replace Task Manager
 
@@ -21,6 +21,10 @@ Replacement affects `taskmgr.exe` launch entry points across the whole PC, inclu
 ## [Enabling replacement](https://argustask.com/en/docs/dev/guide/settings/task-manager/#enabling-replacement)
 
 Enabling requires administrator permission. Argus verifies the launcher, debugger detachment, and UI readiness; once those checks pass, it saves a recovery record and updates the `taskmgr.exe` configuration. If Argus does not respond, the standalone launcher attempts to open Windows Task Manager instead.
+
+Tip
+
+With replacement enabled, running `taskmgr` or pressing Ctrl+Shift+Esc starts `argus-taskmgr-launcher.exe` first. If Argus is already in the background, use its [global shortcut](https://argustask.com/argus/en/docs/dev/guide/settings/shortcuts/#global-shortcut) (Ctrl+Alt+Esc by default) or click the tray icon to open the main window directly. Bind mouse gestures to the shortcut to skip the launcher.
 
 When Argus is opened through a Task Manager entry point, the main window appears immediately by default without a fade-in animation; to fade it in, turn on [Fade in from Task Manager shortcuts](https://argustask.com/argus/en/docs/dev/guide/settings/animation/#fade-in-from-task-manager-shortcuts) under **Settings → Animations**. If a newly launched UI takes too long to become ready or an existing window fails to complete redrawing after activation, the launcher attempts to open Windows Task Manager instead.
 
@@ -106,7 +110,7 @@ Before upgrading, exit any older Argus instance opened through replacement, such
 
 Uninstalling Argus also requires passing the restoration check. If restoration fails, files are kept and uninstallation is blocked, while configurations created by other tools remain untouched. For the detailed flow, see [Task Manager replacement](https://argustask.com/argus/en/docs/dev/architecture/task-manager/).
 
-Last updated December 22, 2026
+Last updated December 27, 2026
 
 [Edit on GitHub](https://github.com/Ray-lea/Argus/edit/main/docs-en/guide/settings/task-manager.md)
 

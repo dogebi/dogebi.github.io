@@ -8,10 +8,12 @@ url: "https://argustask.com/en/download/"
 
 A free, open-source task manager for Windows, available as an installer or portable executable.
 
-- [v0.9.2](https://github.com/Ray-lea/Argus/releases/tag/v0.9.2)
-- Released Dec 21, 2026
+- [v0.10.0](https://github.com/Ray-lea/Argus/releases/tag/v0.10.0)
+- Released Dec 27, 2026
 - Windows 10 / 11 · x64 · ARM64
 - AGPL-3.0
+
+**argustask.com** is the only official website, with no other domains or distribution partners.
 
 ## Installer
 
@@ -21,21 +23,21 @@ Recommended
 - Start menu shortcut, uninstall from Windows Settings
 - Updates in the app, downloaded in the background
 
-[Download installer (x64) 15.3 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe)
+[Download installer (x64) 13.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
-Argus_0.9.2_x64-setup.exe
-
-**SHA-256**
-
-`4a8300aa0024393802b7b45d343e3532ed9e901860906a0e5ab1279aa2fbbb38`
-
-[Download installer (ARM64) 13.1 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64-setup.exe)
-
-Argus_0.9.2_arm64-setup.exe
+Argus_0.10.0_x64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64-setup.exe)
 
 **SHA-256**
 
-`7f093c6cca01d2ad90fedd7d7747d1cec885ff68b370a531422f794ffde9d596`
+`872e909567c4fe0d533a418aaf01860f4d293fd4fda1b6b18d30473e6765a82d`
+
+[Download installer (ARM64) 12.2 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+Argus_0.10.0_arm64-setup.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64-setup.exe)
+
+**SHA-256**
+
+`c6a71861e90906eeed46529c2225ba5aa342fd90136a409d16c00559747ef157`
 
 ## Portable
 
@@ -43,21 +45,21 @@ Argus_0.9.2_arm64-setup.exe
 - Shares settings and history with the installer
 - Tells you about new versions; update it by hand
 
-[Download portable (x64) 60.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64.exe)
+[Download portable (x64) 40.8 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64.exe)
 
-Argus_0.9.2_x64.exe
-
-**SHA-256**
-
-`839be7cef06f5ce3321eb036329ff177396bd10995528fd63c2571c21d61eb1f`
-
-[Download portable (ARM64) 54.8 MiB](https://dl.argustask.com/v0.9.2/Argus_0.9.2_arm64.exe)
-
-Argus_0.9.2_arm64.exe
+Argus_0.10.0_x64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_x64.exe)
 
 **SHA-256**
 
-`0375369c7f4e1148324c49e0c0088f4eb6b1fd41f7a40bdb796fa14bdf45732b`
+`8f7a86405e7ac0cd9d9dcf28151a664c95ab430f9cb5025bc734effc5550e3e4`
+
+[Download portable (ARM64) 34.1 MiB](https://dl.argustask.com/v0.10.0/Argus_0.10.0_arm64.exe)
+
+Argus_0.10.0_arm64.exe [GitHub ↗](https://github.com/Ray-lea/Argus/releases/download/v0.10.0/Argus_0.10.0_arm64.exe)
+
+**SHA-256**
+
+`c01023cc7f25c80cca65866da7c79cc55a058b5b081ae99264af95b1e581734e`
 
 ## After installation
 
@@ -70,16 +72,17 @@ A few steps from the download to a window that is always one key away.
 3. ### Open it any time
    Ctrl+Alt+Esc shows or hides the window. With the replacement on in Settings → Permissions, Ctrl+Shift+Esc opens Argus too.
 
-## v0.9.2 What's new
+## v0.10.0 What's new
 
-[Full changelog](https://argustask.com/argus/en/changelog/#v0.9.2)
+[Full changelog](https://argustask.com/argus/en/changelog/#v0.10.0)
 
-v0.9.2 adds marks beside process names, digital signature verification, the “Distribution” view on Processes and the “Two-row curves” style for the taskbar monitor, and makes mouse wheel and touchpad scrolling feel better. This release also lowers the risk of a full system freeze after turning on kernel sensors on some motherboards, and fixes the taskbar monitor's position on several taskbar layouts. If you use the privileged service or AI access, read “Upgrading” first.
+v0.10.0 lets you pick CPU cores for a process on a core map and apply the selection automatically when a program starts. You can search by field in Processes, Services, Startup and Connections. The desktop monitor adds “Tiles” and “Matrix” styles, and the taskbar monitor adds a compact layout. Each monitor now has its own editor with a live preview. You can also view NPU usage by process, try community language plugins and resume interrupted update downloads. If you use the privileged service or are upgrading from an earlier version, read “Breaking changes” and “Upgrading” first.
 
-Features 16 · Fixes 19
+Features 19 · Performance 2 · Fixes 26
 
 ### Earlier releases
 
+- [v0.9.2](https://argustask.com/argus/en/changelog/#v0.9.2) Dec 21, 2026
 - [v0.9.1](https://argustask.com/argus/en/changelog/#v0.9.1) Dec 17, 2026
 - [v0.9.0](https://argustask.com/argus/en/changelog/#v0.9.0) Dec 17, 2026
 - [v0.8.0](https://argustask.com/argus/en/changelog/#v0.8.0) Dec 7, 2026
@@ -104,4 +107,4 @@ Earlier versions are available on GitHub.
 
 See [compatibility](https://argustask.com/en/docs/dev/guide/hardware-data/#system-compatibility) for tested Windows versions, feature differences, and permission requirements.
 
-[SHA256SUMS.txt](https://dl.argustask.com/v0.9.2/SHA256SUMS.txt) [Source code on GitHub](https://github.com/Ray-lea/Argus)
+[SHA256SUMS.txt](https://dl.argustask.com/v0.10.0/SHA256SUMS.txt) [Source code on GitHub](https://github.com/Ray-lea/Argus)

@@ -47,7 +47,7 @@
 
 每个章节围绕一个主题。同一标题下的段落、列表、表格与代码块合计超过 8 个时，按主题拆分出下一级标题。
 
-页面不罗列指向同一部分其他页面的链接，例如“本节的其他页面”“下一步”这类列表：官网的侧栏与 GitHub 的文件目录已经显示页面的结构。正文中指向具体内容的引用照常写，例如 `权限的范围见[权限](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/docs/development/settings/permissions.md)`。
+页面不罗列指向同一部分其他页面的链接，例如“本节的其他页面”“下一步”这类列表：官网的侧栏与 GitHub 的文件目录已经显示页面的结构。正文中指向具体内容的引用照常写，例如 `权限的范围见[权限](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/docs/development/settings/permissions.md)`。
 
 ### 子页面
 
@@ -222,7 +222,7 @@ CPU 温度优先取自处理器的内部传感器，这需要开启**内核传�
 界面截图按深浅两种主题各提供一张。使用指南的截图放在 `docs/images/guide/`，由 `node scripts/guide-shots.mjs` 生成；介绍整个窗口时使用 README 的预览图（`docs/images/screenshot-*.png`）。`<picture>` 前后各空一行，`<source>` 写深色主题的图片，`<img>` 写浅色主题的图片与替代文字，路径相对于当前页面：
 
 ```html
-![历史页：CPU 使用率与 CPU 温度两条曲线，下方的进程表列出最新的进程](https://github.com/Ray-lea/Argus/raw/214d10cf08586d63051ca07678e06bd9f8fe63e9/docs/images/guide/history-light.png)
+![历史页：CPU 使用率与 CPU 温度两条曲线，下方的进程表列出最新的进程](https://github.com/Ray-lea/Argus/raw/8b25d72cd360efe37383d2962844a4bc42a4bc18/docs/images/guide/history-light.png)
 ```
 
 截图的写法：
@@ -280,7 +280,7 @@ CPU 温度优先取自处理器的内部传感器，这需要开启**内核传�
 
 ## 链接与图片
 
-仓库内的页面用相对路径链接，指向 `.md` 文件和章节锚点，例如 `[更新](https://github.com/Ray-lea/Argus/blob/214d10cf08586d63051ca07678e06bd9f8fe63e9/docs/development/settings.md#更新)`。外部链接使用 `https://`。
+仓库内的页面用相对路径链接，指向 `.md` 文件和章节锚点，例如 `[更新](https://github.com/Ray-lea/Argus/blob/8b25d72cd360efe37383d2962844a4bc42a4bc18/docs/development/settings.md#更新)`。外部链接使用 `https://`。
 
 链接文字写目标页面或章节的名称，不写“这里”“此处”“链接”。同一段中指向同一目标的链接只保留第一个。
 

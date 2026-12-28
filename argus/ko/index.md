@@ -10,11 +10,13 @@ url: "https://argustask.com/ko/"
 
 Argus는 Rust로 Windows 정보를 직접 읽고 GPU에서 창을 그립니다. 프로세스, 성능, 서비스, 시작 프로그램, 네트워크 연결, 파일 사용 여부를 매끄럽게 반응하는 하나의 창에 담았습니다.
 
-[Windows용 다운로드](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [포터블 버전 및 체크섬](https://argustask.com/argus/ko/download/)
+[Windows용 다운로드](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [포터블 버전 및 체크섬](https://argustask.com/argus/ko/download/)
 
-[**v0.9.2** 출시일: 2026년 12월 21일 · 변경 사항](https://argustask.com/ko/changelog/#v0.9.2)
+[**v0.10.0** 출시일: 2026년 12월 27일 · 변경 사항](https://argustask.com/ko/changelog/#v0.10.0)
 
-Windows 10 / 11 · x64 · ARM64 · 설치 파일 15.3 MiB · 오픈 소스 · AGPL-3.0
+Windows 10 / 11 · x64 · ARM64 · 설치 파일 13.2 MiB · 오픈 소스 · AGPL-3.0
+
+공식 웹 사이트는 **argustask.com**뿐입니다. 다른 도메인이나 제휴 배포처는 없습니다.
 
 스폰서 [스폰서 되기 →](mailto:contact@argustask.com)
 
@@ -23,24 +25,22 @@ Windows 10 / 11 · x64 · ARM64 · 설치 파일 15.3 MiB · 오픈 소스 · 
 ## 화면 데모
 
 - ![프로세스 페이지에서 앱별 보기를 프로세스 트리로 전환한 뒤 code를 검색해 Visual Studio Code와 자식 프로세스만 남깁니다](https://argustask.com/assets/feature-stills/processes-ko-light.svg)![프로세스 페이지에서 앱별 보기를 프로세스 트리로 전환한 뒤 code를 검색해 Visual Studio Code와 자식 프로세스만 남깁니다](https://argustask.com/assets/feature-stills/processes-ko-dark.svg)
-  **프로세스**: 앱별, 프로세스 트리, 목록 또는 분포로 보기, 검색·정렬 및 프로세스 트리 끝내기 지원. 여러 프로세스 일괄 끝내기 및 우선 순위 변경, CPU 코어 선택, 프로세스 검사(핸들·모듈·스레드)를 지원하며, 32비트·서명 없음·응답 없음 프로그램과 리소스 누수 의심을 이름 옆에 표시합니다.
+  **프로세스**: 앱별, 프로세스 트리, 목록 또는 분포로 보기, 여러 필드를 조합한 검색과 사용자 이름 등 열별 정렬 및 프로세스 트리 끝내기 지원. 여러 프로세스 일괄 끝내기 및 우선 순위 변경, CPU 코어 선택, 프로세스 검사(핸들·모듈·스레드)를 지원하며, 32비트·서명 없음·응답 없음 프로그램과 리소스 누수 의심을 이름 옆에 표시합니다.
 - ![성능 페이지에서 CPU 사용률, 속도, 온도, 소비 전력과 각 P 코어 및 E 코어별 그래프를 표시합니다](https://argustask.com/assets/feature-stills/performance-ko-light.svg)![성능 페이지에서 CPU 사용률, 속도, 온도, 소비 전력과 각 P 코어 및 E 코어별 그래프를 표시합니다](https://argustask.com/assets/feature-stills/performance-ko-dark.svg)
-  **성능**: CPU 코어별 부하, 클럭, 온도, 소비 전력, 네트워크 처리량과 메모리, 디스크(SMART), GPU 세부 정보
+  **성능**: CPU 코어별 부하, 클럭, 온도, 소비 전력, 네트워크 처리량과 메모리, 디스크(SMART), GPU 세부 정보 및 NPU 사용률
 - ![기록 페이지의 시간 범위 목록에서 3일을 선택한 뒤 그래프 위의 두 구간을 차례로 클릭해 각 구간에서 가장 바빴던 프로세스를 아래에 표시합니다](https://argustask.com/assets/feature-stills/history-ko-light.svg)![기록 페이지의 시간 범위 목록에서 3일을 선택한 뒤 그래프 위의 두 구간을 차례로 클릭해 각 구간에서 가장 바빴던 프로세스를 아래에 표시합니다](https://argustask.com/assets/feature-stills/history-ko-dark.svg)
   **기록 조회**: 시간 범위를 고른 뒤 그래프의 원하는 시점을 클릭해 당시 리소스를 가장 많이 사용한 프로세스 확인
 - ![스프레드시트 파일을 창에 끌어다 놓으면 Excel과 Windows 탐색기가 사용 중임을 대화 상자에 표시하고 그중 하나를 끝냅니다](https://argustask.com/assets/feature-stills/files-ko-light.svg)![스프레드시트 파일을 창에 끌어다 놓으면 Excel과 Windows 탐색기가 사용 중임을 대화 상자에 표시하고 그중 하나를 끝냅니다](https://argustask.com/assets/feature-stills/files-ko-dark.svg)
   **파일 사용 확인**: 파일이나 폴더를 창에 끌어다 놓아 해당 경로를 사용 중인 프로세스 조회
-- ![HandBrake를 오른쪽 클릭해 우선 순위를 낮음으로 설정한 뒤 효율성 모드를 켭니다](https://argustask.com/assets/feature-stills/rules-ko-light.svg)![HandBrake를 오른쪽 클릭해 우선 순위를 낮음으로 설정한 뒤 효율성 모드를 켭니다](https://argustask.com/assets/feature-stills/rules-ko-dark.svg)
-  **바로 가기 메뉴**: 우선 순위 설정, 효율성 모드 켜기, 시작할 때마다 자동 적용되는 규칙 추가
 - ![연결 페이지에서 8080을 검색해 포트를 수신 대기 중인 프로세스와 연결된 프로세스를 찾고 연결을 끊습니다](https://argustask.com/assets/feature-stills/ports-ko-light.svg)![연결 페이지에서 8080을 검색해 포트를 수신 대기 중인 프로세스와 연결된 프로세스를 찾고 연결을 끊습니다](https://argustask.com/assets/feature-stills/ports-ko-dark.svg)
   **연결 및 포트**: 포트 번호로 연결과 소유 프로세스를 찾고 바로 연결 끊기
 
 휴대폰을 가로로 돌리면 바탕 화면 전체를 볼 수 있습니다
 
-- GitHub 스타 **35k** 기준일: 12월 24일
-- 다운로드 수 **445,247** GitHub Releases 누적
-- 릴리스 수 **14** 시작일: 10월 16일
-- 커밋 수 **20** 시작일: 12월 22일
+- GitHub 스타 **41k** 기준일: 12월 28일
+- 다운로드 수 **536,927** GitHub Releases 누적
+- 릴리스 수 **15** 시작일: 10월 16일
+- 커밋 수 **284** 시작일: 12월 22일
 
 문제의 원인을 바로 찾도록 설계했습니다. 페이지는 수십 밀리초 안에 열리고 그래프는 디스플레이에 맞춰 흐르며, 포트, 파일 사용 확인, 프로세스별 디스크 I/O, 디스크 상태, 30일간의 기록을 한곳에서 확인할 수 있습니다.
 
@@ -118,10 +118,19 @@ Argus를 로컬 MCP 서버(이름 argus, 전송 방식 stdio, 명령 \`C:\\Progr
 
 ## 꾸준한 개선
 
-2026년 10월 16일 첫 출시 이후 14개의 버전을 배포했습니다. 모든 변경 사항은 업데이트 기록에 남깁니다.
+2026년 10월 16일 첫 출시 이후 15개의 버전을 배포했습니다. 모든 변경 사항은 업데이트 기록에 남깁니다.
 
-1. [v0.9.2](https://argustask.com/argus/ko/changelog/#v0.9.2) 2026년 12월 21일
+1. [v0.10.0](https://argustask.com/argus/ko/changelog/#v0.10.0) 2026년 12월 27일
    최신
+   v0.10.0에서는 코어 배치도에서 프로세스가 사용할 CPU 코어를 선택하고 프로그램을 시작할 때 규칙으로 자동 적용할 수 있습니다. 프로세스, 서비스, 시작 프로그램, 연결 페이지에 필드별 검색이 추가되었습니다. 데스크톱 모니터에는 ‘타일’과 ‘행렬’ 스타일이, 작업 표시줄 모니터에는 간결한 레이아웃이 추가되었습니다. 두 모니터 모두 별도 창에서 미리 보며 편집할 수 있습니다. 프로세스별 NPU 사용률 확인, 커뮤니티 언어 플러그인 시험 사용, 업데이트 설치 파일 이어받기도 지원합니다. 특권 서비스를 사용하거나 이전 버전에서 업데이트하는 경우 먼저 ‘호환성이 깨지는 변경’과 ‘업데이트 안내’를 읽어 주세요.
+   - 프로세스 그룹화
+   - 필드별 검색
+   - 프로세스 열과 리소스 값
+   - 프로세스 정보 복사
+   - 선택 해제
+   - CPU 코어와 프로세스 규칙
+   새 기능 19 · 성능 2 · 수정 26
+2. [v0.9.2](https://argustask.com/argus/ko/changelog/#v0.9.2) 2026년 12월 21일
    v0.9.2에서는 프로세스 이름 옆 표시, 디지털 서명 확인, 프로세스 페이지의 ‘분포’ 보기, 작업 표시줄 모니터의 ‘두 줄 곡선’ 스타일을 추가하고 마우스 휠과 터치패드의 스크롤 감각을 개선했습니다. 또한 일부 메인보드에서 커널 센서를 켠 뒤 시스템이 멈추는 위험을 줄이고, 여러 작업 표시줄 레이아웃에서 작업 표시줄 모니터의 위치를 수정했습니다. 특권 서비스나 AI 액세스를 사용한다면 먼저 ‘업데이트 안내’를 확인하세요.
    - 프로세스 이름 옆 표시
    - 기록 및 프로세스 관찰의 표시
@@ -130,22 +139,13 @@ Argus를 로컬 MCP 서버(이름 argus, 전송 방식 stdio, 명령 \`C:\\Progr
    - 스크롤 및 터치패드 제스처
    - 기록 페이지 키보드 조작
    새 기능 16 · 수정 19
-2. [v0.9.1](https://argustask.com/argus/ko/changelog/#v0.9.1) 2026년 12월 17일
+3. [v0.9.1](https://argustask.com/argus/ko/changelog/#v0.9.1) 2026년 12월 17일
    새 작업 표시줄의 작업 표시줄 모니터: 최신 Windows 11은 알림 아이콘과 시계를 작업 표시줄 단추와 같은 영역에 배치합니다.
    - 새 작업 표시줄의 작업 표시줄 모니터
    - 작업 표시줄 모니터가 나타났다 사라지는 문제
    - 관리자 권한 실행과 포터블 버전
    - 인터페이스 설정 저장
    수정 4
-3. [v0.9.0](https://argustask.com/argus/ko/changelog/#v0.9.0) 2026년 12월 17일
-   v0.9.0에서는 성능 페이지에 메모리 및 GPU 세부 정보 보기가 추가되어 슬롯별 메모리 사양 비교, 실시간 메모리 타이밍과 온도, 그래픽 카드 센서, 전력 그래프, 클럭 제한 시간, PCIe 링크를 확인할 수 있습니다. 디스크 세부 정보는 USB 연결 모드와 일부 USB 인클로저에 장착된 NVMe 드라이브의 상태 정보를 읽을 수 있습니다. 프로세스 페이지에는 프로세스 검사 창, 하이브리드 아키텍처 프로세서의 CPU 코어(CPU 세트) 설정, 관심 프로세스, 브라우저 하위 프로세스 작업 설명이 추가되었으며, 앱별 보기에서 작업 표시줄 창을 함께 나열합니다. 설정과 구성 요소 페이지의 검색, 구성 파일 가져오기 및 내보내기, 트레이 아이콘 숨기기, 작업 표시줄 모니터 간격 설정과 끌어서 위치 조정, 모니터 글자 굵기와 사용자 지정 색상도 지원하며, 모니터 측정값과 임계값을 확장하고 튀르키예어, 브라질 포르투갈어, 히브리어, 우크라이나어, 아랍어 인터페이스를 추가했습니다(히브리어와 아랍어는 오른쪽에서 왼쪽으로 배열되는 미러링 레이아웃 적용). 기록과 프로세스 관찰 파일은 새로운 열 기반 압축 형식을 사용하여 디스크와 메모리 사용량을 크게 줄이고 조회 속도를 높였습니다. 특권 서비스를 사용하거나 이전 버전과 기록 폴더를 함께 사용해야 하는 경우 먼저 ‘업데이트 안내’를 확인하세요. 각 기능의 자세한 사용법은 문서 사이트(영어)에서 확인할 수 있습니다.
-   - 메모리 세부 정보
-   - GPU 세부 정보
-   - USB 및 외장 디스크 세부 정보
-   - Intel 및 메인보드 센서
-   - 성능 페이지 장치 이름
-   - 프로세스 검사
-   새 기능 23 · 성능 6 · 수정 22
 
 [전체 업데이트 기록 보기](https://argustask.com/argus/ko/changelog/) [GitHub Releases](https://github.com/Ray-lea/Argus/releases)
 
@@ -155,8 +155,8 @@ Argus는 AGPL-3.0 라이선스에 따라 GitHub에서 공개적으로 개발됩�
 
 [Ray-lea / Argus](https://github.com/Ray-lea/Argus) 빠르고 현대적이며 다양한 정보를 한눈에 보여 주는 Windows 작업 관리자
 
-- 34,831 스타
-- 1,136 포크
+- 40,760 스타
+- 1,322 포크
 - AGPL-3.0
 
 - Rust
@@ -169,9 +169,9 @@ Argus는 AGPL-3.0 라이선스에 따라 GitHub에서 공개적으로 개발됩�
 
 ### 공개 개발 현황
 
-12월 22일 개발 시작 이후 총 20개의 커밋.
+12월 22일 개발 시작 이후 총 284개의 커밋.
 
-12월 22일 12월 23일
+12월 22일 12월 28일
 
 ### 소스에서 빌드
 
@@ -265,6 +265,6 @@ Windows는 프로세서 온도를 기본으로 제공하지 않습니다. ‘설
 
 무료 오픈 소스 소프트웨어입니다. 설치 버전은 백그라운드에서 업데이트를 다운로드하고 설치 전에 서명을 검증합니다.
 
-[설치 프로그램 다운로드](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [포터블 버전 및 체크섬](https://argustask.com/argus/ko/download/)
+[설치 프로그램 다운로드](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [포터블 버전 및 체크섬](https://argustask.com/argus/ko/download/)
 
-v0.9.2 · Windows 10 22H2(빌드 19045) 이상 및 Windows 11, x64 및 ARM64 아키텍처 지원 · [Documentation](https://argustask.com/en/docs/)
+v0.10.0 · Windows 10 22H2(빌드 19045) 이상 및 Windows 11, x64 및 ARM64 아키텍처 지원 · [Documentation](https://argustask.com/en/docs/)

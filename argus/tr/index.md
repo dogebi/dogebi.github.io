@@ -10,11 +10,13 @@ Görev Yöneticisi'nin yerini alır `Ctrl` `Shift` `Esc` Argus'u açar
 
 Argus, Windows'u doğrudan Rust ile okur ve penceresini GPU üzerinde çizer. İşlemler, performans, hizmetler, başlangıç uygulamaları, ağ bağlantıları ve dosya kilitleri tek bir akıcı pencerede buluşur.
 
-[Windows için indir](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [Taşınabilir sürüm ve sağlama toplamları](https://argustask.com/argus/tr/download/)
+[Windows için indir](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [Taşınabilir sürüm ve sağlama toplamları](https://argustask.com/argus/tr/download/)
 
-[**v0.9.2** Yayımlandı: 21 Ara 2026 · Yenilikler](https://argustask.com/tr/changelog/#v0.9.2)
+[**v0.10.0** Yayımlandı: 27 Ara 2026 · Yenilikler](https://argustask.com/tr/changelog/#v0.10.0)
 
-Windows 10 / 11 · x64 · ARM64 · yükleyici 15.3 MiB · Açık kaynak · AGPL-3.0
+Windows 10 / 11 · x64 · ARM64 · yükleyici 13.2 MiB · Açık kaynak · AGPL-3.0
+
+**argustask.com** tek resmî web sitesidir; başka alan adı veya dağıtım ortağı yoktur.
 
 Sponsorlar [Sponsor olun →](mailto:contact@argustask.com)
 
@@ -23,24 +25,22 @@ Sponsorlar [Sponsor olun →](mailto:contact@argustask.com)
 ## Arayüz demosu
 
 - ![İşlemler sayfası uygulamalar görünümünden işlem ağacına geçiyor; ardından code araması yalnızca Visual Studio Code ve alt işlemlerini bırakıyor](https://argustask.com/assets/feature-stills/processes-tr-light.svg)![İşlemler sayfası uygulamalar görünümünden işlem ağacına geçiyor; ardından code araması yalnızca Visual Studio Code ve alt işlemlerini bırakıyor](https://argustask.com/assets/feature-stills/processes-tr-dark.svg)
-  **İşlemler**: uygulamaya, işlem ağacına, listeye veya dağılıma göre göz atın; arayın, sıralayın ve tüm ağacı sonlandırın. Birden fazla işlemi birlikte sonlandırın veya önceliklerini değiştirin, CPU çekirdeklerini seçin, tanıtıcıları, modülleri ve iş parçacıklarını inceleyin. Adın yanındaki işaretler 32 bit, imzasız ve yanıt vermeyen programları ve olası kaynak sızıntılarını gösterir.
+  **İşlemler**: uygulamaya, işlem ağacına, listeye veya dağılıma göre göz atın. Arama alanlarını birleştirin, kullanıcı adına veya diğer sütunlara göre sıralayın ve tüm ağacı sonlandırın. Birden fazla işlemi birlikte sonlandırın veya önceliklerini değiştirin, CPU çekirdeklerini seçin, tanıtıcıları, modülleri ve iş parçacıklarını inceleyin. Adın yanındaki işaretler 32 bit, imzasız ve yanıt vermeyen programları ve olası kaynak sızıntılarını gösterir.
 - ![Performans sayfası CPU kullanımını, hızını, sıcaklığını ve gücünü, her P çekirdeği ve E çekirdeği için ayrı grafikle gösteriyor](https://argustask.com/assets/feature-stills/performance-tr-light.svg)![Performans sayfası CPU kullanımını, hızını, sıcaklığını ve gücünü, her P çekirdeği ve E çekirdeği için ayrı grafikle gösteriyor](https://argustask.com/assets/feature-stills/performance-tr-dark.svg)
-  **Performans**: çekirdek başına CPU yükü, hızı, sıcaklığı ve gücü, ağ trafiği ile bellek, disk (SMART) ve GPU ayrıntıları
+  **Performans**: çekirdek başına CPU yükü, hızı, sıcaklığı ve gücü, ağ trafiği, NPU kullanımı ile bellek, disk (SMART) ve GPU ayrıntıları
 - ![Geçmiş sayfasında zaman aralığı listesinden 3 gün seçiliyor, ardından grafikteki iki dönem sırayla tıklanıyor ve her birindeki en yoğun işlemler aşağıda listeleniyor](https://argustask.com/assets/feature-stills/history-tr-light.svg)![Geçmiş sayfasında zaman aralığı listesinden 3 gün seçiliyor, ardından grafikteki iki dönem sırayla tıklanıyor ve her birindeki en yoğun işlemler aşağıda listeleniyor](https://argustask.com/assets/feature-stills/history-tr-dark.svg)
   **Geçmiş**: bir zaman aralığı seçin ve grafikteki herhangi bir ana tıklayarak o andaki en yoğun işlemleri görün
 - ![Bir elektronik tablo pencereye bırakılıyor; açılan iletişim kutusu Excel ve Dosya Gezgini'ni dosyayı kullanıyor olarak listeliyor ve biri sonlandırılıyor](https://argustask.com/assets/feature-stills/files-tr-light.svg)![Bir elektronik tablo pencereye bırakılıyor; açılan iletişim kutusu Excel ve Dosya Gezgini'ni dosyayı kullanıyor olarak listeliyor ve biri sonlandırılıyor](https://argustask.com/assets/feature-stills/files-tr-dark.svg)
   **Dosya kilitleri**: bir dosyayı veya klasörü pencereye bırakarak onu kullanan işlemleri listeleyin
-- ![HandBrake'e sağ tıklanıyor, önceliği Düşük olarak ayarlanıyor ve ardından Verimlilik modu açılıyor](https://argustask.com/assets/feature-stills/rules-tr-light.svg)![HandBrake'e sağ tıklanıyor, önceliği Düşük olarak ayarlanıyor ve ardından Verimlilik modu açılıyor](https://argustask.com/assets/feature-stills/rules-tr-dark.svg)
-  **Sağ tık menüsü**: öncelik ayarlayın, Verimlilik modunu açın veya her başlangıçta uygulanan bir kural ekleyin
 - ![Bağlantılar sayfasında 8080 araması bu bağlantı noktasında dinleyen işlemi ve ona bağlı olan işlemi buluyor ve bağlantı kapatılıyor](https://argustask.com/assets/feature-stills/ports-tr-light.svg)![Bağlantılar sayfasında 8080 araması bu bağlantı noktasında dinleyen işlemi ve ona bağlı olan işlemi buluyor ve bağlantı kapatılıyor](https://argustask.com/assets/feature-stills/ports-tr-dark.svg)
   **Bağlantılar ve bağlantı noktaları**: bağlantı noktasına göre bağlantıları ve işlemlerini bulun ve kapatın
 
 Masaüstünün tamamını görmek için telefonunuzu yan çevirin
 
-- GitHub yıldızları **35k** Tarih: 24 Ara
-- İndirmeler **445.247** GitHub Releases'tan
-- Sürümler **14** Başlangıç: 16 Eki
-- Commit'ler **20** Başlangıç: 22 Ara
+- GitHub yıldızları **41k** Tarih: 28 Ara
+- İndirmeler **536.927** GitHub Releases'tan
+- Sürümler **15** Başlangıç: 16 Eki
+- Commit'ler **284** Başlangıç: 22 Ara
 
 Sorunun kaynağını bulmak için tasarlandı. Sayfalar birkaç on milisaniyede açılır ve eğriler ekranla birlikte akar; bağlantı noktaları, dosya kilitleri, işlem başına disk I/O, disk sağlığı ve 30 günlük geçmiş tek bir yerdedir.
 
@@ -118,10 +118,19 @@ Program yolu ayarlar kartında gösterilen yoldur; taşınabilir sürüm için p
 
 ## Sürekli gelişiyor
 
-16 Eki 2026 tarihindeki ilk sürümden bu yana 14 sürüm. Her değişiklik değişiklik günlüğüne kaydedilir.
+16 Eki 2026 tarihindeki ilk sürümden bu yana 15 sürüm. Her değişiklik değişiklik günlüğüne kaydedilir.
 
-1. [v0.9.2](https://argustask.com/argus/tr/changelog/#v0.9.2) 21 Ara 2026
+1. [v0.10.0](https://argustask.com/argus/tr/changelog/#v0.10.0) 27 Ara 2026
    En son sürüm
+   v0.10.0 ile çekirdek haritasında bir işlemin kullanacağı CPU çekirdeklerini seçebilir ve program başladığında bu seçimi bir kuralla otomatik olarak uygulayabilirsiniz. İşlemler, Hizmetler, Başlangıç ve Bağlantılar sayfalarında alana göre arama yapabilirsiniz. Masaüstü izleyicisine “Kutucuklar” ve “Matris” stilleri, görev çubuğu izleyicisine kompakt düzen eklendi. Her iki izleyicinin de ayrı bir düzenleme penceresi ve canlı önizlemesi var. Artık işlemlerin NPU kullanımını görebilir, topluluğun dil eklentilerini deneyebilir ve yarım kalan güncelleme indirmelerini sürdürebilirsiniz. Ayrıcalıklı hizmeti kullanıyorsanız veya eski bir sürümden yükseltiyorsanız önce “Uyumsuz değişiklikler” ve “Yükseltme notları” bölümlerini okuyun.
+   - İşlemleri gruplama
+   - Alana göre arama
+   - İşlem sütunları ve kaynak değerleri
+   - İşlem bilgilerini kopyalama
+   - Seçimi kaldırma
+   - CPU çekirdekleri ve işlem kuralları
+   Yeni özellikler 19 · Performans 2 · Düzeltmeler 26
+2. [v0.9.2](https://argustask.com/argus/tr/changelog/#v0.9.2) 21 Ara 2026
    v0.9.2, işlem adlarının yanına işaretler, dijital imza doğrulaması, İşlemler sayfasına “Dağılım” görünümü ve görev çubuğu izleyicisine “İki satır eğri” stilini ekler; fare tekerleği ve dokunmatik yüzeyle kaydırma hissini de iyileştirir. Bu sürüm ayrıca bazı anakartlarda çekirdek sensörleri açıldıktan sonra tüm sistemin donma riskini azaltır ve çeşitli görev çubuğu düzenlerinde görev çubuğu izleyicisinin konumunu düzeltir. Ayrıcalıklı hizmeti veya yapay zekâ erişimini kullanıyorsanız önce “Yükseltme notları”nı okuyun.
    - Adların yanındaki işaretler
    - Geçmiş ve işlem gözleminde işaretler
@@ -130,22 +139,13 @@ Program yolu ayarlar kartında gösterilen yoldur; taşınabilir sürüm için p
    - Kaydırma ve dokunmatik yüzey hareketleri
    - Geçmiş sayfasında klavye kullanımı
    Yeni özellikler 16 · Düzeltmeler 19
-2. [v0.9.1](https://argustask.com/argus/tr/changelog/#v0.9.1) 17 Ara 2026
+3. [v0.9.1](https://argustask.com/argus/tr/changelog/#v0.9.1) 17 Ara 2026
    Yeni görev çubuğunda görev çubuğu izleyicisi: Yeni Windows 11 sürümleri bildirim simgelerini ve saati görev çubuğu düğmeleriyle aynı alana yerleştirir.
    - Yeni görev çubuğunda görev çubuğu izleyicisi
    - Görünüp kaybolan görev çubuğu izleyicisi
    - Yönetici olarak çalıştırma ve taşınabilir sürüm
    - Arayüz tercihlerinin kaydedilmesi
    Düzeltmeler 4
-3. [v0.9.0](https://argustask.com/argus/tr/changelog/#v0.9.0) 17 Ara 2026
-   v0.9.0, Performans sayfasına bellek ve GPU ayrıntı görünümlerini ekler; bellek parametrelerini yuva bazında karşılaştırmayı, anlık bellek zamanlamalarını ve sıcaklıklarını, ayrıca GPU sensörlerini, güç eğrilerini, saat düşürme süresini ve PCIe bağlantısını izlemeyi sağlar. Disk ayrıntıları artık USB bağlantı modunu ve belirli USB disk kutularındaki NVMe sürücülerinin sağlık verilerini okur. İşlemler sayfasına işlem inceleme penceresi, hibrit mimarili işlemciler için CPU çekirdekleri (CPU kümeleri) seçimi, öne çıkan işlemler, tarayıcı alt işlemi görev açıklamaları ve “Uygulamalar” görünümünde görev çubuğu penceresi satırları eklendi. Bu sürüm ayrıca Ayarlar ve Bileşenler'de arama, yapılandırma içe ve dışa aktarma, sistem tepsisi simgesini gizleme, görev çubuğu izleyicisi için uzaklık ve sürükleyerek konum ayarlama, izleyicilerde yazı kalınlığı ve özel renkler ile yeni izleyici değerleri ve eşikler sunar. Arayüze Türkçe, Brezilya Portekizcesi, İbranice, Ukraynaca ve Arapça eklendi; İbranice ve Arapça sağdan sola yansıtılmış düzen kullanır. Geçmiş kaydı ve işlem gözlemi yeni sütunsal sıkıştırılmış biçime geçerek disk ve bellek kullanımını önemli ölçüde düşürür ve sorguları hızlandırır. Ayrıcalıklı hizmeti kullanıyorsanız veya geçmiş klasörünü eski sürümlerle paylaşıyorsanız önce “Yükseltme notları”nı okuyun. Özelliklerin ayrıntılı kullanımı için belge sitesine (İngilizce) bakın.
-   - Bellek ayrıntıları
-   - GPU ayrıntıları
-   - USB ve harici disk ayrıntıları
-   - Intel ve anakart sensörleri
-   - Performans sayfasında cihaz adları
-   - İşlem inceleme
-   Yeni özellikler 23 · Performans 6 · Düzeltmeler 22
 
 [Tam değişiklik günlüğü](https://argustask.com/argus/tr/changelog/) [GitHub Releases](https://github.com/Ray-lea/Argus/releases)
 
@@ -155,8 +155,8 @@ Argus, GitHub üzerinde AGPL-3.0 altında açık biçimde geliştirilmektedir. K
 
 [Ray-lea / Argus](https://github.com/Ray-lea/Argus) Hızlı, modern ve bilgi dolu Windows görev yöneticisi
 
-- 34.831 yıldız
-- 1.136 çatal
+- 40.760 yıldız
+- 1.322 çatal
 - AGPL-3.0
 
 - Rust
@@ -169,9 +169,9 @@ Argus, GitHub üzerinde AGPL-3.0 altında açık biçimde geliştirilmektedir. K
 
 ### Açık geliştirme
 
-22 Ara tarihinde geliştirme başladığından beri 20 commit.
+22 Ara tarihinde geliştirme başladığından beri 284 commit.
 
-22 Ara 23 Ara
+22 Ara 28 Ara
 
 ### Kaynaktan derle
 
@@ -265,6 +265,6 @@ Ayrıcalıklı hizmet, “Yönetici olarak çalıştır” ve çekirdek sensörl
 
 Ücretsiz ve açık kaynaklı. Yükleyici güncellemeleri arka planda indirir ve kurmadan önce her imzayı doğrular.
 
-[Yükleyiciyi indir](https://dl.argustask.com/v0.9.2/Argus_0.9.2_x64-setup.exe) [Taşınabilir sürüm ve sağlama toplamları](https://argustask.com/argus/tr/download/)
+[Yükleyiciyi indir](https://dl.argustask.com/v0.10.0/Argus_0.10.0_x64-setup.exe) [Taşınabilir sürüm ve sağlama toplamları](https://argustask.com/argus/tr/download/)
 
-v0.9.2 · Windows 10 sürüm 22H2 (derleme 19045) veya üzeri, Windows 11 dahil (x64 ve ARM64) · [Documentation](https://argustask.com/en/docs/)
+v0.10.0 · Windows 10 sürüm 22H2 (derleme 19045) veya üzeri, Windows 11 dahil (x64 ve ARM64) · [Documentation](https://argustask.com/en/docs/)

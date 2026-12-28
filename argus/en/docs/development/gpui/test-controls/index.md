@@ -6,7 +6,7 @@ url: "https://argustask.com/en/docs/development/gpui/test-controls/"
 
 /
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Test Controls
 
@@ -16,7 +16,7 @@ When verifying the actual presentation path of charts, layout receipts can be al
 
 Instances launched with `--test` can set `ARGUS_GPUI_TEST_OUTPUTLESS_RESIZE` to verify the outputless-adapter resize path; see [Frame trace records](https://argustask.com/argus/en/docs/development/performance/frame-trace/#frame-trace-records).
 
-The `control` key of a step sends a test control to the test instance; see [Step keys](https://argustask.com/argus/en/docs/development/gpui/verification/#step-keys). A control is a JSON object that may carry multiple keys at once; unknown keys are ignored without error. The sections below list controls by category, followed by their values and constraints.
+A step's `control` sends a JSON object to the test instance. See [Step keys](https://argustask.com/argus/en/docs/development/gpui/verification/#step-keys). A control can contain several keys. The instance ignores unknown keys. The following tables group controls by category and give their values and constraints. Set `"in": "rules"` to send `formValues`, pointer input, and `keys` in that control to the open rules window. Its element names start with `rules-`. Use `"in": "editor"` for the monitor editor.
 
 Processing order within a single control is fixed by the program regardless of key order in JSON. Inspection keys (`inspectLayout`, etc.) are processed before `data`, `sample`, `page`, and `theme` in the same control, so place inspections in a step after the change being checked. The exact order is the sequence of category handlers called by `Desktop::test_control` in `src-gpui/src/frontend/test_control.rs`, with each category implemented in a separate file under `test_control/`.
 
@@ -38,10 +38,11 @@ Every control triggers a full-window redraw when finished, except controls carry
 | `device`, `deviceKind` | Select a device on the Performance page and switch to it |
 | `cpuMode` | Switch the CPU overview mode or open the CPU details view |
 | `details`, `detailsWidth` | Open or close the details pane, or set its width |
+| `languagePlugin` | Supply a path for adding a plugin, starting live preview, or exporting a template without the file dialog |
 | `dialog` (with `args`) | Open a dialog of that kind, or execute an action that needs no confirmation |
 | `dismiss` | `true`: close the topmost menu or dialog |
 | `settingsSection` | Switch to Settings and jump to that section |
-| `componentsSection` | Switch to Components and jump to that section (`tray`, `desktop`, `taskbar`, `thresholds`, `planned`); works even when the window is too narrow to show the left list |
+| `componentsSection` | Switch to Components and jump to `desktop`, `taskbar`, `tray`, `thresholds`, or `planned`, even when the narrow layout hides the section list |
 | `reveal` | Scroll a recorded element (test anchor) in Settings or Components to the middle of the page, clamped by scroll range and independent of section order; the left-list marker follows; when a dialog is open, scrolls the dialog body instead |
 | `locate` | Open Settings and highlight that card, just like a notification button |
 | `preference` | Set any preference through the normal preference path |
@@ -58,6 +59,7 @@ Values for each control:
 
 - `page`: `processes`, `performance`, `services`, `startup`, `network`, `history`, `components`, `settings`, or `about`.
 - `theme`, `language`: execute under mock fixtures as well, changing only the test instance's own settings.
+- `languagePlugin` accepts `{ "add": path }` to add a plugin and ask whether to use it, `{ "follow": path }` to preview a file, or `{ "template": path }` to write a template. Relative paths start at the repository root. Plugins are saved in the test identifier's data directory.
 - `view`: `apps`, `tree`, `list`, or `treemap`.
 - `treemapMode`: `cpu`, `memory`, `sideBySide` (side by side), or `stacked` (stacked).
 - `connectionView`: `apps` (by app) or `list` (flat list).
@@ -116,7 +118,7 @@ Row indices for `selectRow`, `foldRow`, and `rowMenu` are 0-based indices in the
 - `clicks`: `down` with `"clicks": 2` is the second press of a double-click and can be followed by a drag; `up` with `"clicks": 2` is the release ending the double-click. Two separate clicks simulate a slower double-click.
 - `at`: a recorded element, `header:<column>`, `row:<index>` (0-based row in the current table), `about-scroll`, or window coordinates `[x, y]`. When omitted, coordinates are relative to the gesture origin, unaffected if the element moves during dragging.
 - `fraction`: `[fx, fy]`, relative position inside the element (default center).
-- `modifiers`: `ctrl`, `shift`, or `ctrl-shift`, held during input for this step (used for multi-selection in the process list). Modifiers are released only after handling for this step completes, matching real input; when press and release are sent in separate steps, include `modifiers` on both.
+- `modifiers` accepts `ctrl`, `shift`, `ctrl-shift`, or `alt` for process multi-selection and individual thread selection in the core picker. The keys remain down until the step's input handlers finish, as with real input. Include modifiers in both steps when sending press and release separately.
 
 `touch` takes `{ "id", "at"?, "fraction"?, "event", "dx"?, "dy"? }` and passes through the production gesture-recognition path. `event` is `down`, `move`, `up`, `cancel`, or `tap`. Use a fresh `id` per contact and keep it constant throughout that contact; `at` and `fraction` match `pointer`. Long-press requires waiting at least 500 ms after `down`.
 
@@ -162,7 +164,7 @@ Values for each control:
 - `resolve`: `{ "command", "ok", "value", "args"?, "cache"? }`, updating the UI through the normal completion path. On success, `value` is decoded as that command's reply type with omitted fields taking type defaults; commands without a return value accept only `null`.
 - Commands that `hold` can suspend are limited to those used by step files, listed in `AppCommand::from_test_control` (`src-gpui/src/app_command.rs`). When no matching command is pending, commands constructed on the fly by `resolve` are subject to the same list; any pending command issued by the UI itself can be completed by `resolve`.
 - To suspend or construct another command, add it to that function; unit tests verify that every command referenced in step files can be constructed. If a command is not listed, the test instance emits `ui-control-refused` and ignores the key.
-- `restored`: `{ "from", "firstShow", "awayMs", "backgroundIntervalMs" }`, used to verify page retention policies and restore notices. `backgroundIntervalMs` is the unified sampling interval actually used in the background; omitting it suppresses the notice.
+- `restored` takes `{ "from", "firstShow", "awayMs", "backgroundIntervalMs", "pageAsked" }` to check page policies and restore notices. `pageAsked: true` means the window opened for the page chosen by the user. `backgroundIntervalMs` is the unified sampling interval actually used in the background. Omitting it suppresses the notice.
 - `chartTime`: numeric timestamp; emits `ui-chart-step`.
 - `freezeChartGroups`: group names are `vitals`, `details`, and `other`.
 
@@ -199,6 +201,7 @@ The test instance emits `tray-flyout` events, where `frames` is the number of fr
 | `desktopMonitor`, `taskbarMonitor` | Modify desktop monitor or taskbar monitor settings |
 | `thresholds` | Modify metric thresholds |
 | `desktopMonitorMenu` | Simulate choosing an item from the desktop monitor context menu |
+| `desktopMonitorStretch` | Resize the desktop monitor as if dragging its left or right edge |
 | `desktopCard` | Open or close the reading card for a metric group on the desktop monitor |
 | `taskbarPanel` | Open, close, or interact with the taskbar monitor panel |
 | `taskbarPanelDrag` | Drag an item in the taskbar monitor panel; fixture only |
@@ -211,6 +214,7 @@ The test instance emits `tray-flyout` events, where `frames` is the number of fr
 | `taskbarCardWheel` | Simulate scrolling the mouse wheel over the list in the overflow card |
 | `taskbarCardMenu` | Open or close the menu for an app inside a reading card |
 | `taskbarHover` | Simulate moving the pointer onto a taskbar monitor metric or "+N", or leaving the monitor |
+| `desktopUnseen` | Pause drawing in all windows as if the session locked or the display turned off, or resume drawing |
 | `nativeResize` | Synchronously resize the main window's native client area; fixture only |
 | `restoreWindow` | Write a window placement and apply it through the production restore path; fixture only |
 | `pickWindow` | Drive the page bar's window-picker state or inject a pick result; fixture only |
@@ -218,23 +222,29 @@ The test instance emits `tray-flyout` events, where `frames` is the number of fr
 Values and constraints:
 
 - `desktopMonitor`, `taskbarMonitor`: modify settings via `set_desktop_monitor` and `set_taskbar_monitor` used by the Components page, such as `{ "enabled": true }`, `{ "metrics": ["cpu", "network"] }`, or `{ "opacity": 70 }`. Active under mock fixtures as well, affecting only the test instance's own settings and windows.
+- `taskbarMonitor.compactLayout` controls compact layout independently of the number format. The switch anchor in the editor is `editor-taskbarCompactLayout`.
 - `format` on `taskbarMonitor` replaces the taskbar monitor's number format as a whole, with omitted fields taking defaults, such as `{ "format": { "brief": true, "average": 3 } }`.
 - `names` on `taskbarMonitor` replaces custom taskbar metric names as a whole, keyed by persisted metric name, such as `{ "names": { "cpuTemperature": "Core" } }`. Names are normalized the same way as in the name input box: leading and trailing whitespace trimmed, maximum 12 characters; empty names and unrecognized metrics are discarded.
+- Set `taskbarMonitor.place` to `tray` for placement beside the tray or `start` for the left edge. By default, the mock taskbar behaves like a centered Windows 11 taskbar and places the monitor on the left. Specify `tray` to check placement beside the tray.
 - `trayOffset` and `startOffset` on `taskbarMonitor` set the offsets beside the tray and from the left edge of the taskbar respectively, in pixels at 100% scale up to 4000, such as `{ "trayOffset": 120 }`.
 - `thresholds`: saves via `set_thresholds` just like editing the threshold table on the Components page, updating the table inputs accordingly. Example: `{ "limits": { "cpu": { "high": 30, "critical": 60, "hold": 3 } } }`; setting a metric to `null` restores its default, and `{ "reset": true }` restores all defaults. `hold` must be 0, 3, 5, or 10; invalid metric names or values abort the test instance. Active under mock fixtures as well.
-- `desktopMonitorMenu`: `topmost`, `locked`, `hide`, or `look:list`, `look:curves`, `look:gauges`, `look:strip`.
-- `desktopCard`: persisted name of the group's first metric (such as `cpu` or `memory`), opening that device's reading card beside the desktop monitor as if hovering over the group. Other behavior matches `taskbarCard`: does not take foreground focus, replaces an existing monitor card in place, and closes the card for groups without one. `false` closes the card as if clicking on the mini-window. Aborts the test instance if the monitor is not displaying that group.
+- On `desktopMonitor`, `graphs`, `widen`, and `retitle` change the tile graph, double width, and title for the specified device groups only. Keys include `cpu`, `memory`, and `gpu@<device>`. Use `null` in `graphs` or `retitle` to restore defaults.
+- On `desktopMonitor`, `rename` and `swap` change metric names and the order of paired rates individually. Use the persisted metric key, with a `+` prefix for the second rate, as in `{ "rename": { "network": "Rx", "+network": "Tx" } }`. Set a name to `null` to restore its default.
+- `desktopMonitorMenu` accepts `topmost`, `locked`, `hide`, `look:tiles`, `look:matrix`, `look:list`, `look:curves`, `look:gauges`, or `look:strip`.
+- `desktopMonitorStretch` takes `{ "edge": "left" | "right", "width", "done" }`. This simulates dragging the specified edge to make the monitor `width` physical pixels wide. Set `done` to `true` to release the edge and save the snapped width.
+- `desktopCard` takes the group's first persisted metric key, such as `cpu` or `memory`. It simulates hovering over that group and opens its device card beside the monitor without taking focus. As with `taskbarCard`, an existing card changes in place. A group without a card closes the current card. Use `false` to simulate a mouse press and close the card. With `desktopMonitor.card` set to `false`, all groups behave as if they have no card. A group missing from the monitor aborts the test instance.
 - `taskbarPanelDrag`: `[[list, part, item], [list, part, item], fraction]`. Presses at the center of the first item, moves in eight steps to `fraction` of the second item's height, and releases; the panel must already be open.
 - `taskbarDisplays`: `[{ "key", "name", "primary", "rect" }, …]`. The Components page and panel list these displays, and the taskbar monitor creates a stand-in taskbar for each display; an empty array restores system displays. When displays change, the primary display's stand-in taskbar is kept and reassigned to the new primary display, while others are recreated.
 - `taskbarEdge`: `bottom` (default), `top`, `left`, or `right`, attaching the taskbar monitor accordingly; any other value aborts the test instance. Left and right edges create vertical taskbars with the tray at the bottom and a hidden `Start` window slightly above center (where centered buttons begin).
 - `taskbarLength`: length of the stand-in taskbar along its edge in logical pixels, from 200 to 4000; `null` restores the default length (display length, capped at 1280 horizontally and 900 vertically). When the stand-in taskbar is too short, the taskbar monitor shows only the metrics that fit.
-- `taskbarCard`: opens a card without taking foreground focus as if hovering over the taskbar monitor; does not open if another flyout is visible, and replaces an existing taskbar monitor card in place. `false` closes the card. Because test instances ignore system pointers, real hovering never opens cards.
+- `taskbarCard` opens a card without taking focus, as if hovering over the monitor. An existing taskbar card changes in place. Another flyout prevents opening. Use `false` to close the card. With `taskbarMonitor.card` set to `false`, metrics and “+N” have no card. Test instances ignore real pointer movement.
   - Persisted metric name (such as `cpu` or `network`): opens that device's reading card above the block (adjacent metrics of the same device) containing the metric. Aligns to the whole monitor if the metric is not shown, and closes the card for metrics without cards (battery, uptime). When a card is already open and moves elsewhere, it glides to the new position just like real pointer movement.
   - `true`: opens the overflow card listing hidden metrics above "+N"; does nothing if no metrics are hidden.
 - `taskbarWork`: height of the work area used for cards opened by `taskbarCard` and the panel opened by `taskbarPanel`, in logical pixels from 200 to 4000; preserves the edge adjacent to the taskbar (top edge for a top taskbar, bottom edge otherwise) without exceeding the display's work area. This makes the number of metrics that fit in a card and whether the panel needs scrolling independent of the test machine's monitor. `null` restores the display's work area.
 - `taskbarCardWheel`: number of lines, simulating scrolling the mouse wheel in the middle of the overflow card's list (negative scrolls down); aborts the test instance if that card is not visible.
 - `taskbarCardMenu`: 0-based index of an app in the reading card, simulating clicking "⋯" on that row to open its menu; `null` closes the menu.
-- `taskbarHover`: persisted metric name (such as `cpu`) or `true` ("+N"), simulating moving the pointer there: metrics with cards highlight along with their block and "+N", while battery and uptime do not highlight. `false` simulates leaving the monitor. Changes only the monitor's appearance without opening cards (use `taskbarCard` for cards); resets to unhighlighted when the monitor hides and reappears.
+- `taskbarHover` accepts a persisted metric key such as `cpu` or `true` for “+N”. It simulates moving the pointer there. Metrics with cards highlight along with their blocks, and “+N” highlights too. Battery and uptime stay unlit. Setting `taskbarMonitor.card` to `false` disables all highlighting. Use `false` to simulate leaving. This changes highlighting only. Use `taskbarCard` to open a card. Hiding and showing the monitor resets the highlight.
+- Set `desktopUnseen` to `true` to pause drawing and `false` to resume. Test instances ignore actual session lock and display power notifications, so steps keep running on a locked machine. Sampling and controls continue while drawing is paused.
 - `nativeResize`: `[width, height]` in logical pixels, each from 64 to 8192.
 - `restoreWindow`: `{ "rect": [left, top, right, bottom], "maximized" }`; the main window must still be hidden.
 - `pickWindow`: `start` (or `true`), `cancel` (or `false`), `clicked`, or `{ "pid", "createTime"? }`. Mock fixtures do not enable native mouse capture or window lowering, allowing tests to verify crosshair button state, click prompts, and cross-page navigation.
@@ -336,26 +346,35 @@ Fields marked "Fixture only" are `null` under live data, except `diagnosticCopyR
 
 At fractional scaling, element bounds round to device pixels, so logical-pixel readings can differ from their target by less than one physical pixel (for example, 138 reads as 137.6 at 125%). Accordingly, `vitals.settled` checks whether the overview band height is within one physical pixel of its target, and `pageBar.sideMarker.fullWidth` likewise checks whether the selected sidebar item reaches within one physical pixel of the visible right edge.
 
+On CPU details, `performance.sensorScroll` reports horizontal offsets for per-core readings (`core`), package limits (`limits`), and per-core idle states (`idle`), plus the vertical page offset (`top`). All offsets use logical pixels.
+
 Under mock fixtures, copy operations (menus, shortcuts, and copy buttons in the details pane) do not write to the system clipboard and instead store the text in `lastCopy`. `tableCsv` is used to verify filenames, headers, filtering, and row order.
 
 `settings` and `components` under `sections.folded` list keys of cards collapsed because their parent feature is turned off (`SectionCard::folded`), in page order, such as `aiAccessStatus`. Cards mid-collapse animation are already included; both lists are empty while searching.
 
 `sections.atTop` reports the section at the top of the viewport on both pages (`key`) and how far its top edge sits above the viewport top (`above`, rounded to one decimal place; negative when the first section is scrolled to the top). When content above the viewport grows or shrinks, the page preserves that section's position so both values remain unchanged.
 
-### [Monitor, tray, and History page fields](https://argustask.com/en/docs/development/gpui/test-controls/#monitor-tray-and-history-page-fields)
+`sections.located` records the card highlighted when opening Settings or Components from elsewhere (`item`) and whether it is fully visible (`shown`). A card absent from search results has `shown` set to `false`. Leaving the page or waiting about two seconds resets `sections.located` to `null`.
 
-`monitors`, `tray`, and `history.pickerState` export diagnostic state for monitors, tray flyouts, and the History custom-range dialog. Full field definitions live in `src-gpui/src/frontend/inspect.rs` (and projections in `shell/taskbar.rs`); common groups are summarized below:
+### [Rules window, monitor, tray, and History page fields](https://argustask.com/en/docs/development/gpui/test-controls/#rules-window-monitor-tray-and-history-page-fields)
+
+`rules`, `editor`, `monitors`, `tray`, and `history.pickerState` report the state of the rules window, monitor editor, monitors, tray flyouts, and History range dialog. `src-gpui/src/frontend/test_control/report.rs` assembles the report. Its helper functions define the complete fields for each group.
 
 | Group | Key fields |
 | --- | --- |
-| `monitors` | Number format, readings, overflow, offsets, position adjustment, hover highlight, rename popup, and `desktop.spots` |
+| `rules` | Open state (`open`), add view (`adding`), displayed rules (`shown`), core selections (`chosen`, `cores`, `map`), and recently deleted rule (`removed`) |
+| `editor` | `open`, monitor being edited (`monitor`), `tab`, expanded device (`device`), `names`, `devices`, and preview area (`stage`) |
+| `editor.settingsScrolls` | Whether settings scroll vertically. Returns `false` while the font list is open (`editor.fonts` is `true`). |
+| `monitors` | Format, readings, overflow, offsets, position adjustment, hover highlighting, names, and `desktop.spots` |
 | `tray` | Flyout state (`adjust` / `cut` / `detail`), glide position (`gliding` / `rect`), and work-area scrolling |
 | `history.pickerState` | Custom-range dialog state: `range`, `column`, `picking`, and `overview` |
 
-`monitors.taskbarReach` reports monitor reach in pixels at 100% scale; the first read triggers calculation for the next 5 seconds and reflects the current value after one refresh. `monitors.taskbarLit` reports the highlighted region in physical pixels; the name-box input is `taskbarName` in `formValues`, and the restore-default anchor is `taskbarName-reset`.
+`history.tableGroups` lists process names in the History table's group rows. `history.tableInstances` lists the PIDs under expanded groups. Both use display order. `history.heldOrder` indicates that the displayed rows differ from a fresh sort while sorting is paused.
 
-Last updated December 21, 2026
+`monitors.taskbarReach` reports placement in pixels at 100% scale. The first read enables calculations for five seconds. One refresh supplies the current value. `monitors.taskbarLit` reports the highlighted region in physical pixels. In the editor, `formValues` keys are `name-<metric>` for readings and `name-<device>-device` for devices. Edits save immediately.
+
+Last updated December 27, 2026
 
 ### On this page
 
-[Pages and appearance](https://argustask.com/en/docs/development/gpui/test-controls/#pages-and-appearance) [Lists and forms](https://argustask.com/en/docs/development/gpui/test-controls/#lists-and-forms) [Pointer, keyboard, and touch](https://argustask.com/en/docs/development/gpui/test-controls/#pointer-keyboard-and-touch) [Pointer and touch](https://argustask.com/en/docs/development/gpui/test-controls/#pointer-and-touch) [Wheel and pinch](https://argustask.com/en/docs/development/gpui/test-controls/#wheel-and-pinch) [Data and commands](https://argustask.com/en/docs/development/gpui/test-controls/#data-and-commands) [System tray](https://argustask.com/en/docs/development/gpui/test-controls/#system-tray) [Monitors and windows](https://argustask.com/en/docs/development/gpui/test-controls/#monitors-and-windows) [Taskbar monitor panel](https://argustask.com/en/docs/development/gpui/test-controls/#taskbar-monitor-panel) [Adjusting position](https://argustask.com/en/docs/development/gpui/test-controls/#adjusting-position) [Inspection and diagnostics](https://argustask.com/en/docs/development/gpui/test-controls/#inspection-and-diagnostics) [Text inspection fields](https://argustask.com/en/docs/development/gpui/test-controls/#text-inspection-fields) [Memory inspection fields](https://argustask.com/en/docs/development/gpui/test-controls/#memory-inspection-fields) [Layout inspection fields](https://argustask.com/en/docs/development/gpui/test-controls/#layout-inspection-fields) [Units and fixture values](https://argustask.com/en/docs/development/gpui/test-controls/#units-and-fixture-values) [Monitor, tray, and History page fields](https://argustask.com/en/docs/development/gpui/test-controls/#monitor-tray-and-history-page-fields)
+[Pages and appearance](https://argustask.com/en/docs/development/gpui/test-controls/#pages-and-appearance) [Lists and forms](https://argustask.com/en/docs/development/gpui/test-controls/#lists-and-forms) [Pointer, keyboard, and touch](https://argustask.com/en/docs/development/gpui/test-controls/#pointer-keyboard-and-touch) [Pointer and touch](https://argustask.com/en/docs/development/gpui/test-controls/#pointer-and-touch) [Wheel and pinch](https://argustask.com/en/docs/development/gpui/test-controls/#wheel-and-pinch) [Data and commands](https://argustask.com/en/docs/development/gpui/test-controls/#data-and-commands) [System tray](https://argustask.com/en/docs/development/gpui/test-controls/#system-tray) [Monitors and windows](https://argustask.com/en/docs/development/gpui/test-controls/#monitors-and-windows) [Taskbar monitor panel](https://argustask.com/en/docs/development/gpui/test-controls/#taskbar-monitor-panel) [Adjusting position](https://argustask.com/en/docs/development/gpui/test-controls/#adjusting-position) [Inspection and diagnostics](https://argustask.com/en/docs/development/gpui/test-controls/#inspection-and-diagnostics) [Text inspection fields](https://argustask.com/en/docs/development/gpui/test-controls/#text-inspection-fields) [Memory inspection fields](https://argustask.com/en/docs/development/gpui/test-controls/#memory-inspection-fields) [Layout inspection fields](https://argustask.com/en/docs/development/gpui/test-controls/#layout-inspection-fields) [Units and fixture values](https://argustask.com/en/docs/development/gpui/test-controls/#units-and-fixture-values) [Rules window, monitor, tray, and History page fields](https://argustask.com/en/docs/development/gpui/test-controls/#rules-window-monitor-tray-and-history-page-fields)

@@ -4,7 +4,7 @@ description: "Argus signs its own Windows executables with Authenticode on GitHu
 url: "https://argustask.com/en/docs/development/signing/"
 ---
 
-[Home](https://argustask.com/argus/en/) [Download Argus v0.9.2](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
+[Home](https://argustask.com/argus/en/) [Download Argus v0.10.0](https://argustask.com/argus/en/download/) [Switch to Chinese documentation](https://argustask.com/argus/docs/) [GitHub repository](https://github.com/Ray-lea/Argus)
 
 # Windows Code Signing
 
@@ -12,24 +12,49 @@ Argus signs its own Windows executables with Authenticode on GitHub Actions. Thi
 
 ## [Configuration](https://argustask.com/en/docs/development/signing/#configuration)
 
-The workflow downloads the Windows `evsign` client from the versioned URL in [the signing library](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/scripts/lib/evsign.mjs). To upgrade the client, verify the new binary and update its URL and SHA-256 together. Downloads and redirects are restricted to HTTPS on `mc.evsign.cn` and `down.evsign.cn`. The build checks the client hash on download and before each invocation. It also verifies the client's Authenticode signature before use. Only the client's own signature may omit a timestamp; every file Argus signs must still carry one.
+The workflow downloads the Windows `evsign` client from the versioned URL in [the signing library](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/scripts/lib/evsign.mjs). To upgrade the client, verify the new binary and update its URL and SHA-256 together. Downloads and redirects are restricted to HTTPS on `mc.evsign.cn` and `down.evsign.cn`. The build checks the client hash on download and before each invocation. It also verifies the client's Authenticode signature before use. Only the client's own signature may omit a timestamp; every file Argus signs must still carry one.
 
 Configure the following repository secrets and variables.
 
-| Name | Type | Purpose |
-| --- | --- | --- |
-| `EVSIGN_KEY` | Secret | Required account key for `--key` |
-| `EVSIGN_PASSWORD` | Secret | Optional signing password for `-p` |
-| `EVSIGN_CERT_ID` | Variable | Certificate ID for `--cert`. The default `0` selects automatically. |
-| `EVSIGN_TIMESTAMP` | Variable | Timestamp provider. Choose `auto` (default), `cloud` or `digicert`. |
-| `EVSIGN_NETWORK` | Variable | Select `direct` or `cdn`. When unset, transient network failures cause a switch from direct to CDN. |
-| `EVSIGN_CLI_URL` | Variable | Optional alternative URL for the same verified client binary |
+| Name | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `EVSIGN_KEY` | Secret | None (required) | Account key UUID for `--key` |
+| `EVSIGN_PASSWORD` | Secret | Empty | Signing password, passed to `-p` only when set |
+| `EVSIGN_CERT_ID` | Variable | `0` | Certificate ID for `--cert`. `0` selects automatically. |
+| `EVSIGN_TIMESTAMP` | Variable | `auto` | Timestamp mode: `auto`, `cloud` or `digicert` |
+| `EVSIGN_NETWORK` | Variable | Automatic fallback | Network channel. When unset, the client tries `direct` first and falls back to `cdn` on a network timeout. |
+| `EVSIGN_CLI_URL` | Variable | The versioned URL in the script | Alternative download URL for the same verified client binary |
 
-Only the three signing steps receive the account credentials. The script invokes the client without a shell, registers secret masks with GitHub Actions and redacts its output. Update signing runs on a separate runner. Workflows triggered by external pull requests or comments have no access to these signing steps.
+Secrets stay within these boundaries:
+
+- **Separate steps**: Only the `scripts/evsign.mjs sign` steps receive `EVSIGN_KEY` and `EVSIGN_PASSWORD`. Compilation, packaging and the update signing keys never share a step with them.
+- **Redacted logs**: The script invokes the client without a shell, registers GitHub Actions masks and removes the literal key and password from standard output and standard error in memory.
+- **External triggers**: Workflows triggered by external pull requests or comments have no access to repository secrets. [The workflow tests](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/scripts/tests/release-workflow.test.mjs) check every workflow in the repository.
+
+## [Signing scope and derived executables](https://argustask.com/en/docs/development/signing/#signing-scope-and-derived-executables)
+
+For each target architecture (x64 and ARM64), the build signs five of Argus's own PE files. It does not sign third-party components again. The following files are submitted for signing during the build.
+
+| File | Source | Notes |
+| --- | --- | --- |
+| `argus-taskmgr-launcher.exe` | `crates/argus-service` | Signed in batch 1, then embedded in `argus.exe` |
+| `argus-taskmgr-recover.exe` | `crates/argus-service` | Signed in batch 1, then embedded in `argus.exe` |
+| `argus.exe` | `src-gpui` | Signed once in batch 2 and used for both the installer and the portable version |
+| `uninstall.exe` | Generated by NSIS | Signed in batch 2 under a fixed file name, then placed back in the installer |
+| `Argus_<version>_<architecture>-setup.exe` | Final NSIS output | Signed in batch 3, before the update signatures are generated |
+
+All other executables written at runtime are byte-for-byte copies of these signed files and keep the embedded Authenticode signature:
+
+- **Privileged service**: `C:\Program Files\Argus Privileged\argus-service.exe` is a full copy of the signed `argus.exe`.
+- **Administrator copy**: `runtime\dev.argus.taskmanager\<account SID>\argus-admin.exe` is a full copy of the signed `argus.exe`, checked against the source by whole-file SHA-256.
+- **Launcher for starting programs without elevation**: `argus-launcher.exe` in the same folder is written from the signed `argus-taskmgr-launcher.exe` embedded in `argus.exe`.
+- **Task Manager replacement**: The launcher, the recovery program and the temporary self-test executable `argus-taskmgr-probe.exe` come from the files signed in batch 1. The UI copy `argus-taskmgr-ui.exe` is a full copy of `argus.exe`.
+- **Portable version and temporary installer files**: The portable `Argus_<version>_<architecture>.exe` and the `argus-version.exe` and `argus-installer.exe` that setup writes to `%TEMP%` all come from the same signed `argus.exe`. Do not sign them again.
+- **Third-party components**: `PawnIO_setup.exe`, which is downloaded on demand, the embedded PawnIO modules and the standard NSIS plug-in DLLs stay as released upstream and are not signed again.
 
 ## [Verification workflow](https://argustask.com/en/docs/development/signing/#verification-workflow)
 
-Run **Code signing verification** on `main` for `all`, `x64` or `arm64`. The [workflow](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/.github/workflows/signing.yml) also builds both architectures for [releases](https://argustask.com/argus/en/docs/development/release/#release) after tag validation and checks. Manual runs upload the portable executable, installer, SHA-256 checksums and a signature report for 14 days. Manual filenames include the short commit ID.
+[`signing.yml`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/.github/workflows/signing.yml) handles [releases](https://argustask.com/argus/en/docs/development/release/#release) and manual verification. After validating the tag, the release workflow builds both architectures in parallel with code checks. If checks fail, the signed executables stay out of update signing and publication. For manual verification, run **Code signing verification** on `main` for `all`, `x64`, or `arm64`. Manual artifacts are retained for 14 days and include a portable executable and installer named with the short commit ID, SHA-256 checksums, and a signature report.
 
 ### [Signing order](https://argustask.com/en/docs/development/signing/#signing-order)
 
@@ -39,29 +64,29 @@ Each native runner builds from source and signs five executables in three batche
 2. Capture `uninstall.exe` from the first NSIS pass. Sign and verify it together with `argus.exe`.
 3. Run NSIS again, verifying that the regenerated uninstaller matches the original before substituting its signed copy. Sign and verify the final installer. The portable executable is a byte-for-byte copy of the signed `argus.exe`.
 
-The build compares each signed file against its input. Only the PE checksum, security directory, zero padding for alignment and appended certificate table may change. [The verifier](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/scripts/verify-authenticode.ps1) checks Windows trust, a non-self-signed certificate, a timestamp and SHA-2 digests for each file. Certificate fingerprints in the report are informational. Certificates can rotate during a build.
+After each signing call, `scripts/evsign.mjs` compares the signed file byte for byte against its unsigned input. Only the PE checksum, the security directory, zero padding to 8-byte alignment and the certificate table appended at the end may change. [The verifier](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/scripts/verify-authenticode.ps1) then runs without additional root certificates and requires a trust chain status of `Valid`, a certificate that is not self-signed, a timestamp signature and a SHA-2 digest for each file. The report records each certificate's fingerprint because certificates can rotate within a build.
 
 ### [Installation and runtime copies](https://argustask.com/en/docs/development/signing/#installation-and-runtime-copies)
 
-After a silent install, the disposable runner installs the privileged service, enables administrator startup for the current account and enables Task Manager replacement. It verifies Authenticode and compares each file's SHA-256 against its signed source.
+After the installer's signature passes verification, the workflow runs a silent install on a disposable runner, installs the privileged service, enables administrator startup for the current account and enables Task Manager replacement.
 
-| Signed source | Installed and runtime files |
-| --- | --- |
-| `argus.exe` | `argus.exe`, `argus-service.exe`, `argus-admin.exe`, `argus-taskmgr-ui.exe` |
-| `uninstall.exe` | `uninstall.exe` |
-| `argus-taskmgr-launcher.exe` | `argus-launcher.exe`, `argus-taskmgr-launcher.exe` |
-| `argus-taskmgr-recover.exe` | `argus-taskmgr-recover.exe` |
+The script checks that the SHA-256 of these eight files matches the signed input and that `Get-AuthenticodeSignature` reports `Valid` for each:
 
-The runner restores Task Manager, revokes administrator startup, removes the service and verifies silent uninstallation. Third-party components such as PawnIO and NSIS plug-ins retain their original signatures.
+- `argus.exe` and `uninstall.exe` in the installation folder
+- `argus-service.exe` in the privileged folder
+- `argus-admin.exe` and `argus-launcher.exe` in the administrator startup folder
+- The Task Manager replacement files `argus-taskmgr-launcher.exe`, `argus-taskmgr-recover.exe` and `argus-taskmgr-ui.exe`
+
+The script then restores Task Manager, revokes administrator startup, removes the service and calls `scripts/uninstall-smoke.mjs` to verify silent uninstallation.
 
 ## [Release and update signing](https://argustask.com/en/docs/development/signing/#release-and-update-signing)
 
-The release workflow retrieves the signed pair for the current run, architecture and commit on a fresh runner. It verifies both Authenticode signatures before generating the installer and release notes signatures for the updater. A signing or verification failure stops publication.
+Windows uses Authenticode to identify the publisher. The updater requires both signatures to pass verification against the public keys in `resources/app.json` and to bind the target version. It does not pin the Authenticode subject or fingerprint, so rotating the cloud signing certificate leaves automatic updates working.
 
-Windows uses Authenticode to identify the publisher. The updater uses [its own keys](https://argustask.com/argus/en/docs/development/release/#update-signing-keys) to verify the content and version with Minisign and, when configured, ML-DSA. Rotating the Windows certificate does not require an updater key change.
+On a fresh runner, the release workflow retrieves the signed installer and portable executable for the current run, architecture, and commit. It verifies both Authenticode signatures again. `argus-update-signer` generates `.sig` and `.pqsig` files for the final installer and release notes. The workflow verifies both update signatures and generates `SHA256SUMS.txt`. Any signing or verification failure stops publication. See [Update Signing Keys](https://argustask.com/argus/en/docs/development/release/#update-signing-keys).
 
-Last updated December 21, 2026
+Last updated December 27, 2026
 
 ### On this page
 
-[Configuration](https://argustask.com/en/docs/development/signing/#configuration) [Verification workflow](https://argustask.com/en/docs/development/signing/#verification-workflow) [Signing order](https://argustask.com/en/docs/development/signing/#signing-order) [Installation and runtime copies](https://argustask.com/en/docs/development/signing/#installation-and-runtime-copies) [Release and update signing](https://argustask.com/en/docs/development/signing/#release-and-update-signing)
+[Configuration](https://argustask.com/en/docs/development/signing/#configuration) [Signing scope and derived executables](https://argustask.com/en/docs/development/signing/#signing-scope-and-derived-executables) [Verification workflow](https://argustask.com/en/docs/development/signing/#verification-workflow) [Signing order](https://argustask.com/en/docs/development/signing/#signing-order) [Installation and runtime copies](https://argustask.com/en/docs/development/signing/#installation-and-runtime-copies) [Release and update signing](https://argustask.com/en/docs/development/signing/#release-and-update-signing)

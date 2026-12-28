@@ -6,7 +6,7 @@ This page describes the code structure and platform boundaries of the native GPU
 
 `start.bat` launches the GPUI development instance via `scripts/desktop.mjs`, and `start.bat build` builds the release binary via `scripts/build.mjs`.
 
-UI code lives in [`src-gpui/src/frontend`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/src-gpui/src/frontend). Application metadata, palettes, fonts, animation parameters, and shortcut tables live in [`resources`](https://github.com/Ray-lea/Argus/blob/44461ebd2980238940e4406cdfa9691e69db6ed2/resources).
+UI code lives in [`src-gpui/src/frontend`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/src-gpui/src/frontend). Application metadata, palettes, fonts, animation parameters, and shortcut tables live in [`resources`](https://github.com/Ray-lea/Argus/blob/93879341c36fbc234654d6594be4fe9e6bf06f84/resources).
 
 Sampling, storage, and system operations run in background Rust modules. The UI updates readings on snapshot timestamps while animation frames translate existing chart textures.
 
