@@ -249,18 +249,23 @@ table.lbtable tr.me td{color:var(--ink);font-weight:600}
   function hintFor(q){
     var d=document.getElementById('qq-'+q.id); if(!d) return;
     var fb=d.querySelector('.fb');
-    var parts=[];
-    if(stats&&stats.perQuestion){
-      var pq=stats.perQuestion.filter(function(x){return x.id===q.id})[0];
-      if(pq&&pq.n>0) parts.push(D.ui.hintRate.replace('{r}',pq.rate));
+    var rateTxt='', beatTxt='';
+    function paint(){ var p=[]; if(rateTxt)p.push(rateTxt); if(beatTxt)p.push(beatTxt); paintHint(fb,p); }
+    function useStats(s){
+      stats=s;
+      var pq=((s&&s.perQuestion)||[]).filter(function(x){return x.id===q.id})[0];
+      if(pq&&pq.n>0){ rateTxt=D.ui.hintRate.replace('{r}',pq.rate); paint(); }
     }
-    var sc=scoreNow();
+    if(stats) useStats(stats);
+    else if(API){ fetch(API+'/api/stats').then(function(r){return r.json()}).then(useStats).catch(function(){}); }
     if(API){
-      fetch(API+'/api/percentile?score='+sc).then(function(r){return r.json()}).then(function(p){
-        if(p&&p.count>1){ parts.push(D.ui.hintBeat.replace('{p}',p.rank>1?Math.round(100*p.rank/p.count):1).replace('{b}',p.beat)); paintHint(fb,parts); }
+      fetch(API+'/api/percentile?score='+scoreNow()).then(function(r){return r.json()}).then(function(p){
+        if(p&&p.count>1){
+          beatTxt=D.ui.hintBeat.replace('{p}',p.rank>1?Math.round(100*p.rank/p.count):1).replace('{b}',p.beat);
+          paint();
+        }
       }).catch(function(){});
     }
-    paintHint(fb,parts);
   }
   function paintHint(fb,parts){
     if(!fb||!parts.length) return;
