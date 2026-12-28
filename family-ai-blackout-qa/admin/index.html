@@ -130,10 +130,8 @@ thead th{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter
   document.getElementById('csv').addEventListener('click',function(){
     if(!last.length){ setMsg('먼저 불러오세요.',true); return; }
     var rows=[['id','created_at','name','phone','lang','score','total','answers']].concat(last.map(function(r){return [r.id,r.created_at,r.name,r.phone,r.lang,r.score,r.total,(r.answers||[]).join(' ')]}));
-    var csv=rows.map(function(r){return r.map(function(c){ var s=String(c==null?'':c); return /[",
-]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }).join(',')}).join('
-');
-    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'})); a.download='family-qa-results.csv'; a.click();
+    var csv=rows.map(function(r){return r.map(function(c){ var s=String(c==null?'':c); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }).join(',')}).join('\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})); a.download='family-qa-results.csv'; a.click();
   });
   if(session){ showLogged(true); whoami.textContent='세션 유지 중'; load(); } else showLogged(false);
 })();
