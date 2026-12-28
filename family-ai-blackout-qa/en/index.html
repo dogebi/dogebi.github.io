@@ -237,10 +237,10 @@ table.lbtable tr.me td{color:var(--ink);font-weight:600}
 
   function answer(q, btn){
     if(!profile){ var g=document.getElementById('gate'); if(g)g.scrollIntoView({behavior:'smooth',block:'center'}); setGateErr(D.ui.gateErr); return; }
-    if(st[q.id]!==undefined) return;
     var ix=parseInt(btn.dataset.ix,10);
+    if(st[q.id]===ix) return;
     st[q.id]=ix; save(st);
-    paintQ(q);
+    paintQ(q, true);
     paintScore();
     if(ix===q.a) hintFor(q);
     maybeSubmit();
@@ -280,7 +280,8 @@ table.lbtable tr.me td{color:var(--ink);font-weight:600}
     var ok=cur===q.a;
     d.querySelectorAll('.opt').forEach(function(b){
       var ix=parseInt(b.dataset.ix,10);
-      b.disabled=true;
+      b.disabled=false;
+      b.classList.remove('correct','wrong');
       b.setAttribute('aria-pressed', ix===cur?'true':'false');
       if(ix===q.a) b.classList.add('correct');
       if(ix===cur && !ok) b.classList.add('wrong');
@@ -328,7 +329,7 @@ table.lbtable tr.me td{color:var(--ink);font-weight:600}
       if(who){who.style.display='block'; who.innerHTML='<span>'+esc(D.ui.who)+': <b>'+esc(profile.name)+'</b> · '+esc(maskPhone(profile.phone))+'</span><button type="button" id="chg">'+esc(D.ui.change)+'</button>';}
       var chg=document.getElementById('chg');
       if(chg)chg.addEventListener('click',function(){ try{localStorage.removeItem(PKEY)}catch(e){} profile=null; if(pname)pname.value=''; if(pphone)pphone.value=''; applyProfile(); });
-      opts.forEach(function(b){ if(!b.closest('.q')||!st[b.closest('.q').dataset.qid]) b.disabled=false; });
+      opts.forEach(function(b){ b.disabled=false; });
     } else {
       if(gate)gate.style.display='block';
       if(who)who.style.display='none';
