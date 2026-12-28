@@ -110,6 +110,28 @@ footer{border-top:1px solid var(--rule);padding:22px 0 60px;font-size:13px;color
   a{color:#000;text-decoration:none}
   .opt{border-color:#bbb}
 }
+
+.gate{border:1px solid var(--rule);background:var(--card);padding:16px 18px;margin:0 0 18px}
+.gate h2{font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--accent);margin:0 0 6px;font-weight:600}
+.gate p{margin:0 0 10px;font-size:13.5px;color:var(--ink3);line-height:1.55}
+.gate-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.gate label{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--ink3);letter-spacing:.05em}
+.gate input{display:block;margin-top:3px;font:inherit;font-size:15px;padding:6px 9px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:2px;min-width:180px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#16150f}
+.gate-err{color:var(--bad);font-size:13px;margin:8px 0 0;min-height:1em}
+.who{font-size:13.5px;color:var(--ink3);margin:0 0 14px}
+.who b{color:var(--ink)}
+.who button{font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;border:1px solid var(--rule);background:transparent;color:var(--ink3);cursor:pointer;padding:2px 8px;margin-left:8px}
+.fb .hint{display:block;margin-top:5px;font-size:13px;color:var(--accent2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.board{margin:8px 0 0}
+.chartwrap{overflow-x:auto;border:1px solid var(--rule);background:var(--card);padding:8px 6px;margin:10px 0 14px}
+.chartwrap svg{display:block;min-width:520px}
+table.lbtable{width:100%;border-collapse:collapse;font-size:13.5px}
+table.lbtable th,table.lbtable td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:left}
+table.lbtable thead th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.05em;color:var(--ink3);font-weight:600}
+table.lbtable tr.me td{color:var(--ink);font-weight:600}
+.note-small{font-size:12.5px;color:var(--ink3);margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -129,30 +151,51 @@ footer{border-top:1px solid var(--rule);padding:22px 0 60px;font-size:13px;color
   <p class="hero-links"><a href="https://dogebi.github.io/family-ai-blackout-plan/">원문 『가족 행동명령서』 보기</a></p>
 </header>
 <div class="wrap">
+<div class="gate" id="gate">
+  <h2>시작 전 등록</h2>
+  <p>이름과 전화번호는 기록 저장과 공개 순위표에 쓰입니다. 전화번호는 가운데가 가려져 공개됩니다.</p>
+  <div class="gate-row">
+    <label>이름<input id="pname" maxlength="30" autocomplete="name"></label>
+    <label>전화번호 (숫자만)<input id="pphone" maxlength="20" inputmode="tel" autocomplete="tel"></label>
+    <button class="ghost primary" type="button" id="pstart">등록하고 시작</button>
+  </div>
+  <p class="gate-err" id="gerr" role="alert"></p>
+</div>
+<div class="who" id="who" style="display:none"></div>
 <div class="scorebar" id="scorebar">
   <span>답한 문항: <b id="ptext">0 / 24</b></span>
   <div class="bar"><i id="pbar"></i></div>
   <b id="ctext"></b>
   <button class="ghost" type="button" id="reset">다시 풀기</button>
 </div>
-<p class="hero-links" style="margin:0 0 8px">질문은 위에서부터, 또는 아무 곳이나 누르면 된다. 답을 고르면 결과가 저장된다.</p>
+<p class="hero-links" style="margin:0 0 8px">질문은 위에서부터, 또는 아무 곳이나 누르면 된다. 답을 고르면 결과가 저장된다. · 이름과 전화번호는 기록 저장과 공개 순위표에 쓰입니다. 전화번호는 가운데가 가려져 공개됩니다.</p>
 <main id="quiz"></main>
 <div class="verdict" id="verdict" aria-live="polite">
   <div class="vrow"><span class="pct">0%</span><h3 class="vmsg"></h3></div>
-  <p>90% 이상 숙달 · 70% 이상 양호 · 그 아래는 복습 필요. 다시 풀기로 초기화할 수 있다.</p>
+  <p class="vnote">90% 이상 숙달 · 70% 이상 양호 · 그 아래는 복습 필요. 다시 풀기로 초기화할 수 있다.</p>
 </div>
+<h2 class="sec" id="boardh"><span class="num">＋</span>참가자 점수 비교</h2>
+<div class="board" id="board"></div>
 </div>
 <footer><div class="wrap">
   <span>가족 행동명령서 점검 퀴즈 · 2026.12.28 · 4개 언어</span><br>
   <span>원칙: 집에서, 1주일, 라디오로.</span>
+  <span style="float:right"><a href="admin/">관리자</a></span>
 </div></footer>
-<script>window.QA={"lang": "ko", "ui": {"correct": "정답", "wrong": "오답 — 정답은", "why": "해설", "sectionScore": "이 절 점수", "progress": "답한 문항", "verdictGood": "숙달 — 가족에게 그대로 설명할 수 있다.", "verdictMid": "양호 — 틀린 절만 다시 읽으면 된다.", "verdictLow": "복습 필요 — 『가족 행동명령서』를 처음부터 다시 숙지하자."}, "sections": [{"title": "원칙 — 집을 지킨다"}, {"title": "정전 — 첫 5분과 시간별 대응"}, {"title": "정보 — 라디오로 받는다"}, {"title": "물·식량 — 7일치 계산"}, {"title": "브레이크 스톤 — 단계 전환"}, {"title": "가족 — 역할과 타임라인"}], "questions": [{"id": "q1", "sec": 0, "q": "정전·단수·연료 부족이 시작됐을 때 가족의 기본 상태는?", "opts": ["상황을 보려고 마트에 간다", "자기 집에 머문다", "친척 집으로 이동한다", "차를 세우고 뉴스를 큰 소리로 본다"], "a": 1, "why": "정전·단수는 집에서 버티는 싸움이다. 이동은 예외로만 허용한다. (03절)"}, {"id": "q2", "sec": 0, "q": "집을 나서야 하는 ‘예외’에 해당하지 않는 것은?", "opts": ["집 안에서 연기·화재", "가스 누출 냄새", "뉴스에서 “블랙아웃 위험 상승” 보도", "소방·경찰·지자체의 대피 명령"], "a": 2, "why": "예외는 화재·가스 누출·침수·대피 명령·응급 의료 5가지. 뉴스 경보는 대비 단계(황색)로 집을 지킨다. (03절)"}, {"id": "q3", "sec": 0, "q": "밖에 있는데 뉴스 2건과 현실 신호(신호등 고장 등)를 봤다. 가장 먼저 할 일은?", "opts": ["회사로 가서 업무를 본다", "즉시 집으로 가고, 가는 길에 현금·물을 한 번에 확보한다", "친구에게 전화해 한 시간 수다를 떤다", "SNS에 상황을 올리고 반응을 본다"], "a": 1, "why": "징후를 보면 즉시 귀가. 마지막 구매는 현금을 먼저 쓴다 — 카드가 먼저 죽는다. (03절)"}, {"id": "q4", "sec": 0, "q": "정전 중 승강기는?", "opts": ["119를 누르면 안전하니 탄다", "타지 않고 계단을 이용한다", "아파트 직원이 오면 타도 된다", "내려갈 때만 탄다"], "a": 1, "why": "정전 중 갇힘을 막는다. (04절)"}, {"id": "q5", "sec": 1, "q": "정전 직후 조명으로 가장 안전한 것은?", "opts": ["촛불", "LED 랜턴·손전등", "휴대폰 손전등만", "가스레인지 불"], "a": 1, "why": "촛불은 정전 시 화재 1순위. 휴대폰은 절전 대상이라 배터리를 아낀다. (04·10절)"}, {"id": "q6", "sec": 1, "q": "냉장고 문을 닫아 둘 때 음식이 안전한 시간은?", "opts": ["1시간", "4시간", "12시간", "24시간"], "a": 1, "why": "FDA·CDC 기준 4시간. 냉동실은 가득 채우면 48시간, 반만 차면 24시간. (04절)"}, {"id": "q7", "sec": 1, "q": "정전 중 발전기를 쓰는 옳은 방법은?", "opts": ["베란다에 두고 문을 살짝 닫는다", "창문 밖 3m 이상 떨어진 야외에서만 쓴다", "주방에 두고 후드를 켠다", "욕실에 두고 환풍기를 켠다"], "a": 1, "why": "일산화탄소는 냄새가 없고 수면 중 사망에 이른다. 아파트 실내·베란다 사용 금지. (04·10절)"}, {"id": "q8", "sec": 1, "q": "전기가 돌아오면 어떻게 하나?", "opts": ["아무것도 하지 않고 그대로 둔다", "TV·컴퓨터·정수기 플러그를 뺐다가 1~2분 뒤 다시 꽂는다", "모든 기기를 동시에 켠다", "냉장고를 열어 상태를 확인한다"], "a": 1, "why": "복귀 시 전압이 튀어 전자기기를 망가뜨릴 수 있다. 플러그를 빼 두는 것이 예방책. (04절)"}, {"id": "q9", "sec": 2, "q": "정전이 길어질 때 가장 먼저 켜는 것은?", "opts": ["유튜브", "KBS 1라디오", "카카오톡 그룹방", "신문 앱"], "a": 1, "why": "인터넷·앱이 먼저 죽고 라디오가 살아남는다. 한국의 법정 재난방송 주관은 KBS. (05절)"}, {"id": "q10", "sec": 2, "q": "서울·수도권 KBS 1라디오 주파수는?", "opts": ["FM 97.3 / AM 711", "FM 91.9 / AM 900", "FM 103.7 / AM 711", "FM 95.9 / AM 657"], "a": 0, "why": "서울 97.3 / 711. 103.7은 부산, 95.9는 MBC 표준FM. (05절)"}, {"id": "q11", "sec": 2, "q": "비상용 라디오 고르는 기준으로 맞지 않는 것은?", "opts": ["AM·FM 둘 다 수신된다", "수동 발전·태양광 충전이 된다", "AA 건전지로도 작동한다", "블루투스 스피커 기능이 풍부해야 한다"], "a": 3, "why": "핵심은 AM+FM, 수동 충전, 건전지 호환. 부가 기능은 기준이 아니다. (05절)"}, {"id": "q12", "sec": 2, "q": "정전 중 정보를 받는 바른 태도는?", "opts": ["카톡으로 돌아온 내용을 모두 믿는다", "하루 종일 라디오를 최대 음량으로 튼다", "30분 단위 정시 뉴스만 짧게 듣고, 정부·지자체·KBS 등 2~3개 출처를 확인한다", "유튜브 캡처 영상이 가장 빠르다"], "a": 2, "why": "배터리와 정신력을 아끼고, 출처가 둘 이상 확인된 내용만 행동 근거로 삼는다. (05절)"}, {"id": "q13", "sec": 3, "q": "1인 1일 물 기준량은?", "opts": ["1L", "2L", "3.8L", "10L"], "a": 2, "why": "FEMA·Ready.gov 기준 1갤런 = 3.8L. 음용·조리·간단한 위생을 합친 양. (06절)"}, {"id": "q14", "sec": 3, "q": "4인 가족이 7일 버티려면 물은?", "opts": ["약 40L", "약 70L", "약 106L (2L 생수 53병)", "약 200L"], "a": 2, "why": "4명 × 3.8L × 7일 = 106.4L. 06절 계산기로 인원을 바꿔 확인할 수 있다. (06절)"}, {"id": "q15", "sec": 3, "q": "흐린 수돗물을 마시는 옳은 방법은?", "opts": ["그냥 마신다", "깨끗한 천으로 거른 뒤 1분 이상 굴려서 끓인다", "향 첨가 표백제를 넣는다", "얼렸다가 녹인다"], "a": 1, "why": "굴리는 끓임(rolling boil) 1분. 끓일 수 없으면 무향 5~9% 염소표백제를 3.8L당 8방울(흐린 물 16방울). 향 첨가·세제 금지. (06절)"}, {"id": "q16", "sec": 3, "q": "7일 식량의 좋은 구성은?", "opts": ["조리용 식재료만 있다", "바로 먹는 것 60% + 조리하는 것 40%", "과자·사탕만 있다", "냉동식품만 있다"], "a": 1, "why": "조리는 가스와 물을 쓴다. 정전 2일째부터 조리를 줄이고 즉석식으로 전환. 1인 1일 2,000kcal. (06절)"}, {"id": "q17", "sec": 4, "q": "브레이크 스톤 — 단계 전환은 무엇으로 판단하나?", "opts": ["기분과 느낌", "뉴스 2건 + 현실 신호 1건 같은 미리 정한 신호", "이웃이 먼저 움직이면 따라간다", "119에 물어보고 정한다"], "a": 1, "why": "전환은 감정이 아니라 신호로. 신호를 보면 8시간 안에 실행한다. (07절)"}, {"id": "q18", "sec": 4, "q": "‘황색(징후)’ 단계에서 24시간 안에 하는 일은?", "opts": ["이사 갈 집을 계약한다", "생수 2일분 추가, 현금 인출, 차량 연료, 파워뱅크·라디오 배터리 만충, 가족에게 공유", "모든 전자기기를 끊어 버린다", "아이를 학교에서 데려와 방에 가둔다"], "a": 1, "why": "황색 행동 목록. 징후 단계는 준비 단계이지 공포 단계가 아니다. (07절)"}, {"id": "q19", "sec": 4, "q": "정전이 3일 이상 계속되는 ‘적색’ 단계에서 맞는 것은?", "opts": ["물 배급 1인 2L/일, 조리 1일 1회, 이동 금지, 가족은 한 방에 모임", "시내에 나가 전기가 있는 카페를 찾는다", "냉장고를 자주 열어 음식 상태를 확인한다", "물을 아끼려고 마시는 양을 줄인다"], "a": 0, "why": "적색 행동. 음용 물을 줄이는 것은 가장 위험한 ‘절약’이다. (07절)"}, {"id": "q20", "sec": 4, "q": "‘흑색(사회 혼란)’ 단계의 행동으로 맞는 것은?", "opts": ["외출 금지, 문단속, 불빛·소음 최소화, 배낭을 묶어 즉시 대피 준비", "거리로 나가 정보를 수집한다", "모든 불을 켜 두어 우리 집 위치를 표시한다", "경찰의 지시를 무시하고 자기 판단으로 움직인다"], "a": 0, "why": "흑색 행동. 당국 지시만 따른다. 집을 지키되 떠날 준비도 묶어 둔다. (07절)"}, {"id": "q21", "sec": 5, "q": "정전이 시작되면 가족 체크인 규칙은?", "opts": ["하루 3번 정해진 시각(아침·오후·밤)에 짧은 문자로 확인한다", "가능한 한 계속 통화한다", "필요할 때만 연락한다", "SNS에 위치를 계속 공유한다"], "a": 0, "why": "휴대폰 배터리를 아낀다. 기본 시각은 오전 9시·오후 3시·밤 9시. (04·08절)"}, {"id": "q22", "sec": 5, "q": "정전 첫날(D+1)에 할 일은?", "opts": ["상하기 쉬운 냉장고 음식부터 조리해 먹고, 남은 물·식량을 종이에 기록한다", "냉동실을 비워서 정리한다", "모든 음식을 버린다", "물을 모두 써 버린다"], "a": 0, "why": "‘냉장고 소모전’ 뒤 잔량을 기록한다. 기록이 다음 날 배급의 기준이 된다. (08절)"}, {"id": "q23", "sec": 5, "q": "가족 역할표에 있어야 할 역할이 아닌 것은?", "opts": ["총괄 — 단계 판단, 라디오 뉴스 정리", "물·식량 담당 — 재고 파악과 배급", "전력·조명 담당 — 파워뱅크·배터리", "SNS 홍보 담당 — 상황을 널리 알린다"], "a": 3, "why": "역할은 총괄·물식량·전력조명·안전·어린이 5개. 대외 홍보는 역할이 아니다. (08절)"}, {"id": "q24", "sec": 5, "q": "이 지침에서 가족에게 가장 먼저 가르치는 문장은?", "opts": ["“곧 세상이 끝난다”", "“우리는 집에서 버틴다. 물·식량은 일주일치가 있고, 라디오로 다음을 본다”", "“비상식량을 다 먹어 치운다”", "“밖에 나가 도와줄 사람을 찾는다”"], "a": 1, "why": "가족에게는 공포가 아니라 사실과 절차를 말한다. (03·08절)"}]};</script>
+<script>window.QA_API=new URLSearchParams(location.search).get('api')||'https://family.cijyun.com';</script>
+<script>window.QA={"lang": "ko", "ui": {"correct": "정답", "wrong": "오답 — 정답은", "why": "해설", "sectionScore": "이 절 점수", "progress": "답한 문항", "verdictGood": "숙달 — 가족에게 그대로 설명할 수 있다.", "verdictMid": "양호 — 틀린 절만 다시 읽으면 된다.", "verdictLow": "복습 필요 — 『가족 행동명령서』를 처음부터 다시 숙지하자.", "hintRate": "이 문제 정답률 {r}%", "hintBeat": "상위 {p}% — 응답자의 {b}%를 앞섰습니다", "boardTitle": "참가자 점수 비교", "boardEmpty": "아직 기록이 없습니다. 첫 번째 기록을 남겨 보세요.", "rank": "순위", "name": "이름", "phone": "전화번호", "scoreCol": "점수", "when": "시각", "langCol": "언어", "maskedNote": "전화번호는 가운데가 가려진 채 공개됩니다.", "submitted": "기록됨 — 전체 {n}명 중 {r}위 · {b}%의 응답자를 앞섰습니다", "submitFail": "서버에 기록하지 못했습니다 — 인터넷 연결 또는 서비스 상태를 확인해 주세요.", "gateErr": "이름과 전화번호(7자리 이상)를 입력해 주세요.", "noteCount": "응답자 {n}명", "who": "응답자", "change": "변경"}, "sections": [{"title": "원칙 — 집을 지킨다"}, {"title": "정전 — 첫 5분과 시간별 대응"}, {"title": "정보 — 라디오로 받는다"}, {"title": "물·식량 — 7일치 계산"}, {"title": "브레이크 스톤 — 단계 전환"}, {"title": "가족 — 역할과 타임라인"}], "questions": [{"id": "q1", "sec": 0, "q": "정전·단수·연료 부족이 시작됐을 때 가족의 기본 상태는?", "opts": ["상황을 보려고 마트에 간다", "자기 집에 머문다", "친척 집으로 이동한다", "차를 세우고 뉴스를 큰 소리로 본다"], "a": 1, "why": "정전·단수는 집에서 버티는 싸움이다. 이동은 예외로만 허용한다. (03절)"}, {"id": "q2", "sec": 0, "q": "집을 나서야 하는 ‘예외’에 해당하지 않는 것은?", "opts": ["집 안에서 연기·화재", "가스 누출 냄새", "뉴스에서 “블랙아웃 위험 상승” 보도", "소방·경찰·지자체의 대피 명령"], "a": 2, "why": "예외는 화재·가스 누출·침수·대피 명령·응급 의료 5가지. 뉴스 경보는 대비 단계(황색)로 집을 지킨다. (03절)"}, {"id": "q3", "sec": 0, "q": "밖에 있는데 뉴스 2건과 현실 신호(신호등 고장 등)를 봤다. 가장 먼저 할 일은?", "opts": ["회사로 가서 업무를 본다", "즉시 집으로 가고, 가는 길에 현금·물을 한 번에 확보한다", "친구에게 전화해 한 시간 수다를 떤다", "SNS에 상황을 올리고 반응을 본다"], "a": 1, "why": "징후를 보면 즉시 귀가. 마지막 구매는 현금을 먼저 쓴다 — 카드가 먼저 죽는다. (03절)"}, {"id": "q4", "sec": 0, "q": "정전 중 승강기는?", "opts": ["119를 누르면 안전하니 탄다", "타지 않고 계단을 이용한다", "아파트 직원이 오면 타도 된다", "내려갈 때만 탄다"], "a": 1, "why": "정전 중 갇힘을 막는다. (04절)"}, {"id": "q5", "sec": 1, "q": "정전 직후 조명으로 가장 안전한 것은?", "opts": ["촛불", "LED 랜턴·손전등", "휴대폰 손전등만", "가스레인지 불"], "a": 1, "why": "촛불은 정전 시 화재 1순위. 휴대폰은 절전 대상이라 배터리를 아낀다. (04·10절)"}, {"id": "q6", "sec": 1, "q": "냉장고 문을 닫아 둘 때 음식이 안전한 시간은?", "opts": ["1시간", "4시간", "12시간", "24시간"], "a": 1, "why": "FDA·CDC 기준 4시간. 냉동실은 가득 채우면 48시간, 반만 차면 24시간. (04절)"}, {"id": "q7", "sec": 1, "q": "정전 중 발전기를 쓰는 옳은 방법은?", "opts": ["베란다에 두고 문을 살짝 닫는다", "창문 밖 3m 이상 떨어진 야외에서만 쓴다", "주방에 두고 후드를 켠다", "욕실에 두고 환풍기를 켠다"], "a": 1, "why": "일산화탄소는 냄새가 없고 수면 중 사망에 이른다. 아파트 실내·베란다 사용 금지. (04·10절)"}, {"id": "q8", "sec": 1, "q": "전기가 돌아오면 어떻게 하나?", "opts": ["아무것도 하지 않고 그대로 둔다", "TV·컴퓨터·정수기 플러그를 뺐다가 1~2분 뒤 다시 꽂는다", "모든 기기를 동시에 켠다", "냉장고를 열어 상태를 확인한다"], "a": 1, "why": "복귀 시 전압이 튀어 전자기기를 망가뜨릴 수 있다. 플러그를 빼 두는 것이 예방책. (04절)"}, {"id": "q9", "sec": 2, "q": "정전이 길어질 때 가장 먼저 켜는 것은?", "opts": ["유튜브", "KBS 1라디오", "카카오톡 그룹방", "신문 앱"], "a": 1, "why": "인터넷·앱이 먼저 죽고 라디오가 살아남는다. 한국의 법정 재난방송 주관은 KBS 1라디오. (05절)"}, {"id": "q10", "sec": 2, "q": "서울·수도권 KBS 1라디오 주파수는?", "opts": ["FM 97.3 / AM 711", "FM 91.9 / AM 900", "FM 103.7 / AM 711", "FM 95.9 / AM 657"], "a": 0, "why": "서울 97.3 / 711. 103.7은 부산, 95.9는 MBC 표준FM. (05절)"}, {"id": "q11", "sec": 2, "q": "비상용 라디오 고르는 기준으로 맞지 않는 것은?", "opts": ["AM·FM 둘 다 수신된다", "수동 발전·태양광 충전이 된다", "AA 건전지로도 작동한다", "블루투스 스피커 기능이 풍부해야 한다"], "a": 3, "why": "핵심은 AM+FM, 수동 충전, 건전지 호환. 부가 기능은 기준이 아니다. (05절)"}, {"id": "q12", "sec": 2, "q": "정전 중 정보를 받는 바른 태도는?", "opts": ["카톡으로 돌아온 내용을 모두 믿는다", "하루 종일 라디오를 최대 음량으로 튼다", "30분 단위 정시 뉴스만 짧게 듣고, 정부·지자체·KBS 등 2~3개 출처를 확인한다", "유튜브 캡처 영상이 가장 빠르다"], "a": 2, "why": "배터리와 정신력을 아끼고, 출처가 둘 이상 확인된 내용만 행동 근거로 삼는다. (05절)"}, {"id": "q13", "sec": 3, "q": "1인 1일 물 기준량은?", "opts": ["1L", "2L", "3.8L", "10L"], "a": 2, "why": "FEMA·Ready.gov 기준 1갤런 = 3.8L. 음용·조리·간단한 위생을 합친 양. (06절)"}, {"id": "q14", "sec": 3, "q": "4인 가족이 7일 버티려면 물은?", "opts": ["약 40L", "약 70L", "약 106L (2L 생수 53병)", "약 200L"], "a": 2, "why": "4명 × 3.8L × 7일 = 106.4L. 06절 계산기로 인원을 바꿔 확인할 수 있다. (06절)"}, {"id": "q15", "sec": 3, "q": "흐린 수돗물을 마시는 옳은 방법은?", "opts": ["그냥 마신다", "깨끗한 천으로 거른 뒤 1분 이상 굴려서 끓인다", "향 첨가 표백제를 넣는다", "얼렸다가 녹인다"], "a": 1, "why": "굴리는 끓임(rolling boil) 1분. 끓일 수 없으면 무향 5~9% 염소표백제를 3.8L당 8방울(흐린 물 16방울). 향 첨가·세제 금지. (06절)"}, {"id": "q16", "sec": 3, "q": "7일 식량의 좋은 구성은?", "opts": ["조리용 식재료만 있다", "바로 먹는 것 60% + 조리하는 것 40%", "과자·사탕만 있다", "냉동식품만 있다"], "a": 1, "why": "조리는 가스와 물을 쓴다. 정전 2일째부터 조리를 줄이고 즉석식으로 전환. 1인 1일 2,000kcal. (06절)"}, {"id": "q17", "sec": 4, "q": "브레이크 스톤 — 단계 전환은 무엇으로 판단하나?", "opts": ["기분과 느낌", "뉴스 2건 + 현실 신호 1건 같은 미리 정한 신호", "이웃이 먼저 움직이면 따라간다", "119에 물어보고 정한다"], "a": 1, "why": "전환은 감정이 아니라 신호로. 신호를 보면 8시간 안에 실행한다. (07절)"}, {"id": "q18", "sec": 4, "q": "‘황색(징후)’ 단계에서 24시간 안에 하는 일은?", "opts": ["이사 갈 집을 계약한다", "생수 2일분 추가, 현금 인출, 차량 연료, 파워뱅크·라디오 배터리 만충, 가족에게 공유", "모든 전자기기를 끊어 버린다", "아이를 학교에서 데려와 방에 가둔다"], "a": 1, "why": "황색 행동 목록. 징후 단계는 준비 단계이지 공포 단계가 아니다. (07절)"}, {"id": "q19", "sec": 4, "q": "정전이 3일 이상 계속되는 ‘적색’ 단계에서 맞는 것은?", "opts": ["물 배급 1인 2L/일, 조리 1일 1회, 이동 금지, 가족은 한 방에 모임", "시내에 나가 전기가 있는 카페를 찾는다", "냉장고를 자주 열어 음식 상태를 확인한다", "물을 아끼려고 마시는 양을 줄인다"], "a": 0, "why": "적색 행동. 음용 물을 줄이는 것은 가장 위험한 ‘절약’이다. (07절)"}, {"id": "q20", "sec": 4, "q": "‘흑색(사회 혼란)’ 단계의 행동으로 맞는 것은?", "opts": ["외출 금지, 문단속, 불빛·소음 최소화, 배낭을 묶어 즉시 대피 준비", "거리로 나가 정보를 수집한다", "모든 불을 켜 두어 우리 집 위치를 표시한다", "경찰의 지시를 무시하고 자기 판단으로 움직인다"], "a": 0, "why": "흑색 행동. 당국 지시만 따른다. 집을 지키되 떠날 준비도 묶어 둔다. (07절)"}, {"id": "q21", "sec": 5, "q": "정전이 시작되면 가족 체크인 규칙은?", "opts": ["하루 3번 정해진 시각(아침·오후·밤)에 짧은 문자로 확인한다", "가능한 한 계속 통화한다", "필요할 때만 연락한다", "SNS에 위치를 계속 공유한다"], "a": 0, "why": "휴대폰 배터리를 아낀다. 기본 시각은 오전 9시·오후 3시·밤 9시. (04·08절)"}, {"id": "q22", "sec": 5, "q": "정전 첫날(D+1)에 할 일은?", "opts": ["상하기 쉬운 냉장고 음식부터 조리해 먹고, 남은 물·식량을 종이에 기록한다", "냉동실을 비워서 정리한다", "모든 음식을 버린다", "물을 모두 써 버린다"], "a": 0, "why": "‘냉장고 소모전’ 뒤 잔량을 기록한다. 기록이 다음 날 배급의 기준이 된다. (08절)"}, {"id": "q23", "sec": 5, "q": "가족 역할표에 있어야 할 역할이 아닌 것은?", "opts": ["총괄 — 단계 판단, 라디오 뉴스 정리", "물·식량 담당 — 재고 파악과 배급", "전력·조명 담당 — 파워뱅크·배터리", "SNS 홍보 담당 — 상황을 널리 알린다"], "a": 3, "why": "역할은 총괄·물식량·전력조명·안전·어린이 5개. 대외 홍보는 역할이 아니다. (08절)"}, {"id": "q24", "sec": 5, "q": "이 지침에서 가족에게 가장 먼저 가르치는 문장은?", "opts": ["“곧 세상이 끝난다”", "“우리는 집에서 버틴다. 물·식량은 일주일치가 있고, 라디오로 다음을 본다”", "“비상식량을 다 먹어 치운다”", "“밖에 나가 도와줄 사람을 찾는다”"], "a": 1, "why": "가족에게는 공포가 아니라 사실과 절차를 말한다. (03·08절)"}]};</script>
 <script>
 (function(){
-  var D=window.QA, L=D.lang, KEY='family-qa.v1.'+L, mem={};
+  var D=window.QA, L=D.lang, API=String(window.QA_API||'').replace(/\/+$/,'');
+  var KEY='family-qa.v1.'+L, PKEY='family-qa.profile', mem={};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return Object.assign({},mem)}}
   function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){mem=s}}
-  var st=load(), total=D.questions.length;
+  function loadProfile(){try{var p=JSON.parse(localStorage.getItem(PKEY));if(p&&p.name&&p.phone)return p;}catch(e){} return null;}
+  function saveProfile(p){try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}}
+  function maskPhone(p){p=String(p||'').replace(/\D/g,'');if(p.length<=4)return '****';return p.slice(0,3)+'-****-'+p.slice(-4);}
+  var st=load(), profile=loadProfile(), stats=null, me=null, submitting=false, submittedFor='';
+
   var tbtn=document.querySelector('[data-theme-toggle]');
   if(tbtn)tbtn.addEventListener('click',function(ev){
     var r=document.documentElement,next=r.dataset.theme==='dark'?'light':'dark';
@@ -161,17 +204,18 @@ footer{border-top:1px solid var(--rule);padding:22px 0 60px;font-size:13px;color
   });
   var pbtn=document.getElementById('print');
   if(pbtn)pbtn.addEventListener('click',function(){window.print()});
+
   var main=document.getElementById('quiz'), groups=[];
   D.sections.forEach(function(sec,i){
     var h=document.createElement('h2'); h.className='sec'; h.id='sec'+i;
     h.innerHTML='<span class="num">'+('0'+(i+1)).slice(-2)+'</span>'+esc(sec.title);
     main.appendChild(h);
-    var meta=document.createElement('p'); meta.className='sec-meta'; meta.dataset.meta=i; main.appendChild(meta);
+    var meta=document.createElement('p'); meta.className='sec-meta'; main.appendChild(meta);
     var list=D.questions.filter(function(q){return q.sec===i});
     groups.push({i:i, list:list, meta:meta});
     list.forEach(function(q){ main.appendChild(renderQ(q)); });
   });
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
   function renderQ(q){
     var d=document.createElement('div'); d.className='q'; d.id='qq-'+q.id; d.dataset.qid=q.id;
     var head=document.createElement('div'); head.className='q-head';
@@ -190,14 +234,41 @@ footer{border-top:1px solid var(--rule);padding:22px 0 60px;font-size:13px;color
     var fb=document.createElement('div'); fb.className='fb'; d.appendChild(fb);
     return d;
   }
+
   function answer(q, btn){
-    var cur=st[q.id];
-    if(cur!==undefined) return;
+    if(!profile){ var g=document.getElementById('gate'); if(g)g.scrollIntoView({behavior:'smooth',block:'center'}); setGateErr(D.ui.gateErr); return; }
+    if(st[q.id]!==undefined) return;
     var ix=parseInt(btn.dataset.ix,10);
     st[q.id]=ix; save(st);
     paintQ(q);
     paintScore();
+    if(ix===q.a) hintFor(q);
+    maybeSubmit();
   }
+
+  function hintFor(q){
+    var d=document.getElementById('qq-'+q.id); if(!d) return;
+    var fb=d.querySelector('.fb');
+    var parts=[];
+    if(stats&&stats.perQuestion){
+      var pq=stats.perQuestion.filter(function(x){return x.id===q.id})[0];
+      if(pq&&pq.n>0) parts.push(D.ui.hintRate.replace('{r}',pq.rate));
+    }
+    var sc=scoreNow();
+    if(API){
+      fetch(API+'/api/percentile?score='+sc).then(function(r){return r.json()}).then(function(p){
+        if(p&&p.count>1){ parts.push(D.ui.hintBeat.replace('{p}',p.rank>1?Math.round(100*p.rank/p.count):1).replace('{b}',p.beat)); paintHint(fb,parts); }
+      }).catch(function(){});
+    }
+    paintHint(fb,parts);
+  }
+  function paintHint(fb,parts){
+    if(!fb||!parts.length) return;
+    var h=fb.querySelector('.hint');
+    if(!h){ h=document.createElement('span'); h.className='hint'; fb.appendChild(h); }
+    h.textContent=parts.join(' · ');
+  }
+
   function paintQ(q){
     var cur=st[q.id]; if(cur===undefined) return;
     var d=document.getElementById('qq-'+q.id); if(!d) return;
@@ -213,41 +284,148 @@ footer{border-top:1px solid var(--rule);padding:22px 0 60px;font-size:13px;color
     fb.className='fb show '+(ok?'ok':'bad');
     fb.innerHTML='<span class="tag">'+(ok?esc(D.ui.correct):esc(D.ui.wrong)+' '+esc(q.opts[q.a]))+'</span><span class="why"><b>'+esc(D.ui.why)+'</b>'+esc(q.why)+'</span>';
   }
+
+  function scoreNow(){
+    var r=0;
+    D.questions.forEach(function(q){ if(st[q.id]===q.a) r++; });
+    return r;
+  }
+
   function paintScore(){
     var answered=0, right=0;
     D.questions.forEach(function(q){ if(st[q.id]!==undefined){answered++; if(st[q.id]===q.a) right++;} });
-    document.getElementById('ptext').textContent=answered+' / '+total;
+    document.getElementById('ptext').textContent=answered+' / '+D.questions.length;
     document.getElementById('ctext').textContent=D.ui.correct+' '+right;
-    document.getElementById('pbar').style.width=(total?answered/total*100:0)+'%';
+    document.getElementById('pbar').style.width=(D.questions.length?answered/D.questions.length*100:0)+'%';
     groups.forEach(function(g){
       var n=0, r=0;
       g.list.forEach(function(q){ if(st[q.id]!==undefined){n++; if(st[q.id]===q.a) r++;} });
       g.meta.textContent=D.ui.sectionScore+' '+r+' / '+g.list.length;
     });
     var v=document.getElementById('verdict');
-    if(answered===total){
-      var pct=Math.round(right/total*100);
+    if(answered===D.questions.length){
+      var pct=Math.round(right/D.questions.length*100);
       var msg = pct>=90 ? D.ui.verdictGood : (pct>=70 ? D.ui.verdictMid : D.ui.verdictLow);
       v.classList.add('show');
       v.querySelector('.pct').textContent=pct+'%';
-      v.querySelector('.vmsg').textContent=right+' / '+total+' · '+msg;
-    } else {
-      v.classList.remove('show');
-    }
+      v.querySelector('.vmsg').textContent=right+' / '+D.questions.length+' · '+msg;
+      v.querySelector('.vnote').textContent=D.verdictNote;
+    } else v.classList.remove('show');
   }
+
+  /* ---- profile gate ---- */
+  function setGateErr(t){ var e=document.getElementById('gerr'); if(e)e.textContent=t||''; }
+  function applyProfile(){
+    var gate=document.getElementById('gate'), who=document.getElementById('who');
+    var opts=document.querySelectorAll('.opt');
+    if(profile){
+      if(gate)gate.style.display='none';
+      if(who){who.style.display='block'; who.innerHTML='<span>'+esc(D.ui.who)+': <b>'+esc(profile.name)+'</b> · '+esc(maskPhone(profile.phone))+'</span><button type="button" id="chg">'+esc(D.ui.change)+'</button>';}
+      var chg=document.getElementById('chg');
+      if(chg)chg.addEventListener('click',function(){ try{localStorage.removeItem(PKEY)}catch(e){} profile=null; if(pname)pname.value=''; if(pphone)pphone.value=''; applyProfile(); });
+      opts.forEach(function(b){ if(!b.closest('.q')||!st[b.closest('.q').dataset.qid]) b.disabled=false; });
+    } else {
+      if(gate)gate.style.display='block';
+      if(who)who.style.display='none';
+      document.querySelectorAll('.opt').forEach(function(b){ b.disabled=true; });
+      document.querySelectorAll('.opt').forEach(function(b){ if(b.getAttribute('aria-pressed')==='true') b.disabled=true; });
+    }
+    D.questions.forEach(function(q){ if(st[q.id]!==undefined) paintQ(q); });
+  }
+  var pname=document.getElementById('pname'), pphone=document.getElementById('pphone'), pstart=document.getElementById('pstart');
+  if(profile){ if(pname)pname.value=profile.name; if(pphone)pphone.value=profile.phone; }
+  if(pstart)pstart.addEventListener('click',function(){
+    var nm=(pname.value||'').replace(/\s+/g,' ').trim().slice(0,30), ph=(pphone.value||'').replace(/\D/g,'');
+    if(!nm||ph.length<7||ph.length>15){ setGateErr(D.ui.gateErr); return; }
+    setGateErr(''); profile={name:nm,phone:ph}; saveProfile(profile); applyProfile();
+    if(main)main.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  /* ---- submit + leaderboard ---- */
+  function maybeSubmit(){
+    var answered=0; D.questions.forEach(function(q){ if(st[q.id]!==undefined) answered++; });
+    if(answered<D.questions.length||!profile||!API) return;
+    var ans=D.questions.map(function(q){ return st[q.id]===undefined?-1:st[q.id]; });
+    var sig=L+'|'+ans.join(',');
+    if(submitting||submittedFor===sig) return;
+    submitting=true; submittedFor=sig;
+    fetch(API+'/api/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:L,name:profile.name,phone:profile.phone,answers:ans})})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(res){
+        me=res; submitting=false;
+        var v=document.getElementById('verdict');
+        var p=v.querySelector('.verdict-sub')||document.createElement('p'); p.className='verdict-sub';
+        if(!p.parentNode) v.appendChild(p);
+        p.textContent=D.ui.submitted.replace('{n}',res.count).replace('{r}',res.rank).replace('{b}',res.beat);
+        reloadBoard();
+      })
+      .catch(function(){ submitting=false; submittedFor='';
+        var v=document.getElementById('verdict');
+        var p=v.querySelector('.verdict-sub')||document.createElement('p'); p.className='verdict-sub';
+        if(!p.parentNode) v.appendChild(p);
+        p.textContent=D.ui.submitFail;
+      });
+  }
+
+  function reloadBoard(){
+    if(!API) return;
+    fetch(API+'/api/leaderboard').then(function(r){return r.json()}).then(renderBoard).catch(function(){});
+    fetch(API+'/api/stats').then(function(r){return r.json()}).then(function(s){ stats=s; }).catch(function(){});
+  }
+
+  function renderBoard(d){
+    var box=document.getElementById('board'); if(!box) return;
+    var rows=(d&&d.rows)||[];
+    if(!rows.length){ box.innerHTML='<p class="note-small">'+esc(D.ui.boardEmpty)+'</p>'; return; }
+    var total=D.questions.length;
+    var show=rows.slice(0,12);
+    var mine=rows.filter(function(r){ return profile&&r.phone===maskPhone(profile.phone); })[0];
+    if(mine&&show.indexOf(mine)<0){ show=show.concat([mine]); }
+    var W=680, rowH=30, top=10, left=150, right=70;
+    var H=top+show.length*rowH+8;
+    var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" role="img" aria-label="'+esc(D.ui.boardTitle)+'">';
+    show.forEach(function(r,i){
+      var y=top+i*rowH;
+      var isMe = mine && r.phone===mine.phone;
+      var bw=Math.max(2,(r.score/total)*(W-left-right));
+      s+='<text x="'+(left-8)+'" y="'+(y+17)+'" text-anchor="end" font-size="12.5" style="fill:'+(isMe?'var(--ink)':'var(--ink2)')+'">'+esc(String(r.name).slice(0,14))+'</text>';
+      s+='<rect x="'+left+'" y="'+(y+4)+'" width="'+(W-left-right)+'" height="17" style="fill:var(--paper2)"/>';
+      s+='<rect x="'+left+'" y="'+(y+4)+'" width="'+bw.toFixed(1)+'" height="17" style="fill:'+(isMe?'var(--accent)':'var(--ink3)')+'"/>';
+      s+='<text x="'+(left+bw+6)+'" y="'+(y+17)+'" font-size="12" style="fill:var(--ink3)">'+r.score+'/'+total+'</text>';
+    });
+    s+='</svg>';
+    var t='<div class="chartwrap">'+s+'</div>';
+    t+='<div class="tablewrap"><table class="lbtable"><thead><tr><th>'+esc(D.ui.rank)+'</th><th>'+esc(D.ui.name)+'</th><th>'+esc(D.ui.phone)+'</th><th>'+esc(D.ui.scoreCol)+'</th><th>'+esc(D.ui.langCol)+'</th><th>'+esc(D.ui.when)+'</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var isMe = mine && r.phone===mine.phone;
+      t+='<tr class="'+(isMe?'me':'')+'"><td>'+r.rank+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.phone)+'</td><td>'+r.score+'/'+total+' ('+r.pct+'%)</td><td>'+esc(r.lang)+'</td><td>'+esc(String(r.at||'').replace('T',' ').slice(5,16))+'</td></tr>';
+    });
+    t+='</tbody></table></div><p class="note-small">'+esc(D.ui.maskedNote)+' · '+esc(D.ui.noteCount.replace('{n}',d.count))+'</p>';
+    box.innerHTML=t;
+  }
+
+  /* reset answers (keeps profile) */
   document.getElementById('reset').addEventListener('click',function(){
-    st={}; save(st);
+    st={}; save(st); submittedFor=''; me=null;
     D.questions.forEach(function(q){
       var d=document.getElementById('qq-'+q.id); if(!d) return;
       d.querySelectorAll('.opt').forEach(function(b){ b.disabled=false; b.classList.remove('correct','wrong'); b.setAttribute('aria-pressed','false'); });
       var fb=d.querySelector('.fb'); fb.className='fb'; fb.innerHTML='';
     });
-    paintScore();
+    var v=document.getElementById('verdict'); var sub=v.querySelector('.verdict-sub'); if(sub)sub.remove();
+    paintScore(); applyProfile();
     window.scrollTo({top:0,behavior:'auto'});
   });
-  D.questions.forEach(paintQ);
-  paintScore();
-  window.__QA={state:function(){return Object.assign({},st)}, total:total, lang:L};
+
+  /* boot */
+  D.questions.forEach(function(q){ if(st[q.id]!==undefined) paintQ(q); });
+  paintScore(); applyProfile();
+  if(API){
+    fetch(API+'/api/stats').then(function(r){return r.json()}).then(function(s){ stats=s; }).catch(function(){});
+    reloadBoard();
+    maybeSubmit();
+  }
+  window.__QA={state:function(){return Object.assign({},st)}, profile:function(){return profile?Object.assign({},profile):null}, total:D.questions.length, lang:L, api:API};
 })();
 </script>
 </body>

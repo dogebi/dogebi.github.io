@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>관리자 · Family Action Q&A</title>
+<style>
+:root{--paper:#f7f4ec;--paper2:#efeadd;--ink:#17160f;--ink2:#403d33;--ink3:#6c675a;--rule:#d9d2bf;--accent:#b23a12;--accent2:#1f5a4a;--card:#fbf9f2;--bad:#a02a1f}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+h1{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-weight:600;font-size:28px;letter-spacing:-.02em;margin:0 0 4px}
+.sub{color:var(--ink3);font-size:13px;margin:0 0 18px}
+.card{border:1px solid var(--rule);background:var(--card);padding:14px 16px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--ink3);letter-spacing:.05em}
+input{display:block;margin-top:3px;font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:2px;min-width:220px}
+button{font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:7px 12px;border:1px solid var(--rule);background:transparent;color:var(--ink2);cursor:pointer;border-radius:2px}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.danger{border-color:var(--bad);color:var(--bad)}
+.kpis{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink3)}
+.kpis b{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.05em;color:var(--ink3)}
+.tablewrap{overflow-x:auto}
+.msg{font-size:13px;color:var(--ink3);min-height:1.4em;margin:4px 0 10px}
+.msg.err{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>관리자 · Family Action Q&A</h1>
+<p class="sub">응답 기록 관리 — 목록/삭제/초기화/CSV 내보내기 · API: <code id="apibase"></code></p>
+<div class="card">
+  <div><label for="tok">관리자 토큰 (ADMIN TOKEN)</label><input id="tok" type="password" autocomplete="off"></div>
+  <button type="button" id="load">불러오기 (Load)</button>
+  <button type="button" id="csv">CSV 내보내기</button>
+  <button type="button" id="resetall" class="danger">전체 삭제 (Reset all)</button>
+</div>
+<p class="msg" id="msg"></p>
+<div class="kpis" id="kpis"></div>
+<div class="tablewrap"><table id="tbl"><thead><tr>
+  <th>ID</th><th>시각</th><th>이름</th><th>전화</th><th>언어</th><th>점수</th><th>답안</th><th></th>
+</tr></thead><tbody></tbody></table></div>
+</div>
+<script>
+(function(){
+  var API=new URLSearchParams(location.search).get('api')||"https://family.cijyun.com";
+  document.getElementById('apibase').textContent=API;
+  var tok=document.getElementById('tok'), msg=document.getElementById('msg'), tb=document.querySelector('#tbl tbody'), kpis=document.getElementById('kpis');
+  try{var s=sessionStorage.getItem('family-qa-admin-token'); if(s){tok.value=s;}}catch(e){}
+  function setMsg(t,err){ msg.textContent=t||''; msg.className='msg'+(err?' err':''); }
+  function hdr(){ return {'X-Admin-Token':tok.value.trim()}; }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var last=[];
+  function load(){
+    if(!tok.value.trim()){ setMsg('토큰을 입력하세요.',true); return; }
+    setMsg('불러오는 중…');
+    fetch(API+'/api/admin/results',{headers:hdr()}).then(function(r){
+      if(r.status===401) throw new Error('토큰이 올바르지 않습니다 (401)');
+      if(r.status===503) throw new Error('서버에 관리자 토큰이 설정되지 않았습니다 (503)');
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(function(d){
+      try{sessionStorage.setItem('family-qa-admin-token',tok.value.trim());}catch(e){}
+      last=d.rows||[];
+      var n=last.length, avg=n?Math.round(last.reduce(function(a,r){return a+r.score},0)/n*10)/10:0;
+      var perfect=last.filter(function(r){return r.score===r.total}).length;
+      kpis.innerHTML='<span>응답 <b>'+n+'</b></span><span>평균 <b>'+avg+'</b> / '+24+'</span><span>만점 <b>'+perfect+'</b></span><span>새로고침 시각 <b>'+new Date().toLocaleTimeString()+'</b></span>';
+      tb.innerHTML='';
+      last.forEach(function(r){
+        var tr=document.createElement('tr');
+        tr.innerHTML='<td>'+r.id+'</td><td>'+esc(String(r.created_at).replace('T',' ').slice(0,16))+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.phone)+'</td><td>'+esc(r.lang)+'</td><td>'+r.score+'/'+r.total+'</td><td>'+esc((r.answers||[]).join(','))+'</td><td><button type="button" data-del="'+r.id+'" class="danger">삭제</button></td>';
+        tb.appendChild(tr);
+      });
+      setMsg('불러옴: '+n+'건');
+    }).catch(function(e){ setMsg('오류: '+e.message,true); });
+  }
+  document.getElementById('load').addEventListener('click',load);
+  tb.addEventListener('click',function(ev){
+    var b=ev.target.closest('button[data-del]'); if(!b) return;
+    if(!confirm('ID '+b.dataset.del+' 기록을 삭제할까요?')) return;
+    fetch(API+'/api/admin/results/'+b.dataset.del,{method:'DELETE',headers:hdr()}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(){ setMsg('삭제됨: '+b.dataset.del); load(); }).catch(function(e){ setMsg('삭제 오류: '+e.message,true); });
+  });
+  document.getElementById('resetall').addEventListener('click',function(){
+    if(!confirm('모든 응답 기록을 삭제합니다. 계속할까요?')) return;
+    if(!confirm('정말로 전체 삭제? 되돌릴 수 없습니다.')) return;
+    fetch(API+'/api/admin/reset',{method:'POST',headers:hdr()}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(d){ setMsg('전체 삭제됨: '+d.deleted+'건'); load(); }).catch(function(e){ setMsg('초기화 오류: '+e.message,true); });
+  });
+  document.getElementById('csv').addEventListener('click',function(){
+    if(!last.length){ setMsg('먼저 불러오세요.',true); return; }
+    var rows=[['id','created_at','name','phone','lang','score','total','answers']].concat(last.map(function(r){return [r.id,r.created_at,r.name,r.phone,r.lang,r.score,r.total,(r.answers||[]).join(' ')]}));
+    var csv=rows.map(function(r){return r.map(function(c){ var s=String(c==null?'':c); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }).join(',')}).join('\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})); a.download='family-qa-results.csv'; a.click();
+  });
+})();
+</script>
+</body>
+</html>
