@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家族行動指針 — 点検クイズ</title>
+<meta name="description" content="『家族行動指針』を24問で点検するQ&amp;A。停電・断水・食料・ラジオ・段階・家族の役割を4言語で確認。">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('family-qa.theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/family-ai-blackout-qa/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/family-ai-blackout-qa/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/family-ai-blackout-qa/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/family-ai-blackout-qa/ja/">
+<style>
+:root{
+  --paper:#f7f4ec; --paper2:#efeadd; --ink:#17160f; --ink2:#403d33; --ink3:#6c675a;
+  --rule:#d9d2bf; --accent:#b23a12; --accent2:#1f5a4a; --card:#fbf9f2; --thead:#ece6d6;
+  --ok:#2c6b3f; --okbg:#e7f0e6; --bad:#a02a1f; --badbg:#f6e3df;
+}
+:root[data-theme="dark"]{
+  --paper:#16150f; --paper2:#1f1d15; --ink:#f2eee3; --ink2:#cfc9b8; --ink3:#9b9585;
+  --rule:#3a372b; --accent:#e07a4a; --accent2:#7fc4ad; --card:#1b1912; --thead:#24221a;
+  --ok:#84c98f; --okbg:#1c2a1f; --bad:#f08a7e; --badbg:#2e1b17; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","PingFang SC",sans-serif;font-size:17px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word}
+@supports (text-wrap:pretty){p{text-wrap:pretty} h1,h2{text-wrap:balance}}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.topbar{border-bottom:1px solid var(--rule);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.04em;color:var(--ink3)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;flex-wrap:wrap}
+.topbar .right{display:flex;align-items:center;gap:10px}
+.langs a{display:inline-block;padding:2px 7px;color:var(--ink3);text-decoration:none;border:1px solid transparent;border-radius:2px}
+.langs a.on{color:var(--ink);border-color:var(--rule)}
+.langs a:hover{color:var(--accent)}
+.themebtn{width:30px;height:30px;border:1px solid var(--rule);border-radius:50%;background:transparent;cursor:pointer;position:relative;padding:0}
+.themebtn .moon,.themebtn .sun{position:absolute;inset:0;margin:auto;border-radius:50%;transition:opacity .15s}
+.themebtn .moon{width:12px;height:12px;box-shadow:inset 4px -3px 0 0 var(--ink)}
+.themebtn .sun{width:9px;height:9px;background:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
+:root[data-theme="light"] .themebtn .sun{opacity:0}
+:root[data-theme="dark"] .themebtn .moon{opacity:0}
+header.hero{padding-top:58px;padding-bottom:30px;border-bottom:1px solid var(--rule)}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-weight:600;font-size:clamp(34px,5.4vw,58px);line-height:1.12;letter-spacing:-.03em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--accent2)}
+.lede{font-size:18px;color:var(--ink2);max-width:700px;margin:0 0 22px}
+.summary{border:1px solid var(--rule);background:var(--card);padding:16px 20px;margin:18px 0 14px}
+.summary h2{font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--accent);margin:0 0 8px}
+.summary ol{margin:0;padding-left:20px}
+.summary li{font-size:14.5px;color:var(--ink2);margin-bottom:3px}
+.hero-links{font-size:14px;color:var(--ink3)}
+main{padding:26px 0 70px}
+.scorebar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);padding:10px 0;margin-bottom:24px;display:flex;align-items:center;gap:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink3)}
+.scorebar .bar{flex:1 1 140px;height:6px;background:var(--paper2);border:1px solid var(--rule)}
+.scorebar .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.scorebar b{color:var(--ink);font-variant-numeric:tabular-nums}
+button.ghost{font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.04em;padding:6px 12px;border:1px solid var(--rule);background:transparent;color:var(--ink2);cursor:pointer;border-radius:2px}
+button.ghost:hover{border-color:var(--accent);color:var(--accent)}
+h2.sec{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.3;letter-spacing:-.02em;margin:46px 0 4px}
+h2.sec .num{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.08em;color:var(--accent);margin-right:10px;vertical-align:middle;font-weight:400}
+.sec-meta{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);margin:0 0 16px}
+.q{border-top:1px solid var(--rule);padding:18px 0 6px}
+.q+.q{border-top:1px dashed var(--rule)}
+.q-head{display:flex;gap:10px;align-items:baseline}
+.q-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--accent);flex:0 0 auto;min-width:26px}
+.q-text{font-weight:600;color:var(--ink);margin:0 0 10px;font-size:16.5px;line-height:1.55;word-break:keep-all}
+.opts{display:grid;gap:6px;margin:0 0 8px;padding:0;border:0}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.5;color:var(--ink2);background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:9px 12px;cursor:pointer;word-break:keep-all}
+.opt:hover{border-color:var(--accent)}
+.opt .mark{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--ink3);flex:0 0 auto;min-width:16px;padding-top:1px}
+.opt.correct{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.opt.correct .mark{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);color:var(--ink)}
+.opt.wrong .mark{color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.fb{font-size:14.5px;line-height:1.55;margin:4px 0 12px;padding:9px 12px;border-left:3px solid var(--rule);background:var(--paper2);color:var(--ink2);display:none}
+.fb.show{display:block}
+.fb.ok{border-left-color:var(--ok)}
+.fb.bad{border-left-color:var(--bad)}
+.fb .tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.04em;margin-right:8px}
+.fb.ok .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{display:block;margin-top:4px;color:var(--ink3);font-size:13.5px}
+.fb .why b{color:var(--ink2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.05em;margin-right:6px;font-weight:400}
+.verdict{border:1px solid var(--rule);background:var(--card);padding:16px 20px;margin:30px 0 0;display:none}
+.verdict.show{display:block}
+.verdict h3{margin:0 0 4px;font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:22px;letter-spacing:-.01em}
+.verdict .pct{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:40px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+.verdict .vrow{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.verdict p{margin:6px 0 0;color:var(--ink2)}
+footer{border-top:1px solid var(--rule);padding:22px 0 60px;font-size:13px;color:var(--ink3)}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  body{font-size:16px}
+  header.hero{padding-top:38px;padding-bottom:22px}
+  .topbar .wrap{padding:8px 0}
+  h2.sec{margin-top:34px}
+  .opt{padding:10px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  h1{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  .topbar,.scorebar,.hero-links,.verdict button,.fb .why{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .q{page-break-inside:avoid}
+  a{color:#000;text-decoration:none}
+  .opt{border-color:#bbb}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>家族行動指針 · 点検クイズ</span>
+  <span class="right">
+    <span class="langs"><a class="" href="../">KO</a><a class="" href="../en/">EN</a><a class="" href="../zh/">中文</a><a class="on" href="./">日本語</a></span>
+    <button class="ghost" type="button" id="print">印刷</button>
+    <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle theme"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+  </span>
+</div></div>
+<header class="hero wrap">
+  <p class="kicker">家族行動指針 · 点検クイズ</p>
+  <h1>指針は<br>身に<br><em>ついたか</em></h1>
+  <p class="lede">『家族行動指針』のすべての節を24問で点検します。選択肢を選ぶとすぐに正解と解説が出て、最後に習熟度スコアが表示されます。</p>
+  <div class="summary"><h2>指針の五か条</h2><ol><li>自分の家にとどまる。出るのは火災・ガス漏れ・浸水・避難命令・救急のときだけ。</li><li>電気が落ちる前に準備する：LEDランタン、手回しラジオ、満充電のモバイルバッテリー、現金、水。</li><li>情報はラジオから——KBS第1ラジオ（ソウル FM 97.3 / AM 711）。スマホは節約する。</li><li>水と食料は7日分：1人1日 水3.8L、2,000kcal。</li><li>家族は約束で動く：1日3回の確認、外にいれば即帰宅、役割は事前に決める。</li></ol></div>
+  <p class="hero-links"><a href="https://dogebi.github.io/family-ai-blackout-plan/">原本の『家族行動指針』を見る</a></p>
+</header>
+<div class="wrap">
+<div class="scorebar" id="scorebar">
+  <span>回答済み: <b id="ptext">0 / 24</b></span>
+  <div class="bar"><i id="pbar"></i></div>
+  <b id="ctext"></b>
+  <button class="ghost" type="button" id="reset">やり直す</button>
+</div>
+<p class="hero-links" style="margin:0 0 8px">上から順に、またはどこからでも解けます。回答はこのブラウザーに保存されます。</p>
+<main id="quiz"></main>
+<div class="verdict" id="verdict" aria-live="polite">
+  <div class="vrow"><span class="pct">0%</span><h3 class="vmsg"></h3></div>
+  <p>90%以上で習熟 · 70%以上で良好 · それ未満は復習。やり直すで初期化できる。</p>
+</div>
+</div>
+<footer><div class="wrap">
+  <span>家族行動指針 点検クイズ · 2026-12-28 · 4言語</span><br>
+  <span>原則：家で、一週間、ラジオで。</span>
+</div></footer>
+<script>window.QA={"lang": "ja", "ui": {"correct": "正解", "wrong": "不正解 — 正解は", "why": "解説", "sectionScore": "この節の得点", "progress": "回答済み", "verdictGood": "習熟 — そのまま家族に説明できる。", "verdictMid": "良好 — 間違えた節だけ読み直せば十分。", "verdictLow": "要復習 — 『家族行動指針』を最初から読み直そう。"}, "sections": [{"title": "原則 — 家を守る"}, {"title": "停電 — 最初の5分"}, {"title": "情報 — ラジオで聞く"}, {"title": "水・食料 — 7日分の計算"}, {"title": "ブレーキストーン — 段階移行"}, {"title": "家族 — 役割とタイムライン"}], "questions": [{"id": "q1", "sec": 0, "q": "停電・断水・燃料不足が始まったとき、家族の基本状態は？", "opts": ["店に行って様子を見る", "自分の家にとどまる", "親戚の家へ移る", "車の中でニュースを大音量で見る"], "a": 1, "why": "停電・断水は家で耐える戦い。移動は例外だけ。（03節）"}, {"id": "q2", "sec": 0, "q": "家を出る例外に当てはまらないのは？", "opts": ["室内の火事・煙", "ガス漏れの臭い", "ニュースの「ブラックアウト危険上昇」報道", "消防・警察・自治体の避難命令"], "a": 2, "why": "例外は火災・ガス漏れ・浸水・避難命令・救急の5つ。ニュース警報は黄色の準備段階。（03節）"}, {"id": "q3", "sec": 0, "q": "外にいて、ニュース2件と現実の兆候（信号機の消灯）を見た。まず？", "opts": ["会社に戻る", "すぐ家へ帰り、途中で現金と水を一度に確保", "友達と1時間電話", "SNSに投稿して反応を見る"], "a": 1, "why": "兆候を見たら即帰宅。最後の買い物は現金から——カードが先に使えなくなる。（03節）"}, {"id": "q4", "sec": 0, "q": "停電中のエレベーターは？", "opts": ["119を押せば安全なので乗る", "乗らずに階段を使う", "職員がいれば乗る", "降りるときだけ乗る"], "a": 1, "why": "停電中の閉じ込めを防ぐ。（04節）"}, {"id": "q5", "sec": 1, "q": "停電直後の照明で最も安全なのは？", "opts": ["ろうそく", "LEDランタン・懐中電灯", "スマホのライトだけ", "ガスコンロの火"], "a": 1, "why": "ろうそくは停電時の火災第一位。スマホの電池は命綱なので節約する。（04・10節）"}, {"id": "q6", "sec": 1, "q": "冷蔵庫の扉を閉めたまま食品が安全な時間は？", "opts": ["1時間", "4時間", "12時間", "24時間"], "a": 1, "why": "FDA・CDC基準で4時間。冷凍室は満杯48時間、半分24時間。（04節）"}, {"id": "q7", "sec": 1, "q": "停電中、発電機の正しい使い方は？", "opts": ["ベランダに置いて扉を少し開ける", "屋外のみ、窓から3m以上離す", "台所で換気扇を回す", "浴室で換気扇を回す"], "a": 1, "why": "一酸化炭素は無臭で、眠っている間に命を奪う。室内・ベランダは禁止。（04・10節）"}, {"id": "q8", "sec": 1, "q": "電気が戻ったときは？", "opts": ["そのまま", "テレビ・PC・浄水器のプラグを抜き、1〜2分後に差す", "全機器を同時に点ける", "冷蔵庫を開けて確認する"], "a": 1, "why": "復旧時の電圧サージで機器が壊れる。プラグを抜いておくのが予防。（04節）"}, {"id": "q9", "sec": 2, "q": "停電が長引くとき、最初に点けるものは？", "opts": ["YouTube", "KBS第1ラジオ", "グループチャット", "ニュースアプリ"], "a": 1, "why": "ネットとアプリが先に止まり、ラジオが生き残る。KBSは韓国の法定災害放送。（05節）"}, {"id": "q10", "sec": 2, "q": "ソウル首都圏のKBS第1ラジオ周波数は？", "opts": ["FM 97.3 / AM 711", "FM 91.9 / AM 900", "FM 103.7 / AM 711", "FM 95.9 / AM 657"], "a": 0, "why": "ソウル 97.3 / 711。103.7は釜山、95.9はMBC標準FM。（05節）"}, {"id": "q11", "sec": 2, "q": "非常用ラジオの基準で当てはまらないのは？", "opts": ["AM・FM両方受信できる", "手回し発電・太陽光充電ができる", "AA電池でも動く", "Bluetoothスピーカー機能が豊富であること"], "a": 3, "why": "核心はAM+FM、手回し/太陽光、乾電池対応。付加機能は基準ではない。（05節）"}, {"id": "q12", "sec": 2, "q": "停電中の情報の正しい習慣は？", "opts": ["転送された連絡を全部信じる", "一日中最大音量でラジオを流す", "30分ごとに定時ニュースを短く聞き、政府・KBSなど2〜3の出所を確認する", "動画のスクショが一番速い"], "a": 2, "why": "電池と気力を節約し、二つ以上の出所で確認できた内容だけを行動の根拠にする。（05節）"}, {"id": "q13", "sec": 3, "q": "1人1日の水の基準量は？", "opts": ["1L", "2L", "3.8L", "10L"], "a": 2, "why": "FEMA・Ready.gov：1ガロン＝3.8L。飲用・調理・簡単な衛生の合計。（06節）"}, {"id": "q14", "sec": 3, "q": "4人家族が7日間もつ水は？", "opts": ["約40L", "約70L", "約106L（2Lボトル53本）", "約200L"], "a": 2, "why": "4名×3.8L×7日＝106.4L。06節の計算機で人数を変えて確認できる。（06節）"}, {"id": "q15", "sec": 3, "q": "濁った水道水の正しい飲み方は？", "opts": ["そのまま飲む", "きれいな布でこし、1分以上完全に沸騰させる", "香り付き漂白剤を入れる", "凍らせて溶かす"], "a": 1, "why": "ローリングボイルで1分。沸かせないときは無香の5〜9%塩素漂白剤を3.8Lに8滴（濁りは16滴）。香り付き・洗剤は禁止。（06節）"}, {"id": "q16", "sec": 3, "q": "7日分の食料のよい構成は？", "opts": ["調理用食材だけ", "すぐ食べるもの60%＋調理40%", "お菓子だけ", "冷凍食品だけ"], "a": 1, "why": "調理はガスと水が要る。2日目から減らして即食へ。1人1日2,000kcal。（06節）"}, {"id": "q17", "sec": 4, "q": "ブレーキストーン — 段階の切り替えは何で判断する？", "opts": ["気分や勘", "ニュース2件＋現実の兆候1件など、あらかじめ決めた信号", "隣に合わせる", "119に聞く"], "a": 1, "why": "段階は感情ではなく信号。兆候を見たら8時間以内に実行。（07節）"}, {"id": "q18", "sec": 4, "q": "「黄色（兆候）」段階で24時間以内にやることは？", "opts": ["引っ越し先を契約する", "水を2日分追加、現金引き出し、給油、モバイルバッテリーとラジオの電池を満充電、家族に共有", "すべての電源を切る", "子どもを学校から連れ戻して部屋に閉じ込める"], "a": 1, "why": "黄色の行動リスト。兆候段階は準備であり、恐慌ではない。（07節）"}, {"id": "q19", "sec": 4, "q": "停電が3日以上続く「赤色」段階で正しいのは？", "opts": ["水を1人1日2Lで配給、調理は1日1回、移動禁止、家族は一部屋に集まる", "街に出て電気のあるカフェを探す", "冷蔵庫をよく開けて確認する", "水を節約して飲む量を減らす"], "a": 0, "why": "赤色の行動。飲用の水を減らすのは最も危険な節約。（07節）"}, {"id": "q20", "sec": 4, "q": "「黒色（社会の混乱）」段階の正しい行動は？", "opts": ["外出禁止、戸締り、光と音を最小化、バッグをまとめ即避難準備", "街に出て情報収集", "全ての灯りをつけて目印にする", "警察の指示を無視して自分で動く"], "a": 0, "why": "黒色の行動。当局の指示だけに従い、家を守りつつバッグも用意する。（07節）"}, {"id": "q21", "sec": 5, "q": "停電が始まったときの家族の確認ルールは？", "opts": ["1日3回決まった時刻（朝・午後・夜）に短いメッセージで確認", "できるだけずっと通話する", "必要時だけ連絡する", "SNSで位置を共有し続ける"], "a": 0, "why": "スマホの電池を節約。基本は午前9時・午後3時・夜9時。（04・08節）"}, {"id": "q22", "sec": 5, "q": "停電初日（D+1）にすることは？", "opts": ["傷みやすい冷蔵庫の食品から調理して食べ、残りの水・食料を紙に記録する", "冷凍室を空にする", "食品を全部捨てる", "水を使い切る"], "a": 0, "why": "冷蔵庫の消費戦のあとに残量を記録。その記録が翌日の配給の基準になる。（08節）"}, {"id": "q23", "sec": 5, "q": "家族の役割表にあるべきでないものは？", "opts": ["統括 — 段階判断、ラジオの要約", "水・食料 — 在庫確認と配給", "電力・照明 — モバイルバッテリーと電池", "SNS広報 — 状況を広く発信する"], "a": 3, "why": "役割は統括・水食料・電力照明・安全・子どもの5つ。対外発信は役割ではない。（08節）"}, {"id": "q24", "sec": 5, "q": "この指針で家族に最初に教える言葉は？", "opts": ["「もうすぐ世の終わりだ」", "「私たちは家で耐える。水と食料は一週間分、次はラジオで見る」", "「非常食を全部食べる」", "「外に出て助けを探す」"], "a": 1, "why": "家族には恐怖ではなく、事実と手順を伝える。（03・08節）"}]};</script>
+<script>
+(function(){
+  var D=window.QA, L=D.lang, KEY='family-qa.v1.'+L, mem={};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return Object.assign({},mem)}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){mem=s}}
+  var st=load(), total=D.questions.length;
+  var tbtn=document.querySelector('[data-theme-toggle]');
+  if(tbtn)tbtn.addEventListener('click',function(ev){
+    var r=document.documentElement,next=r.dataset.theme==='dark'?'light':'dark';
+    if(ev.shiftKey){try{localStorage.removeItem('family-qa.theme')}catch(e){} r.dataset.theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';return;}
+    r.dataset.theme=next;try{localStorage.setItem('family-qa.theme',next)}catch(e){}
+  });
+  var pbtn=document.getElementById('print');
+  if(pbtn)pbtn.addEventListener('click',function(){window.print()});
+  var main=document.getElementById('quiz'), groups=[];
+  D.sections.forEach(function(sec,i){
+    var h=document.createElement('h2'); h.className='sec'; h.id='sec'+i;
+    h.innerHTML='<span class="num">'+('0'+(i+1)).slice(-2)+'</span>'+esc(sec.title);
+    main.appendChild(h);
+    var meta=document.createElement('p'); meta.className='sec-meta'; meta.dataset.meta=i; main.appendChild(meta);
+    var list=D.questions.filter(function(q){return q.sec===i});
+    groups.push({i:i, list:list, meta:meta});
+    list.forEach(function(q){ main.appendChild(renderQ(q)); });
+  });
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function renderQ(q){
+    var d=document.createElement('div'); d.className='q'; d.id='qq-'+q.id; d.dataset.qid=q.id;
+    var head=document.createElement('div'); head.className='q-head';
+    head.innerHTML='<span class="q-id">'+q.id.replace('q','Q')+'</span>';
+    var qt=document.createElement('p'); qt.className='q-text'; qt.textContent=q.q; head.appendChild(qt);
+    d.appendChild(head);
+    var opts=document.createElement('div'); opts.className='opts'; opts.setAttribute('role','group');
+    q.opts.forEach(function(text,ix){
+      var b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.ix=ix;
+      b.setAttribute('aria-pressed','false');
+      b.innerHTML='<span class="mark">'+'ABCD'[ix]+'</span><span>'+esc(text)+'</span>';
+      b.addEventListener('click',function(){ answer(q,b); });
+      opts.appendChild(b);
+    });
+    d.appendChild(opts);
+    var fb=document.createElement('div'); fb.className='fb'; d.appendChild(fb);
+    return d;
+  }
+  function answer(q, btn){
+    var cur=st[q.id];
+    if(cur!==undefined) return;
+    var ix=parseInt(btn.dataset.ix,10);
+    st[q.id]=ix; save(st);
+    paintQ(q);
+    paintScore();
+  }
+  function paintQ(q){
+    var cur=st[q.id]; if(cur===undefined) return;
+    var d=document.getElementById('qq-'+q.id); if(!d) return;
+    var ok=cur===q.a;
+    d.querySelectorAll('.opt').forEach(function(b){
+      var ix=parseInt(b.dataset.ix,10);
+      b.disabled=true;
+      b.setAttribute('aria-pressed', ix===cur?'true':'false');
+      if(ix===q.a) b.classList.add('correct');
+      if(ix===cur && !ok) b.classList.add('wrong');
+    });
+    var fb=d.querySelector('.fb');
+    fb.className='fb show '+(ok?'ok':'bad');
+    fb.innerHTML='<span class="tag">'+(ok?esc(D.ui.correct):esc(D.ui.wrong)+' '+esc(q.opts[q.a]))+'</span><span class="why"><b>'+esc(D.ui.why)+'</b>'+esc(q.why)+'</span>';
+  }
+  function paintScore(){
+    var answered=0, right=0;
+    D.questions.forEach(function(q){ if(st[q.id]!==undefined){answered++; if(st[q.id]===q.a) right++;} });
+    document.getElementById('ptext').textContent=answered+' / '+total;
+    document.getElementById('ctext').textContent=D.ui.correct+' '+right;
+    document.getElementById('pbar').style.width=(total?answered/total*100:0)+'%';
+    groups.forEach(function(g){
+      var n=0, r=0;
+      g.list.forEach(function(q){ if(st[q.id]!==undefined){n++; if(st[q.id]===q.a) r++;} });
+      g.meta.textContent=D.ui.sectionScore+' '+r+' / '+g.list.length;
+    });
+    var v=document.getElementById('verdict');
+    if(answered===total){
+      var pct=Math.round(right/total*100);
+      var msg = pct>=90 ? D.ui.verdictGood : (pct>=70 ? D.ui.verdictMid : D.ui.verdictLow);
+      v.classList.add('show');
+      v.querySelector('.pct').textContent=pct+'%';
+      v.querySelector('.vmsg').textContent=right+' / '+total+' · '+msg;
+    } else {
+      v.classList.remove('show');
+    }
+  }
+  document.getElementById('reset').addEventListener('click',function(){
+    st={}; save(st);
+    D.questions.forEach(function(q){
+      var d=document.getElementById('qq-'+q.id); if(!d) return;
+      d.querySelectorAll('.opt').forEach(function(b){ b.disabled=false; b.classList.remove('correct','wrong'); b.setAttribute('aria-pressed','false'); });
+      var fb=d.querySelector('.fb'); fb.className='fb'; fb.innerHTML='';
+    });
+    paintScore();
+    window.scrollTo({top:0,behavior:'auto'});
+  });
+  D.questions.forEach(paintQ);
+  paintScore();
+  window.__QA={state:function(){return Object.assign({},st)}, total:total, lang:L};
+})();
+</script>
+</body>
+</html>

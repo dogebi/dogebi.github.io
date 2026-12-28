@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Action Orders — Check Quiz</title>
+<meta name="description" content="24-question Q&amp;A check of the Family Action Orders: outage, water, food, radio, stages and family roles, in four languages.">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('family-qa.theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/family-ai-blackout-qa/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/family-ai-blackout-qa/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/family-ai-blackout-qa/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/family-ai-blackout-qa/ja/">
+<style>
+:root{
+  --paper:#f7f4ec; --paper2:#efeadd; --ink:#17160f; --ink2:#403d33; --ink3:#6c675a;
+  --rule:#d9d2bf; --accent:#b23a12; --accent2:#1f5a4a; --card:#fbf9f2; --thead:#ece6d6;
+  --ok:#2c6b3f; --okbg:#e7f0e6; --bad:#a02a1f; --badbg:#f6e3df;
+}
+:root[data-theme="dark"]{
+  --paper:#16150f; --paper2:#1f1d15; --ink:#f2eee3; --ink2:#cfc9b8; --ink3:#9b9585;
+  --rule:#3a372b; --accent:#e07a4a; --accent2:#7fc4ad; --card:#1b1912; --thead:#24221a;
+  --ok:#84c98f; --okbg:#1c2a1f; --bad:#f08a7e; --badbg:#2e1b17; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","PingFang SC",sans-serif;font-size:17px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word}
+@supports (text-wrap:pretty){p{text-wrap:pretty} h1,h2{text-wrap:balance}}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.topbar{border-bottom:1px solid var(--rule);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.04em;color:var(--ink3)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;flex-wrap:wrap}
+.topbar .right{display:flex;align-items:center;gap:10px}
+.langs a{display:inline-block;padding:2px 7px;color:var(--ink3);text-decoration:none;border:1px solid transparent;border-radius:2px}
+.langs a.on{color:var(--ink);border-color:var(--rule)}
+.langs a:hover{color:var(--accent)}
+.themebtn{width:30px;height:30px;border:1px solid var(--rule);border-radius:50%;background:transparent;cursor:pointer;position:relative;padding:0}
+.themebtn .moon,.themebtn .sun{position:absolute;inset:0;margin:auto;border-radius:50%;transition:opacity .15s}
+.themebtn .moon{width:12px;height:12px;box-shadow:inset 4px -3px 0 0 var(--ink)}
+.themebtn .sun{width:9px;height:9px;background:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
+:root[data-theme="light"] .themebtn .sun{opacity:0}
+:root[data-theme="dark"] .themebtn .moon{opacity:0}
+header.hero{padding-top:58px;padding-bottom:30px;border-bottom:1px solid var(--rule)}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-weight:600;font-size:clamp(34px,5.4vw,58px);line-height:1.12;letter-spacing:-.03em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--accent2)}
+.lede{font-size:18px;color:var(--ink2);max-width:700px;margin:0 0 22px}
+.summary{border:1px solid var(--rule);background:var(--card);padding:16px 20px;margin:18px 0 14px}
+.summary h2{font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--accent);margin:0 0 8px}
+.summary ol{margin:0;padding-left:20px}
+.summary li{font-size:14.5px;color:var(--ink2);margin-bottom:3px}
+.hero-links{font-size:14px;color:var(--ink3)}
+main{padding:26px 0 70px}
+.scorebar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);padding:10px 0;margin-bottom:24px;display:flex;align-items:center;gap:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink3)}
+.scorebar .bar{flex:1 1 140px;height:6px;background:var(--paper2);border:1px solid var(--rule)}
+.scorebar .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.scorebar b{color:var(--ink);font-variant-numeric:tabular-nums}
+button.ghost{font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.04em;padding:6px 12px;border:1px solid var(--rule);background:transparent;color:var(--ink2);cursor:pointer;border-radius:2px}
+button.ghost:hover{border-color:var(--accent);color:var(--accent)}
+h2.sec{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.3;letter-spacing:-.02em;margin:46px 0 4px}
+h2.sec .num{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.08em;color:var(--accent);margin-right:10px;vertical-align:middle;font-weight:400}
+.sec-meta{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);margin:0 0 16px}
+.q{border-top:1px solid var(--rule);padding:18px 0 6px}
+.q+.q{border-top:1px dashed var(--rule)}
+.q-head{display:flex;gap:10px;align-items:baseline}
+.q-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--accent);flex:0 0 auto;min-width:26px}
+.q-text{font-weight:600;color:var(--ink);margin:0 0 10px;font-size:16.5px;line-height:1.55;word-break:keep-all}
+.opts{display:grid;gap:6px;margin:0 0 8px;padding:0;border:0}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.5;color:var(--ink2);background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:9px 12px;cursor:pointer;word-break:keep-all}
+.opt:hover{border-color:var(--accent)}
+.opt .mark{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--ink3);flex:0 0 auto;min-width:16px;padding-top:1px}
+.opt.correct{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.opt.correct .mark{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);color:var(--ink)}
+.opt.wrong .mark{color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.fb{font-size:14.5px;line-height:1.55;margin:4px 0 12px;padding:9px 12px;border-left:3px solid var(--rule);background:var(--paper2);color:var(--ink2);display:none}
+.fb.show{display:block}
+.fb.ok{border-left-color:var(--ok)}
+.fb.bad{border-left-color:var(--bad)}
+.fb .tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.04em;margin-right:8px}
+.fb.ok .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{display:block;margin-top:4px;color:var(--ink3);font-size:13.5px}
+.fb .why b{color:var(--ink2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.05em;margin-right:6px;font-weight:400}
+.verdict{border:1px solid var(--rule);background:var(--card);padding:16px 20px;margin:30px 0 0;display:none}
+.verdict.show{display:block}
+.verdict h3{margin:0 0 4px;font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:22px;letter-spacing:-.01em}
+.verdict .pct{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:40px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+.verdict .vrow{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.verdict p{margin:6px 0 0;color:var(--ink2)}
+footer{border-top:1px solid var(--rule);padding:22px 0 60px;font-size:13px;color:var(--ink3)}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  body{font-size:16px}
+  header.hero{padding-top:38px;padding-bottom:22px}
+  .topbar .wrap{padding:8px 0}
+  h2.sec{margin-top:34px}
+  .opt{padding:10px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  h1{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  .topbar,.scorebar,.hero-links,.verdict button,.fb .why{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .q{page-break-inside:avoid}
+  a{color:#000;text-decoration:none}
+  .opt{border-color:#bbb}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>FAMILY ACTION ORDERS · CHECK QUIZ</span>
+  <span class="right">
+    <span class="langs"><a class="" href="../">KO</a><a class="on" href="./">EN</a><a class="" href="../zh/">中文</a><a class="" href="../ja/">日本語</a></span>
+    <button class="ghost" type="button" id="print">Print</button>
+    <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle theme"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+  </span>
+</div></div>
+<header class="hero wrap">
+  <p class="kicker">FAMILY ACTION ORDERS · CHECK QUIZ</p>
+  <h1>Is the plan<br>in your<br><em>bones?</em></h1>
+  <p class="lede">Twenty-four questions check every section of the Family Action Orders. Pick an option and the answer with its reason appears at once; a mastery score closes the quiz.</p>
+  <div class="summary"><h2>The plan in five lines</h2><ol><li>Stay in your own home. Leaving is only for fire, gas leak, flooding, an evacuation order or a medical emergency.</li><li>Prepare power before it drops: LED lantern, hand-crank radio, charged power banks, cash, water.</li><li>Get news from the radio — KBS Radio 1 (FM 97.3 / AM 711 in Seoul). Ration the phone.</li><li>Keep seven days of water and food: 3.8 L water and 2,000 kcal per person per day.</li><li>Move as a family by agreement: three check-ins a day, get home at once if out, roles assigned in advance.</li></ol></div>
+  <p class="hero-links"><a href="https://dogebi.github.io/family-ai-blackout-plan/">Read the full Family Action Orders</a></p>
+</header>
+<div class="wrap">
+<div class="scorebar" id="scorebar">
+  <span>answered: <b id="ptext">0 / 24</b></span>
+  <div class="bar"><i id="pbar"></i></div>
+  <b id="ctext"></b>
+  <button class="ghost" type="button" id="reset">Start over</button>
+</div>
+<p class="hero-links" style="margin:0 0 8px">Work top to bottom or start anywhere. Every answer is saved in this browser.</p>
+<main id="quiz"></main>
+<div class="verdict" id="verdict" aria-live="polite">
+  <div class="vrow"><span class="pct">0%</span><h3 class="vmsg"></h3></div>
+  <p>90% or more: mastered · 70% or more: good · below that: review again. Start over resets the answers.</p>
+</div>
+</div>
+<footer><div class="wrap">
+  <span>Family Action Orders check quiz · 2026-12-28 · four languages</span><br>
+  <span>Rule: at home, for a week, with the radio.</span>
+</div></footer>
+<script>window.QA={"lang": "en", "ui": {"correct": "Correct", "wrong": "Wrong — the answer is", "why": "Why", "sectionScore": "section score", "progress": "answered", "verdictGood": "Mastered — you can explain it to the family as it is.", "verdictMid": "Good — re-read only the sections you missed.", "verdictLow": "Needs review — read the Family Action Orders again from the top."}, "sections": [{"title": "Rule 1 — Hold your home"}, {"title": "Power outage — the first five minutes"}, {"title": "Information — listen to the radio"}, {"title": "Water and food — seven-day math"}, {"title": "Braking stone — stage transitions"}, {"title": "Family — roles and timeline"}], "questions": [{"id": "q1", "sec": 0, "q": "When an outage, water cut or fuel shortage begins, what is the family's default state?", "opts": ["Go to the store to see what is happening", "Stay in your own home", "Move to a relative's house", "Watch the news loudly in the car"], "a": 1, "why": "An outage is fought at home; movement is the exception only. (Section 03)"}, {"id": "q2", "sec": 0, "q": "Which of these is NOT one of the exceptions for leaving home?", "opts": ["Fire or smoke inside", "A gas leak smell", "A news report of rising blackout risk", "An evacuation order from authorities"], "a": 2, "why": "The five exceptions are fire, gas leak, flooding, an evacuation order and a medical emergency. A news alert means stage Yellow — stay and prepare. (Section 03)"}, {"id": "q3", "sec": 0, "q": "You are outside and see two news alerts plus a real-world sign such as dead traffic lights. First move?", "opts": ["Go back to the office", "Head home at once; grab cash and water in one stop on the way", "Call a friend for an hour", "Post it online and watch reactions"], "a": 1, "why": "Signs mean go home now. Spend cash first for the last purchase — cards fail first. (Section 03)"}, {"id": "q4", "sec": 0, "q": "What about the elevator during an outage?", "opts": ["Take it — 119 is on call", "Do not take it; use the stairs", "Fine if building staff are there", "Only when going down"], "a": 1, "why": "Prevent being trapped when the grid is down. (Section 04)"}, {"id": "q5", "sec": 1, "q": "What is the safest light right after the power drops?", "opts": ["A candle", "An LED lantern or flashlight", "The phone flashlight only", "A gas stove flame"], "a": 1, "why": "Candles are the top fire cause in outages; the phone battery is your lifeline and must be saved. (Sections 04, 10)"}, {"id": "q6", "sec": 1, "q": "How long does food stay safe in a closed refrigerator?", "opts": ["1 hour", "4 hours", "12 hours", "24 hours"], "a": 1, "why": "FDA/CDC says 4 hours. A full freezer holds 48 hours, a half-full one 24. (Section 04)"}, {"id": "q7", "sec": 1, "q": "What is the right way to run a generator during an outage?", "opts": ["On the balcony, door left ajar", "Outdoors only, at least 3 m from windows", "In the kitchen with the hood on", "In the bathroom with the fan on"], "a": 1, "why": "Carbon monoxide is odourless and kills in sleep. Never indoors or on an apartment balcony. (Sections 04, 10)"}, {"id": "q8", "sec": 1, "q": "What do you do when the power returns?", "opts": ["Leave everything as it is", "Plug TV, PC and water purifier out, then back in 1–2 minutes later", "Switch everything on at once", "Open the fridge to check it"], "a": 1, "why": "Return voltage surges can kill electronics. Unplugging is the prevention. (Section 04)"}, {"id": "q9", "sec": 2, "q": "With a long outage, what do you switch on first?", "opts": ["YouTube", "KBS Radio 1", "The group chat", "A news app"], "a": 1, "why": "Internet and apps die first; the radio survives. KBS is Korea's statutory disaster broadcaster. (Section 05)"}, {"id": "q10", "sec": 2, "q": "What are the Seoul metro KBS Radio 1 frequencies?", "opts": ["FM 97.3 / AM 711", "FM 91.9 / AM 900", "FM 103.7 / AM 711", "FM 95.9 / AM 657"], "a": 0, "why": "Seoul is 97.3 / 711. 103.7 is Busan, 95.9 is MBC FM. (Section 05)"}, {"id": "q11", "sec": 2, "q": "Which is NOT a criterion for an emergency radio?", "opts": ["Receives both AM and FM", "Hand crank and solar charging", "Runs on AA batteries", "Needs rich Bluetooth speaker features"], "a": 3, "why": "The list is AM+FM, crank/solar charging and battery backup. Extras are not criteria. (Section 05)"}, {"id": "q12", "sec": 2, "q": "What is the right information habit during an outage?", "opts": ["Trust every forwarded chat message", "Keep the radio at full volume all day", "Listen briefly to hourly news every 30 minutes and check two or three sources such as the government and KBS", "Video screenshots are fastest"], "a": 2, "why": "Save battery and nerves; act only on what two or more sources confirm. (Section 05)"}, {"id": "q13", "sec": 3, "q": "What is the water standard per person per day?", "opts": ["1 L", "2 L", "3.8 L", "10 L"], "a": 2, "why": "FEMA/Ready.gov: one gallon = 3.8 L for drinking, cooking and basic hygiene together. (Section 06)"}, {"id": "q14", "sec": 3, "q": "How much water does a family of four need for seven days?", "opts": ["About 40 L", "About 70 L", "About 106 L (53 two-litre bottles)", "About 200 L"], "a": 2, "why": "4 × 3.8 L × 7 days = 106.4 L. The calculator in section 06 recomputes it for your household. (Section 06)"}, {"id": "q15", "sec": 3, "q": "What is the right way to make cloudy tap water safe?", "opts": ["Drink it as it is", "Filter through a clean cloth, then bring to a rolling boil for a full minute", "Add scented bleach", "Freeze it and thaw"], "a": 1, "why": "Rolling boil for one minute. If you cannot boil: 8 drops of unscented 5–9% bleach per 3.8 L (16 drops if cloudy). Never scented, never detergent. (Section 06)"}, {"id": "q16", "sec": 3, "q": "What is a good composition for seven days of food?", "opts": ["Cooking ingredients only", "60% ready-to-eat + 40% to cook", "Candy and sweets only", "Frozen food only"], "a": 1, "why": "Cooking needs gas and water. Cut cooking from day two and switch to ready-to-eat. 2,000 kcal per person per day. (Section 06)"}, {"id": "q17", "sec": 4, "q": "Braking stone — what decides a stage change?", "opts": ["Mood and feeling", "Pre-set signals such as two news items plus one real-world sign", "Follow the neighbours", "Call 119 and ask"], "a": 1, "why": "Stages follow signals, not feelings. Act within eight hours of seeing them. (Section 07)"}, {"id": "q18", "sec": 4, "q": "What happens within 24 hours at Yellow (signs)?", "opts": ["Sign a lease on a new home", "Add two days of water, withdraw cash, fill the car, charge power banks and radio batteries, tell the family", "Cut all electrical power", "Pull the children out of school and lock them in a room"], "a": 1, "why": "The Yellow list. ‘Signs’ is a preparation stage, not a panic stage. (Section 07)"}, {"id": "q19", "sec": 4, "q": "At Red (an outage lasting three days or more), which is right?", "opts": ["Ration water at 2 L per person per day, cook once a day, no travel, gather the family in one room", "Go downtown looking for a café with power", "Open the fridge often to check the food", "Drink less water to make it last"], "a": 0, "why": "Red actions. Cutting drinking water is the most dangerous form of saving. (Section 07)"}, {"id": "q20", "sec": 4, "q": "At Black (civil unrest), which is right?", "opts": ["No going out, lock doors, minimise light and noise, keep a packed bag ready to leave at once", "Go out to gather information", "Keep all the lights on to mark the house", "Ignore police instructions and act on your own judgement"], "a": 0, "why": "Black actions. Follow only the authorities; hold the house but keep a bag ready. (Section 07)"}, {"id": "q21", "sec": 5, "q": "What is the family check-in rule when the outage starts?", "opts": ["Three set times a day (morning, afternoon, night), confirmed by a short text", "Stay on a call as much as possible", "Contact only if something comes up", "Share the location on social media continuously"], "a": 0, "why": "Save the phone battery. Default times: 9 am, 3 pm and 9 pm. (Sections 04, 08)"}, {"id": "q22", "sec": 5, "q": "What do you do on day one (D+1) of an outage?", "opts": ["Cook and eat the perishables from the fridge first; write down the water and food that remain", "Empty the freezer", "Throw all the food away", "Use up the water"], "a": 0, "why": "The fridge burn-down, then record what is left — that record becomes tomorrow's ration basis. (Section 08)"}, {"id": "q23", "sec": 5, "q": "Which role does NOT belong on the family role sheet?", "opts": ["Lead — judges the stage, keeps the radio notes", "Water and food — stock count and ration", "Power and light — power banks and batteries", "Social media PR — broadcast the situation widely"], "a": 3, "why": "The five roles are lead, water/food, power/light, safety and children. Public posting is not one of them. (Section 08)"}, {"id": "q24", "sec": 5, "q": "Which sentence do you teach the family first?", "opts": ["“The end is near”", "“We hold out at home. Water and food last a week, and the radio tells us what is next”", "“Eat all the emergency food now”", "“Go outside and find help”"], "a": 1, "why": "Give the family facts and procedure, not fear. (Sections 03, 08)"}]};</script>
+<script>
+(function(){
+  var D=window.QA, L=D.lang, KEY='family-qa.v1.'+L, mem={};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return Object.assign({},mem)}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){mem=s}}
+  var st=load(), total=D.questions.length;
+  var tbtn=document.querySelector('[data-theme-toggle]');
+  if(tbtn)tbtn.addEventListener('click',function(ev){
+    var r=document.documentElement,next=r.dataset.theme==='dark'?'light':'dark';
+    if(ev.shiftKey){try{localStorage.removeItem('family-qa.theme')}catch(e){} r.dataset.theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';return;}
+    r.dataset.theme=next;try{localStorage.setItem('family-qa.theme',next)}catch(e){}
+  });
+  var pbtn=document.getElementById('print');
+  if(pbtn)pbtn.addEventListener('click',function(){window.print()});
+  var main=document.getElementById('quiz'), groups=[];
+  D.sections.forEach(function(sec,i){
+    var h=document.createElement('h2'); h.className='sec'; h.id='sec'+i;
+    h.innerHTML='<span class="num">'+('0'+(i+1)).slice(-2)+'</span>'+esc(sec.title);
+    main.appendChild(h);
+    var meta=document.createElement('p'); meta.className='sec-meta'; meta.dataset.meta=i; main.appendChild(meta);
+    var list=D.questions.filter(function(q){return q.sec===i});
+    groups.push({i:i, list:list, meta:meta});
+    list.forEach(function(q){ main.appendChild(renderQ(q)); });
+  });
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function renderQ(q){
+    var d=document.createElement('div'); d.className='q'; d.id='qq-'+q.id; d.dataset.qid=q.id;
+    var head=document.createElement('div'); head.className='q-head';
+    head.innerHTML='<span class="q-id">'+q.id.replace('q','Q')+'</span>';
+    var qt=document.createElement('p'); qt.className='q-text'; qt.textContent=q.q; head.appendChild(qt);
+    d.appendChild(head);
+    var opts=document.createElement('div'); opts.className='opts'; opts.setAttribute('role','group');
+    q.opts.forEach(function(text,ix){
+      var b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.ix=ix;
+      b.setAttribute('aria-pressed','false');
+      b.innerHTML='<span class="mark">'+'ABCD'[ix]+'</span><span>'+esc(text)+'</span>';
+      b.addEventListener('click',function(){ answer(q,b); });
+      opts.appendChild(b);
+    });
+    d.appendChild(opts);
+    var fb=document.createElement('div'); fb.className='fb'; d.appendChild(fb);
+    return d;
+  }
+  function answer(q, btn){
+    var cur=st[q.id];
+    if(cur!==undefined) return;
+    var ix=parseInt(btn.dataset.ix,10);
+    st[q.id]=ix; save(st);
+    paintQ(q);
+    paintScore();
+  }
+  function paintQ(q){
+    var cur=st[q.id]; if(cur===undefined) return;
+    var d=document.getElementById('qq-'+q.id); if(!d) return;
+    var ok=cur===q.a;
+    d.querySelectorAll('.opt').forEach(function(b){
+      var ix=parseInt(b.dataset.ix,10);
+      b.disabled=true;
+      b.setAttribute('aria-pressed', ix===cur?'true':'false');
+      if(ix===q.a) b.classList.add('correct');
+      if(ix===cur && !ok) b.classList.add('wrong');
+    });
+    var fb=d.querySelector('.fb');
+    fb.className='fb show '+(ok?'ok':'bad');
+    fb.innerHTML='<span class="tag">'+(ok?esc(D.ui.correct):esc(D.ui.wrong)+' '+esc(q.opts[q.a]))+'</span><span class="why"><b>'+esc(D.ui.why)+'</b>'+esc(q.why)+'</span>';
+  }
+  function paintScore(){
+    var answered=0, right=0;
+    D.questions.forEach(function(q){ if(st[q.id]!==undefined){answered++; if(st[q.id]===q.a) right++;} });
+    document.getElementById('ptext').textContent=answered+' / '+total;
+    document.getElementById('ctext').textContent=D.ui.correct+' '+right;
+    document.getElementById('pbar').style.width=(total?answered/total*100:0)+'%';
+    groups.forEach(function(g){
+      var n=0, r=0;
+      g.list.forEach(function(q){ if(st[q.id]!==undefined){n++; if(st[q.id]===q.a) r++;} });
+      g.meta.textContent=D.ui.sectionScore+' '+r+' / '+g.list.length;
+    });
+    var v=document.getElementById('verdict');
+    if(answered===total){
+      var pct=Math.round(right/total*100);
+      var msg = pct>=90 ? D.ui.verdictGood : (pct>=70 ? D.ui.verdictMid : D.ui.verdictLow);
+      v.classList.add('show');
+      v.querySelector('.pct').textContent=pct+'%';
+      v.querySelector('.vmsg').textContent=right+' / '+total+' · '+msg;
+    } else {
+      v.classList.remove('show');
+    }
+  }
+  document.getElementById('reset').addEventListener('click',function(){
+    st={}; save(st);
+    D.questions.forEach(function(q){
+      var d=document.getElementById('qq-'+q.id); if(!d) return;
+      d.querySelectorAll('.opt').forEach(function(b){ b.disabled=false; b.classList.remove('correct','wrong'); b.setAttribute('aria-pressed','false'); });
+      var fb=d.querySelector('.fb'); fb.className='fb'; fb.innerHTML='';
+    });
+    paintScore();
+    window.scrollTo({top:0,behavior:'auto'});
+  });
+  D.questions.forEach(paintQ);
+  paintScore();
+  window.__QA={state:function(){return Object.assign({},st)}, total:total, lang:L};
+})();
+</script>
+</body>
+</html>
