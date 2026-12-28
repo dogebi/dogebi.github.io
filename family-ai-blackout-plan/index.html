@@ -134,6 +134,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   table{font-size:13.5px}
   .topbar{font-size:10.5px}
 }
+.qz-q{border-top:1px solid var(--rule);padding:14px 0 6px}
+.qz-q:first-child{border-top:0}
+.qz-head{display:flex;gap:10px;align-items:baseline}
+.qz-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--accent);flex:0 0 auto;min-width:24px}
+.qz-text{font-weight:600;color:var(--ink);margin:0 0 8px;font-size:16px;line-height:1.55}
+.qz-opts{display:grid;gap:6px;margin:0 0 6px}
+.qz-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:14.5px;line-height:1.5;color:var(--ink2);background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:8px 12px;cursor:pointer;word-break:keep-all}
+.qz-opt:hover{border-color:var(--accent)}
+.qz-opt .sc{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);flex:0 0 auto;min-width:38px;padding-top:1px}
+.qz-opt.sel{border-color:var(--accent2);background:var(--paper2);color:var(--ink)}
+.qz-opt.sel .sc{color:var(--accent2)}
+.qz-opt.sel[data-v="2"]{border-color:var(--ok)}
+.qz-opt.sel[data-v="2"] .sc{color:var(--ok)}
+.qz-opt.sel[data-v="0"]{border-color:var(--bad)}
+.qz-opt.sel[data-v="0"] .sc{color:var(--bad)}
+.verdict{border:1px solid var(--rule);background:var(--card);padding:16px 18px;margin:18px 0;display:none}
+.verdict.show{display:block}
+.verdict .vtop{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.verdict .big{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:42px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.verdict h3{margin:0;font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:22px;letter-spacing:-.01em}
+.verdict .vnote{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.verdict .miss{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--ink2)}
+.verdict .miss li{margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{
   .topbar,aside.toc,button.ghost,.progress-line .bar{display:none!important}
@@ -178,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <a href="#s6">명령 3 — 물·식량 7일</a>
   <a href="#s7">브레이크 스톤 — 5단계</a>
   <a href="#s8">가족 역할·타임라인</a>
-  <a href="#s9">체크리스트 40</a>
+  <a href="#s9">준비 점검 12문항</a>
   <a href="#s10">흔한 실수·FAQ</a>
   <a href="#s11">출처와 한계</a>
 </aside>
@@ -196,7 +219,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </ol>
   <div class="box ok">
     <h4>오늘 30분 실행 목록</h4>
-    <p style="margin:0">① 생수 12L 이상 확보 ② 손전등·여분 건전지 위치 고정 ③ AM/FM 라디오(수동 충전) 주문/확보 및 KBS 1라디오 주파수 메모 ④ 가족 연락처·보험·처방전 종이 사본 ⑤ 소액권 현금 10~20만원 ⑥ 09절 체크리스트에 오늘 확인한 것 표시.</p>
+    <p style="margin:0">① 생수 12L 이상 확보 ② 손전등·여분 건전지 위치 고정 ③ AM/FM 라디오(수동 충전) 주문/확보 및 KBS 1라디오 주파수 메모 ④ 가족 연락처·보험·처방전 종이 사본 ⑤ 소액권 현금 10~20만원 ⑥ 09절 준비 점검에서 오늘 확인한 것 선택.</p>
   </div>
 </section>
 
@@ -425,7 +448,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="tablewrap"><table>
     <thead><tr><th>시점</th><th>할 일</th></tr></thead>
     <tbody>
-      <tr><td>D-0 (지금)</td><td>체크리스트 1차 점검, 가족 회의로 역할·약속 장소·하원 규칙 정하기, 연락처 종이에 적기</td></tr>
+      <tr><td>D-0 (지금)</td><td>09절 준비 점검 12문항 1차 채점, 가족 회의로 역할·약속 장소·하원 규칙 정하기, 연락처 종이에 적기</td></tr>
       <tr><td>D-day 0~6h</td><td>냉장고 닫기, 물 받기, 라디오 켜기, 파워뱅크 절전, 가족 문자 확인</td></tr>
       <tr><td>D+1</td><td>“냉장고 소모전”: 상하기 쉬운 음식부터 조리해 먹는다. 남은 물·식량을 종이에 기록. 라디오 정시 뉴스 요약</td></tr>
       <tr><td>D+2~3</td><td>냉동·냉장 음식 소진. 조리를 1일 1회로 줄이고 비상식량으로 전환. 물 배급 시작. 가족 모임 방 하나만 사용</td></tr>
@@ -439,14 +462,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </section>
 
 <section id="s9">
-  <h2><span class="num">09</span>체크리스트 — 오늘 확인할 것들</h2>
-  <p>체크한 항목은 이 브라우저에 저장된다. 가족과 함께 앉아 하나씩 확인하고, 준비됐을 때 누른다.</p>
+  <h2><span class="num">09</span>준비 점검 — 12문항 자가 채점</h2>
+  <p>7일 자립에 필요한 12가지 항목을 <strong>객관식</strong>으로 점검한다. 항목마다 <strong>완료 2점 · 일부 1점 · 없음 0점</strong>, 만점은 24점. <strong>‘만전(万全)’ 판정은 12항목 모두 ‘완료’일 때만</strong> 나온다. 선택은 이 브라우저에 저장된다.</p>
   <div class="progress-line">
     <div class="bar"><i id="pbar"></i></div>
-    <b id="ptext">0 / 0</b>
+    <b id="ptext">0 / 12</b>
+    <b id="sctext" style="color:var(--accent)">— 점</b>
     <button class="ghost" type="button" id="reset">전체 초기화</button>
   </div>
-  <div class="checks" id="checks"></div>
+  <div id="quiz"></div>
+  <div class="verdict" id="verdict" aria-live="polite">
+    <div class="vtop"><span class="big">0</span><h3 id="vtitle"></h3></div>
+    <p class="vnote" id="vnote"></p>
+    <ul class="miss" id="miss"></ul>
+  </div>
 </section>
 
 <section id="s10">
@@ -529,41 +558,116 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   }
   ppl.addEventListener('input',calc); days.addEventListener('input',calc); calc();
 
-  /* checklist */
-  var GROUPS=[
-    ['물',['생수 2L × 12병 이상 분리 보관','대형 물통(20L급) 1~2개','정수 필터 또는 무향 염소표백제(정수용)','큰 냄비·주전자 (끓일 수 있는 용기)','욕조·싱크대 물 받기 계획','물 소독 방법 숙지 (끓임 1분 / 염소 8방울)']],
-    ['식량',['쌀·라면·통조림 등 주식 7일분','햇반·컵밥 등 전기 없이 먹는 즉석식','멸균우유·견과·건어물 등 단백질','부탄가스 버너 + 부탄 8개 이상','수동 따개·컵·수저·종이컵','생수·식량 재고를 종이에 적어 붙이기']],
-    ['빛·전력',['LED 랜턴 2개 + 헤드램프 1개','AA·AAA 건전지 여분(포장 상태)','파워뱅크 20,000mAh × 2','태양광 충전기 또는 차량 충전 케이블','정전 복귀 시 플러그 뽑기 규칙','촛불·성냥은 쓰지 않는다고 가족에게 공지']],
-    ['정보·통신',['AM/FM 수동충전 라디오 1대','KBS 1라디오 지역 FM·AM 주파수 메모','휴대폰 위급재난문자 수신 설정 확인','가족 연락처 종이 사본 2부(가방·냉장고)','종이 지도 1장','정부·지자체·KBS 3개 출처 확인 규칙']],
-    ['의약·안전',['상비약(해열·진통·소화·설사·연고)','정기 복용약 2주분','등에 열이 있을 때: 체온계(수동)','소화기 1개, 일산화탄소 경고기(있으면)','호각 1개, 마스크·손소독제','생리용품, 아이용 물티슈']],
-    ['문서·현금·가족',['신분증·보험·처방전 사본','소액권 현금 10~20만원','가족 역할표·약속 장소 2곳 정함','아이 하원·귀가 규칙 정함','이웃·관리사무소 연락처','차량 연료 3/4 이상 유지']]
+  /* readiness quiz — 12 multiple-choice items, 2/1/0 points, 24 max */
+  var KEY2='family-plan.v2';
+  var qmem={};
+  function qload(){try{return JSON.parse(localStorage.getItem(KEY2))||{}}catch(e){return Object.assign({},qmem)}}
+  function qsave(s){try{localStorage.setItem(KEY2,JSON.stringify(s))}catch(e){qmem=s}}
+  var qstate=qload();
+  var QZ=[
+    ['물 7일분','7일치 물(4인 기준 106L)이 집에 있나?',[
+      ['완료 — 생수·물통 합쳐 106L 이상 확보(2L 생수 53병)',2],
+      ['일부 — 2~3일치(약 40L)만 있다',1],
+      ['없음 — 하루치도 없다',0]]],
+    ['물 소독','물을 안전하게 만드는 방법과 도구가 있나?',[
+      ['완료 — 끓일 용기와 1분 끓임을 알고, 무향 염소 8방울 비율도 메모',2],
+      ['일부 — 끓이는 방법만 안다',1],
+      ['없음 — 소독 방법을 모르고 도구도 없다',0]]],
+    ['식량 7일','7일치 식량이 있나?',[
+      ['완료 — 즉석 60% 이상 포함, 3끼 기준 7일분',2],
+      ['일부 — 2~3일분이 있다',1],
+      ['없음 — 하루치도 없다',0]]],
+    ['조리','전기 없이 조리할 수단이 있나?',[
+      ['완료 — 부탄 버너 + 부탄 8개 이상, 환기 규칙 준수',2],
+      ['일부 — 버너는 있으나 부탄이 부족하다',1],
+      ['없음 — 조리 수단이 없다',0]]],
+    ['빛','정전 시 쓸 조명이 있나?',[
+      ['완료 — LED 랜턴 2개·헤드램프·여분 건전지, 촛불은 쓰지 않는다',2],
+      ['일부 — 손전등 하나뿐이다',1],
+      ['없음 — 없다',0]]],
+    ['전력','휴대폰·라디오를 충전할 수단이 있나?',[
+      ['완료 — 파워뱅크 20,000mAh×2 + 충전 수단, 항상 만충 유지',2],
+      ['일부 — 파워뱅크가 하나뿐이다',1],
+      ['없음 — 없다',0]]],
+    ['라디오','전기 없이 뉴스를 들을 수단이 있나?',[
+      ['완료 — AM/FM 수동충전 라디오 + 지역 KBS 주파수 메모 완료',2],
+      ['일부 — 라디오는 있으나 주파수를 모른다',1],
+      ['없음 — 라디오가 없다',0]]],
+    ['통신','가족 연락 규칙이 정해져 있나?',[
+      ['완료 — 하루 3번 체크인 시각, 연락처 종이 2부, 위급재난문자 설정',2],
+      ['일부 — 일부만 되어 있다',1],
+      ['없음 — 정한 것이 없다',0]]],
+    ['의약','약과 응급용품이 있나?',[
+      ['완료 — 상비약 + 정기 복용약 2주분 + 응급 처치 용품',2],
+      ['일부 — 상비약만 있다',1],
+      ['없음 — 없다',0]]],
+    ['현금·서류','결제가 막혔을 때 쓸 현금과 서류가 있나?',[
+      ['완료 — 소액권 현금 10~20만원 + 신분증·보험·처방전 사본',2],
+      ['일부 — 둘 중 하나만 있다',1],
+      ['없음 — 없다',0]]],
+    ['가족 계획','가족 역할과 약속이 정해져 있나?',[
+      ['완료 — 역할표·약속 장소 2곳·하원 규칙을 정하고 가족이 설명할 수 있다',2],
+      ['일부 — 정했지만 가족이 아직 모른다',1],
+      ['없음 — 정한 것이 없다',0]]],
+    ['실행 숙련','정전 첫 5분에 할 일을 가족이 말할 수 있나?',[
+      ['완료 — 손전등·냉장고 닫기·라디오 켜기·3회 문자를 가족이 말할 수 있다',2],
+      ['일부 — 대략 알고 있다',1],
+      ['없음 — 모른다',0]]]
   ];
-  var wrap=document.getElementById('checks'), all=[];
-  GROUPS.forEach(function(g){
-    var d=document.createElement('div'); d.className='chk-group';
-    var h=document.createElement('h4'); h.textContent=g[0]; d.appendChild(h);
-    g[1].forEach(function(txt){
-      var id=g[0]+'|'+txt;
-      var l=document.createElement('label');
-      var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!state[id]; cb.dataset.key=id;
-      var s=document.createElement('span'); s.textContent=txt;
-      l.appendChild(cb); l.appendChild(s); d.appendChild(l); all.push(cb);
+  var qwrap=document.getElementById('quiz'), qbtns=[];
+  QZ.forEach(function(item,qi){
+    var d=document.createElement('div'); d.className='qz-q'; d.dataset.qi=qi;
+    var h=document.createElement('div'); h.className='qz-head';
+    h.innerHTML='<span class="qz-id">'+('0'+(qi+1)).slice(-2)+'</span>';
+    var t=document.createElement('p'); t.className='qz-text'; t.textContent=item[0]+' — '+item[1]; h.appendChild(t);
+    d.appendChild(h);
+    var ob=document.createElement('div'); ob.className='qz-opts';
+    item[2].forEach(function(op,oi){
+      var b=document.createElement('button'); b.type='button'; b.className='qz-opt'; b.dataset.v=op[1]; b.dataset.oi=oi;
+      b.innerHTML='<span class="sc">'+op[1]+'점</span><span>'+op[0]+'</span>';
+      b.addEventListener('click',function(){
+        qstate['q'+qi]=oi; qsave(qstate);
+        d.querySelectorAll('.qz-opt').forEach(function(x){x.classList.toggle('sel', x===b)});
+        paintQ();
+      });
+      ob.appendChild(b); qbtns.push({qi:qi,oi:oi,el:b});
     });
-    wrap.appendChild(d);
+    d.appendChild(ob); qwrap.appendChild(d);
   });
-  function paint(){
-    var n=all.filter(function(c){return c.checked}).length;
-    document.getElementById('ptext').textContent=n+' / '+all.length;
-    document.getElementById('pbar').style.width=(all.length? n/all.length*100:0)+'%';
+  function paintQ(){
+    var answered=0, score=0, miss=[];
+    qbtns.forEach(function(b){ b.el.classList.toggle('sel', qstate['q'+b.qi]===b.oi); });
+    QZ.forEach(function(item,qi){
+      if(qstate['q'+qi]===undefined) return;
+      answered++;
+      var oi=qstate['q'+qi], v=item[2][oi][1];
+      score+=v;
+      if(v<2) miss.push((qi+1<10?'0':'')+(qi+1)+'. '+item[0]+' — '+item[2][oi][0]);
+    });
+    document.getElementById('ptext').textContent=answered+' / '+QZ.length;
+    document.getElementById('sctext').textContent=(answered===QZ.length?score+' / 24 점':'— 점');
+    document.getElementById('pbar').style.width=(answered/QZ.length*100)+'%';
+    var v=document.getElementById('verdict');
+    if(answered<QZ.length){v.classList.remove('show');return;}
+    v.classList.add('show');
+    var pct=Math.round(score/24*100);
+    var title, note, col;
+    if(score===24){title='만전(万全) — 7일 자립 요건 충족'; note='12항목 모두 완료. 가족이 각자 역할과 첫 5분 행동을 말할 수 있는지 한 번 더 확인하면 그대로 두어도 된다.'; col='var(--ok)';}
+    else if(score>=20){title='거의 만전 — 부족 '+(24-score)+'점'; note='만전은 24점(12항목 모두 완료)일 때만 인정된다. 아래 부족 항목을 채우면 된다.'; col='var(--warn)';}
+    else if(score>=12){title='부분 준비 — 부족 '+(24-score)+'점'; note='물·식량·라디오 중 하나라도 0점이면 7일을 버티기 어렵다. 아래 항목부터 채운다.'; col='var(--warn)';}
+    else {title='미흡 — 부족 '+(24-score)+'점'; note='아직 7일 자립 요건에 못 미친다. 06절(물·식량)과 05절(라디오)부터 시작한다.'; col='var(--bad)';}
+    document.querySelector('#verdict .big').textContent=pct+'%';
+    var h=document.getElementById('vtitle'); h.textContent=title; h.style.color=col;
+    document.getElementById('vnote').textContent=note+' (점수 '+score+' / 24)';
+    var ml=document.getElementById('miss'); ml.innerHTML='';
+    if(miss.length){miss.forEach(function(s){var li=document.createElement('li'); li.textContent=s; ml.appendChild(li);});}
   }
-  wrap.addEventListener('change',function(ev){
-    var c=ev.target; if(c&&c.type==='checkbox'){ state[c.dataset.key]=c.checked; save(state); paint(); }
-  });
   document.getElementById('reset').addEventListener('click',function(){
-    all.forEach(function(c){c.checked=false; delete state[c.dataset.key]});
-    save(state); paint();
+    qstate={}; qsave(qstate);
+    qbtns.forEach(function(b){b.el.classList.remove('sel')});
+    paintQ();
   });
-  paint();
+  paintQ();
 })();
 </script>
 </body>
