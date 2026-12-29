@@ -87,6 +87,7 @@ h2.sec .num{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,C
 .fb.ok .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
 .fb .why{display:block;margin-top:4px;color:var(--ink3);font-size:13.5px}
 .fb .why b{color:var(--ink2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.05em;margin-right:6px;font-weight:400}
+.fb .firstmark{display:block;margin-top:5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
 .verdict{border:1px solid var(--rule);background:var(--card);padding:16px 20px;margin:30px 0 0;display:none}
 .verdict.show{display:block}
 .verdict h3{margin:0 0 4px;font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:22px;letter-spacing:-.01em}
@@ -136,7 +137,6 @@ table.lbtable th,table.lbtable td{padding:6px 8px;border-bottom:1px solid var(--
 table.lbtable thead th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.05em;color:var(--ink3);font-weight:600}
 table.lbtable tr.me td{color:var(--ink);font-weight:600}
 .note-small{font-size:12.5px;color:var(--ink3);margin:6px 0 0}
-body.wrongonly .q.ok{display:none}
 
 .distbox{display:flex;gap:14px;align-items:flex-end;border:1px solid var(--rule);background:var(--card);padding:16px 16px 12px;font-size:12.5px}
 .distcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
@@ -190,7 +190,7 @@ body.wrongonly .q.ok{display:none}
   <button class="ghost" type="button" id="wrongbtn">只看错题</button>
   <button class="ghost" type="button" id="reset">重新作答</button>
 </div>
-<p class="hero-links" style="margin:0 0 8px">从上往下答，或从任意一题开始。每个作答都会保存在此浏览器中。 · 姓名和电话号码用于保存成绩并显示公开排行榜；电话号码公开时会打码。</p>
+<p class="hero-links" style="margin:0 0 8px">从上往下答，或从任意一题开始。每个作答都会保存在此浏览器中。 · 姓名和电话号码用于保存成绩并显示公开排行榜；电话号码公开时会打码。 · 评分按每题第一次选择的答案计算，之后修改的答案仅用于练习。</p>
 <main id="quiz"></main>
 <div class="verdict" id="verdict" aria-live="polite">
   <div class="vrow"><span class="pct">0%</span><h3 class="vmsg"></h3></div>
@@ -213,20 +213,23 @@ body.wrongonly .q.ok{display:none}
 </div></footer>
 <script>window.QA_SW="../sw.js";</script>
 <script>window.QA_API=new URLSearchParams(location.search).get('api')||'https://family.cijyun.com';</script>
-<script>window.QA={"lang": "zh", "ui": {"correct": "正确", "wrong": "错误 — 正确答案是", "why": "解释", "sectionScore": "本节得分", "progress": "已答", "verdictGood": "掌握 — 能原样向家人说明。", "verdictMid": "良好 — 只重读答错的节即可。", "verdictLow": "需要复习 — 从头再读一遍《家庭行动指令》。", "hintRate": "本题正确率 {r}%", "hintBeat": "超过 {b}% 的答题者 · 当前排名前 {p}%", "boardTitle": "参与者得分对比", "boardEmpty": "还没有记录，来留下第一条吧。", "rank": "排名", "name": "姓名", "phone": "电话", "scoreCol": "得分", "when": "时间", "langCol": "语言", "maskedNote": "电话号码公开时中间部分打码。", "submitted": "已记录 — 共 {n} 人，排名第 {r}，超过 {b}% 的答题者", "submitFail": "未能记录到服务器 — 请检查网络或服务状态。", "submitPending": "离线或无法连接服务器 — 已暂存在本设备，恢复连接后会自动提交记录。", "submittedFirst": "已记录 — 你是第一位答题者", "gateErr": "请输入姓名和至少 7 位数字的电话号码。", "noteCount": "{n} 位答题者", "who": "答题者", "change": "更改", "wrongBtn": "只看错题", "wrongAll": "显示全部", "wrongNone": "没有错题 — 全部答对。", "ratesTitle": "每题正确率 — 最难 5 题", "ratesEmpty": "还没有作答记录，无法计算正确率。", "consent": "填写的姓名和电话号码仅用于保存答题记录和公开展示排行榜。如需删除，请联系管理员。", "groupLabel": "家庭代码（可选）", "groupNote": "仅显示家庭代码 {g} 的排行榜", "groupSwitchAll": "全部排行榜", "groupSwitchMine": "只看我的组", "shareCard": "保存成绩卡片", "distTitle": "分数分布", "distAvg": "平均 {a} / {t} · 共 {n} 人", "distLbl": "满分 24|良好 20–23|部分 12–19|不足 0–11", "growth": "首次记录 {f} 分 → 现在 {s} 分", "comboLine": "合计：行动检验 {a}/24 + 指南准备自检 {b}/24 = {c}/{m}（{p}%）", "comboMissing": "先完成指南第09节准备自检，即可看到合计判定。", "comboLink": "打开指南 →", "worksheetLabel": "打印用试卷", "quickLabel": "核心摘要（四种语言）"}, "sections": [{"title": "原则 — 守住家"}, {"title": "停电 — 最初 5 分钟"}, {"title": "信息 — 用收音机获取"}, {"title": "水与食物 — 七天备量"}, {"title": "制动石 — 阶段切换"}, {"title": "家人 — 分工与时间线"}], "questions": [{"id": "q1", "sec": 0, "q": "停电、断水或燃料短缺开始时，家人的默认状态是？", "opts": ["去超市看看情况", "留在自己家里", "搬去亲戚家", "在车里大声看新闻"], "a": 1, "why": "停电、断水是守在家里的战斗；外出只是例外。（第 03 节）"}, {"id": "q2", "sec": 0, "q": "以下哪项不属于可以离开家的例外？", "opts": ["室内起火或冒烟", "闻到燃气泄漏", "新闻说停电风险上升", "消防、警方或政府的撤离命令"], "a": 2, "why": "例外只有五条：火灾、燃气泄漏、洪水、撤离命令、急救。新闻警报只代表黄色准备阶段。（第 03 节）"}, {"id": "q3", "sec": 0, "q": "你在外面，看到两条新闻加上一个现实征兆（红绿灯熄灭）。第一步？", "opts": ["回公司继续上班", "立刻回家，顺路用现金一次买齐水和必需品", "给朋友打一小时电话", "发到社交平台看反应"], "a": 1, "why": "看到征兆立刻回家；最后采购先用现金，银行卡会先失效。（第 03 节）"}, {"id": "q4", "sec": 0, "q": "停电时电梯怎么办？", "opts": ["可以坐，119 会来", "不要坐，走楼梯", "有物业人员就可以坐", "只在回家时坐"], "a": 1, "why": "防止停电时被困在电梯里。（第 04 节）"}, {"id": "q5", "sec": 1, "q": "停电后最安全的照明是？", "opts": ["蜡烛", "LED 提灯或手电", "只用手机手电", "燃气灶火苗"], "a": 1, "why": "蜡烛是停电时火灾的第一位原因；手机电量是生命线，要省着用。（第 04、10 节）"}, {"id": "q6", "sec": 1, "q": "冰箱关着门，食物能安全多久？", "opts": ["1 小时", "4 小时", "12 小时", "24 小时"], "a": 1, "why": "FDA/CDC 标准：4 小时。冷冻室装满 48 小时，半满 24 小时。（第 04 节）"}, {"id": "q7", "sec": 1, "q": "停电时发电机的正确用法是？", "opts": ["放阳台，门留条缝", "只在室外、离窗户 3 米以上", "放厨房并开抽油烟机", "放浴室并开排风扇"], "a": 1, "why": "一氧化碳没有气味，睡梦中可致死。室内或阳台严禁使用。（第 04、10 节）"}, {"id": "q8", "sec": 1, "q": "恢复来电时该怎么做？", "opts": ["什么都不管", "先拔掉电视、电脑、净水器，过 1~2 分钟再插回", "同时把全部电器打开", "先开冰箱检查"], "a": 1, "why": "回电瞬间的电压冲击会损坏电器，提前拔插头就是预防。（第 04 节）"}, {"id": "q9", "sec": 2, "q": "长时间停电时，最先打开什么？", "opts": ["YouTube", "中央广播电视总台「中国之声」", "微信群聊", "新闻 App"], "a": 1, "why": "网络和应用最先断，收音机还在。中国之声是国家应急广播，灾时发布权威信息。 (05节)"}, {"id": "q10", "sec": 2, "q": "北京地区「中国之声」（国家应急广播）的频率是？", "opts": ["FM 106.1 / AM 639", "FM 99.0 / AM 540", "FM 89.3 / AM 981", "FM 103.9 / AM 711"], "a": 0, "why": "北京 FM 106.1 / AM 639。全国中波 639·756·945·981·1008·1134·1377·1422·1539·1593 kHz；上海 FM 99.0 / AM 540，广州 FM 89.3，成都 FM 97.0。 (05节)"}, {"id": "q11", "sec": 2, "q": "以下哪项不是选应急收音机的标准？", "opts": ["同时接收 AM 和 FM", "手摇发电和太阳能充电", "可用 AA 电池工作", "蓝牙音箱功能要丰富"], "a": 3, "why": "核心是 AM+FM、手摇/太阳能充电、AA 备用电池；附加功能不是标准。（第 05 节）"}, {"id": "q12", "sec": 2, "q": "停电时获取信息的正确习惯是？", "opts": ["所有转发的消息都信", "整天最大音量开收音机", "每 30 分钟短听一次整点新闻，并核对政府、KBS 等 2~3 个来源", "视频截图最快"], "a": 2, "why": "省电省精神；只有两个以上来源确认的内容才可作为行动依据。（第 05 节）"}, {"id": "q13", "sec": 3, "q": "每人每天的水标准量是？", "opts": ["1 升", "2 升", "3.8 升", "10 升"], "a": 2, "why": "FEMA/Ready.gov：1 加仑 = 3.8 升，含饮用、烹调与简单卫生。（第 06 节）"}, {"id": "q14", "sec": 3, "q": "四口之家七天需要多少水？", "opts": ["约 40 升", "约 70 升", "约 106 升（2 升瓶 53 瓶）", "约 200 升"], "a": 2, "why": "4 × 3.8 升 × 7 天 = 106.4 升。可在第 06 节的计算器按人数重算。（第 06 节）"}, {"id": "q15", "sec": 3, "q": "浑浊的自来水，正确做法是？", "opts": ["直接喝", "用干净布过滤后翻滚煮沸 1 分钟以上", "加香味漂白剂", "冻住再化开"], "a": 1, "why": "翻滚煮沸 1 分钟。不能煮时：无香型 5~9% 漂白剂每 3.8 升 8 滴（浑浊 16 滴）；禁止加香或洗涤剂。（第 06 节）"}, {"id": "q16", "sec": 3, "q": "七天食物的好组合是？", "opts": ["只有烹饪食材", "即食 60% + 烹调 40%", "只有糖果", "只有冷冻食品"], "a": 1, "why": "烹调要燃气和水，从第二天起减少烹调，改用即食食品。每人每天 2,000 千卡。（第 06 节）"}, {"id": "q17", "sec": 4, "q": "制动石 — 阶段切换靠什么判断？", "opts": ["心情和感觉", "预先定好的信号：两条新闻加一个现实征兆", "跟着邻居", "打 119 问"], "a": 1, "why": "切换靠信号不靠情绪；看到信号 8 小时内执行。（第 07 节）"}, {"id": "q18", "sec": 4, "q": "“黄色（征兆）”阶段 24 小时内做什么？", "opts": ["签一份新房子的租约", "多备两天水、取现金、加油、充满充电宝和收音机电池、通知家人", "切断所有电源", "把孩子从学校接回并锁进房间"], "a": 1, "why": "黄色行动清单。征兆阶段是准备阶段，不是恐慌阶段。（第 07 节）"}, {"id": "q19", "sec": 4, "q": "停电超过三天的“红色”阶段，正确的是？", "opts": ["每人每天 2 升配给，每天只煮一次，不外出，全家待在一个房间", "进城找有电的咖啡店", "经常开冰箱检查食物", "少喝水来省水"], "a": 0, "why": "红色行动。少喝饮用水是最危险的“节约”。（第 07 节）"}, {"id": "q20", "sec": 4, "q": "“黑色（社会混乱）”阶段的正确行动是？", "opts": ["不外出，锁门，减少灯光和声音，背包打好随时撤离", "上街收集信息", "把所有灯都开着做标记", "无视警方指令，自己判断"], "a": 0, "why": "黑色行动；只听从官方指示。守住家，同时把背包准备好。（第 07 节）"}, {"id": "q21", "sec": 5, "q": "停电开始后，家人的报平安规则是？", "opts": ["每天三次固定时间（早、午、晚）发一条短信", "尽量一直打电话", "需要时才联系", "在社交平台持续共享位置"], "a": 0, "why": "节省手机电量。默认时间：上午 9 点、下午 3 点、晚上 9 点。（第 04、08 节）"}, {"id": "q22", "sec": 5, "q": "停电第一天（D+1）做什么？", "opts": ["先煮食容易坏的冰箱食物，把剩余的水和食物写在纸上", "清空冷冻室", "把食物全扔了", "把水用完"], "a": 0, "why": "冰箱清仓战之后记录剩余量，这份记录是之后配给的依据。（第 08 节）"}, {"id": "q23", "sec": 5, "q": "以下哪个不是家庭分工表里应有的角色？", "opts": ["总指挥 — 判断阶段、整理收音机消息", "水与食物 — 盘点库存与配给", "电力与照明 — 充电宝和电池", "社交媒体宣传 — 广泛发布情况"], "a": 3, "why": "五个角色：总指挥、水/食物、电力/照明、安全、孩子。对外发布不在其中。（第 08 节）"}, {"id": "q24", "sec": 5, "q": "这份指令中，最先教给家人的一句话是？", "opts": ["“末日要来了”", "“我们留在家里撑住。水和食物够一周，收音机会告诉我们下一步”", "“把应急食物全吃掉”", "“出去找人帮忙”"], "a": 1, "why": "对家人说的是事实与步骤，不是恐惧。（第 03、08 节）"}]};</script>
+<script>window.QA={"lang": "zh", "ui": {"correct": "正确", "wrong": "错误 — 正确答案是", "why": "解释", "sectionScore": "本节得分", "progress": "已答", "verdictGood": "掌握 — 能原样向家人说明。", "verdictMid": "良好 — 只重读答错的节即可。", "verdictLow": "需要复习 — 从头再读一遍《家庭行动指令》。", "hintRate": "本题正确率 {r}%", "hintBeat": "超过 {b}% 的答题者 · 当前排名前 {p}%", "boardTitle": "参与者得分对比", "boardEmpty": "还没有记录，来留下第一条吧。", "rank": "排名", "name": "姓名", "phone": "电话", "scoreCol": "得分", "when": "时间", "langCol": "语言", "maskedNote": "电话号码公开时中间部分打码。", "submitted": "已记录 — 共 {n} 人，排名第 {r}，超过 {b}% 的答题者", "submitFail": "未能记录到服务器 — 请检查网络或服务状态。", "submitPending": "离线或无法连接服务器 — 已暂存在本设备，恢复连接后会自动提交记录。", "submittedFirst": "已记录 — 你是第一位答题者", "gateErr": "请输入姓名和至少 7 位数字的电话号码。", "noteCount": "{n} 位答题者", "who": "答题者", "change": "更改", "wrongBtn": "只看错题", "wrongAll": "显示全部", "wrongNone": "没有错题 — 全部答对。", "ratesTitle": "每题正确率 — 最难 5 题", "ratesEmpty": "还没有作答记录，无法计算正确率。", "consent": "填写的姓名和电话号码仅用于保存答题记录和公开展示排行榜。如需删除，请联系管理员。", "groupLabel": "家庭代码（可选）", "groupNote": "仅显示家庭代码 {g} 的排行榜", "groupSwitchAll": "全部排行榜", "groupSwitchMine": "只看我的组", "shareCard": "保存成绩卡片", "distTitle": "分数分布", "distAvg": "平均 {a} / {t} · 共 {n} 人", "distLbl": "满分 24|良好 20–23|部分 12–19|不足 0–11", "growth": "首次记录 {f} 分 → 现在 {s} 分", "comboLine": "合计：行动检验 {a}/24 + 指南准备自检 {b}/24 = {c}/{m}（{p}%）", "comboMissing": "先完成指南第09节准备自检，即可看到合计判定。", "comboLink": "打开指南 →", "worksheetLabel": "打印用试卷", "quickLabel": "核心摘要（四种语言）", "firstRule": "评分按每题第一次选择的答案计算，之后修改的答案仅用于练习。", "firstGraded": "评分（首次选择）：{v}"}, "sections": [{"title": "原则 — 守住家"}, {"title": "停电 — 最初 5 分钟"}, {"title": "信息 — 用收音机获取"}, {"title": "水与食物 — 七天备量"}, {"title": "制动石 — 阶段切换"}, {"title": "家人 — 分工与时间线"}], "questions": [{"id": "q1", "sec": 0, "q": "停电、断水或燃料短缺开始时，家人的默认状态是？", "opts": ["去超市看看情况", "留在自己家里", "搬去亲戚家", "在车里大声看新闻"], "a": 1, "why": "停电、断水是守在家里的战斗；外出只是例外。（第 03 节）"}, {"id": "q2", "sec": 0, "q": "以下哪项不属于可以离开家的例外？", "opts": ["室内起火或冒烟", "闻到燃气泄漏", "新闻说停电风险上升", "消防、警方或政府的撤离命令"], "a": 2, "why": "例外只有五条：火灾、燃气泄漏、洪水、撤离命令、急救。新闻警报只代表黄色准备阶段。（第 03 节）"}, {"id": "q3", "sec": 0, "q": "你在外面，看到两条新闻加上一个现实征兆（红绿灯熄灭）。第一步？", "opts": ["回公司继续上班", "立刻回家，顺路用现金一次买齐水和必需品", "给朋友打一小时电话", "发到社交平台看反应"], "a": 1, "why": "看到征兆立刻回家；最后采购先用现金，银行卡会先失效。（第 03 节）"}, {"id": "q4", "sec": 0, "q": "停电时电梯怎么办？", "opts": ["可以坐，119 会来", "不要坐，走楼梯", "有物业人员就可以坐", "只在回家时坐"], "a": 1, "why": "防止停电时被困在电梯里。（第 04 节）"}, {"id": "q5", "sec": 1, "q": "停电后最安全的照明是？", "opts": ["蜡烛", "LED 提灯或手电", "只用手机手电", "燃气灶火苗"], "a": 1, "why": "蜡烛是停电时火灾的第一位原因；手机电量是生命线，要省着用。（第 04、10 节）"}, {"id": "q6", "sec": 1, "q": "冰箱关着门，食物能安全多久？", "opts": ["1 小时", "4 小时", "12 小时", "24 小时"], "a": 1, "why": "FDA/CDC 标准：4 小时。冷冻室装满 48 小时，半满 24 小时。（第 04 节）"}, {"id": "q7", "sec": 1, "q": "停电时发电机的正确用法是？", "opts": ["放阳台，门留条缝", "只在室外、离窗户 3 米以上", "放厨房并开抽油烟机", "放浴室并开排风扇"], "a": 1, "why": "一氧化碳没有气味，睡梦中可致死。室内或阳台严禁使用。（第 04、10 节）"}, {"id": "q8", "sec": 1, "q": "恢复来电时该怎么做？", "opts": ["什么都不管", "先拔掉电视、电脑、净水器，过 1~2 分钟再插回", "同时把全部电器打开", "先开冰箱检查"], "a": 1, "why": "回电瞬间的电压冲击会损坏电器，提前拔插头就是预防。（第 04 节）"}, {"id": "q9", "sec": 2, "q": "长时间停电时，最先打开什么？", "opts": ["YouTube", "中央广播电视总台「中国之声」", "微信群聊", "新闻 App"], "a": 1, "why": "网络和应用最先断，收音机还在。中国之声是国家应急广播，灾时发布权威信息。 (05节)"}, {"id": "q10", "sec": 2, "q": "北京地区「中国之声」（国家应急广播）的频率是？", "opts": ["FM 106.1 / AM 639", "FM 99.0 / AM 540", "FM 89.3 / AM 981", "FM 103.9 / AM 711"], "a": 0, "why": "北京 FM 106.1 / AM 639。全国中波 639·756·945·981·1008·1134·1377·1422·1539·1593 kHz；上海 FM 99.0 / AM 540，广州 FM 89.3，成都 FM 97.0。 (05节)"}, {"id": "q11", "sec": 2, "q": "以下哪项不是选应急收音机的标准？", "opts": ["同时接收 AM 和 FM", "手摇发电和太阳能充电", "可用 AA 电池工作", "蓝牙音箱功能要丰富"], "a": 3, "why": "核心是 AM+FM、手摇/太阳能充电、AA 备用电池；附加功能不是标准。（第 05 节）"}, {"id": "q12", "sec": 2, "q": "停电时获取信息的正确习惯是？", "opts": ["所有转发的消息都信", "整天最大音量开收音机", "每 30 分钟短听一次整点新闻，并核对政府、KBS 等 2~3 个来源", "视频截图最快"], "a": 2, "why": "省电省精神；只有两个以上来源确认的内容才可作为行动依据。（第 05 节）"}, {"id": "q13", "sec": 3, "q": "每人每天的水标准量是？", "opts": ["1 升", "2 升", "3.8 升", "10 升"], "a": 2, "why": "FEMA/Ready.gov：1 加仑 = 3.8 升，含饮用、烹调与简单卫生。（第 06 节）"}, {"id": "q14", "sec": 3, "q": "四口之家七天需要多少水？", "opts": ["约 40 升", "约 70 升", "约 106 升（2 升瓶 53 瓶）", "约 200 升"], "a": 2, "why": "4 × 3.8 升 × 7 天 = 106.4 升。可在第 06 节的计算器按人数重算。（第 06 节）"}, {"id": "q15", "sec": 3, "q": "浑浊的自来水，正确做法是？", "opts": ["直接喝", "用干净布过滤后翻滚煮沸 1 分钟以上", "加香味漂白剂", "冻住再化开"], "a": 1, "why": "翻滚煮沸 1 分钟。不能煮时：无香型 5~9% 漂白剂每 3.8 升 8 滴（浑浊 16 滴）；禁止加香或洗涤剂。（第 06 节）"}, {"id": "q16", "sec": 3, "q": "七天食物的好组合是？", "opts": ["只有烹饪食材", "即食 60% + 烹调 40%", "只有糖果", "只有冷冻食品"], "a": 1, "why": "烹调要燃气和水，从第二天起减少烹调，改用即食食品。每人每天 2,000 千卡。（第 06 节）"}, {"id": "q17", "sec": 4, "q": "制动石 — 阶段切换靠什么判断？", "opts": ["心情和感觉", "预先定好的信号：两条新闻加一个现实征兆", "跟着邻居", "打 119 问"], "a": 1, "why": "切换靠信号不靠情绪；看到信号 8 小时内执行。（第 07 节）"}, {"id": "q18", "sec": 4, "q": "“黄色（征兆）”阶段 24 小时内做什么？", "opts": ["签一份新房子的租约", "多备两天水、取现金、加油、充满充电宝和收音机电池、通知家人", "切断所有电源", "把孩子从学校接回并锁进房间"], "a": 1, "why": "黄色行动清单。征兆阶段是准备阶段，不是恐慌阶段。（第 07 节）"}, {"id": "q19", "sec": 4, "q": "停电超过三天的“红色”阶段，正确的是？", "opts": ["每人每天 2 升配给，每天只煮一次，不外出，全家待在一个房间", "进城找有电的咖啡店", "经常开冰箱检查食物", "少喝水来省水"], "a": 0, "why": "红色行动。少喝饮用水是最危险的“节约”。（第 07 节）"}, {"id": "q20", "sec": 4, "q": "“黑色（社会混乱）”阶段的正确行动是？", "opts": ["不外出，锁门，减少灯光和声音，背包打好随时撤离", "上街收集信息", "把所有灯都开着做标记", "无视警方指令，自己判断"], "a": 0, "why": "黑色行动；只听从官方指示。守住家，同时把背包准备好。（第 07 节）"}, {"id": "q21", "sec": 5, "q": "停电开始后，家人的报平安规则是？", "opts": ["每天三次固定时间（早、午、晚）发一条短信", "尽量一直打电话", "需要时才联系", "在社交平台持续共享位置"], "a": 0, "why": "节省手机电量。默认时间：上午 9 点、下午 3 点、晚上 9 点。（第 04、08 节）"}, {"id": "q22", "sec": 5, "q": "停电第一天（D+1）做什么？", "opts": ["先煮食容易坏的冰箱食物，把剩余的水和食物写在纸上", "清空冷冻室", "把食物全扔了", "把水用完"], "a": 0, "why": "冰箱清仓战之后记录剩余量，这份记录是之后配给的依据。（第 08 节）"}, {"id": "q23", "sec": 5, "q": "以下哪个不是家庭分工表里应有的角色？", "opts": ["总指挥 — 判断阶段、整理收音机消息", "水与食物 — 盘点库存与配给", "电力与照明 — 充电宝和电池", "社交媒体宣传 — 广泛发布情况"], "a": 3, "why": "五个角色：总指挥、水/食物、电力/照明、安全、孩子。对外发布不在其中。（第 08 节）"}, {"id": "q24", "sec": 5, "q": "这份指令中，最先教给家人的一句话是？", "opts": ["“末日要来了”", "“我们留在家里撑住。水和食物够一周，收音机会告诉我们下一步”", "“把应急食物全吃掉”", "“出去找人帮忙”"], "a": 1, "why": "对家人说的是事实与步骤，不是恐惧。（第 03、08 节）"}]};</script>
 <script>
 (function(){
   var D=window.QA, L=D.lang, API=String(window.QA_API||'').replace(/\/+$/,'');
-  var KEY='family-qa.answers', OLDKEY='family-qa.v1.'+L, PKEY='family-qa.profile', PEND='family-qa.pending', mem={};
+  var KEY='family-qa.answers', FKEY='family-qa.first', OLDKEY='family-qa.v1.'+L, PKEY='family-qa.profile', PEND='family-qa.pending', mem={};
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function load(){try{var raw=localStorage.getItem(KEY);
     if(raw===null){var ob=localStorage.getItem(OLDKEY); if(ob!==null){localStorage.setItem(KEY,ob); localStorage.removeItem(OLDKEY); return JSON.parse(ob)||{};}}
     return JSON.parse(raw)||{};}catch(e){return Object.assign({},mem)}}
   function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){mem=s}}
+  function loadFirst(){try{return JSON.parse(localStorage.getItem(FKEY))||{}}catch(e){return {}}}
+  function saveFirst(s){try{localStorage.setItem(FKEY,JSON.stringify(s))}catch(e){}}
   function loadProfile(){try{var p=JSON.parse(localStorage.getItem(PKEY));if(p&&p.name&&p.phone)return p;}catch(e){} return null;}
   function saveProfile(p){try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}}
   function maskPhone(p){p=String(p||'').replace(/\D/g,'');if(p.length<=4)return '****';return p.slice(0,3)+'-****-'+p.slice(-4);}
-  var st=load(), profile=loadProfile(), stats=null, me=null, submitting=false, submittedFor='';
+  var st=load(), first=loadFirst(), profile=loadProfile(), stats=null, me=null, submitting=false, submittedFor='';
+  D.questions.forEach(function(q){ if(first[q.id]===undefined && st[q.id]!==undefined){ first[q.id]=st[q.id]; } }); saveFirst(first);
 
   var tbtn=document.querySelector('[data-theme-toggle]');
   if(tbtn)tbtn.addEventListener('click',function(ev){
@@ -273,6 +276,7 @@ body.wrongonly .q.ok{display:none}
     var ix=parseInt(btn.dataset.ix,10);
     if(st[q.id]===ix) return;
     st[q.id]=ix; save(st);
+    if(first[q.id]===undefined){ first[q.id]=ix; saveFirst(first); }
     paintQ(q, true);
     paintScore();
     if(ix===q.a) hintFor(q);
@@ -324,17 +328,18 @@ body.wrongonly .q.ok{display:none}
     fb.className='fb show '+(ok?'ok':'bad');
     if(wonly) applyWrongOnly();
     fb.innerHTML='<span class="tag">'+(ok?esc(D.ui.correct):esc(D.ui.wrong)+' '+esc(q.opts[q.a]))+'</span><span class="why"><b>'+esc(D.ui.why)+'</b>'+esc(q.why)+'</span>';
+    if(first[q.id]!==undefined && first[q.id]!==cur){ var fm=document.createElement('span'); fm.className='firstmark'; fm.textContent=D.ui.firstGraded.replace('{v}', first[q.id]===q.a?D.ui.correct:D.ui.wrong); fb.appendChild(fm); }
   }
 
   function scoreNow(){
     var r=0;
-    D.questions.forEach(function(q){ if(st[q.id]===q.a) r++; });
+    D.questions.forEach(function(q){ if(first[q.id]===q.a) r++; });
     return r;
   }
 
   function paintScore(){
     var answered=0, right=0;
-    D.questions.forEach(function(q){ if(st[q.id]!==undefined){answered++; if(st[q.id]===q.a) right++;} });
+    D.questions.forEach(function(q){ if(st[q.id]!==undefined){answered++; if(first[q.id]===q.a) right++;} });
     document.getElementById('ptext').textContent=answered+' / '+D.questions.length;
     document.getElementById('ctext').textContent=D.ui.correct+' '+right;
     document.getElementById('pbar').style.width=(D.questions.length?answered/D.questions.length*100:0)+'%';
@@ -370,14 +375,18 @@ body.wrongonly .q.ok{display:none}
   function applyWrongOnly(){
     document.body.classList.toggle('wrongonly', wonly);
     groups.forEach(function(g){
-      var hideAll = wonly && g.list.every(function(q){ return st[q.id]!==undefined && st[q.id]===q.a; });
+      var hideAll = wonly && g.list.every(function(q){ return first[q.id]!==undefined && first[q.id]===q.a; });
+      g.list.forEach(function(q){
+        var d=document.getElementById('qq-'+q.id); if(!d) return;
+        d.style.display = (wonly && first[q.id]!==undefined && first[q.id]===q.a) ? 'none' : '';
+      });
       var h=document.getElementById('sec'+g.i);
       if(h) h.style.display = hideAll ? 'none' : '';
       if(g.meta) g.meta.style.display = hideAll ? 'none' : '';
     });
     if(wbtn) wbtn.textContent = wonly ? D.ui.wrongAll : D.ui.wrongBtn;
     var box=document.getElementById('rates');
-    if(wonly && !D.questions.some(function(q){ return st[q.id]!==undefined && st[q.id]!==q.a; }) && box){
+    if(wonly && !D.questions.some(function(q){ return first[q.id]!==undefined && first[q.id]!==q.a; }) && box){
       var w=document.getElementById('wrongnote');
       var sb=document.getElementById('scorebar');
       if(!w){ w=document.createElement('p'); w.id='wrongnote'; w.className='note-small'; if(sb&&sb.parentNode) sb.parentNode.insertBefore(w, sb.nextSibling); }
@@ -503,7 +512,7 @@ body.wrongonly .q.ok{display:none}
     if(hasPending()) return;
     var answered=0; D.questions.forEach(function(q){ if(st[q.id]!==undefined) answered++; });
     if(answered<D.questions.length||!profile||!API) return;
-    var ans=D.questions.map(function(q){ return st[q.id]===undefined?-1:st[q.id]; });
+    var ans=D.questions.map(function(q){ return first[q.id]===undefined?-1:first[q.id]; });
     var sig=L+'|'+ans.join(',');
     if(submitting||submittedFor===sig) return;
     submitting=true; submittedFor=sig;
@@ -581,7 +590,7 @@ body.wrongonly .q.ok{display:none}
 
   /* reset answers (keeps profile) */
   document.getElementById('reset').addEventListener('click',function(){
-    st={}; save(st); submittedFor=''; me=null;
+    st={}; save(st); first={}; saveFirst(first); submittedFor=''; me=null;
     D.questions.forEach(function(q){
       var d=document.getElementById('qq-'+q.id); if(!d) return;
       d.querySelectorAll('.opt').forEach(function(b){ b.disabled=false; b.classList.remove('correct','wrong'); b.setAttribute('aria-pressed','false'); });

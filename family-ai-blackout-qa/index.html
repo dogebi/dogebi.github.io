@@ -87,6 +87,7 @@ h2.sec .num{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,C
 .fb.ok .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
 .fb .why{display:block;margin-top:4px;color:var(--ink3);font-size:13.5px}
 .fb .why b{color:var(--ink2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.05em;margin-right:6px;font-weight:400}
+.fb .firstmark{display:block;margin-top:5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
 .verdict{border:1px solid var(--rule);background:var(--card);padding:16px 20px;margin:30px 0 0;display:none}
 .verdict.show{display:block}
 .verdict h3{margin:0 0 4px;font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:22px;letter-spacing:-.01em}
@@ -136,7 +137,6 @@ table.lbtable th,table.lbtable td{padding:6px 8px;border-bottom:1px solid var(--
 table.lbtable thead th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.05em;color:var(--ink3);font-weight:600}
 table.lbtable tr.me td{color:var(--ink);font-weight:600}
 .note-small{font-size:12.5px;color:var(--ink3);margin:6px 0 0}
-body.wrongonly .q.ok{display:none}
 
 .distbox{display:flex;gap:14px;align-items:flex-end;border:1px solid var(--rule);background:var(--card);padding:16px 16px 12px;font-size:12.5px}
 .distcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
@@ -190,7 +190,7 @@ body.wrongonly .q.ok{display:none}
   <button class="ghost" type="button" id="wrongbtn">오답만 보기</button>
   <button class="ghost" type="button" id="reset">다시 풀기</button>
 </div>
-<p class="hero-links" style="margin:0 0 8px">질문은 위에서부터, 또는 아무 곳이나 누르면 된다. 답을 고르면 결과가 저장된다. · 이름과 전화번호는 기록 저장과 공개 순위표에 쓰입니다. 전화번호는 가운데가 가려져 공개됩니다.</p>
+<p class="hero-links" style="margin:0 0 8px">질문은 위에서부터, 또는 아무 곳이나 누르면 된다. 답을 고르면 결과가 저장된다. · 이름과 전화번호는 기록 저장과 공개 순위표에 쓰입니다. 전화번호는 가운데가 가려져 공개됩니다. · 채점은 각 문제를 처음 선택한 답으로 계산됩니다. 이후에 바꾼 답은 연습할 때만 쓰입니다.</p>
 <main id="quiz"></main>
 <div class="verdict" id="verdict" aria-live="polite">
   <div class="vrow"><span class="pct">0%</span><h3 class="vmsg"></h3></div>
@@ -213,20 +213,23 @@ body.wrongonly .q.ok{display:none}
 </div></footer>
 <script>window.QA_SW="./sw.js";</script>
 <script>window.QA_API=new URLSearchParams(location.search).get('api')||'https://family.cijyun.com';</script>
-<script>window.QA={"lang": "ko", "ui": {"correct": "정답", "wrong": "오답 — 정답은", "why": "해설", "sectionScore": "이 절 점수", "progress": "답한 문항", "verdictGood": "숙달 — 가족에게 그대로 설명할 수 있다.", "verdictMid": "양호 — 틀린 절만 다시 읽으면 된다.", "verdictLow": "복습 필요 — 『가족 행동명령서』를 처음부터 다시 숙지하자.", "hintRate": "이 문제 정답률 {r}%", "hintBeat": "상위 {p}% — 응답자의 {b}%를 앞섰습니다", "boardTitle": "참가자 점수 비교", "boardEmpty": "아직 기록이 없습니다. 첫 번째 기록을 남겨 보세요.", "rank": "순위", "name": "이름", "phone": "전화번호", "scoreCol": "점수", "when": "시각", "langCol": "언어", "maskedNote": "전화번호는 가운데가 가려진 채 공개됩니다.", "submitted": "기록됨 — 전체 {n}명 중 {r}위 · {b}%의 응답자를 앞섰습니다", "submitFail": "서버에 기록하지 못했습니다 — 인터넷 연결 또는 서비스 상태를 확인해 주세요.", "submitPending": "오프라인 또는 서버 연결 불가 — 이 기기에 저장해 두었고, 연결되면 자동으로 기록됩니다.", "submittedFirst": "기록됨 — 첫 응답자입니다", "gateErr": "이름과 전화번호(7자리 이상)를 입력해 주세요.", "noteCount": "응답자 {n}명", "who": "응답자", "change": "변경", "wrongBtn": "오답만 보기", "wrongAll": "전체 보기", "wrongNone": "틀린 문제가 없습니다 — 모두 정답입니다.", "ratesTitle": "문항별 정답률 — 어려운 문제 TOP 5", "ratesEmpty": "아직 응답이 없어 정답률을 계산할 수 없습니다.", "consent": "입력한 이름·전화번호는 기록 저장과 공개 순위표 표시에만 쓰입니다. 삭제를 원하면 관리자에게 알려 주세요.", "groupLabel": "가족 코드 (선택)", "groupNote": "가족 코드 {g} 순위표만 표시 중", "groupSwitchAll": "전체 순위표", "groupSwitchMine": "내 그룹만", "shareCard": "결과 카드 저장", "distTitle": "점수 분포", "distAvg": "평균 {a} / {t} · 응답자 {n}명", "distLbl": "만전 24|양호 20–23|부분 12–19|미흡 0–11", "growth": "첫 기록 {f}점 → 지금 {s}점", "comboLine": "합계: 행동 점검 {a}/24 + 지침서 준비 점검 {b}/24 = {c}/{m} ({p}%)", "comboMissing": "지침서 09절 준비 점검을 먼저 완료하면 합산 판정이 나옵니다.", "comboLink": "지침서 열기 →", "worksheetLabel": "인쇄용 문제지", "quickLabel": "핵심 요약 (4개 언어)"}, "sections": [{"title": "원칙 — 집을 지킨다"}, {"title": "정전 — 첫 5분과 시간별 대응"}, {"title": "정보 — 라디오로 받는다"}, {"title": "물·식량 — 7일치 계산"}, {"title": "브레이크 스톤 — 단계 전환"}, {"title": "가족 — 역할과 타임라인"}], "questions": [{"id": "q1", "sec": 0, "q": "정전·단수·연료 부족이 시작됐을 때 가족의 기본 상태는?", "opts": ["상황을 보려고 마트에 간다", "자기 집에 머문다", "친척 집으로 이동한다", "차를 세우고 뉴스를 큰 소리로 본다"], "a": 1, "why": "정전·단수는 집에서 버티는 싸움이다. 이동은 예외로만 허용한다. (03절)"}, {"id": "q2", "sec": 0, "q": "집을 나서야 하는 ‘예외’에 해당하지 않는 것은?", "opts": ["집 안에서 연기·화재", "가스 누출 냄새", "뉴스에서 “블랙아웃 위험 상승” 보도", "소방·경찰·지자체의 대피 명령"], "a": 2, "why": "예외는 화재·가스 누출·침수·대피 명령·응급 의료 5가지. 뉴스 경보는 대비 단계(황색)로 집을 지킨다. (03절)"}, {"id": "q3", "sec": 0, "q": "밖에 있는데 뉴스 2건과 현실 신호(신호등 고장 등)를 봤다. 가장 먼저 할 일은?", "opts": ["회사로 가서 업무를 본다", "즉시 집으로 가고, 가는 길에 현금·물을 한 번에 확보한다", "친구에게 전화해 한 시간 수다를 떤다", "SNS에 상황을 올리고 반응을 본다"], "a": 1, "why": "징후를 보면 즉시 귀가. 마지막 구매는 현금을 먼저 쓴다 — 카드가 먼저 죽는다. (03절)"}, {"id": "q4", "sec": 0, "q": "정전 중 승강기는?", "opts": ["119를 누르면 안전하니 탄다", "타지 않고 계단을 이용한다", "아파트 직원이 오면 타도 된다", "내려갈 때만 탄다"], "a": 1, "why": "정전 중 갇힘을 막는다. (04절)"}, {"id": "q5", "sec": 1, "q": "정전 직후 조명으로 가장 안전한 것은?", "opts": ["촛불", "LED 랜턴·손전등", "휴대폰 손전등만", "가스레인지 불"], "a": 1, "why": "촛불은 정전 시 화재 1순위. 휴대폰은 절전 대상이라 배터리를 아낀다. (04·10절)"}, {"id": "q6", "sec": 1, "q": "냉장고 문을 닫아 둘 때 음식이 안전한 시간은?", "opts": ["1시간", "4시간", "12시간", "24시간"], "a": 1, "why": "FDA·CDC 기준 4시간. 냉동실은 가득 채우면 48시간, 반만 차면 24시간. (04절)"}, {"id": "q7", "sec": 1, "q": "정전 중 발전기를 쓰는 옳은 방법은?", "opts": ["베란다에 두고 문을 살짝 닫는다", "창문 밖 3m 이상 떨어진 야외에서만 쓴다", "주방에 두고 후드를 켠다", "욕실에 두고 환풍기를 켠다"], "a": 1, "why": "일산화탄소는 냄새가 없고 수면 중 사망에 이른다. 아파트 실내·베란다 사용 금지. (04·10절)"}, {"id": "q8", "sec": 1, "q": "전기가 돌아오면 어떻게 하나?", "opts": ["아무것도 하지 않고 그대로 둔다", "TV·컴퓨터·정수기 플러그를 뺐다가 1~2분 뒤 다시 꽂는다", "모든 기기를 동시에 켠다", "냉장고를 열어 상태를 확인한다"], "a": 1, "why": "복귀 시 전압이 튀어 전자기기를 망가뜨릴 수 있다. 플러그를 빼 두는 것이 예방책. (04절)"}, {"id": "q9", "sec": 2, "q": "정전이 길어질 때 가장 먼저 켜는 것은?", "opts": ["유튜브", "KBS 1라디오", "카카오톡 그룹방", "신문 앱"], "a": 1, "why": "인터넷·앱이 먼저 죽고 라디오가 살아남는다. 한국의 법정 재난방송 주관은 KBS 1라디오. (05절)"}, {"id": "q10", "sec": 2, "q": "서울·수도권 KBS 1라디오 주파수는?", "opts": ["FM 97.3 / AM 711", "FM 91.9 / AM 900", "FM 103.7 / AM 711", "FM 95.9 / AM 657"], "a": 0, "why": "서울 97.3 / 711. 103.7은 부산, 95.9는 MBC 표준FM. (05절)"}, {"id": "q11", "sec": 2, "q": "비상용 라디오 고르는 기준으로 맞지 않는 것은?", "opts": ["AM·FM 둘 다 수신된다", "수동 발전·태양광 충전이 된다", "AA 건전지로도 작동한다", "블루투스 스피커 기능이 풍부해야 한다"], "a": 3, "why": "핵심은 AM+FM, 수동 충전, 건전지 호환. 부가 기능은 기준이 아니다. (05절)"}, {"id": "q12", "sec": 2, "q": "정전 중 정보를 받는 바른 태도는?", "opts": ["카톡으로 돌아온 내용을 모두 믿는다", "하루 종일 라디오를 최대 음량으로 튼다", "30분 단위 정시 뉴스만 짧게 듣고, 정부·지자체·KBS 등 2~3개 출처를 확인한다", "유튜브 캡처 영상이 가장 빠르다"], "a": 2, "why": "배터리와 정신력을 아끼고, 출처가 둘 이상 확인된 내용만 행동 근거로 삼는다. (05절)"}, {"id": "q13", "sec": 3, "q": "1인 1일 물 기준량은?", "opts": ["1L", "2L", "3.8L", "10L"], "a": 2, "why": "FEMA·Ready.gov 기준 1갤런 = 3.8L. 음용·조리·간단한 위생을 합친 양. (06절)"}, {"id": "q14", "sec": 3, "q": "4인 가족이 7일 버티려면 물은?", "opts": ["약 40L", "약 70L", "약 106L (2L 생수 53병)", "약 200L"], "a": 2, "why": "4명 × 3.8L × 7일 = 106.4L. 06절 계산기로 인원을 바꿔 확인할 수 있다. (06절)"}, {"id": "q15", "sec": 3, "q": "흐린 수돗물을 마시는 옳은 방법은?", "opts": ["그냥 마신다", "깨끗한 천으로 거른 뒤 1분 이상 굴려서 끓인다", "향 첨가 표백제를 넣는다", "얼렸다가 녹인다"], "a": 1, "why": "굴리는 끓임(rolling boil) 1분. 끓일 수 없으면 무향 5~9% 염소표백제를 3.8L당 8방울(흐린 물 16방울). 향 첨가·세제 금지. (06절)"}, {"id": "q16", "sec": 3, "q": "7일 식량의 좋은 구성은?", "opts": ["조리용 식재료만 있다", "바로 먹는 것 60% + 조리하는 것 40%", "과자·사탕만 있다", "냉동식품만 있다"], "a": 1, "why": "조리는 가스와 물을 쓴다. 정전 2일째부터 조리를 줄이고 즉석식으로 전환. 1인 1일 2,000kcal. (06절)"}, {"id": "q17", "sec": 4, "q": "브레이크 스톤 — 단계 전환은 무엇으로 판단하나?", "opts": ["기분과 느낌", "뉴스 2건 + 현실 신호 1건 같은 미리 정한 신호", "이웃이 먼저 움직이면 따라간다", "119에 물어보고 정한다"], "a": 1, "why": "전환은 감정이 아니라 신호로. 신호를 보면 8시간 안에 실행한다. (07절)"}, {"id": "q18", "sec": 4, "q": "‘황색(징후)’ 단계에서 24시간 안에 하는 일은?", "opts": ["이사 갈 집을 계약한다", "생수 2일분 추가, 현금 인출, 차량 연료, 파워뱅크·라디오 배터리 만충, 가족에게 공유", "모든 전자기기를 끊어 버린다", "아이를 학교에서 데려와 방에 가둔다"], "a": 1, "why": "황색 행동 목록. 징후 단계는 준비 단계이지 공포 단계가 아니다. (07절)"}, {"id": "q19", "sec": 4, "q": "정전이 3일 이상 계속되는 ‘적색’ 단계에서 맞는 것은?", "opts": ["물 배급 1인 2L/일, 조리 1일 1회, 이동 금지, 가족은 한 방에 모임", "시내에 나가 전기가 있는 카페를 찾는다", "냉장고를 자주 열어 음식 상태를 확인한다", "물을 아끼려고 마시는 양을 줄인다"], "a": 0, "why": "적색 행동. 음용 물을 줄이는 것은 가장 위험한 ‘절약’이다. (07절)"}, {"id": "q20", "sec": 4, "q": "‘흑색(사회 혼란)’ 단계의 행동으로 맞는 것은?", "opts": ["외출 금지, 문단속, 불빛·소음 최소화, 배낭을 묶어 즉시 대피 준비", "거리로 나가 정보를 수집한다", "모든 불을 켜 두어 우리 집 위치를 표시한다", "경찰의 지시를 무시하고 자기 판단으로 움직인다"], "a": 0, "why": "흑색 행동. 당국 지시만 따른다. 집을 지키되 떠날 준비도 묶어 둔다. (07절)"}, {"id": "q21", "sec": 5, "q": "정전이 시작되면 가족 체크인 규칙은?", "opts": ["하루 3번 정해진 시각(아침·오후·밤)에 짧은 문자로 확인한다", "가능한 한 계속 통화한다", "필요할 때만 연락한다", "SNS에 위치를 계속 공유한다"], "a": 0, "why": "휴대폰 배터리를 아낀다. 기본 시각은 오전 9시·오후 3시·밤 9시. (04·08절)"}, {"id": "q22", "sec": 5, "q": "정전 첫날(D+1)에 할 일은?", "opts": ["상하기 쉬운 냉장고 음식부터 조리해 먹고, 남은 물·식량을 종이에 기록한다", "냉동실을 비워서 정리한다", "모든 음식을 버린다", "물을 모두 써 버린다"], "a": 0, "why": "‘냉장고 소모전’ 뒤 잔량을 기록한다. 기록이 다음 날 배급의 기준이 된다. (08절)"}, {"id": "q23", "sec": 5, "q": "가족 역할표에 있어야 할 역할이 아닌 것은?", "opts": ["총괄 — 단계 판단, 라디오 뉴스 정리", "물·식량 담당 — 재고 파악과 배급", "전력·조명 담당 — 파워뱅크·배터리", "SNS 홍보 담당 — 상황을 널리 알린다"], "a": 3, "why": "역할은 총괄·물식량·전력조명·안전·어린이 5개. 대외 홍보는 역할이 아니다. (08절)"}, {"id": "q24", "sec": 5, "q": "이 지침에서 가족에게 가장 먼저 가르치는 문장은?", "opts": ["“곧 세상이 끝난다”", "“우리는 집에서 버틴다. 물·식량은 일주일치가 있고, 라디오로 다음을 본다”", "“비상식량을 다 먹어 치운다”", "“밖에 나가 도와줄 사람을 찾는다”"], "a": 1, "why": "가족에게는 공포가 아니라 사실과 절차를 말한다. (03·08절)"}]};</script>
+<script>window.QA={"lang": "ko", "ui": {"correct": "정답", "wrong": "오답 — 정답은", "why": "해설", "sectionScore": "이 절 점수", "progress": "답한 문항", "verdictGood": "숙달 — 가족에게 그대로 설명할 수 있다.", "verdictMid": "양호 — 틀린 절만 다시 읽으면 된다.", "verdictLow": "복습 필요 — 『가족 행동명령서』를 처음부터 다시 숙지하자.", "hintRate": "이 문제 정답률 {r}%", "hintBeat": "상위 {p}% — 응답자의 {b}%를 앞섰습니다", "boardTitle": "참가자 점수 비교", "boardEmpty": "아직 기록이 없습니다. 첫 번째 기록을 남겨 보세요.", "rank": "순위", "name": "이름", "phone": "전화번호", "scoreCol": "점수", "when": "시각", "langCol": "언어", "maskedNote": "전화번호는 가운데가 가려진 채 공개됩니다.", "submitted": "기록됨 — 전체 {n}명 중 {r}위 · {b}%의 응답자를 앞섰습니다", "submitFail": "서버에 기록하지 못했습니다 — 인터넷 연결 또는 서비스 상태를 확인해 주세요.", "submitPending": "오프라인 또는 서버 연결 불가 — 이 기기에 저장해 두었고, 연결되면 자동으로 기록됩니다.", "submittedFirst": "기록됨 — 첫 응답자입니다", "gateErr": "이름과 전화번호(7자리 이상)를 입력해 주세요.", "noteCount": "응답자 {n}명", "who": "응답자", "change": "변경", "wrongBtn": "오답만 보기", "wrongAll": "전체 보기", "wrongNone": "틀린 문제가 없습니다 — 모두 정답입니다.", "ratesTitle": "문항별 정답률 — 어려운 문제 TOP 5", "ratesEmpty": "아직 응답이 없어 정답률을 계산할 수 없습니다.", "consent": "입력한 이름·전화번호는 기록 저장과 공개 순위표 표시에만 쓰입니다. 삭제를 원하면 관리자에게 알려 주세요.", "groupLabel": "가족 코드 (선택)", "groupNote": "가족 코드 {g} 순위표만 표시 중", "groupSwitchAll": "전체 순위표", "groupSwitchMine": "내 그룹만", "shareCard": "결과 카드 저장", "distTitle": "점수 분포", "distAvg": "평균 {a} / {t} · 응답자 {n}명", "distLbl": "만전 24|양호 20–23|부분 12–19|미흡 0–11", "growth": "첫 기록 {f}점 → 지금 {s}점", "comboLine": "합계: 행동 점검 {a}/24 + 지침서 준비 점검 {b}/24 = {c}/{m} ({p}%)", "comboMissing": "지침서 09절 준비 점검을 먼저 완료하면 합산 판정이 나옵니다.", "comboLink": "지침서 열기 →", "worksheetLabel": "인쇄용 문제지", "quickLabel": "핵심 요약 (4개 언어)", "firstRule": "채점은 각 문제를 처음 선택한 답으로 계산됩니다. 이후에 바꾼 답은 연습할 때만 쓰입니다.", "firstGraded": "채점(첫 선택): {v}"}, "sections": [{"title": "원칙 — 집을 지킨다"}, {"title": "정전 — 첫 5분과 시간별 대응"}, {"title": "정보 — 라디오로 받는다"}, {"title": "물·식량 — 7일치 계산"}, {"title": "브레이크 스톤 — 단계 전환"}, {"title": "가족 — 역할과 타임라인"}], "questions": [{"id": "q1", "sec": 0, "q": "정전·단수·연료 부족이 시작됐을 때 가족의 기본 상태는?", "opts": ["상황을 보려고 마트에 간다", "자기 집에 머문다", "친척 집으로 이동한다", "차를 세우고 뉴스를 큰 소리로 본다"], "a": 1, "why": "정전·단수는 집에서 버티는 싸움이다. 이동은 예외로만 허용한다. (03절)"}, {"id": "q2", "sec": 0, "q": "집을 나서야 하는 ‘예외’에 해당하지 않는 것은?", "opts": ["집 안에서 연기·화재", "가스 누출 냄새", "뉴스에서 “블랙아웃 위험 상승” 보도", "소방·경찰·지자체의 대피 명령"], "a": 2, "why": "예외는 화재·가스 누출·침수·대피 명령·응급 의료 5가지. 뉴스 경보는 대비 단계(황색)로 집을 지킨다. (03절)"}, {"id": "q3", "sec": 0, "q": "밖에 있는데 뉴스 2건과 현실 신호(신호등 고장 등)를 봤다. 가장 먼저 할 일은?", "opts": ["회사로 가서 업무를 본다", "즉시 집으로 가고, 가는 길에 현금·물을 한 번에 확보한다", "친구에게 전화해 한 시간 수다를 떤다", "SNS에 상황을 올리고 반응을 본다"], "a": 1, "why": "징후를 보면 즉시 귀가. 마지막 구매는 현금을 먼저 쓴다 — 카드가 먼저 죽는다. (03절)"}, {"id": "q4", "sec": 0, "q": "정전 중 승강기는?", "opts": ["119를 누르면 안전하니 탄다", "타지 않고 계단을 이용한다", "아파트 직원이 오면 타도 된다", "내려갈 때만 탄다"], "a": 1, "why": "정전 중 갇힘을 막는다. (04절)"}, {"id": "q5", "sec": 1, "q": "정전 직후 조명으로 가장 안전한 것은?", "opts": ["촛불", "LED 랜턴·손전등", "휴대폰 손전등만", "가스레인지 불"], "a": 1, "why": "촛불은 정전 시 화재 1순위. 휴대폰은 절전 대상이라 배터리를 아낀다. (04·10절)"}, {"id": "q6", "sec": 1, "q": "냉장고 문을 닫아 둘 때 음식이 안전한 시간은?", "opts": ["1시간", "4시간", "12시간", "24시간"], "a": 1, "why": "FDA·CDC 기준 4시간. 냉동실은 가득 채우면 48시간, 반만 차면 24시간. (04절)"}, {"id": "q7", "sec": 1, "q": "정전 중 발전기를 쓰는 옳은 방법은?", "opts": ["베란다에 두고 문을 살짝 닫는다", "창문 밖 3m 이상 떨어진 야외에서만 쓴다", "주방에 두고 후드를 켠다", "욕실에 두고 환풍기를 켠다"], "a": 1, "why": "일산화탄소는 냄새가 없고 수면 중 사망에 이른다. 아파트 실내·베란다 사용 금지. (04·10절)"}, {"id": "q8", "sec": 1, "q": "전기가 돌아오면 어떻게 하나?", "opts": ["아무것도 하지 않고 그대로 둔다", "TV·컴퓨터·정수기 플러그를 뺐다가 1~2분 뒤 다시 꽂는다", "모든 기기를 동시에 켠다", "냉장고를 열어 상태를 확인한다"], "a": 1, "why": "복귀 시 전압이 튀어 전자기기를 망가뜨릴 수 있다. 플러그를 빼 두는 것이 예방책. (04절)"}, {"id": "q9", "sec": 2, "q": "정전이 길어질 때 가장 먼저 켜는 것은?", "opts": ["유튜브", "KBS 1라디오", "카카오톡 그룹방", "신문 앱"], "a": 1, "why": "인터넷·앱이 먼저 죽고 라디오가 살아남는다. 한국의 법정 재난방송 주관은 KBS 1라디오. (05절)"}, {"id": "q10", "sec": 2, "q": "서울·수도권 KBS 1라디오 주파수는?", "opts": ["FM 97.3 / AM 711", "FM 91.9 / AM 900", "FM 103.7 / AM 711", "FM 95.9 / AM 657"], "a": 0, "why": "서울 97.3 / 711. 103.7은 부산, 95.9는 MBC 표준FM. (05절)"}, {"id": "q11", "sec": 2, "q": "비상용 라디오 고르는 기준으로 맞지 않는 것은?", "opts": ["AM·FM 둘 다 수신된다", "수동 발전·태양광 충전이 된다", "AA 건전지로도 작동한다", "블루투스 스피커 기능이 풍부해야 한다"], "a": 3, "why": "핵심은 AM+FM, 수동 충전, 건전지 호환. 부가 기능은 기준이 아니다. (05절)"}, {"id": "q12", "sec": 2, "q": "정전 중 정보를 받는 바른 태도는?", "opts": ["카톡으로 돌아온 내용을 모두 믿는다", "하루 종일 라디오를 최대 음량으로 튼다", "30분 단위 정시 뉴스만 짧게 듣고, 정부·지자체·KBS 등 2~3개 출처를 확인한다", "유튜브 캡처 영상이 가장 빠르다"], "a": 2, "why": "배터리와 정신력을 아끼고, 출처가 둘 이상 확인된 내용만 행동 근거로 삼는다. (05절)"}, {"id": "q13", "sec": 3, "q": "1인 1일 물 기준량은?", "opts": ["1L", "2L", "3.8L", "10L"], "a": 2, "why": "FEMA·Ready.gov 기준 1갤런 = 3.8L. 음용·조리·간단한 위생을 합친 양. (06절)"}, {"id": "q14", "sec": 3, "q": "4인 가족이 7일 버티려면 물은?", "opts": ["약 40L", "약 70L", "약 106L (2L 생수 53병)", "약 200L"], "a": 2, "why": "4명 × 3.8L × 7일 = 106.4L. 06절 계산기로 인원을 바꿔 확인할 수 있다. (06절)"}, {"id": "q15", "sec": 3, "q": "흐린 수돗물을 마시는 옳은 방법은?", "opts": ["그냥 마신다", "깨끗한 천으로 거른 뒤 1분 이상 굴려서 끓인다", "향 첨가 표백제를 넣는다", "얼렸다가 녹인다"], "a": 1, "why": "굴리는 끓임(rolling boil) 1분. 끓일 수 없으면 무향 5~9% 염소표백제를 3.8L당 8방울(흐린 물 16방울). 향 첨가·세제 금지. (06절)"}, {"id": "q16", "sec": 3, "q": "7일 식량의 좋은 구성은?", "opts": ["조리용 식재료만 있다", "바로 먹는 것 60% + 조리하는 것 40%", "과자·사탕만 있다", "냉동식품만 있다"], "a": 1, "why": "조리는 가스와 물을 쓴다. 정전 2일째부터 조리를 줄이고 즉석식으로 전환. 1인 1일 2,000kcal. (06절)"}, {"id": "q17", "sec": 4, "q": "브레이크 스톤 — 단계 전환은 무엇으로 판단하나?", "opts": ["기분과 느낌", "뉴스 2건 + 현실 신호 1건 같은 미리 정한 신호", "이웃이 먼저 움직이면 따라간다", "119에 물어보고 정한다"], "a": 1, "why": "전환은 감정이 아니라 신호로. 신호를 보면 8시간 안에 실행한다. (07절)"}, {"id": "q18", "sec": 4, "q": "‘황색(징후)’ 단계에서 24시간 안에 하는 일은?", "opts": ["이사 갈 집을 계약한다", "생수 2일분 추가, 현금 인출, 차량 연료, 파워뱅크·라디오 배터리 만충, 가족에게 공유", "모든 전자기기를 끊어 버린다", "아이를 학교에서 데려와 방에 가둔다"], "a": 1, "why": "황색 행동 목록. 징후 단계는 준비 단계이지 공포 단계가 아니다. (07절)"}, {"id": "q19", "sec": 4, "q": "정전이 3일 이상 계속되는 ‘적색’ 단계에서 맞는 것은?", "opts": ["물 배급 1인 2L/일, 조리 1일 1회, 이동 금지, 가족은 한 방에 모임", "시내에 나가 전기가 있는 카페를 찾는다", "냉장고를 자주 열어 음식 상태를 확인한다", "물을 아끼려고 마시는 양을 줄인다"], "a": 0, "why": "적색 행동. 음용 물을 줄이는 것은 가장 위험한 ‘절약’이다. (07절)"}, {"id": "q20", "sec": 4, "q": "‘흑색(사회 혼란)’ 단계의 행동으로 맞는 것은?", "opts": ["외출 금지, 문단속, 불빛·소음 최소화, 배낭을 묶어 즉시 대피 준비", "거리로 나가 정보를 수집한다", "모든 불을 켜 두어 우리 집 위치를 표시한다", "경찰의 지시를 무시하고 자기 판단으로 움직인다"], "a": 0, "why": "흑색 행동. 당국 지시만 따른다. 집을 지키되 떠날 준비도 묶어 둔다. (07절)"}, {"id": "q21", "sec": 5, "q": "정전이 시작되면 가족 체크인 규칙은?", "opts": ["하루 3번 정해진 시각(아침·오후·밤)에 짧은 문자로 확인한다", "가능한 한 계속 통화한다", "필요할 때만 연락한다", "SNS에 위치를 계속 공유한다"], "a": 0, "why": "휴대폰 배터리를 아낀다. 기본 시각은 오전 9시·오후 3시·밤 9시. (04·08절)"}, {"id": "q22", "sec": 5, "q": "정전 첫날(D+1)에 할 일은?", "opts": ["상하기 쉬운 냉장고 음식부터 조리해 먹고, 남은 물·식량을 종이에 기록한다", "냉동실을 비워서 정리한다", "모든 음식을 버린다", "물을 모두 써 버린다"], "a": 0, "why": "‘냉장고 소모전’ 뒤 잔량을 기록한다. 기록이 다음 날 배급의 기준이 된다. (08절)"}, {"id": "q23", "sec": 5, "q": "가족 역할표에 있어야 할 역할이 아닌 것은?", "opts": ["총괄 — 단계 판단, 라디오 뉴스 정리", "물·식량 담당 — 재고 파악과 배급", "전력·조명 담당 — 파워뱅크·배터리", "SNS 홍보 담당 — 상황을 널리 알린다"], "a": 3, "why": "역할은 총괄·물식량·전력조명·안전·어린이 5개. 대외 홍보는 역할이 아니다. (08절)"}, {"id": "q24", "sec": 5, "q": "이 지침에서 가족에게 가장 먼저 가르치는 문장은?", "opts": ["“곧 세상이 끝난다”", "“우리는 집에서 버틴다. 물·식량은 일주일치가 있고, 라디오로 다음을 본다”", "“비상식량을 다 먹어 치운다”", "“밖에 나가 도와줄 사람을 찾는다”"], "a": 1, "why": "가족에게는 공포가 아니라 사실과 절차를 말한다. (03·08절)"}]};</script>
 <script>
 (function(){
   var D=window.QA, L=D.lang, API=String(window.QA_API||'').replace(/\/+$/,'');
-  var KEY='family-qa.answers', OLDKEY='family-qa.v1.'+L, PKEY='family-qa.profile', PEND='family-qa.pending', mem={};
+  var KEY='family-qa.answers', FKEY='family-qa.first', OLDKEY='family-qa.v1.'+L, PKEY='family-qa.profile', PEND='family-qa.pending', mem={};
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function load(){try{var raw=localStorage.getItem(KEY);
     if(raw===null){var ob=localStorage.getItem(OLDKEY); if(ob!==null){localStorage.setItem(KEY,ob); localStorage.removeItem(OLDKEY); return JSON.parse(ob)||{};}}
     return JSON.parse(raw)||{};}catch(e){return Object.assign({},mem)}}
   function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){mem=s}}
+  function loadFirst(){try{return JSON.parse(localStorage.getItem(FKEY))||{}}catch(e){return {}}}
+  function saveFirst(s){try{localStorage.setItem(FKEY,JSON.stringify(s))}catch(e){}}
   function loadProfile(){try{var p=JSON.parse(localStorage.getItem(PKEY));if(p&&p.name&&p.phone)return p;}catch(e){} return null;}
   function saveProfile(p){try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}}
   function maskPhone(p){p=String(p||'').replace(/\D/g,'');if(p.length<=4)return '****';return p.slice(0,3)+'-****-'+p.slice(-4);}
-  var st=load(), profile=loadProfile(), stats=null, me=null, submitting=false, submittedFor='';
+  var st=load(), first=loadFirst(), profile=loadProfile(), stats=null, me=null, submitting=false, submittedFor='';
+  D.questions.forEach(function(q){ if(first[q.id]===undefined && st[q.id]!==undefined){ first[q.id]=st[q.id]; } }); saveFirst(first);
 
   var tbtn=document.querySelector('[data-theme-toggle]');
   if(tbtn)tbtn.addEventListener('click',function(ev){
@@ -273,6 +276,7 @@ body.wrongonly .q.ok{display:none}
     var ix=parseInt(btn.dataset.ix,10);
     if(st[q.id]===ix) return;
     st[q.id]=ix; save(st);
+    if(first[q.id]===undefined){ first[q.id]=ix; saveFirst(first); }
     paintQ(q, true);
     paintScore();
     if(ix===q.a) hintFor(q);
@@ -324,17 +328,18 @@ body.wrongonly .q.ok{display:none}
     fb.className='fb show '+(ok?'ok':'bad');
     if(wonly) applyWrongOnly();
     fb.innerHTML='<span class="tag">'+(ok?esc(D.ui.correct):esc(D.ui.wrong)+' '+esc(q.opts[q.a]))+'</span><span class="why"><b>'+esc(D.ui.why)+'</b>'+esc(q.why)+'</span>';
+    if(first[q.id]!==undefined && first[q.id]!==cur){ var fm=document.createElement('span'); fm.className='firstmark'; fm.textContent=D.ui.firstGraded.replace('{v}', first[q.id]===q.a?D.ui.correct:D.ui.wrong); fb.appendChild(fm); }
   }
 
   function scoreNow(){
     var r=0;
-    D.questions.forEach(function(q){ if(st[q.id]===q.a) r++; });
+    D.questions.forEach(function(q){ if(first[q.id]===q.a) r++; });
     return r;
   }
 
   function paintScore(){
     var answered=0, right=0;
-    D.questions.forEach(function(q){ if(st[q.id]!==undefined){answered++; if(st[q.id]===q.a) right++;} });
+    D.questions.forEach(function(q){ if(st[q.id]!==undefined){answered++; if(first[q.id]===q.a) right++;} });
     document.getElementById('ptext').textContent=answered+' / '+D.questions.length;
     document.getElementById('ctext').textContent=D.ui.correct+' '+right;
     document.getElementById('pbar').style.width=(D.questions.length?answered/D.questions.length*100:0)+'%';
@@ -370,14 +375,18 @@ body.wrongonly .q.ok{display:none}
   function applyWrongOnly(){
     document.body.classList.toggle('wrongonly', wonly);
     groups.forEach(function(g){
-      var hideAll = wonly && g.list.every(function(q){ return st[q.id]!==undefined && st[q.id]===q.a; });
+      var hideAll = wonly && g.list.every(function(q){ return first[q.id]!==undefined && first[q.id]===q.a; });
+      g.list.forEach(function(q){
+        var d=document.getElementById('qq-'+q.id); if(!d) return;
+        d.style.display = (wonly && first[q.id]!==undefined && first[q.id]===q.a) ? 'none' : '';
+      });
       var h=document.getElementById('sec'+g.i);
       if(h) h.style.display = hideAll ? 'none' : '';
       if(g.meta) g.meta.style.display = hideAll ? 'none' : '';
     });
     if(wbtn) wbtn.textContent = wonly ? D.ui.wrongAll : D.ui.wrongBtn;
     var box=document.getElementById('rates');
-    if(wonly && !D.questions.some(function(q){ return st[q.id]!==undefined && st[q.id]!==q.a; }) && box){
+    if(wonly && !D.questions.some(function(q){ return first[q.id]!==undefined && first[q.id]!==q.a; }) && box){
       var w=document.getElementById('wrongnote');
       var sb=document.getElementById('scorebar');
       if(!w){ w=document.createElement('p'); w.id='wrongnote'; w.className='note-small'; if(sb&&sb.parentNode) sb.parentNode.insertBefore(w, sb.nextSibling); }
@@ -503,7 +512,7 @@ body.wrongonly .q.ok{display:none}
     if(hasPending()) return;
     var answered=0; D.questions.forEach(function(q){ if(st[q.id]!==undefined) answered++; });
     if(answered<D.questions.length||!profile||!API) return;
-    var ans=D.questions.map(function(q){ return st[q.id]===undefined?-1:st[q.id]; });
+    var ans=D.questions.map(function(q){ return first[q.id]===undefined?-1:first[q.id]; });
     var sig=L+'|'+ans.join(',');
     if(submitting||submittedFor===sig) return;
     submitting=true; submittedFor=sig;
@@ -581,7 +590,7 @@ body.wrongonly .q.ok{display:none}
 
   /* reset answers (keeps profile) */
   document.getElementById('reset').addEventListener('click',function(){
-    st={}; save(st); submittedFor=''; me=null;
+    st={}; save(st); first={}; saveFirst(first); submittedFor=''; me=null;
     D.questions.forEach(function(q){
       var d=document.getElementById('qq-'+q.id); if(!d) return;
       d.querySelectorAll('.opt').forEach(function(b){ b.disabled=false; b.classList.remove('correct','wrong'); b.setAttribute('aria-pressed','false'); });
