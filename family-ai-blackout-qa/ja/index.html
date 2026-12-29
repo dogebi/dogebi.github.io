@@ -29,6 +29,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html[lang="ja"] body,html[lang="zh"] body{word-break:normal;line-break:strict}
+html[lang="ja"] .q-text,html[lang="ja"] .opt,html[lang="ja"] .fb,html[lang="zh"] .q-text,html[lang="zh"] .opt,html[lang="zh"] .fb{word-break:normal;overflow-wrap:anywhere}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","PingFang SC",sans-serif;font-size:17px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word}
 @supports (text-wrap:pretty){p{text-wrap:pretty} h1,h2{text-wrap:balance}}
 .wrap{max-width:920px;margin:0 auto;padding:0 28px}
@@ -95,18 +97,43 @@ h2.sec .num{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,C
 .verdict .vrow{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
 .verdict p{margin:6px 0 0;color:var(--ink2)}
 footer{border-top:1px solid var(--rule);padding:22px 0 60px;font-size:13px;color:var(--ink3)}
+.footlinks{display:block;margin-top:8px;line-height:1.9}
+@media (min-width:721px){.footlinks{float:right;margin-top:0}}
 @media (max-width:720px){
   .wrap{padding:0 18px}
   body{font-size:16px}
   header.hero{padding-top:38px;padding-bottom:22px}
-  .topbar .wrap{padding:8px 0}
+  .topbar .wrap{padding:8px 0;gap:6px 12px}
+  .topbar{font-size:11.5px}
+  .langs a{padding:6px 8px}
+  .themebtn{width:36px;height:36px}
   h2.sec{margin-top:34px}
-  .opt{padding:10px}
+  .scorebar{flex-wrap:wrap;gap:8px 10px;font-size:11.5px;padding:8px 0}
+  .scorebar .bar{flex:1 1 100%;order:2}
+  .scorebar #combotext{order:3}
+  .scorebar button.ghost{min-height:38px;padding:7px 11px}
+  .opt{padding:11px 12px;font-size:15.5px;min-height:44px}
+  .q-text{font-size:16px}
+  .verdict{padding:14px 16px}
+  .verdict .pct{font-size:34px}
+  .summary{padding:14px 16px}
+  .gate input{min-width:0;width:100%}
+  .board{padding:12px 12px}
+  .lbtable{font-size:12.5px}
+  .lbtable th,.lbtable td{padding:6px 6px}
+  footer{padding:18px 0 44px}
+  .footlinks a{display:inline-block;padding:4px 0}
+  button.ghost{min-height:38px}
 }
 @media (max-width:420px){
   .wrap{padding:0 14px}
   h1{font-size:32px}
+  .hero-links{font-size:13px}
 }
+@media (hover:none){
+  .opt:hover{border-color:var(--rule)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{
   .topbar,.scorebar,.hero-links,.verdict button,.fb .why{display:none!important}
@@ -220,7 +247,7 @@ table.lbtable tr.me td{color:var(--ink);font-weight:600}
 <footer><div class="wrap">
   <span>家族行動指針 点検クイズ · 2026-12-28 · 4言語</span><br>
   <span>原則：家で、一週間、ラジオで。</span>
-  <span style="float:right"><a href="worksheet.html">印刷用問題用紙</a> · <a href="../quick.html">要点まとめ（4言語）</a> · <a href="scenario.html">停電シナリオ</a> · <a href="daily.html">今日の挑戦</a> · <a href="badges.html">バッジ</a> · <a href="../admin/">管理</a></span>
+  <span class="footlinks"><a href="worksheet.html">印刷用問題用紙</a> · <a href="../quick.html">要点まとめ（4言語）</a> · <a href="scenario.html">停電シナリオ</a> · <a href="daily.html">今日の挑戦</a> · <a href="badges.html">バッジ</a> · <a href="../admin/">管理</a></span>
 </div></footer>
 <script>window.QA_SW="../sw.js";</script>
 <script>window.QA_API=new URLSearchParams(location.search).get('api')||'https://family.cijyun.com';</script>
