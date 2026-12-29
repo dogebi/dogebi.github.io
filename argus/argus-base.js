@@ -58,6 +58,32 @@
   document.addEventListener("DOMContentLoaded", function () { sc(document); });
   window.addEventListener("load", function () { sc(document); });
   var n = 0, t = setInterval(function () { sc(document); if (++n > 24) clearInterval(t); }, 400);
+  document.addEventListener("click", function (ev) {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var t0 = ev.target;
+    var a0 = t0 && t0.closest ? t0.closest("a[hreflang]") : null;
+    if (!a0) return;
+    // The language switch rewrites href to an unprefixed localized path on click; keep the page
+    // handlers running but navigate to the mirrored path ourselves.
+    ev.preventDefault();
+    var target = a0;
+    setTimeout(function () {
+      var h = target.getAttribute("href");
+      if (!h) return;
+      var nh = fu(h);
+      if (nh !== h) target.setAttribute("href", nh);
+      location.assign(nh);
+    }, 0);
+  }, true);
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var a = t && t.closest ? t.closest("a[href]") : null;
+    if (!a) return;
+    var v = a.getAttribute("href");
+    if (!v) return;
+    var nv = fu(v);
+    if (nv !== v) a.setAttribute("href", nv);
+  }, false);
   var of = window.fetch;
   if (of) {
     window.fetch = function (u, o) {
