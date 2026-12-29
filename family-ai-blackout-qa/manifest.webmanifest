@@ -1,0 +1,25 @@
+{
+  "name": "가족 행동명령서 — 점검 퀴즈",
+  "short_name": "행동명령서",
+  "description": "정전·단수·식량 위기 가족 행동명령서 24문항 점검 (ko/en/zh/ja)",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#f7f4ec",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
