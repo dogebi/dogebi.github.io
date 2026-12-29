@@ -195,25 +195,28 @@ table.lbtable tr.me td{color:var(--ink);font-weight:600}
 <div class="verdict" id="verdict" aria-live="polite">
   <div class="vrow"><span class="pct">0%</span><h3 class="vmsg"></h3></div>
   <p class="vnote">90%以上で習熟 · 70%以上で良好 · それ未満は復習。やり直すで初期化できる。</p>
+  <p class="titles" id="titles" style="margin:8px 0 0;font-size:14px;color:var(--ink2)"></p>
   <p class="combo" id="combo" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink2);margin:8px 0 0"></p>
-  <p style="margin:10px 0 0"><button class="ghost" type="button" id="sharebtn">結果カードを保存</button></p>
+  <p style="margin:10px 0 0"><button class="ghost" type="button" id="sharebtn">結果カードを保存</button> <button class="ghost" type="button" id="pracbtn">間違い復習</button></p>
 </div>
+<div id="practice"></div>
 <h2 class="sec" id="disth"><span class="num">▦</span>得点分布</h2>
 <div class="board" id="dist"></div>
 <h2 class="sec" id="rateh"><span class="num">％</span>問題別正答率 — 難問TOP5</h2>
 <div class="board" id="rates"></div>
 <h2 class="sec" id="boardh"><span class="num">＋</span>参加者の得点比較</h2>
 <button class="ghost" type="button" id="grpbtn" style="display:none;margin:0 0 10px"></button>
+<p class="note-small" id="grpcompare" style="margin:0 0 10px"></p>
 <div class="board" id="board"></div>
 </div>
 <footer><div class="wrap">
   <span>家族行動指針 点検クイズ · 2026-12-28 · 4言語</span><br>
   <span>原則：家で、一週間、ラジオで。</span>
-  <span style="float:right"><a href="worksheet.html">印刷用問題用紙</a> · <a href="../quick.html">要点まとめ（4言語）</a> · <a href="../admin/">管理</a></span>
+  <span style="float:right"><a href="worksheet.html">印刷用問題用紙</a> · <a href="../quick.html">要点まとめ（4言語）</a> · <a href="scenario.html">停電シナリオ</a> · <a href="daily.html">今日の挑戦</a> · <a href="badges.html">バッジ</a> · <a href="../admin/">管理</a></span>
 </div></footer>
 <script>window.QA_SW="../sw.js";</script>
 <script>window.QA_API=new URLSearchParams(location.search).get('api')||'https://family.cijyun.com';</script>
-<script>window.QA={"lang": "ja", "ui": {"correct": "正解", "wrong": "不正解 — 正解は", "why": "解説", "sectionScore": "この節の得点", "progress": "回答済み", "verdictGood": "習熟 — そのまま家族に説明できる。", "verdictMid": "良好 — 間違えた節だけ読み直せば十分。", "verdictLow": "要復習 — 『家族行動指針』を最初から読み直そう。", "hintRate": "この問題の正答率 {r}%", "hintBeat": "上位 {p}% — 回答者の {b}% を上回っています", "boardTitle": "参加者の得点比較", "boardEmpty": "まだ記録がありません。最初の一人になりましょう。", "rank": "順位", "name": "名前", "phone": "電話番号", "scoreCol": "得点", "when": "時刻", "langCol": "言語", "maskedNote": "電話番号は中央を伏せて公開します。", "submitted": "記録しました — {n}名中{r}位・回答者の{b}%を上回っています", "submitFail": "サーバーに記録できませんでした — 接続またはサービス状態を確認してください。", "submitPending": "オフラインまたはサーバーに接続できません — この端末に保存し、接続が戻ると自動で記録します。", "submittedFirst": "記録しました — 最初の回答者です", "gateErr": "名前と7桁以上の電話番号を入力してください。", "noteCount": "回答者 {n}名", "who": "回答者", "change": "変更", "wrongBtn": "間違いのみ", "wrongAll": "すべて表示", "wrongNone": "間違いはありません — 全問正解です。", "ratesTitle": "問題別正答率 — 難問TOP5", "ratesEmpty": "まだ回答がないため正答率を計算できません。", "consent": "入力した名前と電話番号は、記録の保存と公開順位表の表示にのみ使います。削除を希望する場合は管理者にご連絡ください。", "groupLabel": "家族コード（任意）", "groupNote": "家族コード {g} の順位表のみ表示中", "groupSwitchAll": "全体の順位表", "groupSwitchMine": "自分のグループのみ", "shareCard": "結果カードを保存", "distTitle": "得点分布", "distAvg": "平均 {a} / {t} · 回答者 {n}人", "distLbl": "満点 24|良好 20–23|一部 12–19|不十分 0–11", "growth": "初回記録 {f}点 → 現在 {s}点", "comboLine": "合計：行動点検 {a}/24 + 指針準備点検 {b}/24 = {c}/{m}（{p}%）", "comboMissing": "指針09節の準備点検を先に完了すると合計判定が出ます。", "comboLink": "指針を開く →", "worksheetLabel": "印刷用問題用紙", "quickLabel": "要点まとめ（4言語）", "firstRule": "採点は各問題で最初に選んだ答えで計算します。後から変えた答えは練習用です。", "firstGraded": "採点（最初の選択）：{v}"}, "sections": [{"title": "原則 — 家を守る"}, {"title": "停電 — 最初の5分"}, {"title": "情報 — ラジオで聞く"}, {"title": "水・食料 — 7日分の計算"}, {"title": "ブレーキストーン — 段階移行"}, {"title": "家族 — 役割とタイムライン"}], "questions": [{"id": "q1", "sec": 0, "q": "停電・断水・燃料不足が始まったとき、家族の基本状態は？", "opts": ["店に行って様子を見る", "自分の家にとどまる", "親戚の家へ移る", "車の中でニュースを大音量で見る"], "a": 1, "why": "停電・断水は家で耐える戦い。移動は例外だけ。（03節）"}, {"id": "q2", "sec": 0, "q": "家を出る例外に当てはまらないのは？", "opts": ["室内の火事・煙", "ガス漏れの臭い", "ニュースの「ブラックアウト危険上昇」報道", "消防・警察・自治体の避難命令"], "a": 2, "why": "例外は火災・ガス漏れ・浸水・避難命令・救急の5つ。ニュース警報は黄色の準備段階。（03節）"}, {"id": "q3", "sec": 0, "q": "外にいて、ニュース2件と現実の兆候（信号機の消灯）を見た。まず？", "opts": ["会社に戻る", "すぐ家へ帰り、途中で現金と水を一度に確保", "友達と1時間電話", "SNSに投稿して反応を見る"], "a": 1, "why": "兆候を見たら即帰宅。最後の買い物は現金から——カードが先に使えなくなる。（03節）"}, {"id": "q4", "sec": 0, "q": "停電中のエレベーターは？", "opts": ["119を押せば安全なので乗る", "乗らずに階段を使う", "職員がいれば乗る", "降りるときだけ乗る"], "a": 1, "why": "停電中の閉じ込めを防ぐ。（04節）"}, {"id": "q5", "sec": 1, "q": "停電直後の照明で最も安全なのは？", "opts": ["ろうそく", "LEDランタン・懐中電灯", "スマホのライトだけ", "ガスコンロの火"], "a": 1, "why": "ろうそくは停電時の火災第一位。スマホの電池は命綱なので節約する。（04・10節）"}, {"id": "q6", "sec": 1, "q": "冷蔵庫の扉を閉めたまま食品が安全な時間は？", "opts": ["1時間", "4時間", "12時間", "24時間"], "a": 1, "why": "FDA・CDC基準で4時間。冷凍室は満杯48時間、半分24時間。（04節）"}, {"id": "q7", "sec": 1, "q": "停電中、発電機の正しい使い方は？", "opts": ["ベランダに置いて扉を少し開ける", "屋外のみ、窓から3m以上離す", "台所で換気扇を回す", "浴室で換気扇を回す"], "a": 1, "why": "一酸化炭素は無臭で、眠っている間に命を奪う。室内・ベランダは禁止。（04・10節）"}, {"id": "q8", "sec": 1, "q": "電気が戻ったときは？", "opts": ["そのまま", "テレビ・PC・浄水器のプラグを抜き、1〜2分後に差す", "全機器を同時に点ける", "冷蔵庫を開けて確認する"], "a": 1, "why": "復旧時の電圧サージで機器が壊れる。プラグを抜いておくのが予防。（04節）"}, {"id": "q9", "sec": 2, "q": "停電が長引くとき、最初に点けるものは？", "opts": ["YouTube", "NHKラジオ第1（NHK AM）", "グループチャット", "ニュースアプリ"], "a": 1, "why": "ネットとアプリが先に止まり、ラジオが生き残る。NHKは災害対策基本法の指定公共機関で、緊急警報放送も担う。 (05節)"}, {"id": "q10", "sec": 2, "q": "東京のNHKラジオ第1（NHK AM）の周波数は？", "opts": ["AM 594 kHz", "AM 666 kHz", "AM 729 kHz", "AM 828 kHz"], "a": 0, "why": "東京は AM 594 kHz。大阪 666、名古屋 729、札幌 567、福岡 612 kHz。NHK-FM は東京 82.5 MHz。 (05節)"}, {"id": "q11", "sec": 2, "q": "非常用ラジオの基準で当てはまらないのは？", "opts": ["AM・FM両方受信できる", "手回し発電・太陽光充電ができる", "AA電池でも動く", "Bluetoothスピーカー機能が豊富であること"], "a": 3, "why": "核心はAM+FM、手回し/太陽光、乾電池対応。付加機能は基準ではない。（05節）"}, {"id": "q12", "sec": 2, "q": "停電中の情報の正しい習慣は？", "opts": ["転送された連絡を全部信じる", "一日中最大音量でラジオを流す", "30分ごとに定時ニュースを短く聞き、政府・KBSなど2〜3の出所を確認する", "動画のスクショが一番速い"], "a": 2, "why": "電池と気力を節約し、二つ以上の出所で確認できた内容だけを行動の根拠にする。（05節）"}, {"id": "q13", "sec": 3, "q": "1人1日の水の基準量は？", "opts": ["1L", "2L", "3.8L", "10L"], "a": 2, "why": "FEMA・Ready.gov：1ガロン＝3.8L。飲用・調理・簡単な衛生の合計。（06節）"}, {"id": "q14", "sec": 3, "q": "4人家族が7日間もつ水は？", "opts": ["約40L", "約70L", "約106L（2Lボトル53本）", "約200L"], "a": 2, "why": "4名×3.8L×7日＝106.4L。06節の計算機で人数を変えて確認できる。（06節）"}, {"id": "q15", "sec": 3, "q": "濁った水道水の正しい飲み方は？", "opts": ["そのまま飲む", "きれいな布でこし、1分以上完全に沸騰させる", "香り付き漂白剤を入れる", "凍らせて溶かす"], "a": 1, "why": "ローリングボイルで1分。沸かせないときは無香の5〜9%塩素漂白剤を3.8Lに8滴（濁りは16滴）。香り付き・洗剤は禁止。（06節）"}, {"id": "q16", "sec": 3, "q": "7日分の食料のよい構成は？", "opts": ["調理用食材だけ", "すぐ食べるもの60%＋調理40%", "お菓子だけ", "冷凍食品だけ"], "a": 1, "why": "調理はガスと水が要る。2日目から減らして即食へ。1人1日2,000kcal。（06節）"}, {"id": "q17", "sec": 4, "q": "ブレーキストーン — 段階の切り替えは何で判断する？", "opts": ["気分や勘", "ニュース2件＋現実の兆候1件など、あらかじめ決めた信号", "隣に合わせる", "119に聞く"], "a": 1, "why": "段階は感情ではなく信号。兆候を見たら8時間以内に実行。（07節）"}, {"id": "q18", "sec": 4, "q": "「黄色（兆候）」段階で24時間以内にやることは？", "opts": ["引っ越し先を契約する", "水を2日分追加、現金引き出し、給油、モバイルバッテリーとラジオの電池を満充電、家族に共有", "すべての電源を切る", "子どもを学校から連れ戻して部屋に閉じ込める"], "a": 1, "why": "黄色の行動リスト。兆候段階は準備であり、恐慌ではない。（07節）"}, {"id": "q19", "sec": 4, "q": "停電が3日以上続く「赤色」段階で正しいのは？", "opts": ["水を1人1日2Lで配給、調理は1日1回、移動禁止、家族は一部屋に集まる", "街に出て電気のあるカフェを探す", "冷蔵庫をよく開けて確認する", "水を節約して飲む量を減らす"], "a": 0, "why": "赤色の行動。飲用の水を減らすのは最も危険な節約。（07節）"}, {"id": "q20", "sec": 4, "q": "「黒色（社会の混乱）」段階の正しい行動は？", "opts": ["外出禁止、戸締り、光と音を最小化、バッグをまとめ即避難準備", "街に出て情報収集", "全ての灯りをつけて目印にする", "警察の指示を無視して自分で動く"], "a": 0, "why": "黒色の行動。当局の指示だけに従い、家を守りつつバッグも用意する。（07節）"}, {"id": "q21", "sec": 5, "q": "停電が始まったときの家族の確認ルールは？", "opts": ["1日3回決まった時刻（朝・午後・夜）に短いメッセージで確認", "できるだけずっと通話する", "必要時だけ連絡する", "SNSで位置を共有し続ける"], "a": 0, "why": "スマホの電池を節約。基本は午前9時・午後3時・夜9時。（04・08節）"}, {"id": "q22", "sec": 5, "q": "停電初日（D+1）にすることは？", "opts": ["傷みやすい冷蔵庫の食品から調理して食べ、残りの水・食料を紙に記録する", "冷凍室を空にする", "食品を全部捨てる", "水を使い切る"], "a": 0, "why": "冷蔵庫の消費戦のあとに残量を記録。その記録が翌日の配給の基準になる。（08節）"}, {"id": "q23", "sec": 5, "q": "家族の役割表にあるべきでないものは？", "opts": ["統括 — 段階判断、ラジオの要約", "水・食料 — 在庫確認と配給", "電力・照明 — モバイルバッテリーと電池", "SNS広報 — 状況を広く発信する"], "a": 3, "why": "役割は統括・水食料・電力照明・安全・子どもの5つ。対外発信は役割ではない。（08節）"}, {"id": "q24", "sec": 5, "q": "この指針で家族に最初に教える言葉は？", "opts": ["「もうすぐ世の終わりだ」", "「私たちは家で耐える。水と食料は一週間分、次はラジオで見る」", "「非常食を全部食べる」", "「外に出て助けを探す」"], "a": 1, "why": "家族には恐怖ではなく、事実と手順を伝える。（03・08節）"}]};</script>
+<script>window.QA={"lang": "ja", "ui": {"correct": "正解", "wrong": "不正解 — 正解は", "why": "解説", "sectionScore": "この節の得点", "progress": "回答済み", "verdictGood": "習熟 — そのまま家族に説明できる。", "verdictMid": "良好 — 間違えた節だけ読み直せば十分。", "verdictLow": "要復習 — 『家族行動指針』を最初から読み直そう。", "hintRate": "この問題の正答率 {r}%", "hintBeat": "上位 {p}% — 回答者の {b}% を上回っています", "boardTitle": "参加者の得点比較", "boardEmpty": "まだ記録がありません。最初の一人になりましょう。", "rank": "順位", "name": "名前", "phone": "電話番号", "scoreCol": "得点", "when": "時刻", "langCol": "言語", "maskedNote": "電話番号は中央を伏せて公開します。", "submitted": "記録しました — {n}名中{r}位・回答者の{b}%を上回っています", "submitFail": "サーバーに記録できませんでした — 接続またはサービス状態を確認してください。", "submitPending": "オフラインまたはサーバーに接続できません — この端末に保存し、接続が戻ると自動で記録します。", "submittedFirst": "記録しました — 最初の回答者です", "gateErr": "名前と7桁以上の電話番号を入力してください。", "noteCount": "回答者 {n}名", "who": "回答者", "change": "変更", "wrongBtn": "間違いのみ", "wrongAll": "すべて表示", "wrongNone": "間違いはありません — 全問正解です。", "ratesTitle": "問題別正答率 — 難問TOP5", "ratesEmpty": "まだ回答がないため正答率を計算できません。", "consent": "入力した名前と電話番号は、記録の保存と公開順位表の表示にのみ使います。削除を希望する場合は管理者にご連絡ください。", "groupLabel": "家族コード（任意）", "groupNote": "家族コード {g} の順位表のみ表示中", "groupSwitchAll": "全体の順位表", "groupSwitchMine": "自分のグループのみ", "shareCard": "結果カードを保存", "distTitle": "得点分布", "distAvg": "平均 {a} / {t} · 回答者 {n}人", "distLbl": "満点 24|良好 20–23|一部 12–19|不十分 0–11", "growth": "初回記録 {f}点 → 現在 {s}点", "comboLine": "合計：行動点検 {a}/24 + 指針準備点検 {b}/24 = {c}/{m}（{p}%）", "comboMissing": "指針09節の準備点検を先に完了すると合計判定が出ます。", "comboLink": "指針を開く →", "worksheetLabel": "印刷用問題用紙", "quickLabel": "要点まとめ（4言語）", "firstRule": "採点は各問題で最初に選んだ答えで計算します。後から変えた答えは練習用です。", "firstGraded": "採点（最初の選択）：{v}", "scenarioLabel": "停電シナリオ", "tMaster": "満点の守り手", "tNear": "あと一歩", "tWater": "水・食料マスター", "tRadio": "ラジオ名人", "tStory": "シナリオ探検家", "tPlan": "準備満点", "tGroup": "家族メンバー", "badgesLabel": "バッジ", "titlesLabel": "称号", "dailyLabel": "今日の挑戦", "groupCompare": "家族平均 {a}・全体平均 {b}・家族 {n}人 / 全体 {m}人", "groupEmpty": "まだ家族の記録がありません。", "pracBtn": "間違い復習", "pracTitle": "間違い復習 — 間違えた問題だけ", "pracEmpty": "復習する間違いはありません。", "pracDone": "復習完了 — 回復！", "pracProgress": "{d} / {n}", "pracClose": "閉じる"}, "sections": [{"title": "原則 — 家を守る"}, {"title": "停電 — 最初の5分"}, {"title": "情報 — ラジオで聞く"}, {"title": "水・食料 — 7日分の計算"}, {"title": "ブレーキストーン — 段階移行"}, {"title": "家族 — 役割とタイムライン"}], "questions": [{"id": "q1", "sec": 0, "q": "停電・断水・燃料不足が始まったとき、家族の基本状態は？", "opts": ["店に行って様子を見る", "自分の家にとどまる", "親戚の家へ移る", "車の中でニュースを大音量で見る"], "a": 1, "why": "停電・断水は家で耐える戦い。移動は例外だけ。（03節）"}, {"id": "q2", "sec": 0, "q": "家を出る例外に当てはまらないのは？", "opts": ["室内の火事・煙", "ガス漏れの臭い", "ニュースの「ブラックアウト危険上昇」報道", "消防・警察・自治体の避難命令"], "a": 2, "why": "例外は火災・ガス漏れ・浸水・避難命令・救急の5つ。ニュース警報は黄色の準備段階。（03節）"}, {"id": "q3", "sec": 0, "q": "外にいて、ニュース2件と現実の兆候（信号機の消灯）を見た。まず？", "opts": ["会社に戻る", "すぐ家へ帰り、途中で現金と水を一度に確保", "友達と1時間電話", "SNSに投稿して反応を見る"], "a": 1, "why": "兆候を見たら即帰宅。最後の買い物は現金から——カードが先に使えなくなる。（03節）"}, {"id": "q4", "sec": 0, "q": "停電中のエレベーターは？", "opts": ["119を押せば安全なので乗る", "乗らずに階段を使う", "職員がいれば乗る", "降りるときだけ乗る"], "a": 1, "why": "停電中の閉じ込めを防ぐ。（04節）"}, {"id": "q5", "sec": 1, "q": "停電直後の照明で最も安全なのは？", "opts": ["ろうそく", "LEDランタン・懐中電灯", "スマホのライトだけ", "ガスコンロの火"], "a": 1, "why": "ろうそくは停電時の火災第一位。スマホの電池は命綱なので節約する。（04・10節）"}, {"id": "q6", "sec": 1, "q": "冷蔵庫の扉を閉めたまま食品が安全な時間は？", "opts": ["1時間", "4時間", "12時間", "24時間"], "a": 1, "why": "FDA・CDC基準で4時間。冷凍室は満杯48時間、半分24時間。（04節）"}, {"id": "q7", "sec": 1, "q": "停電中、発電機の正しい使い方は？", "opts": ["ベランダに置いて扉を少し開ける", "屋外のみ、窓から3m以上離す", "台所で換気扇を回す", "浴室で換気扇を回す"], "a": 1, "why": "一酸化炭素は無臭で、眠っている間に命を奪う。室内・ベランダは禁止。（04・10節）"}, {"id": "q8", "sec": 1, "q": "電気が戻ったときは？", "opts": ["そのまま", "テレビ・PC・浄水器のプラグを抜き、1〜2分後に差す", "全機器を同時に点ける", "冷蔵庫を開けて確認する"], "a": 1, "why": "復旧時の電圧サージで機器が壊れる。プラグを抜いておくのが予防。（04節）"}, {"id": "q9", "sec": 2, "q": "停電が長引くとき、最初に点けるものは？", "opts": ["YouTube", "NHKラジオ第1（NHK AM）", "グループチャット", "ニュースアプリ"], "a": 1, "why": "ネットとアプリが先に止まり、ラジオが生き残る。NHKは災害対策基本法の指定公共機関で、緊急警報放送も担う。 (05節)"}, {"id": "q10", "sec": 2, "q": "東京のNHKラジオ第1（NHK AM）の周波数は？", "opts": ["AM 594 kHz", "AM 666 kHz", "AM 729 kHz", "AM 828 kHz"], "a": 0, "why": "東京は AM 594 kHz。大阪 666、名古屋 729、札幌 567、福岡 612 kHz。NHK-FM は東京 82.5 MHz。 (05節)"}, {"id": "q11", "sec": 2, "q": "非常用ラジオの基準で当てはまらないのは？", "opts": ["AM・FM両方受信できる", "手回し発電・太陽光充電ができる", "AA電池でも動く", "Bluetoothスピーカー機能が豊富であること"], "a": 3, "why": "核心はAM+FM、手回し/太陽光、乾電池対応。付加機能は基準ではない。（05節）"}, {"id": "q12", "sec": 2, "q": "停電中の情報の正しい習慣は？", "opts": ["転送された連絡を全部信じる", "一日中最大音量でラジオを流す", "30分ごとに定時ニュースを短く聞き、政府・KBSなど2〜3の出所を確認する", "動画のスクショが一番速い"], "a": 2, "why": "電池と気力を節約し、二つ以上の出所で確認できた内容だけを行動の根拠にする。（05節）"}, {"id": "q13", "sec": 3, "q": "1人1日の水の基準量は？", "opts": ["1L", "2L", "3.8L", "10L"], "a": 2, "why": "FEMA・Ready.gov：1ガロン＝3.8L。飲用・調理・簡単な衛生の合計。（06節）"}, {"id": "q14", "sec": 3, "q": "4人家族が7日間もつ水は？", "opts": ["約40L", "約70L", "約106L（2Lボトル53本）", "約200L"], "a": 2, "why": "4名×3.8L×7日＝106.4L。06節の計算機で人数を変えて確認できる。（06節）"}, {"id": "q15", "sec": 3, "q": "濁った水道水の正しい飲み方は？", "opts": ["そのまま飲む", "きれいな布でこし、1分以上完全に沸騰させる", "香り付き漂白剤を入れる", "凍らせて溶かす"], "a": 1, "why": "ローリングボイルで1分。沸かせないときは無香の5〜9%塩素漂白剤を3.8Lに8滴（濁りは16滴）。香り付き・洗剤は禁止。（06節）"}, {"id": "q16", "sec": 3, "q": "7日分の食料のよい構成は？", "opts": ["調理用食材だけ", "すぐ食べるもの60%＋調理40%", "お菓子だけ", "冷凍食品だけ"], "a": 1, "why": "調理はガスと水が要る。2日目から減らして即食へ。1人1日2,000kcal。（06節）"}, {"id": "q17", "sec": 4, "q": "ブレーキストーン — 段階の切り替えは何で判断する？", "opts": ["気分や勘", "ニュース2件＋現実の兆候1件など、あらかじめ決めた信号", "隣に合わせる", "119に聞く"], "a": 1, "why": "段階は感情ではなく信号。兆候を見たら8時間以内に実行。（07節）"}, {"id": "q18", "sec": 4, "q": "「黄色（兆候）」段階で24時間以内にやることは？", "opts": ["引っ越し先を契約する", "水を2日分追加、現金引き出し、給油、モバイルバッテリーとラジオの電池を満充電、家族に共有", "すべての電源を切る", "子どもを学校から連れ戻して部屋に閉じ込める"], "a": 1, "why": "黄色の行動リスト。兆候段階は準備であり、恐慌ではない。（07節）"}, {"id": "q19", "sec": 4, "q": "停電が3日以上続く「赤色」段階で正しいのは？", "opts": ["水を1人1日2Lで配給、調理は1日1回、移動禁止、家族は一部屋に集まる", "街に出て電気のあるカフェを探す", "冷蔵庫をよく開けて確認する", "水を節約して飲む量を減らす"], "a": 0, "why": "赤色の行動。飲用の水を減らすのは最も危険な節約。（07節）"}, {"id": "q20", "sec": 4, "q": "「黒色（社会の混乱）」段階の正しい行動は？", "opts": ["外出禁止、戸締り、光と音を最小化、バッグをまとめ即避難準備", "街に出て情報収集", "全ての灯りをつけて目印にする", "警察の指示を無視して自分で動く"], "a": 0, "why": "黒色の行動。当局の指示だけに従い、家を守りつつバッグも用意する。（07節）"}, {"id": "q21", "sec": 5, "q": "停電が始まったときの家族の確認ルールは？", "opts": ["1日3回決まった時刻（朝・午後・夜）に短いメッセージで確認", "できるだけずっと通話する", "必要時だけ連絡する", "SNSで位置を共有し続ける"], "a": 0, "why": "スマホの電池を節約。基本は午前9時・午後3時・夜9時。（04・08節）"}, {"id": "q22", "sec": 5, "q": "停電初日（D+1）にすることは？", "opts": ["傷みやすい冷蔵庫の食品から調理して食べ、残りの水・食料を紙に記録する", "冷凍室を空にする", "食品を全部捨てる", "水を使い切る"], "a": 0, "why": "冷蔵庫の消費戦のあとに残量を記録。その記録が翌日の配給の基準になる。（08節）"}, {"id": "q23", "sec": 5, "q": "家族の役割表にあるべきでないものは？", "opts": ["統括 — 段階判断、ラジオの要約", "水・食料 — 在庫確認と配給", "電力・照明 — モバイルバッテリーと電池", "SNS広報 — 状況を広く発信する"], "a": 3, "why": "役割は統括・水食料・電力照明・安全・子どもの5つ。対外発信は役割ではない。（08節）"}, {"id": "q24", "sec": 5, "q": "この指針で家族に最初に教える言葉は？", "opts": ["「もうすぐ世の終わりだ」", "「私たちは家で耐える。水と食料は一週間分、次はラジオで見る」", "「非常食を全部食べる」", "「外に出て助けを探す」"], "a": 1, "why": "家族には恐怖ではなく、事実と手順を伝える。（03・08節）"}]};</script>
 <script>
 (function(){
   var D=window.QA, L=D.lang, API=String(window.QA_API||'').replace(/\/+$/,'');
@@ -356,6 +359,19 @@ table.lbtable tr.me td{color:var(--ink);font-weight:600}
       v.querySelector('.pct').textContent=pct+'%';
       v.querySelector('.vmsg').textContent=right+' / '+D.questions.length+' · '+msg;
       v.querySelector('.vnote').textContent=D.verdictNote;
+      var tl=document.getElementById('titles');
+      if(tl){
+        var tt=[];
+        if(right===D.questions.length) tt.push(D.ui.tMaster);
+        else if(right/D.questions.length>=0.9) tt.push(D.ui.tNear);
+        function secAll(sec){var qs=D.questions.filter(function(q){return q.sec===sec;}); return qs.length>0 && qs.every(function(q){return first[q.id]===q.a;});}
+        if(secAll(3)) tt.push(D.ui.tWater);
+        if(secAll(2)) tt.push(D.ui.tRadio);
+        try{ if((JSON.parse(localStorage.getItem('family-qa.scenario.endings'))||[]).length>=3) tt.push(D.ui.tStory); }catch(e){}
+        try{ var pl=JSON.parse(localStorage.getItem('family-plan.v2')||'{}'); var pn=0, ps=0; for(var k in pl){ if(/^q\d+$/.test(k)){ pn++; var oi=parseInt(pl[k],10); if(oi>=0&&oi<=2) ps+=2-oi; } } if(pn>=12 && ps===24) tt.push(D.ui.tPlan); }catch(e){}
+        if(profile&&profile.group) tt.push(D.ui.tGroup);
+        tl.textContent = tt.length ? (D.ui.titlesLabel+': '+tt.join(' · ')) : '';
+      }
       var cb=document.getElementById('combo');
       if(cb){
         var ps=null;
@@ -483,6 +499,7 @@ table.lbtable tr.me td{color:var(--ink);font-weight:600}
   }
   var pname=document.getElementById('pname'), pphone=document.getElementById('pphone'), pstart=document.getElementById('pstart'), pgroup=document.getElementById('pgroup');
   if(profile){ if(pname)pname.value=profile.name; if(pphone)pphone.value=profile.phone; if(pgroup)pgroup.value=profile.group||''; }
+  try{ var ug=new URLSearchParams(location.search).get('group'); if(ug && pgroup && !pgroup.value){ pgroup.value=ug.replace(/[^A-Za-z0-9_-]/g,'').toUpperCase().slice(0,16); } }catch(e){}
   if(pstart)pstart.addEventListener('click',function(){
     var nm=(pname.value||'').replace(/\s+/g,' ').trim().slice(0,30), ph=(pphone.value||'').replace(/\D/g,'');
     if(!nm||ph.length<7||ph.length>15){ setGateErr(D.ui.gateErr); return; }
@@ -547,7 +564,7 @@ table.lbtable tr.me td{color:var(--ink);font-weight:600}
   function reloadBoard(){
     if(!API) return;
     var g=(profile&&profile.group&&grpMode)?profile.group:'';
-    fetch(API+'/api/leaderboard'+(g?'?group='+encodeURIComponent(g):'')).then(function(r){return r.json()}).then(renderBoard).catch(function(){});
+    fetch(API+'/api/leaderboard'+(g?'?group='+encodeURIComponent(g):'')).then(function(r){return r.json()}).then(function(d){ renderBoard(d); compareGroup(g,d); }).catch(function(){});
     fetch(API+'/api/stats').then(function(r){return r.json()}).then(function(s){ stats=s; renderRates(); renderDist(); }).catch(function(){});
   }
 
@@ -588,6 +605,67 @@ table.lbtable tr.me td{color:var(--ink);font-weight:600}
     box.innerHTML=t;
   }
 
+  function avgOf(rows){ if(!rows||!rows.length) return 0; var s=0; rows.forEach(function(r){ s+=r.score; }); return Math.round(s/rows.length*10)/10; }
+  function compareGroup(g,d){
+    var el=document.getElementById('grpcompare'); if(!el) return;
+    if(!g){ el.textContent=''; return; }
+    fetch(API+'/api/leaderboard').then(function(r){return r.json()}).then(function(all){
+      if(!((d&&d.rows)||[]).length){ el.textContent=D.ui.groupEmpty; return; }
+      el.textContent=D.ui.groupCompare.replace('{a}',avgOf(d.rows)).replace('{b}',avgOf(all.rows)).replace('{n}',d.rows.length).replace('{m}',all.count||0);
+    }).catch(function(){});
+  }
+
+  /* ---- mistake review (practice) ---- */
+  var pbtn=document.getElementById('pracbtn'), pbox=document.getElementById('practice');
+  function wrongList(){ return D.questions.filter(function(q){ return first[q.id]!==undefined && first[q.id]!==q.a; }); }
+  function closePractice(){ if(pbox) pbox.innerHTML=''; if(pbtn) pbtn.textContent=D.ui.pracBtn; }
+  function openPractice(){
+    if(!pbox) return;
+    var wl=wrongList();
+    pbox.innerHTML='';
+    var h=document.createElement('h2'); h.className='sec'; h.innerHTML='<span class="num">↺</span>'+esc(D.ui.pracTitle);
+    pbox.appendChild(h);
+    if(!wl.length){ var ne=document.createElement('p'); ne.className='note-small'; ne.textContent=D.ui.pracEmpty; pbox.appendChild(ne); }
+    else {
+      var solved=0, need=wl.length;
+      var prog=document.createElement('span'); prog.className='note-small'; prog.id='pracprog'; prog.style.marginLeft='8px';
+      h.appendChild(prog);
+      function upd(){ prog.textContent=D.ui.pracProgress.replace('{d}',solved).replace('{n}',need); }
+      upd();
+      var note=document.createElement('p'); note.className='note-small'; note.textContent=D.ui.pracDone; note.style.display='none';
+      var wrap=document.createElement('div');
+      wl.forEach(function(q){
+        var d=document.createElement('div'); d.className='q'; d.style.marginBottom='10px';
+        var qt=document.createElement('p'); qt.className='q-text'; qt.textContent=q.q; d.appendChild(qt);
+        var box=document.createElement('div'); box.className='opts'; d.appendChild(box);
+        var fb=document.createElement('div'); fb.className='fb'; d.appendChild(fb);
+        var done=false;
+        q.opts.forEach(function(text,ix){
+          var b=document.createElement('button'); b.type='button'; b.className='opt';
+          b.innerHTML='<span class="mark">'+'ABCD'[ix]+'</span><span>'+esc(text)+'</span>';
+          b.addEventListener('click', function(){
+            if(done) return; done=true;
+            var ok=ix===q.a;
+            box.querySelectorAll('.opt').forEach(function(o,k){ o.classList.remove('wrong'); o.setAttribute('aria-pressed', k===ix?'true':'false'); if(k===q.a) o.classList.add('correct'); });
+            if(!ok){ b.classList.add('wrong'); }
+            fb.className='fb show '+(ok?'ok':'bad');
+            fb.textContent=(ok?D.ui.correct+' · ':D.ui.wrong+' — '+q.opts[q.a]+' · ')+q.why;
+            if(ok){ solved++; upd(); }
+            if(solved>=need){ try{ localStorage.setItem('family-qa.practice.done', JSON.stringify({at:new Date().toISOString().slice(0,10)})); }catch(e){} note.style.display=''; }
+          });
+          box.appendChild(b);
+        });
+        wrap.appendChild(d);
+      });
+      pbox.appendChild(wrap); pbox.appendChild(note);
+    }
+    var cb=document.createElement('button'); cb.type='button'; cb.className='ghost'; cb.textContent=D.ui.pracClose;
+    cb.addEventListener('click', closePractice);
+    pbox.appendChild(cb);
+    try{ pbox.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+  }
+  if(pbtn) pbtn.addEventListener('click', openPractice);
+
   /* reset answers (keeps profile) */
   document.getElementById('reset').addEventListener('click',function(){
     st={}; save(st); first={}; saveFirst(first); submittedFor=''; me=null;
@@ -597,6 +675,7 @@ table.lbtable tr.me td{color:var(--ink);font-weight:600}
       var fb=d.querySelector('.fb'); fb.className='fb'; fb.innerHTML='';
     });
     var v=document.getElementById('verdict'); var sub=v.querySelector('.verdict-sub'); if(sub)sub.remove();
+    closePractice();
     paintScore(); applyProfile(); renderRates(); renderDist();
     window.scrollTo({top:0,behavior:'auto'});
   });

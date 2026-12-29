@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日の挑戦 — 5問</title>
+<style>
+:root{--paper:#f7f4ec;--paper2:#efeadd;--ink:#17160f;--ink2:#403d33;--ink3:#6c675a;--rule:#d9d2bf;--accent:#b23a12;--card:#fbf9f2;--ok:#1f5a4a;--bad:#a02a1f}
+html[data-theme=dark]{--paper:#16150f;--paper2:#22201a;--ink:#f0ecdf;--ink2:#cfc9b8;--ink3:#a09a86;--rule:#3b372c;--accent:#e0703c;--card:#1c1a14;--ok:#7fb8a4;--bad:#e0703c}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans",sans-serif;font-size:15.5px;line-height:1.6}
+.wrap{max-width:680px;margin:0 auto;padding:26px 20px 70px}
+h1{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
+.lede{color:var(--ink3);font-size:13.5px;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink3);margin:0 0 16px;flex-wrap:wrap}
+.top a{color:var(--ink3)}
+.streak{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--ink3)}
+.card{border:1px solid var(--rule);background:var(--card);padding:16px 18px;margin:0 0 12px}
+.qt{font-size:17px;margin:0 0 10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font:inherit;text-align:left;padding:10px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+.opt:hover{border-color:var(--accent)}
+.opt.correct{border-color:var(--ok);color:var(--ok)}
+.opt.wrong{border-color:var(--bad);color:var(--bad)}
+.opt .mk{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);margin-right:7px}
+.fb{display:none;margin-top:10px;border-left:2px solid var(--rule);padding:6px 10px;font-size:13.5px;color:var(--ink2)}
+.fb.show{display:block}
+.fb.ok{border-left-color:var(--ok)}
+.fb.bad{border-left-color:var(--bad)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btnrow button,.btnrow a{font:inherit;font-size:13px;padding:8px 13px;border:1px solid var(--rule);background:transparent;color:var(--ink2);cursor:pointer;text-decoration:none;border-radius:2px}
+.btnrow button:hover,.btnrow a:hover{border-color:var(--accent);color:var(--accent)}
+.res{font-family:Georgia,"Nanum Myeongjo",serif;font-size:34px;color:var(--accent)}
+.small{font-size:12.5px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>今日の挑戦 — 5問</h1>
+<p class="lede">毎日5問が入れ替わる。1日1回、連続日数を伸ばす。</p>
+<div class="top"><a href="../">← クイズへ</a><span class="streak" id="streak"></span></div>
+<div class="card" id="card"></div>
+<div class="btnrow" id="row"></div>
+</div>
+<script>window.DQ={"ui": {"title": "今日の挑戦 — 5問", "lede": "毎日5問が入れ替わる。1日1回、連続日数を伸ばす。", "streak": "{n}日連続", "streakNone": "まだ記録なし", "doneToday": "今日は完了 — また明日", "score": "{c} / {t} 正解", "next": "次の問題 →", "result": "結果", "retry": "もう一度", "back": "← クイズへ", "q": "第{i}問 / {n}", "today": "今日", "best": "最高 {b}/5", "plays": "{p}日参加"}, "questions": [{"id": "q1", "q": "停電・断水・燃料不足が始まったとき、家族の基本状態は？", "opts": ["店に行って様子を見る", "自分の家にとどまる", "親戚の家へ移る", "車の中でニュースを大音量で見る"], "a": 1, "why": "停電・断水は家で耐える戦い。移動は例外だけ。（03節）"}, {"id": "q2", "q": "家を出る例外に当てはまらないのは？", "opts": ["室内の火事・煙", "ガス漏れの臭い", "ニュースの「ブラックアウト危険上昇」報道", "消防・警察・自治体の避難命令"], "a": 2, "why": "例外は火災・ガス漏れ・浸水・避難命令・救急の5つ。ニュース警報は黄色の準備段階。（03節）"}, {"id": "q3", "q": "外にいて、ニュース2件と現実の兆候（信号機の消灯）を見た。まず？", "opts": ["会社に戻る", "すぐ家へ帰り、途中で現金と水を一度に確保", "友達と1時間電話", "SNSに投稿して反応を見る"], "a": 1, "why": "兆候を見たら即帰宅。最後の買い物は現金から——カードが先に使えなくなる。（03節）"}, {"id": "q4", "q": "停電中のエレベーターは？", "opts": ["119を押せば安全なので乗る", "乗らずに階段を使う", "職員がいれば乗る", "降りるときだけ乗る"], "a": 1, "why": "停電中の閉じ込めを防ぐ。（04節）"}, {"id": "q5", "q": "停電直後の照明で最も安全なのは？", "opts": ["ろうそく", "LEDランタン・懐中電灯", "スマホのライトだけ", "ガスコンロの火"], "a": 1, "why": "ろうそくは停電時の火災第一位。スマホの電池は命綱なので節約する。（04・10節）"}, {"id": "q6", "q": "冷蔵庫の扉を閉めたまま食品が安全な時間は？", "opts": ["1時間", "4時間", "12時間", "24時間"], "a": 1, "why": "FDA・CDC基準で4時間。冷凍室は満杯48時間、半分24時間。（04節）"}, {"id": "q7", "q": "停電中、発電機の正しい使い方は？", "opts": ["ベランダに置いて扉を少し開ける", "屋外のみ、窓から3m以上離す", "台所で換気扇を回す", "浴室で換気扇を回す"], "a": 1, "why": "一酸化炭素は無臭で、眠っている間に命を奪う。室内・ベランダは禁止。（04・10節）"}, {"id": "q8", "q": "電気が戻ったときは？", "opts": ["そのまま", "テレビ・PC・浄水器のプラグを抜き、1〜2分後に差す", "全機器を同時に点ける", "冷蔵庫を開けて確認する"], "a": 1, "why": "復旧時の電圧サージで機器が壊れる。プラグを抜いておくのが予防。（04節）"}, {"id": "q9", "q": "停電が長引くとき、最初に点けるものは？", "opts": ["YouTube", "NHKラジオ第1（NHK AM）", "グループチャット", "ニュースアプリ"], "a": 1, "why": "ネットとアプリが先に止まり、ラジオが生き残る。NHKは災害対策基本法の指定公共機関で、緊急警報放送も担う。 (05節)"}, {"id": "q10", "q": "東京のNHKラジオ第1（NHK AM）の周波数は？", "opts": ["AM 594 kHz", "AM 666 kHz", "AM 729 kHz", "AM 828 kHz"], "a": 0, "why": "東京は AM 594 kHz。大阪 666、名古屋 729、札幌 567、福岡 612 kHz。NHK-FM は東京 82.5 MHz。 (05節)"}, {"id": "q11", "q": "非常用ラジオの基準で当てはまらないのは？", "opts": ["AM・FM両方受信できる", "手回し発電・太陽光充電ができる", "AA電池でも動く", "Bluetoothスピーカー機能が豊富であること"], "a": 3, "why": "核心はAM+FM、手回し/太陽光、乾電池対応。付加機能は基準ではない。（05節）"}, {"id": "q12", "q": "停電中の情報の正しい習慣は？", "opts": ["転送された連絡を全部信じる", "一日中最大音量でラジオを流す", "30分ごとに定時ニュースを短く聞き、政府・KBSなど2〜3の出所を確認する", "動画のスクショが一番速い"], "a": 2, "why": "電池と気力を節約し、二つ以上の出所で確認できた内容だけを行動の根拠にする。（05節）"}, {"id": "q13", "q": "1人1日の水の基準量は？", "opts": ["1L", "2L", "3.8L", "10L"], "a": 2, "why": "FEMA・Ready.gov：1ガロン＝3.8L。飲用・調理・簡単な衛生の合計。（06節）"}, {"id": "q14", "q": "4人家族が7日間もつ水は？", "opts": ["約40L", "約70L", "約106L（2Lボトル53本）", "約200L"], "a": 2, "why": "4名×3.8L×7日＝106.4L。06節の計算機で人数を変えて確認できる。（06節）"}, {"id": "q15", "q": "濁った水道水の正しい飲み方は？", "opts": ["そのまま飲む", "きれいな布でこし、1分以上完全に沸騰させる", "香り付き漂白剤を入れる", "凍らせて溶かす"], "a": 1, "why": "ローリングボイルで1分。沸かせないときは無香の5〜9%塩素漂白剤を3.8Lに8滴（濁りは16滴）。香り付き・洗剤は禁止。（06節）"}, {"id": "q16", "q": "7日分の食料のよい構成は？", "opts": ["調理用食材だけ", "すぐ食べるもの60%＋調理40%", "お菓子だけ", "冷凍食品だけ"], "a": 1, "why": "調理はガスと水が要る。2日目から減らして即食へ。1人1日2,000kcal。（06節）"}, {"id": "q17", "q": "ブレーキストーン — 段階の切り替えは何で判断する？", "opts": ["気分や勘", "ニュース2件＋現実の兆候1件など、あらかじめ決めた信号", "隣に合わせる", "119に聞く"], "a": 1, "why": "段階は感情ではなく信号。兆候を見たら8時間以内に実行。（07節）"}, {"id": "q18", "q": "「黄色（兆候）」段階で24時間以内にやることは？", "opts": ["引っ越し先を契約する", "水を2日分追加、現金引き出し、給油、モバイルバッテリーとラジオの電池を満充電、家族に共有", "すべての電源を切る", "子どもを学校から連れ戻して部屋に閉じ込める"], "a": 1, "why": "黄色の行動リスト。兆候段階は準備であり、恐慌ではない。（07節）"}, {"id": "q19", "q": "停電が3日以上続く「赤色」段階で正しいのは？", "opts": ["水を1人1日2Lで配給、調理は1日1回、移動禁止、家族は一部屋に集まる", "街に出て電気のあるカフェを探す", "冷蔵庫をよく開けて確認する", "水を節約して飲む量を減らす"], "a": 0, "why": "赤色の行動。飲用の水を減らすのは最も危険な節約。（07節）"}, {"id": "q20", "q": "「黒色（社会の混乱）」段階の正しい行動は？", "opts": ["外出禁止、戸締り、光と音を最小化、バッグをまとめ即避難準備", "街に出て情報収集", "全ての灯りをつけて目印にする", "警察の指示を無視して自分で動く"], "a": 0, "why": "黒色の行動。当局の指示だけに従い、家を守りつつバッグも用意する。（07節）"}, {"id": "q21", "q": "停電が始まったときの家族の確認ルールは？", "opts": ["1日3回決まった時刻（朝・午後・夜）に短いメッセージで確認", "できるだけずっと通話する", "必要時だけ連絡する", "SNSで位置を共有し続ける"], "a": 0, "why": "スマホの電池を節約。基本は午前9時・午後3時・夜9時。（04・08節）"}, {"id": "q22", "q": "停電初日（D+1）にすることは？", "opts": ["傷みやすい冷蔵庫の食品から調理して食べ、残りの水・食料を紙に記録する", "冷凍室を空にする", "食品を全部捨てる", "水を使い切る"], "a": 0, "why": "冷蔵庫の消費戦のあとに残量を記録。その記録が翌日の配給の基準になる。（08節）"}, {"id": "q23", "q": "家族の役割表にあるべきでないものは？", "opts": ["統括 — 段階判断、ラジオの要約", "水・食料 — 在庫確認と配給", "電力・照明 — モバイルバッテリーと電池", "SNS広報 — 状況を広く発信する"], "a": 3, "why": "役割は統括・水食料・電力照明・安全・子どもの5つ。対外発信は役割ではない。（08節）"}, {"id": "q24", "q": "この指針で家族に最初に教える言葉は？", "opts": ["「もうすぐ世の終わりだ」", "「私たちは家で耐える。水と食料は一週間分、次はラジオで見る」", "「非常食を全部食べる」", "「外に出て助けを探す」"], "a": 1, "why": "家族には恐怖ではなく、事実と手順を伝える。（03・08節）"}]};</script>
+<script>
+(function(){
+  var D=window.DQ, U=D.ui, Q=D.questions, N=5;
+  var card=document.getElementById('card'), row=document.getElementById('row'), streakEl=document.getElementById('streak');
+  function pad(n){return ('0'+n).slice(-2);}
+  function dsOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  var now=new Date(), today=dsOf(now), yd=dsOf(new Date(now.getTime()-86400000));
+  function hash(s){var h=2166136261; for(var i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0;}
+  function picks(){
+    var idx=Q.map(function(_,i){return i;});
+    var seed=hash(today);
+    for(var i=idx.length-1;i>0;i--){ seed=(seed*1664525+1013904223)>>>0; var j=seed%(i+1); var t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+    return idx.slice(0,N);
+  }
+  var list=picks(), cur=0, correct=0, locked=false;
+  function st(){try{return JSON.parse(localStorage.getItem('family-qa.daily'))||{};}catch(e){return {};}}
+  function paintTop(){
+    var s=st();
+    var t = s.last===today ? U.doneToday : (s.streak ? U.streak.replace('{n}',s.streak) : U.streakNone);
+    streakEl.textContent = t + ' · ' + U.best.replace('{b}', s.best||0) + ' · ' + U.plays.replace('{p}', s.plays||0);
+  }
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function showEnd(){
+    card.innerHTML='<div class="res">'+U.score.replace('{c}',correct).replace('{t}',N)+'</div><p class="small" style="margin:6px 0 0">'+esc(U.streak.replace('{n}', (st().streak||0))) + '</p>';
+    row.innerHTML='';
+    var b=document.createElement('button'); b.type='button'; b.textContent=U.retry; b.onclick=function(){init();};
+    var a=document.createElement('a'); a.href='../'; a.textContent=U.back;
+    row.appendChild(b); row.appendChild(a);
+    paintTop();
+  }
+  function finish(){
+    var s=st();
+    if(s.last!==today){
+      s.streak = (s.last===yd) ? (s.streak||0)+1 : 1;
+      s.last = today;
+      s.best = Math.max(s.best||0, correct);
+      s.plays = (s.plays||0)+1;
+      try{localStorage.setItem('family-qa.daily', JSON.stringify(s));}catch(e){}
+    }
+  }
+  function showQ(){
+    locked=false;
+    var q=Q[list[cur]];
+    card.innerHTML='<p class="small" style="margin:0 0 6px">'+esc(U.q.replace('{i}',cur+1).replace('{n}',N))+'</p>';
+    var qt=document.createElement('p'); qt.className='qt'; qt.textContent=q.q; card.appendChild(qt);
+    var box=document.createElement('div'); box.className='opts'; card.appendChild(box);
+    var fb=document.createElement('div'); fb.className='fb'; card.appendChild(fb);
+    q.opts.forEach(function(text,ix){
+      var b=document.createElement('button'); b.type='button'; b.className='opt';
+      b.innerHTML='<span class="mk">'+'ABCD'[ix]+'</span>'+esc(text);
+      b.onclick=function(){
+        if(locked) return; locked=true;
+        var ok=ix===q.a; if(ok) correct++;
+        box.querySelectorAll('.opt').forEach(function(o,k){ o.disabled=true; if(k===q.a) o.classList.add('correct'); });
+        if(!ok) b.classList.add('wrong');
+        fb.className='fb show '+(ok?'ok':'bad');
+        fb.textContent=(ok?'✓ ':'✗ ')+q.why;
+        row.innerHTML='';
+        var nb=document.createElement('button'); nb.type='button';
+        nb.textContent = (cur===N-1) ? U.result : U.next;
+        nb.onclick=function(){ if(cur===N-1){ finish(); showEnd(); } else { cur++; showQ(); row.innerHTML=''; } };
+        row.appendChild(nb);
+      };
+      box.appendChild(b);
+    });
+    row.innerHTML='';
+  }
+  function init(){ cur=0; correct=0; showQ(); paintTop(); }
+  init();
+})();
+</script>
+</body>
+</html>

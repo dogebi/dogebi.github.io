@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily challenge — 5 questions</title>
+<style>
+:root{--paper:#f7f4ec;--paper2:#efeadd;--ink:#17160f;--ink2:#403d33;--ink3:#6c675a;--rule:#d9d2bf;--accent:#b23a12;--card:#fbf9f2;--ok:#1f5a4a;--bad:#a02a1f}
+html[data-theme=dark]{--paper:#16150f;--paper2:#22201a;--ink:#f0ecdf;--ink2:#cfc9b8;--ink3:#a09a86;--rule:#3b372c;--accent:#e0703c;--card:#1c1a14;--ok:#7fb8a4;--bad:#e0703c}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans",sans-serif;font-size:15.5px;line-height:1.6}
+.wrap{max-width:680px;margin:0 auto;padding:26px 20px 70px}
+h1{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
+.lede{color:var(--ink3);font-size:13.5px;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink3);margin:0 0 16px;flex-wrap:wrap}
+.top a{color:var(--ink3)}
+.streak{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--ink3)}
+.card{border:1px solid var(--rule);background:var(--card);padding:16px 18px;margin:0 0 12px}
+.qt{font-size:17px;margin:0 0 10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font:inherit;text-align:left;padding:10px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+.opt:hover{border-color:var(--accent)}
+.opt.correct{border-color:var(--ok);color:var(--ok)}
+.opt.wrong{border-color:var(--bad);color:var(--bad)}
+.opt .mk{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);margin-right:7px}
+.fb{display:none;margin-top:10px;border-left:2px solid var(--rule);padding:6px 10px;font-size:13.5px;color:var(--ink2)}
+.fb.show{display:block}
+.fb.ok{border-left-color:var(--ok)}
+.fb.bad{border-left-color:var(--bad)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btnrow button,.btnrow a{font:inherit;font-size:13px;padding:8px 13px;border:1px solid var(--rule);background:transparent;color:var(--ink2);cursor:pointer;text-decoration:none;border-radius:2px}
+.btnrow button:hover,.btnrow a:hover{border-color:var(--accent);color:var(--accent)}
+.res{font-family:Georgia,"Nanum Myeongjo",serif;font-size:34px;color:var(--accent)}
+.small{font-size:12.5px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily challenge — 5 questions</h1>
+<p class="lede">Five questions change every day. One run a day builds your streak.</p>
+<div class="top"><a href="../">← Back to quiz</a><span class="streak" id="streak"></span></div>
+<div class="card" id="card"></div>
+<div class="btnrow" id="row"></div>
+</div>
+<script>window.DQ={"ui": {"title": "Daily challenge — 5 questions", "lede": "Five questions change every day. One run a day builds your streak.", "streak": "{n}-day streak", "streakNone": "No streak yet", "doneToday": "Done today — back tomorrow", "score": "{c} / {t} correct", "next": "Next →", "result": "Result", "retry": "Try again", "back": "← Back to quiz", "q": "Question {i} / {n}", "today": "Today", "best": "Best {b}/5", "plays": "{p} days played"}, "questions": [{"id": "q1", "q": "When an outage, water cut or fuel shortage begins, what is the family's default state?", "opts": ["Go to the store to see what is happening", "Stay in your own home", "Move to a relative's house", "Watch the news loudly in the car"], "a": 1, "why": "An outage is fought at home; movement is the exception only. (Section 03)"}, {"id": "q2", "q": "Which of these is NOT one of the exceptions for leaving home?", "opts": ["Fire or smoke inside", "A gas leak smell", "A news report of rising blackout risk", "An evacuation order from authorities"], "a": 2, "why": "The five exceptions are fire, gas leak, flooding, an evacuation order and a medical emergency. A news alert means stage Yellow — stay and prepare. (Section 03)"}, {"id": "q3", "q": "You are outside and see two news alerts plus a real-world sign such as dead traffic lights. First move?", "opts": ["Go back to the office", "Head home at once; grab cash and water in one stop on the way", "Call a friend for an hour", "Post it online and watch reactions"], "a": 1, "why": "Signs mean go home now. Spend cash first for the last purchase — cards fail first. (Section 03)"}, {"id": "q4", "q": "What about the elevator during an outage?", "opts": ["Take it — 911 will come", "Do not take it; use the stairs", "Fine if building staff are there", "Only when going down"], "a": 1, "why": "Prevent being trapped when the grid is down. (Section 04)"}, {"id": "q5", "q": "What is the safest light right after the power drops?", "opts": ["A candle", "An LED lantern or flashlight", "The phone flashlight only", "A gas stove flame"], "a": 1, "why": "Candles are the top fire cause in outages; the phone battery is your lifeline and must be saved. (Sections 04, 10)"}, {"id": "q6", "q": "How long does food stay safe in a closed refrigerator?", "opts": ["1 hour", "4 hours", "12 hours", "24 hours"], "a": 1, "why": "FDA/CDC says 4 hours. A full freezer holds 48 hours, a half-full one 24. (Section 04)"}, {"id": "q7", "q": "What is the right way to run a generator during an outage?", "opts": ["On the balcony, door left ajar", "Outdoors only, at least 3 m from windows", "In the kitchen with the hood on", "In the bathroom with the fan on"], "a": 1, "why": "Carbon monoxide is odourless and kills in sleep. Never indoors or on an apartment balcony. (Sections 04, 10)"}, {"id": "q8", "q": "What do you do when the power returns?", "opts": ["Leave everything as it is", "Plug TV, PC and water purifier out, then back in 1–2 minutes later", "Switch everything on at once", "Open the fridge to check it"], "a": 1, "why": "Return voltage surges can kill electronics. Unplugging is the prevention. (Section 04)"}, {"id": "q9", "q": "With a long outage, what do you switch on first?", "opts": ["YouTube", "NOAA Weather Radio (US) / BBC Radio 4 (UK)", "The group chat", "A news app"], "a": 1, "why": "Internet and apps die first; the radio survives. In the US, NOAA Weather Radio is the all-hazards network; in the UK, BBC Radio 4 carries emergency bulletins. (Section 05)"}, {"id": "q10", "q": "In the United States, which band carries NOAA Weather Radio all-hazards broadcasts?", "opts": ["162.400–162.550 MHz (7 channels)", "AM 594 kHz", "LW 198 kHz", "FM 88–108 MHz"], "a": 0, "why": "NOAA Weather Radio broadcasts between 162.400 and 162.550 MHz. In the UK, BBC Radio 4 longwave is 198 kHz. (Section 05)"}, {"id": "q11", "q": "Which is NOT a criterion for an emergency radio?", "opts": ["Receives both AM and FM", "Hand crank and solar charging", "Runs on AA batteries", "Needs rich Bluetooth speaker features"], "a": 3, "why": "The list is AM+FM, crank/solar charging and battery backup. Extras are not criteria. (Section 05)"}, {"id": "q12", "q": "What is the right information habit during an outage?", "opts": ["Trust every forwarded chat message", "Keep the radio at full volume all day", "Listen briefly to hourly news every 30 minutes and check two or three sources such as the government and KBS", "Video screenshots are fastest"], "a": 2, "why": "Save battery and nerves; act only on what two or more sources confirm. (Section 05)"}, {"id": "q13", "q": "What is the water standard per person per day?", "opts": ["1 L", "2 L", "3.8 L", "10 L"], "a": 2, "why": "FEMA/Ready.gov: one gallon = 3.8 L for drinking, cooking and basic hygiene together. (Section 06)"}, {"id": "q14", "q": "How much water does a family of four need for seven days?", "opts": ["About 40 L", "About 70 L", "About 106 L (53 two-litre bottles)", "About 200 L"], "a": 2, "why": "4 × 3.8 L × 7 days = 106.4 L. The calculator in section 06 recomputes it for your household. (Section 06)"}, {"id": "q15", "q": "What is the right way to make cloudy tap water safe?", "opts": ["Drink it as it is", "Filter through a clean cloth, then bring to a rolling boil for a full minute", "Add scented bleach", "Freeze it and thaw"], "a": 1, "why": "Rolling boil for one minute. If you cannot boil: 8 drops of unscented 5–9% bleach per 3.8 L (16 drops if cloudy). Never scented, never detergent. (Section 06)"}, {"id": "q16", "q": "What is a good composition for seven days of food?", "opts": ["Cooking ingredients only", "60% ready-to-eat + 40% to cook", "Candy and sweets only", "Frozen food only"], "a": 1, "why": "Cooking needs gas and water. Cut cooking from day two and switch to ready-to-eat. 2,000 kcal per person per day. (Section 06)"}, {"id": "q17", "q": "Braking stone — what decides a stage change?", "opts": ["Mood and feeling", "Pre-set signals such as two news items plus one real-world sign", "Follow the neighbours", "Call 911 and ask"], "a": 1, "why": "Stages follow signals, not feelings. Act within eight hours of seeing them. (Section 07)"}, {"id": "q18", "q": "What happens within 24 hours at Yellow (signs)?", "opts": ["Sign a lease on a new home", "Add two days of water, withdraw cash, fill the car, charge power banks and radio batteries, tell the family", "Cut all electrical power", "Pull the children out of school and lock them in a room"], "a": 1, "why": "The Yellow list. ‘Signs’ is a preparation stage, not a panic stage. (Section 07)"}, {"id": "q19", "q": "At Red (an outage lasting three days or more), which is right?", "opts": ["Ration water at 2 L per person per day, cook once a day, no travel, gather the family in one room", "Go downtown looking for a café with power", "Open the fridge often to check the food", "Drink less water to make it last"], "a": 0, "why": "Red actions. Cutting drinking water is the most dangerous form of saving. (Section 07)"}, {"id": "q20", "q": "At Black (civil unrest), which is right?", "opts": ["No going out, lock doors, minimise light and noise, keep a packed bag ready to leave at once", "Go out to gather information", "Keep all the lights on to mark the house", "Ignore police instructions and act on your own judgement"], "a": 0, "why": "Black actions. Follow only the authorities; hold the house but keep a bag ready. (Section 07)"}, {"id": "q21", "q": "What is the family check-in rule when the outage starts?", "opts": ["Three set times a day (morning, afternoon, night), confirmed by a short text", "Stay on a call as much as possible", "Contact only if something comes up", "Share the location on social media continuously"], "a": 0, "why": "Save the phone battery. Default times: 9 am, 3 pm and 9 pm. (Sections 04, 08)"}, {"id": "q22", "q": "What do you do on day one (D+1) of an outage?", "opts": ["Cook and eat the perishables from the fridge first; write down the water and food that remain", "Empty the freezer", "Throw all the food away", "Use up the water"], "a": 0, "why": "The fridge burn-down, then record what is left — that record becomes tomorrow's ration basis. (Section 08)"}, {"id": "q23", "q": "Which role does NOT belong on the family role sheet?", "opts": ["Lead — judges the stage, keeps the radio notes", "Water and food — stock count and ration", "Power and light — power banks and batteries", "Social media PR — broadcast the situation widely"], "a": 3, "why": "The five roles are lead, water/food, power/light, safety and children. Public posting is not one of them. (Section 08)"}, {"id": "q24", "q": "Which sentence do you teach the family first?", "opts": ["“The end is near”", "“We hold out at home. Water and food last a week, and the radio tells us what is next”", "“Eat all the emergency food now”", "“Go outside and find help”"], "a": 1, "why": "Give the family facts and procedure, not fear. (Sections 03, 08)"}]};</script>
+<script>
+(function(){
+  var D=window.DQ, U=D.ui, Q=D.questions, N=5;
+  var card=document.getElementById('card'), row=document.getElementById('row'), streakEl=document.getElementById('streak');
+  function pad(n){return ('0'+n).slice(-2);}
+  function dsOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  var now=new Date(), today=dsOf(now), yd=dsOf(new Date(now.getTime()-86400000));
+  function hash(s){var h=2166136261; for(var i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0;}
+  function picks(){
+    var idx=Q.map(function(_,i){return i;});
+    var seed=hash(today);
+    for(var i=idx.length-1;i>0;i--){ seed=(seed*1664525+1013904223)>>>0; var j=seed%(i+1); var t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+    return idx.slice(0,N);
+  }
+  var list=picks(), cur=0, correct=0, locked=false;
+  function st(){try{return JSON.parse(localStorage.getItem('family-qa.daily'))||{};}catch(e){return {};}}
+  function paintTop(){
+    var s=st();
+    var t = s.last===today ? U.doneToday : (s.streak ? U.streak.replace('{n}',s.streak) : U.streakNone);
+    streakEl.textContent = t + ' · ' + U.best.replace('{b}', s.best||0) + ' · ' + U.plays.replace('{p}', s.plays||0);
+  }
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function showEnd(){
+    card.innerHTML='<div class="res">'+U.score.replace('{c}',correct).replace('{t}',N)+'</div><p class="small" style="margin:6px 0 0">'+esc(U.streak.replace('{n}', (st().streak||0))) + '</p>';
+    row.innerHTML='';
+    var b=document.createElement('button'); b.type='button'; b.textContent=U.retry; b.onclick=function(){init();};
+    var a=document.createElement('a'); a.href='../'; a.textContent=U.back;
+    row.appendChild(b); row.appendChild(a);
+    paintTop();
+  }
+  function finish(){
+    var s=st();
+    if(s.last!==today){
+      s.streak = (s.last===yd) ? (s.streak||0)+1 : 1;
+      s.last = today;
+      s.best = Math.max(s.best||0, correct);
+      s.plays = (s.plays||0)+1;
+      try{localStorage.setItem('family-qa.daily', JSON.stringify(s));}catch(e){}
+    }
+  }
+  function showQ(){
+    locked=false;
+    var q=Q[list[cur]];
+    card.innerHTML='<p class="small" style="margin:0 0 6px">'+esc(U.q.replace('{i}',cur+1).replace('{n}',N))+'</p>';
+    var qt=document.createElement('p'); qt.className='qt'; qt.textContent=q.q; card.appendChild(qt);
+    var box=document.createElement('div'); box.className='opts'; card.appendChild(box);
+    var fb=document.createElement('div'); fb.className='fb'; card.appendChild(fb);
+    q.opts.forEach(function(text,ix){
+      var b=document.createElement('button'); b.type='button'; b.className='opt';
+      b.innerHTML='<span class="mk">'+'ABCD'[ix]+'</span>'+esc(text);
+      b.onclick=function(){
+        if(locked) return; locked=true;
+        var ok=ix===q.a; if(ok) correct++;
+        box.querySelectorAll('.opt').forEach(function(o,k){ o.disabled=true; if(k===q.a) o.classList.add('correct'); });
+        if(!ok) b.classList.add('wrong');
+        fb.className='fb show '+(ok?'ok':'bad');
+        fb.textContent=(ok?'✓ ':'✗ ')+q.why;
+        row.innerHTML='';
+        var nb=document.createElement('button'); nb.type='button';
+        nb.textContent = (cur===N-1) ? U.result : U.next;
+        nb.onclick=function(){ if(cur===N-1){ finish(); showEnd(); } else { cur++; showQ(); row.innerHTML=''; } };
+        row.appendChild(nb);
+      };
+      box.appendChild(b);
+    });
+    row.innerHTML='';
+  }
+  function init(){ cur=0; correct=0; showQ(); paintTop(); }
+  init();
+})();
+</script>
+</body>
+</html>

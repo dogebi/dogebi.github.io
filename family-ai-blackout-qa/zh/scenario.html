@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>停电后的前5分钟 — 情景测验</title>
+<style>
+:root{--paper:#f7f4ec;--paper2:#efeadd;--ink:#17160f;--ink2:#403d33;--ink3:#6c675a;--rule:#d9d2bf;--accent:#b23a12;--accent2:#1f5a4a;--card:#fbf9f2;--ok:#1f5a4a;--bad:#a02a1f}
+html[data-theme=dark]{--paper:#16150f;--paper2:#22201a;--ink:#f0ecdf;--ink2:#cfc9b8;--ink3:#a09a86;--rule:#3b372c;--accent:#e0703c;--accent2:#7fb8a4;--card:#1c1a14;--ok:#7fb8a4;--bad:#e0703c}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans",sans-serif;font-size:16px;line-height:1.65;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:26px 20px 70px}
+h1{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:27px;letter-spacing:-.02em;margin:0 0 4px}
+.lede{color:var(--ink3);font-size:14px;margin:0 0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--ink3);margin:0 0 18px}
+.top a{color:var(--ink3)}
+.scene{border:1px solid var(--rule);background:var(--card);padding:18px 20px;margin:0 0 14px;min-height:120px}
+.scene .txt{margin:0;font-size:17px}
+.scene .endtitle{font-family:Georgia,"Nanum Myeongjo",serif;font-size:22px;margin:0 0 6px}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices button{font:inherit;text-align:left;padding:11px 14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;border-radius:2px}
+.choices button:hover{border-color:var(--accent);color:var(--accent)}
+.choices button .mk{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);margin-right:8px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btnrow button,.btnrow a{font:inherit;font-size:13px;padding:8px 13px;border:1px solid var(--rule);background:transparent;color:var(--ink2);cursor:pointer;text-decoration:none;border-radius:2px}
+.btnrow a:hover,.btnrow button:hover{border-color:var(--accent);color:var(--accent)}
+.found{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>停电后的前5分钟 — 情景测验</h1>
+<p class="lede">从灯灭的那一刻起的五分钟。不同的选择通向不同的结局。</p>
+<div class="top"><a href="../">← 返回测验</a><span class="found" id="found"></span></div>
+<div class="scene" id="scene"></div>
+<div class="choices" id="choices"></div>
+<div class="btnrow" id="row"></div>
+</div>
+<script>window.SCEN={"nodes": {"start": {"t": "15:02。日光灯闪了两下就灭了。邻居家也黑了。手机电量 43%。你最先做什么？", "c": [["打开冰箱看看里面", "fridge"], ["去找手电筒", "light"], ["坐电梯下楼看看情况", "elevator"], ["在家人群里发『停电了？』", "chat"]]}, "fridge": {"t": "冰箱门一开，冷气跑出来，里面几乎看不清。赶紧把门关上。", "c": [["去找手电筒", "light"], ["坐电梯下楼", "elevator"]]}, "elevator": {"end": "elevator", "title": "🛗 被困结局", "t": "电梯门关上没多久就停住了，灯也灭了。停电时电梯是陷阱——只能走楼梯。"}, "chat": {"t": "群里回『我们这也停了』。你的手机电量降到 41%。", "c": [["找手电筒", "light"], ["上网搜新闻", "search"]]}, "search": {"t": "没有数据，网页打不开，电量只剩 38%。消息要靠收音机。", "c": [["打开手摇收音机", "radio"]]}, "light": {"t": "客厅抽屉里找到手电筒和备用电池。WiFi 也断了。下一步？", "c": [["打开手摇收音机", "radio"], ["试试电视", "tv"], ["找蜡烛", "candle"]]}, "tv": {"t": "电视当然开不了。两分钟白白过去。", "c": [["打开收音机", "radio"]]}, "candle": {"t": "蜡烛容易倒，孩子一碰就危险。指南里用 LED 灯。", "c": [["打开灯和收音机", "radio"]]}, "radio": {"t": "收音机里传来消息（中国之声，北京 FM 106.1 / AM 639）：『线路检修，预计3~4小时恢复。』现在？", "c": [["把手机接上充电宝并省电", "phone"], ["一直给家人打电话", "call"], ["把 2 升水放到固定位置", "water"]]}, "call": {"t": "电话打不通，电量只剩 33%。三条短信比电话更容易送到。", "c": [["接上充电宝", "phone"]]}, "phone": {"t": "已接上充电宝。给家人发了三条『在家等着』。冰箱一直关着。现在？", "c": [["再确认水和手电筒的位置", "water"], ["出门看看情况", "risky"]]}, "water": {"t": "水、手电、收音机、充电宝都在原位。家人回来你能原样讲清楚。", "c": [["做一遍指南第09节准备自检", "end_ready"], ["关灯安静等待", "end_ready"]]}, "risky": {"end": "risky", "title": "🚶 危险结局", "t": "出门让家里留下了空档。停电时守在家里——听收音机，8 小时内再行动。"}, "end_ready": {"end": "ready", "title": "🕯 满分结局", "t": "停电的头五分钟你完全按指南做了。家人回来你能讲给他们听。"}}, "found": "已发现结局 {n}/3", "restart": "重新开始", "back": "← 返回测验"};</script>
+<script>
+(function(){
+  var S=window.SCEN, KEY='family-qa.scenario.endings';
+  var scene=document.getElementById('scene'), choices=document.getElementById('choices'), row=document.getElementById('row'), found=document.getElementById('found');
+  function seen(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return [];}}
+  function mark(k){var a=seen(); if(a.indexOf(k)<0){a.push(k); try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}} }
+  function paintFound(){found.textContent=S.found.replace('{n}', seen().length);}
+  function show(id){
+    var n=S.nodes[id]; if(!n) return;
+    scene.innerHTML='';
+    choices.innerHTML=''; row.innerHTML='';
+    if(n.end){
+      mark(n.end);
+      var h=document.createElement('p'); h.className='endtitle'; h.textContent=n.title; scene.appendChild(h);
+      var t=document.createElement('p'); t.className='txt'; t.textContent=n.t; scene.appendChild(t);
+      var b1=document.createElement('button'); b1.type='button'; b1.textContent=S.restart; b1.onclick=function(){show('start');};
+      var a1=document.createElement('a'); a1.href='../'; a1.textContent=S.back;
+      row.appendChild(b1); row.appendChild(a1);
+    } else {
+      var p=document.createElement('p'); p.className='txt'; p.textContent=n.t; scene.appendChild(p);
+      n.c.forEach(function(c,ix){
+        var b=document.createElement('button'); b.type='button';
+        b.innerHTML='<span class="mk">'+String.fromCharCode(65+ix)+'</span>'+c[0].replace(/[<>&]/g,function(x){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[x];});
+        b.onclick=function(){show(c[1]);};
+        choices.appendChild(b);
+      });
+    }
+    paintFound();
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  show('start');
+})();
+</script>
+</body>
+</html>

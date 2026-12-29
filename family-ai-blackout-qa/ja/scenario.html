@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>停電の最初の5分 — シナリオ</title>
+<style>
+:root{--paper:#f7f4ec;--paper2:#efeadd;--ink:#17160f;--ink2:#403d33;--ink3:#6c675a;--rule:#d9d2bf;--accent:#b23a12;--accent2:#1f5a4a;--card:#fbf9f2;--ok:#1f5a4a;--bad:#a02a1f}
+html[data-theme=dark]{--paper:#16150f;--paper2:#22201a;--ink:#f0ecdf;--ink2:#cfc9b8;--ink3:#a09a86;--rule:#3b372c;--accent:#e0703c;--accent2:#7fb8a4;--card:#1c1a14;--ok:#7fb8a4;--bad:#e0703c}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans",sans-serif;font-size:16px;line-height:1.65;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:26px 20px 70px}
+h1{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:27px;letter-spacing:-.02em;margin:0 0 4px}
+.lede{color:var(--ink3);font-size:14px;margin:0 0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--ink3);margin:0 0 18px}
+.top a{color:var(--ink3)}
+.scene{border:1px solid var(--rule);background:var(--card);padding:18px 20px;margin:0 0 14px;min-height:120px}
+.scene .txt{margin:0;font-size:17px}
+.scene .endtitle{font-family:Georgia,"Nanum Myeongjo",serif;font-size:22px;margin:0 0 6px}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices button{font:inherit;text-align:left;padding:11px 14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;border-radius:2px}
+.choices button:hover{border-color:var(--accent);color:var(--accent)}
+.choices button .mk{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);margin-right:8px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btnrow button,.btnrow a{font:inherit;font-size:13px;padding:8px 13px;border:1px solid var(--rule);background:transparent;color:var(--ink2);cursor:pointer;text-decoration:none;border-radius:2px}
+.btnrow a:hover,.btnrow button:hover{border-color:var(--accent);color:var(--accent)}
+.found{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>停電の最初の5分 — シナリオ</h1>
+<p class="lede">明かりが消えた瞬間からの5分間。選択で結末が変わる。</p>
+<div class="top"><a href="../">← クイズへ</a><span class="found" id="found"></span></div>
+<div class="scene" id="scene"></div>
+<div class="choices" id="choices"></div>
+<div class="btnrow" id="row"></div>
+</div>
+<script>window.SCEN={"nodes": {"start": {"t": "15:02。蛍光灯が2回まばたいて消える。隣の家も暗い。スマホは43%。最初に何をする？", "c": [["冷蔵庫を開けて中を見る", "fridge"], ["懐中電灯を探しに行く", "light"], ["エレベーターで外を見に行く", "elevator"], ["家族LINEに『停電？』と送る", "chat"]]}, "fridge": {"t": "冷蔵庫を開けると冷気が抜けていき、中もよく見えない。急いで閉める。", "c": [["懐中電灯を探しに行く", "light"], ["エレベーターで下りる", "elevator"]]}, "elevator": {"end": "elevator", "title": "🛗 閉じ込め結末", "t": "ドアが閉まり、しばらくして止まった。かご内の明かりも消えている。停電中のエレベーターは罠——階段だけを使う。"}, "chat": {"t": "グループに『こちらも停電』と返信が来た。スマホは41%に減った。", "c": [["懐中電灯を探す", "light"], ["ニュースを検索する", "search"]]}, "search": {"t": "データがつながらない。電池だけ38%に減った。情報はラジオがくれる。", "c": [["手回しラジオをつける", "radio"]]}, "light": {"t": "リビングの引き出しに懐中電灯と予備電池。WiFiも切れた。次は？", "c": [["手回しラジオをつける", "radio"], ["テレビをつけてみる", "tv"], ["ろうそくを探す", "candle"]]}, "tv": {"t": "テレビがつくはずもない。2分が消えた。", "c": [["ラジオをつける", "radio"]]}, "candle": {"t": "ろうそくは倒れやすく、子どもの手が届く。指針はLEDランタンを使う。", "c": [["ランタンをつけてラジオをつける", "radio"]]}, "radio": {"t": "ラジオ（NHKラジオ第1 東京 AM594kHz）から『系統点検、復旧は3〜4時間の見込み』。次は？", "c": [["スマホをモバイルバッテリーにつなぎ省電力に", "phone"], ["家族に電話をかけ続ける", "call"], ["水2Lを決めた場所に置く", "water"]]}, "call": {"t": "電話はつながらず、電池だけ33%に減った。SMS3通のほうが届く。", "c": [["モバイルバッテリーをつなぐ", "phone"]]}, "phone": {"t": "バッテリー接続。家族に『家で待機』を3通。冷蔵庫は閉めたままだ。次は？", "c": [["水と懐中電灯の場所を確認する", "water"], ["外に出て状況を見る", "risky"]]}, "water": {"t": "水・懐中電灯・ラジオ・バッテリーが定位置にある。家族が帰ったらそのまま説明できる。", "c": [["指針09節の準備点検をする", "end_ready"], ["明かりを消して静かに待つ", "end_ready"]]}, "risky": {"end": "risky", "title": "🚶 危険結末", "t": "外に出たせいで家に隙ができた。停電のときは家で持ちこたえる——ラジオで聞き、8時間以内に動く。"}, "end_ready": {"end": "ready", "title": "🕯 満点結末", "t": "停電最初の5分を指針どおりに過ごした。家族にそのまま説明できる。"}}, "found": "見つけた結末 {n}/3", "restart": "最初から", "back": "← クイズへ"};</script>
+<script>
+(function(){
+  var S=window.SCEN, KEY='family-qa.scenario.endings';
+  var scene=document.getElementById('scene'), choices=document.getElementById('choices'), row=document.getElementById('row'), found=document.getElementById('found');
+  function seen(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return [];}}
+  function mark(k){var a=seen(); if(a.indexOf(k)<0){a.push(k); try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}} }
+  function paintFound(){found.textContent=S.found.replace('{n}', seen().length);}
+  function show(id){
+    var n=S.nodes[id]; if(!n) return;
+    scene.innerHTML='';
+    choices.innerHTML=''; row.innerHTML='';
+    if(n.end){
+      mark(n.end);
+      var h=document.createElement('p'); h.className='endtitle'; h.textContent=n.title; scene.appendChild(h);
+      var t=document.createElement('p'); t.className='txt'; t.textContent=n.t; scene.appendChild(t);
+      var b1=document.createElement('button'); b1.type='button'; b1.textContent=S.restart; b1.onclick=function(){show('start');};
+      var a1=document.createElement('a'); a1.href='../'; a1.textContent=S.back;
+      row.appendChild(b1); row.appendChild(a1);
+    } else {
+      var p=document.createElement('p'); p.className='txt'; p.textContent=n.t; scene.appendChild(p);
+      n.c.forEach(function(c,ix){
+        var b=document.createElement('button'); b.type='button';
+        b.innerHTML='<span class="mk">'+String.fromCharCode(65+ix)+'</span>'+c[0].replace(/[<>&]/g,function(x){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[x];});
+        b.onclick=function(){show(c[1]);};
+        choices.appendChild(b);
+      });
+    }
+    paintFound();
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  show('start');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정전 첫 5분 — 시나리오</title>
+<style>
+:root{--paper:#f7f4ec;--paper2:#efeadd;--ink:#17160f;--ink2:#403d33;--ink3:#6c675a;--rule:#d9d2bf;--accent:#b23a12;--accent2:#1f5a4a;--card:#fbf9f2;--ok:#1f5a4a;--bad:#a02a1f}
+html[data-theme=dark]{--paper:#16150f;--paper2:#22201a;--ink:#f0ecdf;--ink2:#cfc9b8;--ink3:#a09a86;--rule:#3b372c;--accent:#e0703c;--accent2:#7fb8a4;--card:#1c1a14;--ok:#7fb8a4;--bad:#e0703c}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans",sans-serif;font-size:16px;line-height:1.65;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:26px 20px 70px}
+h1{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:27px;letter-spacing:-.02em;margin:0 0 4px}
+.lede{color:var(--ink3);font-size:14px;margin:0 0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--ink3);margin:0 0 18px}
+.top a{color:var(--ink3)}
+.scene{border:1px solid var(--rule);background:var(--card);padding:18px 20px;margin:0 0 14px;min-height:120px}
+.scene .txt{margin:0;font-size:17px}
+.scene .endtitle{font-family:Georgia,"Nanum Myeongjo",serif;font-size:22px;margin:0 0 6px}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices button{font:inherit;text-align:left;padding:11px 14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;border-radius:2px}
+.choices button:hover{border-color:var(--accent);color:var(--accent)}
+.choices button .mk{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);margin-right:8px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btnrow button,.btnrow a{font:inherit;font-size:13px;padding:8px 13px;border:1px solid var(--rule);background:transparent;color:var(--ink2);cursor:pointer;text-decoration:none;border-radius:2px}
+.btnrow a:hover,.btnrow button:hover{border-color:var(--accent);color:var(--accent)}
+.found{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>정전 첫 5분 — 시나리오</h1>
+<p class="lede">정전이 시작된 순간부터 첫 5분. 선택에 따라 엔딩이 갈린다.</p>
+<div class="top"><a href="./">← 퀴즈로</a><span class="found" id="found"></span></div>
+<div class="scene" id="scene"></div>
+<div class="choices" id="choices"></div>
+<div class="btnrow" id="row"></div>
+</div>
+<script>window.SCEN={"nodes": {"start": {"t": "15:02. 형광등이 두 번 깜빡이고 꺼진다. 이웃집도 어두워졌다. 휴대폰 배터리 43%. 가장 먼저 무엇을 하는가?", "c": [["냉장고를 열어 안을 확인한다", "fridge"], ["손전등을 찾으러 간다", "light"], ["승강기를 타고 밖을 확인한다", "elevator"], ["가족 단톡방에 '정전?' 문자를 보낸다", "chat"]]}, "fridge": {"t": "냉장고 문을 열자 찬 공기가 빠져나간다. 내용물이 잘 보이지도 않는다. 서둘러 문을 닫는다.", "c": [["손전등을 찾으러 간다", "light"], ["승강기로 내려간다", "elevator"]]}, "elevator": {"end": "elevator", "title": "🛗 갇힘 엔딩", "t": "승강기 문이 닫히고 잠시 후 멈춘다. 내부 조명도 꺼졌다. 정전 중 승강기는 함정이다. 계단만 이용한다."}, "chat": {"t": "단톡방에 '여기도 나갔다'는 답이 온다. 폰 배터리가 41%로 줄었다.", "c": [["손전등을 찾는다", "light"], ["뉴스를 검색한다", "search"]]}, "search": {"t": "데이터가 터지지 않는다. 배터리만 38%로 줄었다. 소식은 라디오가 준다.", "c": [["수동충전 라디오를 켠다", "radio"]]}, "light": {"t": "거실 서랍에서 손전등과 여분 건전지를 찾았다. WiFi도 꺼졌다. 다음은?", "c": [["수동충전 라디오를 켠다", "radio"], ["TV를 켜본다", "tv"], ["촛불을 찾는다", "candle"]]}, "tv": {"t": "TV는 당연히 켜지지 않는다. 2분이 그냥 지났다.", "c": [["라디오를 켠다", "radio"]]}, "candle": {"t": "촛불은 불이 옮기기 쉽고, 아이 손이 닿으면 위험하다. 지침서는 LED 랜턴을 쓴다.", "c": [["랜턴을 켜고 라디오를 켠다", "radio"]]}, "radio": {"t": "KBS 1라디오(서울 FM 97.3 / AM 711)에서 소식. '계통 점검, 복구 예상 3~4시간.' 이제?", "c": [["폰을 파워뱅크에 연결하고 절전 모드", "phone"], ["가족에게 계속 전화한다", "call"], ["물 2L를 정해 둔 자리에 둔다", "water"]]}, "call": {"t": "전화는 연결되지 않고 배터리만 33%로 줄었다. 문자 3통이 더 빠르다.", "c": [["파워뱅크를 연결한다", "phone"]]}, "phone": {"t": "파워뱅크에 연결. 가족에게 '집에서 대기' 문자 3통. 냉장고는 닫힌 채다. 이제?", "c": [["물·손전등 위치를 다시 확인한다", "water"], ["밖으로 나가 상황을 본다", "risky"]]}, "water": {"t": "물·손전등·라디오·파워뱅크가 모두 제자리에 있다. 가족이 돌아오면 그대로 설명할 수 있다.", "c": [["지침서 09절 준비 점검을 해본다", "end_ready"], ["불 끄고 조용히 기다린다", "end_ready"]]}, "risky": {"end": "risky", "title": "🚶 위험 엔딩", "t": "밖으로 나가 순찰에 빈틈이 생겼다. 정전 때는 집에서 버틴다 — 라디오로 소식을 듣고 8시간 안에 움직인다."}, "end_ready": {"end": "ready", "title": "🕯 만전 엔딩", "t": "정전의 첫 5분을 지침서대로 보냈다. 가족에게 그대로 설명할 수 있다."}}, "found": "발견한 엔딩 {n}/3", "restart": "처음부터", "back": "← 퀴즈로"};</script>
+<script>
+(function(){
+  var S=window.SCEN, KEY='family-qa.scenario.endings';
+  var scene=document.getElementById('scene'), choices=document.getElementById('choices'), row=document.getElementById('row'), found=document.getElementById('found');
+  function seen(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return [];}}
+  function mark(k){var a=seen(); if(a.indexOf(k)<0){a.push(k); try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}} }
+  function paintFound(){found.textContent=S.found.replace('{n}', seen().length);}
+  function show(id){
+    var n=S.nodes[id]; if(!n) return;
+    scene.innerHTML='';
+    choices.innerHTML=''; row.innerHTML='';
+    if(n.end){
+      mark(n.end);
+      var h=document.createElement('p'); h.className='endtitle'; h.textContent=n.title; scene.appendChild(h);
+      var t=document.createElement('p'); t.className='txt'; t.textContent=n.t; scene.appendChild(t);
+      var b1=document.createElement('button'); b1.type='button'; b1.textContent=S.restart; b1.onclick=function(){show('start');};
+      var a1=document.createElement('a'); a1.href='./'; a1.textContent=S.back;
+      row.appendChild(b1); row.appendChild(a1);
+    } else {
+      var p=document.createElement('p'); p.className='txt'; p.textContent=n.t; scene.appendChild(p);
+      n.c.forEach(function(c,ix){
+        var b=document.createElement('button'); b.type='button';
+        b.innerHTML='<span class="mk">'+String.fromCharCode(65+ix)+'</span>'+c[0].replace(/[<>&]/g,function(x){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[x];});
+        b.onclick=function(){show(c[1]);};
+        choices.appendChild(b);
+      });
+    }
+    paintFound();
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  show('start');
+})();
+</script>
+</body>
+</html>
