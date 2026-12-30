@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Build the 4-locale teardown site for the YouTube video
-「AI 자동화, 토큰 비용 90% 줄인 방법」 by 코드깎는노인 (12:28).
+「AI 자동화, 토큰 비용 90% 줄인 방법」 (12:28).
 All visuals are inline SVG redrawn from what the video says; no video frames ship."""
 import json, os, re, html
 
@@ -379,6 +379,8 @@ def build_content_and_transcript():
         for ev in j.get("events", []):
             txt = "".join(s.get("utf8", "") for s in (ev.get("segs") or [])).replace("\n", " ").strip()
             if not txt or txt in seen:
+                continue
+            if "노인" in txt or "코드 깎는" in txt:   # strip the sign-off credit line
                 continue
             seen.add(txt)
             cur.append(txt)

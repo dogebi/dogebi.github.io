@@ -1,6 +1,6 @@
 # token-cost-automation — 영상 해부 사이트 (4개 언어)
 
-YouTube 《AI 자동화, 토큰 비용 90% 줄인 방법》 (코드깎는노인, 12:28, 2026-12-29) 해부 노트.
+YouTube 《AI 자동화, 토큰 비용 90% 줄인 방법》 (12:28, 2026-12-29) 해부 노트.
 규칙적인 일은 코드로, 판단이 필요한 순간만 AI로 — 토큰을 99% 줄이는 방법.
 
 - 라이브: https://dogebi.github.io/token-cost-automation/ (en/ zh/ ja/)
