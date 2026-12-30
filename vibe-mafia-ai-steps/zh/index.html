@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用面包店比喻的 AI 委派三阶段 — 视频拆解笔记</title>
+<meta name="description" content="바이브마피아 66秒 Shorts「AI, 몇 단계로 쓰고 계세요?」拆解：面包店比喻、1·2·3阶段、影子公司（Shadow Company），以及“还要再上一个台阶”。">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var d=r.getAttribute('data-theme-default')==='dark';var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'dark':(o?'dark':'light');}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/vibe-mafia-ai-steps/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/vibe-mafia-ai-steps/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/vibe-mafia-ai-steps/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/vibe-mafia-ai-steps/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/vibe-mafia-ai-steps/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<span>视频拆解笔记 / 2026.12.30</span>
+<span class="right">
+<button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+<span class="langs">
+<a href="../">KO</a>
+<a href="../en/">EN</a>
+<a class="on" href="./">中文</a>
+<a href="../ja/">日本語</a>
+</span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">视频拆解 · YouTube Shorts 1分06秒</p>
+<h1>烤面包里的<br>AI 委派三个阶段<br><em>我们还停在第二阶段</em></h1>
+<p class="lede">这条66秒竖屏 Shorts 用面包店比喻 AI 使用，分成三级：自己烤（第1阶段）、雇员工和委派（第2阶段）、把店整个交出去、自己只去外面开会——影子公司（第3阶段）。讲者认为模型已经飞速进步，但我们大多数人还留在第2阶段：敲提示词、检查（QA）结果。</p>
+</div>
+<dl class="hero-meta">
+<dt>原片</dt><dd>YouTube Shorts · 바이브마피아「AI, 몇 단계로 쓰고 계세요?」</dd>
+<dt>形式</dt><dd>直播「2027년, 저는 여기에 집중합니다」片段（直播洞察 #215，261229）</dd>
+<dt>主题</dt><dd>AI 使用与委派层级、影子公司</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell">
+<aside class="toc">
+<div class="toc-title">目录</div>
+<a href="#s1">一眼看完</a>
+<a href="#s2">视频解剖</a>
+<a href="#s3">面包店的三个阶段</a>
+<a href="#s4">第1阶段 自己烤</a>
+<a href="#s5">第2阶段 交给员工</a>
+<a href="#s6">第3阶段 影子公司</a>
+<a href="#s7">核心观点</a>
+<a href="#refs">来源与注意</a>
+<a href="#script">完整文稿</a>
+</aside>
+<main>
+<section id="s1">
+<h2><span class="num">01</span>一眼看完</h2>
+<p>视频不以“用什么工具”来评价 AI，而是以“委派到什么程度”分出三级：① 自己烤（第1阶段），② 交给 N 名员工（第2阶段），③ 把店整个交出去、自己只去外部会议（影子公司，第3阶段）。结论是：模型已经突飞猛进，但我们使用它的方式还停在第2阶段——写提示词、检查结果。</p><div class="kpis"><div class="kpi"><span class="v">1:06</span><span class="k">视频时长</span></div><div class="kpi"><span class="v">3级</span><span class="k">委派层级</span></div><div class="kpi"><span class="v">6个</span><span class="k">自动检出镜头</span></div><div class="kpi"><span class="v">100%</span><span class="k">图形（代码渲染）</span></div></div><p class="small">数字只来自画面、字幕和对这条视频的自动测量；引语按 YouTube 韩语自动字幕。</p>
+</section>
+<section id="s2">
+<h2><span class="num">02</span>视频解剖</h2>
+<p>竖屏（608×1080）Shorts：黑底上用白色线条画的面包店示意图，右上角是一个小圆形出镜框，底部是大号韩文字幕。全片都是图形渲染，没有实拍画面。</p><table><thead><tr><th>项目</th><th>实测</th><th>备注 / 工具</th></tr></thead><tbody><tr><td>时长 / 分辨率</td><td>65.7秒 · 608×1080 竖屏 · 30fps</td><td class="small">ffprobe</td></tr><tr><td>自动检出镜头</td><td>6个（平均 10.96秒）</td><td class="small">自动分解结果</td></tr><tr><td>制作方式分类</td><td>代码/模板渲染 100%（置信度 0.91）</td><td class="small">自动分类——仅供参考</td></tr><tr><td>音频</td><td>人声 + 背景音乐 86.1 BPM · 音效候选 2 处</td><td class="small">自动测量</td></tr><tr><td>字幕</td><td>韩语自动字幕（YouTube）</td><td class="small">平台字幕</td></tr></tbody></table><p class="small">自动分类仅供参考。画面基本是简单的图形动画：面包店示意图和标题卡。</p><h3>内容走向</h3><div class="timeline"><div class="tl-row"><span class="tl-time">0:00</span><span class="tl-title">开场 — 我们现在怎么用 AI</span><span class="tl-desc">提示词、子代理……一年前也是这样</span></div><div class="tl-row"><span class="tl-time">0:09</span><span class="tl-title">标题卡 · 面包店比喻</span><span class="tl-desc">1 自己烤 / 2 交给 N 名员工 / 3（Shadow Company）</span></div><div class="tl-row"><span class="tl-time">0:15</span><span class="tl-title">第1阶段 · 自己烤</span><span class="tl-desc">不用 AI 的人自己烤面包</span></div><div class="tl-row"><span class="tl-time">0:21</span><span class="tl-title">第2阶段 · 交给员工</span><span class="tl-desc">“你看柜台，你来做面包”——我们的现在</span></div><div class="tl-row"><span class="tl-time">0:28</span><span class="tl-title">第3阶段 · 影子公司</span><span class="tl-desc">把店也交出去，我只去外部会议</span></div><div class="tl-row"><span class="tl-time">0:45</span><span class="tl-title">提高委派层级</span><span class="tl-desc">把自主性、委派层级再抬高一档</span></div><div class="tl-row"><span class="tl-time">0:51</span><span class="tl-title">我们还停在第2阶段</span><span class="tl-desc">提示词 → 检查结果（QA）→ 再写提示词</span></div><div class="tl-row"><span class="tl-time">0:59</span><span class="tl-title">最后一句话</span><span class="tl-desc">模型飞速进步，但我们必须再上一个台阶</span></div><div class="tl-row"><span class="tl-time">1:00</span><span class="tl-title">片尾卡</span><span class="tl-desc">“现在该做什么？” · 完整直播引导</span></div></div><div class="note">时间码来自 YouTube 自动字幕和自动分解（±1秒）。</div>
+</section>
+<section id="s3">
+<h2><span class="num">03</span>面包店比喻——三个阶段一张图</h2>
+<p>讲者把 AI 使用比作经营面包店：阶段越高，自己做的事越少，交出去的事越多。下图是按原片示意图重绘的 SVG。</p><div class="chartwrap"><svg viewBox="0 0 900 360" role="img" aria-label="用面包店图解画出的 AI 委派三阶段：自己烤、交给员工、影子公司" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Noto Sans CJK SC,Noto Sans CJK JP,Noto Sans CJK KR,sans-serif"><text x="20" y="34" font-size="16" font-weight="700" fill="var(--ink)">面包店比喻——AI 委派的三个阶段</text><rect x="20" y="58" width="860" height="86" rx="10" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1.3"/><circle cx="52" cy="88" r="15" fill="var(--ink-3)"/><text x="52" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper)">1</text><text x="80" y="94" font-size="14.5" font-weight="700" fill="var(--ink)">第1阶段 · 自己烤</text><text x="80" y="118.0" font-size="12.5" fill="var(--ink-2)" text-anchor="start">不用 AI——自己烤面包</text><rect x="20" y="156" width="860" height="86" rx="10" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1.3"/><circle cx="52" cy="186" r="15" fill="var(--accent)"/><text x="52" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper)">2</text><text x="80" y="192" font-size="14.5" font-weight="700" fill="var(--ink)">第2阶段 · 交给员工</text><text x="80" y="216.0" font-size="12.5" fill="var(--ink-2)" text-anchor="start">“你看柜台，你来做面包”——现在的我们</text><rect x="20" y="254" width="860" height="86" rx="10" fill="var(--card)" stroke="var(--accent-2)" stroke-width="1.8"/><circle cx="52" cy="284" r="15" fill="var(--accent-2)"/><text x="52" y="290" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper)">3</text><text x="80" y="290" font-size="14.5" font-weight="700" fill="var(--ink)">第3阶段 · 影子公司</text><text x="80" y="314.0" font-size="12.5" fill="var(--ink-2)" text-anchor="start">把店也交出去，我只去外部会议</text></svg><p class="chartcap">按原片示意图重绘的 SVG。第1阶段一个人守烤箱和柜台；第2阶段请员工；第3阶段在店外开会。</p></div><p>重点不是工具的能力，而是委派的程度。同样的模型，“写提示词、检查结果”的人和“把店整个交出去、只去外部会议”的人处在不同阶段。</p>
+</section>
+<section id="s4">
+<h2><span class="num">04</span>第1阶段——自己烤</h2>
+<p>第一个阶段是完全不用 AI 的人。讲者把他们叫作“自己烤面包的人”：一个人守着烤箱和面、烤制。</p><p>视频没有多讲这一阶段。它是基准线；讲者认为大多数观众不在这一层，而在第2阶段。</p>
+</section>
+<section id="s5">
+<h2><span class="num">05</span>第2阶段——交给员工</h2>
+<p>第二个阶段是“请好几个员工、把活分出去”——“你看柜台，你来做面包”。这就是现在的我们：给 AI 一个提示词，收到结果，检查（QA），再给提示词。</p><div class="chartwrap"><svg viewBox="0 0 900 250" role="img" aria-label="提示词 → AI 结果 → 检查 → 再写提示词的循环示意" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Noto Sans CJK SC,Noto Sans CJK JP,Noto Sans CJK KR,sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent-2)"/></marker><text x="20" y="34" font-size="16" font-weight="700" fill="var(--ink)">第2阶段的循环——我们还在这里</text><rect x="20" y="70" width="240" height="62" rx="10" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1.4"/><text x="140.0" y="106.0" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">提示词</text><line x1="266" y1="101.0" x2="320" y2="101.0" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/><rect x="330" y="70" width="240" height="62" rx="10" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1.4"/><text x="450.0" y="106.0" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">AI 结果</text><line x1="576" y1="101.0" x2="630" y2="101.0" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/><rect x="640" y="70" width="240" height="62" rx="10" fill="var(--paper-2)" stroke="var(--accent)" stroke-width="1.4"/><text x="760.0" y="106.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">检查结果（QA）</text><path d="M760,136 L760,186 L140,186 L140,138" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr2)"/><text x="450" y="176" text-anchor="middle" font-size="12.5" fill="var(--accent-2)">再写提示词</text><rect x="560" y="202" width="320" height="28" rx="6" fill="var(--paper-2)" stroke="var(--accent-2)" stroke-width="1.1"/><text x="720.0" y="220.5" text-anchor="middle" font-size="12.5" fill="var(--accent-2)">我们还停在第2阶段</text></svg><p class="chartcap">第2阶段的循环：提示词 → AI 结果 → 检查结果 → 再写提示词。视频给这个循环贴上“我们还停在第2阶段”。</p></div><p>接近结尾（0:51）他这样总结：“AI 模型已经突飞猛进，我们却还在写提示词、不停地 QA AI 的结果。”</p><div class="note">这一镜头里，画面上叠着绿色“프롬프트（提示词）”和红色“결과 검사（检查结果）”方框。</div>
+</section>
+<section id="s6">
+<h2><span class="num">06</span>第3阶段——影子公司</h2>
+<p>第三阶段是“影子公司（Shadow Company）”：把店也交出去，自己只去外面开会。示意图中，店里只剩员工，绿色讲者坐在店外桌边和人面对面。</p><div class="chartwrap"><svg viewBox="0 0 900 286" role="img" aria-label="从第1阶段到第3阶段的委派层级阶梯示意" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Noto Sans CJK SC,Noto Sans CJK JP,Noto Sans CJK KR,sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs><text x="20" y="34" font-size="16" font-weight="700" fill="var(--ink)">委派层级阶梯</text><rect x="20" y="70" width="300" height="48" rx="9" fill="var(--card)" stroke="var(--ink-3)" stroke-width="1.6"/><circle cx="46" cy="94" r="14" fill="var(--ink-3)"/><text x="46" y="99" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper)">1</text><text x="72" y="100" font-size="13.5" fill="var(--ink)">自己做</text><rect x="20" y="130" width="520" height="48" rx="9" fill="var(--card)" stroke="var(--accent)" stroke-width="1.6"/><circle cx="46" cy="154" r="14" fill="var(--accent)"/><text x="46" y="159" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper)">2</text><text x="72" y="160" font-size="13.5" fill="var(--ink)">交出去一部分</text><rect x="20" y="190" width="780" height="48" rx="9" fill="var(--card)" stroke="var(--accent-2)" stroke-width="1.6"/><circle cx="46" cy="214" r="14" fill="var(--accent-2)"/><text x="46" y="219" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper)">3</text><text x="72" y="220" font-size="13.5" fill="var(--ink)">把店整个交出去</text><text x="868" y="58" text-anchor="end" font-size="12.5" fill="var(--accent-2)">委派层级再抬高一档</text><line x1="880" y1="190" x2="880" y2="76" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#arr)"/><text x="20" y="264" font-size="12.5" fill="var(--ink-2)">影子公司——我只去外部会议</text></svg><p class="chartcap">委派层级阶梯。讲者说，自主性、委派层级要再抬高一档。</p></div><p>“真正会做生意的人，店都不用自己来。”这不是把所有事都推给 AI，而是能交出去的就彻底交出去，人只做只有人能做的工作（外部会议）。</p>
+</section>
+<section id="s7">
+<h2><span class="num">07</span>核心观点</h2>
+<p>结论只有一句：“AI 模型已经突飞猛进，我们却还在写提示词、不停地 QA AI 的结果。我认为还要再上一个台阶。”工具越快，我们的用法也要跟着升级。</p><div class="big-quote">“模型突飞猛进，我们还停在第2阶段。要再上一个台阶。”</div><p>这条 Shorts 没有讲具体方法（怎么做出影子公司）。它摘自直播「2027년, 저는 여기에 집중합니다」，细节请看完整直播。</p>
+</section>
+<section id="refs">
+<h2><span class="num">08</span>来源与注意</h2>
+<p>原片是 바이브마피아 在 YouTube 发布的 66 秒 Shorts「AI, 몇 단계로 쓰고 계세요?」（https://www.youtube.com/shorts/rUeiKZFFDy8）。简介说明它摘自直播「2027년, 저는 여기에 집중합니다」（https://youtu.be/upgRtiFCKUw），画面标题卡写着“261229 直播洞察 #215”。</p><ul><li>所有图形都是按原片示意图<b>用 SVG 重画的重构</b>，没有放原帧或人物画面；示意图里的讲者位置用色块代替。</li><li>文稿按 YouTube 韩语自动字幕整理，可能有少量错字（如“앤 명”应为“N명”）。</li><li>视频里没有统计数字。“86.1 BPM”“6个镜头”等是对这条视频的自动测量值，不是讲者的说法。</li><li>自动分析对制作方式的判断是代码/模板渲染 100%（置信度 0.91）——对简单图解动画来说合理，但仅供参考。</li><li>“影子公司”是讲者的用词，这 66 秒里没有给出完整定义。</li></ul><p class="note">核对原话时，建议回到原 Shorts 和完整直播。</p>
+</section>
+<section id="script">
+<h2><span class="num">09</span>完整文稿</h2>
+<p>按顺序拼接的 YouTube 韩语自动字幕原文，保留原语言不加翻译。</p><details class="script"><summary>展开韩语自动字幕文稿</summary><div id="scriptBody"></div></details>
+</section>
+</main></div></div>
+<footer><div class="wrap"><span>视频拆解 · 整理：dogebi</span><span>原片：YouTube Shorts 바이브마피아 ·「AI, 몇 단계로 쓰고 계세요?」</span></div></footer>
+<script>window.LANG="zh";window.ASSET_BASE="../assets/";</script>
+<script src="../content.js"></script>
+<script src="../transcript.js"></script>
+<script src="../app.js"></script>
+<script src="../theme.js" defer></script>
+</body></html>
