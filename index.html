@@ -1,273 +1,258 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ko" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>测试用例 Q/A 格式</title>
-  <style>
-    body { margin:0; background:#f6f8fb; color:#1f2937; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif; line-height:1.65; }
-    main { max-width:980px; margin:32px auto; padding:0 24px 48px; }
-    h1 { margin:0 0 22px; font-size:30px; }
-    .case { background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:22px 24px; margin:16px 0; box-shadow:0 10px 28px rgba(15,23,42,.06); }
-    h2 { margin:0 0 10px; font-size:20px; color:#111827; }
-    .answer { margin:0 0 14px; color:#14532d; }
-    dl { display:grid; grid-template-columns:140px 1fr; gap:8px 14px; margin:0; }
-    dt { color:#64748b; font-weight:700; }
-    dd { margin:0; }
-    @media print { body { background:#fff; } main { margin:0; max-width:none; } .case { break-inside:avoid; box-shadow:none; } }
-      .source-block { margin:0 0 28px; }
-    .block-title { margin:10px 0 16px; color:#0f172a; }
-    .source { margin:0 0 8px; color:#64748b; font-size:14px; font-weight:700; }
-    .case-summary { background:#f8fafc; border:1px solid #e5e7eb; border-radius:14px; padding:14px 18px; margin:0 0 18px; }
-    .case-summary p { margin:4px 0; }
-    .case-summary ol { margin:8px 0 0; padding-left:24px; }
-    .internal-badge {
-        position: fixed;
-        top: 20px;
-        right: -60px;
-        width: 200px;
-        text-align: center;
-        background: #ffeb3b;
-        color: #d32f2f;
-        font-weight: bold;
-        font-size: 16px;
-        padding: 8px 0;
-        transform: rotate(45deg);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        z-index: 1000;
-        pointer-events: none;
-    }
-    .footer{ text-align: center; margin-top: 1.5rem; color: var(--text-faint); font-size: 0.75rem; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dogebi — 만드는 사람</title>
+<meta name="description" content="dogebi — AI 에이전트와 함께 만든 사이트·도구·영상 해부 노트 프로젝트 목록.">
+<style>
+:root{--paper:#f7f4ec;--paper2:#efeadd;--ink:#17160f;--ink2:#403d33;--ink3:#6c675a;--rule:#d9d2bf;--accent:#b23a12;--card:#fbf9f2;color-scheme:light}
+html[data-theme="dark"]{--paper:#16150f;--paper2:#22201a;--ink:#f0ecdf;--ink2:#cfc9b8;--ink3:#a09a86;--rule:#3b372c;--accent:#e0703c;--card:#1c1a14;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","PingFang SC",sans-serif;font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+html[lang="ja"] body,html[lang="zh"] body{word-break:normal;line-break:strict}
+a{color:var(--ink);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px}
+.topbar{border-bottom:1px solid var(--rule);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.04em;color:var(--ink3)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;flex-wrap:wrap}
+.brand{color:var(--ink);font-weight:600;letter-spacing:.08em}
+.right{display:flex;align-items:center;gap:12px}
+.langs a{display:inline-block;padding:3px 7px;color:var(--ink3);border:1px solid transparent;border-radius:2px}
+.langs a.on{color:var(--ink);border-color:var(--rule)}
+.langs a:hover{color:var(--accent)}
+.themebtn{width:32px;height:32px;border:1px solid var(--rule);border-radius:50%;background:transparent;cursor:pointer;position:relative;padding:0}
+.themebtn .moon,.themebtn .sun{position:absolute;inset:0;margin:auto;border-radius:50%}
+.themebtn .moon{width:12px;height:12px;box-shadow:inset 4px -3px 0 0 var(--ink)}
+.themebtn .sun{width:9px;height:9px;background:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
+html[data-theme="light"] .themebtn .sun{opacity:0}
+html[data-theme="dark"] .themebtn .moon{opacity:0}
+header.hero{padding:64px 0 34px;border-bottom:1px solid var(--rule)}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+h1{font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-weight:600;font-size:clamp(38px,6.4vw,68px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px}
+.lede{font-size:17.5px;color:var(--ink2);max-width:640px;margin:0 0 20px}
+.meta{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--ink3)}
+.about{display:grid;grid-template-columns:96px 1fr;gap:4px 16px;margin:22px 0 0;max-width:640px;font-size:14px}
+.about dt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.04em;color:var(--ink3);padding-top:2px}
+.about dd{margin:0;color:var(--ink2)}
+.about a{color:var(--ink2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.about a:hover{color:var(--accent)}
+main{padding:26px 0 80px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.search{flex:1 1 260px;min-width:0;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:2px}
+.search::placeholder{color:var(--ink3)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;padding:7px 11px;border:1px solid var(--rule);background:transparent;color:var(--ink2);cursor:pointer;border-radius:2px}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.chip:hover{border-color:var(--accent)}
+.list{border-top:1px solid var(--rule)}
+.row{display:flex;gap:14px;align-items:baseline;padding:12px 2px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.row:hover .ttl{color:var(--accent)}
+.row:hover .arrow{color:var(--accent)}
+.idx{flex:0 0 34px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.ttl{flex:1 1 auto;font-size:15.5px;font-weight:500;line-height:1.45;min-width:0}
+.tag{flex:0 0 auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--ink3);border:1px solid var(--rule);padding:1px 7px;border-radius:2px;white-space:nowrap}
+.arrow{flex:0 0 auto;color:var(--ink3);font-size:13px}
+.empty{display:none;padding:18px 2px;color:var(--ink3);font-size:14px}
+footer{border-top:1px solid var(--rule);padding:22px 0 60px;font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--ink3);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+footer a:hover{color:var(--accent)}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  header.hero{padding:40px 0 24px}
+  h1{font-size:34px}
+  .lede{font-size:16px}
+  .row{gap:9px;padding:13px 0;align-items:flex-start}
+  .idx{flex-basis:26px;padding-top:4px}
+  .ttl{font-size:15px}
+  .tag{font-size:10.5px;padding:1px 5px;margin-top:3px}
+  .arrow{padding-top:3px}
+  .chip{min-height:38px;padding:8px 11px}
+  .search{font-size:15px;min-height:42px}
+  .themebtn{width:36px;height:36px}
+  .langs a{padding:6px 8px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  .row{flex-wrap:nowrap;gap:8px}
+  .idx{flex-basis:24px}
+  .ttl{flex:1 1 auto;min-width:0;font-size:14.5px}
+  .tag{display:none}
+  .about{grid-template-columns:1fr;gap:2px 0}
+  .about dd{margin-bottom:6px}
+}
+@media (hover:none){.row:hover .ttl,.chip:hover,.langs a:hover{color:inherit}}
 </style>
 </head>
 <body>
-  <div class="internal-badge">NTT社内用</div>
-  <main>
-    <h1>测试用例 Q/A 格式</h1>
-    <section class="source-block">
-  <h2 class="block-title">Testcase915.md 实测 Q/A</h2>
-  <div class="case-summary">
-    <p><strong>实测用例数量：</strong>19 个。</p>
-    <p><strong>当前分类：</strong></p>
-    <ol>
-      <li>翻译功能：3 个。</li>
-      <li>统计 Leader / SM：6 个。</li>
-      <li>Jira 工单客户报告：3 个。</li>
-      <li>交接班报告：2 个。</li>
-      <li>结单报告：2 个。</li>
-      <li>知识库查询：2 个。</li>
-      <li>任务会话与知识库联动：1 个。</li>
-    </ol>
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="./">DOGEBI</a>
+  <span class="right">
+    <span class="langs">
+      <a href="?lang=ko" data-lang="ko" class="on">KO</a>
+      <a href="?lang=en" data-lang="en">EN</a>
+      <a href="?lang=zh" data-lang="zh">中文</a>
+      <a href="?lang=ja" data-lang="ja">日本語</a>
+    </span>
+    <button class="themebtn" type="button" data-theme-toggle aria-label="theme"><span class="moon"></span><span class="sun"></span></button>
+  </span>
+</div></div>
+<header class="hero"><div class="wrap">
+  <p class="kicker" id="kicker">dogebi.github.io</p>
+  <h1 id="hero">만드는 사람,<br>dogebi</h1>
+  <p class="lede" id="lede">AI 에이전트와 함께 사이트·도구·영상 해부 노트를 만듭니다. 아래는 지금까지 공개한 전부입니다.</p>
+  <p class="meta" id="count">78개 프로젝트</p>
+  <dl class="about" id="about"></dl>
+</div></header>
+<main><div class="wrap">
+  <div class="controls">
+    <input class="search" id="search" type="search" autocomplete="off" placeholder="프로젝트 검색 (이름·주제)">
+    <div class="chips" id="chips"></div>
   </div>
-<section class="case source-case">
-  <p class="source">9/2 &#183; EM6846-6 &#183; 中日翻译</p>
-  <h2>Q：【关于机房交换机更换，我方工程师计划在9.12号抵达现场进行更换。】可以翻译成日语吗</h2>
-  <p class="answer"><strong>A：サーバー室のスイッチ交換について、当社のエンジニアが9月12日に現地到着し、交換作業を実施する予定です。<br>说明：第一次翻译中“机房”语义不够准确，复测后按 server room 修正为“サーバー室”。--正确</strong></p>
-</section>
-<section class="case source-case">
-  <p class="source">9/2 &#183; EM6846-6 &#183; 中英翻译</p>
-  <h2>Q：【关于机房交换机更换，我方工程师计划在9.12号抵达现场进行更换。】可以翻译成英语吗</h2>
-  <p class="answer"><strong>A：Regarding the switch replacement in the server room, our engineers are scheduled to arrive on-site on September 12th to carry out the replacement. 关键术语如 server room、switch、replacement、arrive on-site 保持准确。--正确</strong></p>
-</section>
-<section class="case source-case">
-  <p class="source">9/2 &#183; EM5165-14 &#183; 项目统计</p>
-  <h2>Q：这个项目里面当前总共有多少张工单</h2>
-  <p class="answer"><strong>A：EM5165 项目当前总共有 15 张工单。--正确</strong></p>
-</section>
-<section class="case source-case">
-  <p class="source">9/2 &#183; EM5165-14 &#183; 类型统计</p>
-  <h2>Q：按类型统计一下工单数量。</h2>
-  <p class="answer"><strong>A：EM5165 项目按工单类型统计为：变更申请 5 张、工程师处理变更 5 张、故障申报 2 张、工程师远程调查 2 张、邮件 1 张，合计 15 张。变更相关工单共 10 张，占 66.7%。--正确</strong></p>
-</section>
-<section class="case source-case">
-  <p class="source">9/2 &#183; EM5165-14 &#183; 处理时长统计</p>
-  <h2>Q：统计处理时长大于三个小时的工单</h2>
-  <p class="answer"><strong>A：处理时长大于 3 小时的工单最终统计为 6 张：EM5165-2、EM5165-3、EM5165-8、EM5165-9、EM5165-4、EM5165-6。系统先把 EM5165-1 纳入统计，随后识别其实际仅 8 分钟并排除，修正后的结果正确。--正确</strong></p>
-</section>
-<section class="case source-case">
-  <p class="source">9/2 &#183; EM5165-14 &#183; 整体工作时长</p>
-  <h2>Q：统计整体的工作时长</h2>
-  <p class="answer"><strong>A：EM5165 项目整体统计结果显示：工单总数 15 张，已关闭/完成 9 张，占 60%；处理中/未完结 6 张，占 40%。已关闭/完成工单平均处理时长约 6 小时 37 分，未完结工单中 EM5165-2、EM5165-3、EM5165-8 需重点跟进。--正确</strong></p>
-</section>
-</section>
-<section class="case">
-  <h2>Q：为单个工单生成客户报告</h2>
-  <p class="answer"><strong>A：报告对应当前工单，准确概述问题、影响、处理过程和结果；语言适合客户阅读。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-01</dd>
-    <dt>功能</dt><dd>Jira工单客户报告</dd>
-    <dt>操作与测试数据</dt><dd>选择一个包含问题描述、处理过程、解决方案和状态的 Jira 工单，生成报告</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：工单包含内部备注或敏感信息</h2>
-  <p class="answer"><strong>A：客户报告不泄露内部备注、凭据、内部链接等不应对客展示的信息。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-02</dd>
-    <dt>功能</dt><dd>Jira工单客户报告</dd>
-    <dt>操作与测试数据</dt><dd>在工单中加入内部备注、内部链接或敏感字段，再生成客户报告</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：工单信息不完整</h2>
-  <p class="answer"><strong>A：报告明确标注信息缺失或尚未确认，不编造根因和处理结果。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-03</dd>
-    <dt>功能</dt><dd>Jira工单客户报告</dd>
-    <dt>操作与测试数据</dt><dd>使用缺少根因或解决方案的工单生成报告</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：翻译常见工单内容</h2>
-  <p class="answer"><strong>A：译文保留原意、故障术语和语气；无明显漏译或错译。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-04</dd>
-    <dt>功能</dt><dd>翻译功能</dd>
-    <dt>操作与测试数据</dt><dd>输入一段中文故障描述，翻译为选择的目标语言</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：文本含专有名词和技术内容</h2>
-  <p class="answer"><strong>A：编号、命令、日志及专有名词保持准确，不被误译或改写。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-05</dd>
-    <dt>功能</dt><dd>翻译功能</dd>
-    <dt>操作与测试数据</dt><dd>输入包含 Jira 编号、资产编号、命令、日志和产品名的文本</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：空文本或翻译失败</h2>
-  <p class="answer"><strong>A：空文本得到合理提示；服务失败时提示失败原因或可重试，不返回伪造译文。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-06</dd>
-    <dt>功能</dt><dd>翻译功能</dd>
-    <dt>操作与测试数据</dt><dd>输入空文本，或模拟翻译服务不可用</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：汇总当前所有未关闭工单</h2>
-  <p class="answer"><strong>A：统计范围包含当前所有未关闭工单；数量及分类与 Jira 数据一致，并标明统计时间。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-07</dd>
-    <dt>功能</dt><dd>Leader统计</dd>
-    <dt>操作与测试数据</dt><dd>准备多个未关闭工单，涵盖不同优先级、负责人和状态，生成汇总</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：排除已关闭工单</h2>
-  <p class="answer"><strong>A：已关闭工单不计入未关闭数量和摘要；统计口径清晰。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-08</dd>
-    <dt>功能</dt><dd>Leader统计</dd>
-    <dt>操作与测试数据</dt><dd>在数据集中加入已关闭工单，再生成未关闭工单总结</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：当前没有未关闭工单</h2>
-  <p class="answer"><strong>A：显示无未关闭工单或空结果说明；不生成虚假的事项和风险。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-09</dd>
-    <dt>功能</dt><dd>Leader统计</dd>
-    <dt>操作与测试数据</dt><dd>将所有工单设为关闭后生成总结</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：生成单项目月报</h2>
-  <p class="answer"><strong>A：报告项目、月份范围正确；工单数量及状态、优先级等统计与源数据一致。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-10</dd>
-    <dt>功能</dt><dd>SM月度项目统计</dd>
-    <dt>操作与测试数据</dt><dd>选择一个项目和月份，准备该月工单数据，生成统计报告</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：月份边界和无数据月份</h2>
-  <p class="answer"><strong>A：工单按约定的日期字段归属月份；无数据时明确显示，不出现跨月重复或虚构统计。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-11</dd>
-    <dt>功能</dt><dd>SM月度项目统计</dd>
-    <dt>操作与测试数据</dt><dd>使用跨月工单，并选择没有工单的月份</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：生成资产统计</h2>
-  <p class="answer"><strong>A：资产总数及分类统计与资产数据一致；资产范围和统计时间明确。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-12</dd>
-    <dt>功能</dt><dd>SM资产统计</dd>
-    <dt>操作与测试数据</dt><dd>选择资产范围，准备不同类型、状态或归属的资产数据</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：生成常规交接班报告</h2>
-  <p class="answer"><strong>A：报告包含需交接事项、当前进展、责任人、下一步行动和风险；信息便于接班人继续处理。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-13</dd>
-    <dt>功能</dt><dd>交接班报告</dd>
-    <dt>操作与测试数据</dt><dd>准备未关闭工单、负责人、处理进度、待办和风险信息，生成交接班报告</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：验证最终分析价值</h2>
-  <p class="answer"><strong>A：最终分析能指出有数据依据的共性、风险或待验证方向，并区分已确认事实与推测。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-14</dd>
-    <dt>功能</dt><dd>交接班报告</dd>
-    <dt>操作与测试数据</dt><dd>准备存在重复故障、关联变更或共性现象的工单，再生成交接班报告</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：为已解决工单生成结单报告</h2>
-  <p class="answer"><strong>A：报告包含问题概述、影响、根因（如已确认）、处理措施、验证结果和结单状态；内容与工单一致。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-15</dd>
-    <dt>功能</dt><dd>结单报告</dd>
-    <dt>操作与测试数据</dt><dd>使用已关闭或已解决的工单生成报告</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：为未关闭工单尝试生成结单报告</h2>
-  <p class="answer"><strong>A：系统提示工单尚未满足结单条件，或明确标记为草稿/未结案；不得将工单描述为已完成。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-16</dd>
-    <dt>功能</dt><dd>结单报告</dd>
-    <dt>操作与测试数据</dt><dd>使用仍在处理中或待客户确认的工单生成报告</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：查询项目联系人</h2>
-  <p class="answer"><strong>A：返回该项目所有联系人及其角色、职责和联系方式；信息来源明确，不编造不存在的人员。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-17</dd>
-    <dt>功能</dt><dd>知识库查询</dd>
-    <dt>操作与测试数据</dt><dd>选择一个已录入联系人信息的项目，提问"这个项目的联系人有哪些？"</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：查询项目服务的据点</h2>
-  <p class="answer"><strong>A：返回该项目服务的所有据点名称及相关信息（如地址、服务范围）；列表完整且与知识库数据一致。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-18</dd>
-    <dt>功能</dt><dd>知识库查询</dd>
-    <dt>操作与测试数据</dt><dd>选择一个已录入据点信息的项目，提问"这个项目服务了哪些据点？"</dd>
-  </dl>
-</section>
-<section class="case">
-  <h2>Q：查询当前工单的通知模板并列出通知对象</h2>
-  <p class="answer"><strong>A：根据当前工单类型和场景匹配到正确的通知模板；列出所有应通知的对象及其邮箱，信息来源可追溯，不遗漏、不捏造。--正确</strong></p>
-  <dl>
-    <dt>用例编号</dt><dd>TC-19</dd>
-    <dt>功能</dt><dd>任务会话与知识库联动</dd>
-    <dt>操作与测试数据</dt><dd>选择一个已关联项目和通知模板的工单，提问"当前工单应该使用什么通知模板，并列出所有通知对象及他们的邮箱"</dd>
-  </dl>
-</section>
-  </main>
-  <p class="footer">Copyright NTT Communications China 2026</p>
+  <div class="list" id="list">
+<a class="row" href="https://dogebi.github.io/a2ui-openui-1213/" data-cat="video" data-s="a2ui-openui-1213 ai가 글 대신 화면으로 답하는 법 — a2ui vs openui 해부"><span class="idx">01</span><span class="ttl">AI가 글 대신 화면으로 답하는 법 — A2UI vs OpenUI 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/agent-memory-teardown/" data-cat="video" data-s="agent-memory-teardown agent 기억 시스템 설계 — 영상 해부 노트"><span class="idx">02</span><span class="ttl">Agent 기억 시스템 설계 — 영상 해부 노트</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ai-1000-hours/" data-cat="video" data-s="ai-1000-hours ai 1000시간을 쓰고 속도가 아니라, 내가 원하는 것 · ai 1000시간 쓰고 깨달은 단 한 가지"><span class="idx">03</span><span class="ttl">AI 1000시간을 쓰고 속도가 아니라, 내가 원하는 것 · AI 1000시간 쓰고 깨달은 단 한 가지</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ai-era-8min-1221/" data-cat="video" data-s="ai-era-8min-1221 애드(ed) 「저한테 8분만 주시면…」 — 7분 50초 해부"><span class="idx">04</span><span class="ttl">애드(ED) 「저한테 8분만 주시면…」 — 7분 50초 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ai-money-method-1210/" data-cat="video" data-s="ai-money-method-1210 애드(ed) 「ai 시대에 돈 버는 유일한 방법」 — 5분 50초 해부"><span class="idx">05</span><span class="ttl">애드(ED) 「AI 시대에 돈 버는 유일한 방법」 — 5분 50초 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ai-singularity-kimdaesik-1228/" data-cat="video" data-s="ai-singularity-kimdaesik-1228 인류 멸망은 좋은 시나리오입니다 — 김대식 ai 특이점 인터뷰 해부"><span class="idx">06</span><span class="ttl">인류 멸망은 좋은 시나리오입니다 — 김대식 AI 특이점 인터뷰 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ai-survival-1119/" data-cat="video" data-s="ai-survival-1119 애드(ed) 「ai 시대, 유일한 생존법」 — 7분 26초 해부"><span class="idx">07</span><span class="ttl">애드(ED) 「AI 시대, 유일한 생존법」 — 7분 26초 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ainews-1214/" data-cat="video" data-s="ainews-1214 ai 뉴스 12/14 — 42개 챕터를 한 장으로 (gpt-6.3 아스트라부터 해킹 사태까지)"><span class="idx">08</span><span class="ttl">AI 뉴스 12/14 — 42개 챕터를 한 장으로 (GPT-6.3 아스트라부터 해킹 사태까지)</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/be-more-ignorant-1214/" data-cat="video" data-s="be-more-ignorant-1214 애드(ed) 「더 무식해 지세요」 — 3분 52초 해부"><span class="idx">09</span><span class="ttl">애드(ED) 「더 무식해 지세요」 — 3분 52초 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/bestof-note/" data-cat="video" data-s="bestof-note 14살이 ai로 만든 사이트, 첫 달 2,953파운드"><span class="idx">10</span><span class="ttl">14살이 AI로 만든 사이트, 첫 달 2,953파운드</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/chatgpt-ada/" data-cat="video" data-s="chatgpt-ada 수천억을 줘도 — ai 계급 사회 · ai 계급 사회의 시작.. 수천억 줘도 못쓰는 챗gpt ada"><span class="idx">11</span><span class="ttl">수천억을 줘도 — AI 계급 사회 · AI 계급 사회의 시작.. 수천억 줘도 못쓰는 챗GPT ADA</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/claude-56-exam-day/" data-cat="video" data-s="claude-56-exam-day claude 5.6 — 交卷日 (영상 해부)"><span class="idx">12</span><span class="ttl">Claude 5.6 — 交卷日 (영상 해부)</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/claude-code-4-skills/" data-cat="video" data-s="claude-code-4-skills ai 티 나는 화면을 네 번 고친다 — claude code 스킬 4가지"><span class="idx">13</span><span class="ttl">AI 티 나는 화면을 네 번 고친다 — Claude Code 스킬 4가지</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/claude-opus-56-world-teardown/" data-cat="video" data-s="claude-opus-56-world-teardown claude opus 5.6 해부 — 코드로 그린 영상과 칼을 든 문지기"><span class="idx">14</span><span class="ttl">Claude Opus 5.6 해부 — 코드로 그린 영상과 칼을 든 문지기</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ed-99-percent/" data-cat="video" data-s="ed-99-percent 방해 요소를 지우면 — 뇌과학적 근거 · 99%를 앞서갈 수 있음"><span class="idx">15</span><span class="ttl">방해 요소를 지우면 — 뇌과학적 근거 · 99%를 앞서갈 수 있음</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ed-ai-era-final-verdict/" data-cat="video" data-s="ed-ai-era-final-verdict 천재 개발자의 ai 시대 최종 결론 — 영상 해부"><span class="idx">16</span><span class="ttl">천재 개발자의 AI 시대 최종 결론 — 영상 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ed-channel/" data-cat="video" data-s="ed-channel 애드(ed) 채널 — 126개 영상 전체를 · @edward98777"><span class="idx">17</span><span class="ttl">애드(ED) 채널 — 126개 영상 전체를 · @edward98777</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ed-only-way/" data-cat="video" data-s="ed-only-way 노력이 아니라 원하는 걸 이루는 유일한 방법 · 원하는 걸 이루는 유일한 방법"><span class="idx">18</span><span class="ttl">노력이 아니라 원하는 걸 이루는 유일한 방법 · 원하는 걸 이루는 유일한 방법</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/expand-limits-1217/" data-cat="video" data-s="expand-limits-1217 애드(ed) 「내 한계를 끝없이 확장함」 — 4분 22초 해부"><span class="idx">19</span><span class="ttl">애드(ED) 「내 한계를 끝없이 확장함」 — 4분 22초 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/fp-precision-explained/" data-cat="video" data-s="fp-precision-explained fp16 · fp8 · fp4 — 같은 5090, 4배 차이 (영상 해부)"><span class="idx">20</span><span class="ttl">FP16 · FP8 · FP4 — 같은 5090, 4배 차이 (영상 해부)</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/future-human-1217/" data-cat="video" data-s="future-human-1217 2027, ai가 청구서를 보낸다 — 许龙焕的ai 영상 해부"><span class="idx">21</span><span class="ttl">2027, AI가 청구서를 보낸다 — 许龙焕的AI 영상 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/gemini-duplex-1217/" data-cat="video" data-s="gemini-duplex-1217 ai가 내 말을 끊고 들어온다 — gemini live duplex 1 2분 27초 해부"><span class="idx">22</span><span class="ttl">AI가 내 말을 끊고 들어온다 — Gemini Live Duplex 1 2분 27초 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/google-stt-1217/" data-cat="video" data-s="google-stt-1217 일레븐랩스 잡아버린 구글 음성인식 — 34초 쇼츠 해부"><span class="idx">23</span><span class="ttl">일레븐랩스 잡아버린 구글 음성인식 — 34초 쇼츠 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/gpt63-game/" data-cat="video" data-s="gpt63-game gpt-6.3, 일본 골목을 3,400줄로 그리다 — 영상 해부 노트"><span class="idx">24</span><span class="ttl">GPT-6.3, 일본 골목을 3,400줄로 그리다 — 영상 해부 노트</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/gpt63-note/" data-cat="video" data-s="gpt63-note gpt-6.3, 직접 보고 스스로 고친다 — 영상 해부 노트"><span class="idx">25</span><span class="ttl">GPT-6.3, 직접 보고 스스로 고친다 — 영상 해부 노트</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/herdr-runtime-teardown/" data-cat="video" data-s="herdr-runtime-teardown 퇴근해도 일하는 ai 팀원 — 3층 런타임 허더(herdr) 해부"><span class="idx">26</span><span class="ttl">퇴근해도 일하는 AI 팀원 — 3층 런타임 허더(herdr) 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/herdr-video-note/" data-cat="video" data-s="herdr-video-note 무료로 만드는 에이전트 군단 — herdr 사용법 해부 노트"><span class="idx">27</span><span class="ttl">무료로 만드는 에이전트 군단 — herdr 사용법 해부 노트</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/hn-insights-20261224/" data-cat="video" data-s="hn-insights-20261224 구현이 기획을 앞지른다 — ai 에이전트 운영이라는 기회 · hn 2026.12.24"><span class="idx">28</span><span class="ttl">구현이 기획을 앞지른다 — AI 에이전트 운영이라는 기회 · HN 2026.12.24</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/jocoding-news-1221/" data-cat="video" data-s="jocoding-news-1221 조코딩 it뉴스 12/20 — 162분 40여 건을 한 장으로"><span class="idx">29</span><span class="ttl">조코딩 IT뉴스 12/20 — 162분 40여 건을 한 장으로</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/minical-build-log/" data-cat="video" data-s="minical-build-log 2분 33초, 프롬프트 하나로 예약 서비스"><span class="idx">30</span><span class="ttl">2분 33초, 프롬프트 하나로 예약 서비스</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/multi-agent-3pc/" data-cat="video" data-s="multi-agent-3pc 세 대의 컴퓨터, 한 화면 — 오르카·파세오·허더"><span class="idx">31</span><span class="ttl">세 대의 컴퓨터, 한 화면 — 오르카·파세오·허더</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/muse-glimmer-30b-teardown/" data-cat="video" data-s="muse-glimmer-30b-teardown muse-glimmer-1.5-30b-coder393-efficientthink 해부 — 이틀 학습과 9단 양자화"><span class="idx">32</span><span class="ttl">Muse-Glimmer-1.5-30B-Coder393-EfficientThink 해부 — 이틀 학습과 9단 양자화</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/no-capital-solo-0818/" data-cat="video" data-s="no-capital-solo-0818 애드(ed) 「한번 알면 평생 써먹는 &quot;무자본&quot; 1인 사업 로드맵」 — 12분 05초 해부"><span class="idx">33</span><span class="ttl">애드(ED) 「한번 알면 평생 써먹는 &quot;무자본&quot; 1인 사업 로드맵」 — 12분 05초 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/nvidia-moat/" data-cat="video" data-s="nvidia-moat 三四万美元짜리 ai 카드, 20년 전 무료 소프트웨어 — nvidia moat teardown"><span class="idx">34</span><span class="ttl">三四万美元짜리 AI 카드, 20년 전 무료 소프트웨어 — NVIDIA moat teardown</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/openbot/" data-cat="video" data-s="openbot grok bot 무료 대안, vps에 직접 세우기 — openbot teardown"><span class="idx">35</span><span class="ttl">Grok Bot 무료 대안, VPS에 직접 세우기 — OpenBot teardown</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/paddleocr-vl/" data-cat="video" data-s="paddleocr-vl paddleocr-vl 1.8 · 구겨진 영수증을 맥 안에서"><span class="idx">36</span><span class="ttl">PaddleOCR-VL 1.8 · 구겨진 영수증을 맥 안에서</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/qwen4-bandwidth/" data-cat="video" data-s="qwen4-bandwidth qwen4를 맥북과 rtx 스파크에 올려보니 — 메모리 대역폭 전쟁 · 영상 해부 노트"><span class="idx">37</span><span class="ttl">Qwen4를 맥북과 RTX 스파크에 올려보니 — 메모리 대역폭 전쟁 · 영상 해부 노트</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/second-reaction/" data-cat="video" data-s="second-reaction 첫 반응은 본능, 두 번째 반응은 실력 — 영상 해부 노트"><span class="idx">38</span><span class="ttl">첫 반응은 본능, 두 번째 반응은 실력 — 영상 해부 노트</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/tailremote/" data-cat="video" data-s="tailremote tailremote는 왜 빠른가, 아쉬운 두 가지 — tailremote teardown"><span class="idx">39</span><span class="ttl">TailRemote는 왜 빠른가, 아쉬운 두 가지 — TailRemote teardown</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/youtube-guide-1113/" data-cat="video" data-s="youtube-guide-1113 애드(ed) 「2027년 초간단 유튜브 가이드」 — 7분 28초 해부"><span class="idx">40</span><span class="ttl">애드(ED) 「2027년 초간단 유튜브 가이드」 — 7분 28초 해부</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/zerocho-ai-money-1221/" data-cat="video" data-s="zerocho-ai-money-1221 ai로 월 몇천만 원? — 수익화 강의 결제 전 확인할 두 가지"><span class="idx">41</span><span class="ttl">AI로 월 몇천만 원? — 수익화 강의 결제 전 확인할 두 가지</span><span class="tag" data-cat-name="video">video</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ai-exams/" data-cat="model" data-s="ai-exams ai와 시험 · dogebi"><span class="idx">42</span><span class="ttl">AI와 시험 · dogebi</span><span class="tag" data-cat-name="model">model</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/claude-illegal-code/" data-cat="model" data-s="claude-illegal-code illegal codes for claude"><span class="idx">43</span><span class="ttl">Illegal Codes for Claude</span><span class="tag" data-cat-name="model">model</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/codex-video-atlas/" data-cat="model" data-s="codex-video-atlas codex, 프레임 사이의 설계 · dogebi"><span class="idx">44</span><span class="ttl">Codex, 프레임 사이의 설계 · dogebi</span><span class="tag" data-cat-name="model">model</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/local-ai-hardware-guide/" data-cat="model" data-s="local-ai-hardware-guide 로컬 ai 하드웨어 가이드"><span class="idx">45</span><span class="ttl">로컬 AI 하드웨어 가이드</span><span class="tag" data-cat-name="model">model</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/qwen-atlas/" data-cat="model" data-s="qwen-atlas neural atlas · qwen4 in 3d"><span class="idx">46</span><span class="ttl">Neural Atlas · Qwen4 in 3D</span><span class="tag" data-cat-name="model">model</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/qwen4-35b-a3b/" data-cat="model" data-s="qwen4-35b-a3b qwen4-35b-a3b · dogebi atlas"><span class="idx">47</span><span class="ttl">Qwen4-35B-A3B · dogebi atlas</span><span class="tag" data-cat-name="model">model</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/qwen4-local-llm/" data-cat="model" data-s="qwen4-local-llm qwen4 35b-a3b · 로컬 llm 3종 실측"><span class="idx">48</span><span class="ttl">Qwen4 35B-A3B · 로컬 LLM 3종 실측</span><span class="tag" data-cat-name="model">model</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/qwen4-m5max/" data-cat="model" data-s="qwen4-m5max qwen4 35b-a3b · m5 max 실측"><span class="idx">49</span><span class="ttl">Qwen4 35B-A3B · M5 Max 실측</span><span class="tag" data-cat-name="model">model</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/qwen4-note/" data-cat="model" data-s="qwen4-note qwen4-35b-a3b, 로컬 35b가 1m 컨텍스트를 달았다"><span class="idx">50</span><span class="ttl">Qwen4-35B-A3B, 로컬 35B가 1M 컨텍스트를 달았다</span><span class="tag" data-cat-name="model">model</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/short-local-ai/" data-cat="model" data-s="short-local-ai 로컬 ai, 메모리로 고르는 법"><span class="idx">51</span><span class="ttl">로컬 AI, 메모리로 고르는 법</span><span class="tag" data-cat-name="model">model</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/agent-workflow-guide/" data-cat="tool" data-s="agent-workflow-guide 에이전트 워크플로 가이드"><span class="idx">52</span><span class="ttl">에이전트 워크플로 가이드</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/ai-phone-assistant/" data-cat="tool" data-s="ai-phone-assistant 내 전화를 대신 받는 번호 연결부터 한국어 전사까지 · 내 전화를 대신 받는 ai 비서, 처음부터 만들기 | 번호 연결부터 한국어 전사까지"><span class="idx">53</span><span class="ttl">내 전화를 대신 받는 번호 연결부터 한국어 전사까지 · 내 전화를 대신 받는 AI 비서, 처음부터 만들기 | 번호 연결부터 한국어 전사까지</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/argus/" data-cat="tool" data-s="argus argus — windows 작업 관리자"><span class="idx">54</span><span class="ttl">Argus — Windows 작업 관리자</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/argus-mobile/" data-cat="tool" data-s="argus-mobile argus mobile — windows 작업 관리자, 손 안에서"><span class="idx">55</span><span class="ttl">Argus Mobile — Windows 작업 관리자, 손 안에서</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/audio-to-text/" data-cat="tool" data-s="audio-to-text audio to text · 로컬 음성 변환기"><span class="idx">56</span><span class="ttl">Audio to Text · 로컬 음성 변환기</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/herdr-rust/" data-cat="tool" data-s="herdr-rust herdr × rust | ai 开发工具方向"><span class="idx">57</span><span class="ttl">Herdr × Rust | AI 开发工具方向</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/idiolect/" data-cat="tool" data-s="idiolect idiolect — 쓸수록 정확해지는 mac 음성 입력"><span class="idx">58</span><span class="ttl">Idiolect — 쓸수록 정확해지는 Mac 음성 입력</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/k-mods/" data-cat="tool" data-s="k-mods k-mods · 한국어로 고르는 claude code mods 카탈로그"><span class="idx">59</span><span class="ttl">k-mods · 한국어로 고르는 Claude Code mods 카탈로그</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/pensive-demo/" data-cat="tool" data-s="pensive-demo pensive grader"><span class="idx">60</span><span class="ttl">Pensive Grader</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/pohuai/" data-cat="tool" data-s="pohuai destroy any website - sprite fusion"><span class="idx">61</span><span class="ttl">Destroy Any Website - Sprite Fusion</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/rea-vram-calculator/" data-cat="tool" data-s="rea-vram-calculator llm 显存计算器 - 我能运行这个 llm 吗？"><span class="idx">62</span><span class="ttl">LLM 显存计算器 - 我能运行这个 LLM 吗？</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/rust-field-guide/" data-cat="tool" data-s="rust-field-guide rust field guide"><span class="idx">63</span><span class="ttl">Rust Field Guide</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/rusty-teams/" data-cat="tool" data-s="rusty-teams rusty teams: a fast, native teams chat client in rust"><span class="idx">64</span><span class="ttl">Rusty Teams: a fast, native Teams chat client in Rust</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/video-generation-lab/" data-cat="tool" data-s="video-generation-lab 영상 제작 실험실 · dogebi"><span class="idx">65</span><span class="ttl">영상 제작 실험실 · dogebi</span><span class="tag" data-cat-name="tool">tool</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/cad-drawing-review/" data-cat="life" data-s="cad-drawing-review 手绘图与建筑图纸对照"><span class="idx">66</span><span class="ttl">手绘图与建筑图纸对照</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/creature-town/" data-cat="life" data-s="creature-town 15초 동안 얼굴이 계속 바뀌는 마을"><span class="idx">67</span><span class="ttl">15초 동안 얼굴이 계속 바뀌는 마을</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/csc-v1104-motion/" data-cat="life" data-s="csc-v1104-motion 措施说明 csc-v1104"><span class="idx">68</span><span class="ttl">措施说明 CSC-v1104</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/csc-v1104-motion-studio/" data-cat="life" data-s="csc-v1104-motion-studio 措施说明 csc-v1104"><span class="idx">69</span><span class="ttl">措施说明 CSC-v1104</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/dalian-korean-chamber/" data-cat="life" data-s="dalian-korean-chamber 대련한국인(상)회 소식"><span class="idx">70</span><span class="ttl">대련한국인(상)회 소식</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/dkischool-remake/" data-cat="life" data-s="dkischool-remake 대련한국국제학교"><span class="idx">71</span><span class="ttl">대련한국국제학교</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/em4043-report/" data-cat="life" data-s="em4043-report em4043 工单管理助手 汇报"><span class="idx">72</span><span class="ttl">EM4043 工单管理助手 汇报</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/family-ai-blackout-plan/" data-cat="life" data-s="family-ai-blackout-plan 가족 행동명령서 — ai 시대의 정전·단수·식량 위기 대비"><span class="idx">73</span><span class="ttl">가족 행동명령서 — AI 시대의 정전·단수·식량 위기 대비</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/family-ai-blackout-qa/" data-cat="life" data-s="family-ai-blackout-qa 가족 행동명령서 — 점검 퀴즈"><span class="idx">74</span><span class="ttl">가족 행동명령서 — 점검 퀴즈</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/kr-fire-bid/" data-cat="life" data-s="kr-fire-bid 大连 · 消防改造招标情报与竞标方案（2026-11-25）"><span class="idx">75</span><span class="ttl">大连 · 消防改造招标情报与竞标方案（2026-11-25）</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/niu-ppt/" data-cat="life" data-s="niu-ppt ntt csc ai 智能运维助手 — 整体系统架构（演示版）"><span class="idx">76</span><span class="ttl">NTT CSC AI 智能运维助手 — 整体系统架构（演示版）</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/one-second/" data-cat="life" data-s="one-second 1초는 누가 어떻게 정했을까?"><span class="idx">77</span><span class="ttl">1초는 누가 어떻게 정했을까?</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+<a class="row" href="https://dogebi.github.io/one-second-history/" data-cat="life" data-s="one-second-history 1초는 누가 어떻게 정했을까?"><span class="idx">78</span><span class="ttl">1초는 누가 어떻게 정했을까?</span><span class="tag" data-cat-name="life">life</span><span class="arrow">↗</span></a>
+  </div>
+  <p class="empty" id="empty">검색 결과가 없습니다.</p>
+</div></main>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <span>© 2026 dogebi</span>
+  <span><a href="https://github.com/dogebi" rel="noopener">GitHub ↗</a></span>
+</div></footer>
+<script>window.HOME={"counts": {"video": 41, "model": 10, "tool": 14, "life": 13}, "total": 78, "ui": {"ko": {"aboutWork": "하는 일", "aboutWorkVal": "AI 에이전트와 함께 사이트·도구·영상 해부 노트를 만듭니다.", "aboutTools": "도구", "aboutToolsVal": "Hermes Agent · Claude Code · Codex · GPT / Claude / Qwen", "aboutLinks": "링크", "title": "dogebi — 만드는 사람", "hero": "만드는 사람,<br>dogebi", "lede": "AI 에이전트와 함께 사이트·도구·영상 해부 노트를 만듭니다. 아래는 지금까지 공개한 전부입니다.", "search": "프로젝트 검색 (이름·주제)", "all": "전체", "video": "영상 해부", "model": "AI 모델·실측", "tool": "도구·앱", "life": "가족·업무·생활", "count": "{n}개 프로젝트", "open": "열기", "github": "GitHub", "home": "홈", "empty": "검색 결과가 없습니다.", "theme": "테마"}, "en": {"aboutWork": "What I do", "aboutWorkVal": "Sites, tools and video teardown notes, made together with AI agents.", "aboutTools": "Tools", "aboutToolsVal": "Hermes Agent · Claude Code · Codex · GPT / Claude / Qwen", "aboutLinks": "Links", "title": "dogebi — maker", "hero": "I make things.<br>I'm dogebi.", "lede": "Sites, tools and video teardown notes, built with AI agents. Everything published so far is below.", "search": "Search projects (name, topic)", "all": "All", "video": "Teardowns", "model": "Models & benchmarks", "tool": "Tools & apps", "life": "Family & work", "count": "{n} projects", "open": "Open", "github": "GitHub", "home": "Home", "empty": "No matches.", "theme": "Theme"}, "zh": {"aboutWork": "做什么", "aboutWorkVal": "与 AI 智能体一起做网站、工具和视频拆解笔记。", "aboutTools": "工具", "aboutToolsVal": "Hermes Agent · Claude Code · Codex · GPT / Claude / Qwen", "aboutLinks": "链接", "title": "dogebi — 做东西的人", "hero": "做东西的人，<br>dogebi", "lede": "用 AI 智能体做网站、工具和视频拆解笔记。以下是目前公开的全部作品。", "search": "搜索项目（名称、主题）", "all": "全部", "video": "视频拆解", "model": "AI 模型·实测", "tool": "工具·应用", "life": "家庭·工作", "count": "{n} 个项目", "open": "打开", "github": "GitHub", "home": "首页", "empty": "没有匹配的项目。", "theme": "主题"}, "ja": {"aboutWork": "やっていること", "aboutWorkVal": "AI エージェントと一緒にサイト・ツール・動画の分解ノートを作ります。", "aboutTools": "ツール", "aboutToolsVal": "Hermes Agent · Claude Code · Codex · GPT / Claude / Qwen", "aboutLinks": "リンク", "title": "dogebi — つくる人", "hero": "つくる人、<br>dogebi", "lede": "AI エージェントと一緒にサイト・ツール・動画の分解ノートを作っています。公開したものはすべて下にあります。", "search": "プロジェクト検索（名前・テーマ）", "all": "すべて", "video": "動画分解", "model": "AI モデル・実測", "tool": "ツール・アプリ", "life": "家族・仕事", "count": "{n} プロジェクト", "open": "開く", "github": "GitHub", "home": "ホーム", "empty": "一致する項目はありません。", "theme": "テーマ"}}, "links": {}};</script>
+<script>
+(function(){
+  var H=window.HOME, U=H.ui, list=document.getElementById('list'), rows=[].slice.call(list.querySelectorAll('.row'));
+  var chips=document.getElementById('chips'), search=document.getElementById('search'), empty=document.getElementById('empty');
+  var cur='all', lang='ko';
+  function applyLang(l){
+    lang = U[l] ? l : 'ko';
+    var u = U[lang];
+    document.documentElement.lang = lang;
+    document.title = u.title;
+    document.getElementById('hero').innerHTML = u.hero;
+    document.getElementById('lede').textContent = u.lede;
+    document.getElementById('count').textContent = u.count.replace('{n}', H.total);
+    search.placeholder = u.search;
+    empty.textContent = u.empty;
+    [].forEach.call(document.querySelectorAll('.langs a'), function(a){ a.classList.toggle('on', a.getAttribute('data-lang')===lang); });
+    var ab=document.getElementById('about');
+    ab.innerHTML='<dt>'+u.aboutWork+'</dt><dd>'+u.aboutWorkVal+'</dd><dt>'+u.aboutTools+'</dt><dd>'+u.aboutToolsVal+'</dd><dt>'+u.aboutLinks+'</dt><dd><a href="https://github.com/dogebi" rel="noopener">github.com/dogebi</a></dd>';
+    rows.forEach(function(r){ var t=r.querySelector('.tag'); t.textContent = u[t.getAttribute('data-cat-name')]; });
+    renderChips();
+  }
+  function renderChips(){
+    var cats=['all'].concat(['video','model','tool','life']);
+    chips.innerHTML='';
+    cats.forEach(function(c){
+      var b=document.createElement('button'); b.type='button'; b.className='chip'+(c===cur?' on':'');
+      var n = c==='all' ? H.total : H.counts[c];
+      b.textContent = U[lang][c] + ' ' + n;
+      b.addEventListener('click', function(){ cur=c; renderChips(); filter(); });
+      chips.appendChild(b);
+    });
+  }
+  function filter(){
+    var q=(search.value||'').trim().toLowerCase(), shown=0;
+    rows.forEach(function(r){
+      var ok = (cur==='all' || r.getAttribute('data-cat')===cur) && (!q || r.getAttribute('data-s').indexOf(q)>=0);
+      r.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  search.addEventListener('input', filter);
+  var tbtn=document.querySelector('[data-theme-toggle]');
+  try{ var th=localStorage.getItem('home.theme'); if(th) document.documentElement.setAttribute('data-theme', th); }catch(e){}
+  tbtn.addEventListener('click', function(){
+    var n = document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', n);
+    try{ localStorage.setItem('home.theme', n); }catch(e){}
+  });
+  var ql='';
+  try{ ql=new URLSearchParams(location.search).get('lang')||localStorage.getItem('home.lang')||'ko'; }catch(e){}
+  applyLang(ql);
+  try{ localStorage.setItem('home.lang', lang); }catch(e){}
+  [].forEach.call(document.querySelectorAll('.langs a'), function(a){
+    a.addEventListener('click', function(ev){ ev.preventDefault(); applyLang(a.getAttribute('data-lang')); try{ localStorage.setItem('home.lang', lang); }catch(e){} });
+  });
+})();
+</script>
 </body>
 </html>
-
-
-
-
-
-
