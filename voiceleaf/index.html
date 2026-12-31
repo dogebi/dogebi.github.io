@@ -60,6 +60,15 @@ header b{display:flex;align-items:center;gap:10px;letter-spacing:-.04em}
  #out{min-height:32svh;padding:17px;word-break:keep-all}
  #out,#dl,#status,footer{overflow-wrap:anywhere}
 }
+@media(max-width:620px){
+ section{display:block}aside{display:flex;width:100%;height:42px;margin-top:16px}
+ aside i{width:1.55%}
+}
+@media(prefers-reduced-motion:no-preference){
+ aside i{animation:pulse 2.4s ease-in-out infinite;animation-delay:calc(var(--n) * -95ms)}
+ body:has(#mic.on) aside i{animation-duration:.8s}
+ @keyframes pulse{0%,100%{transform:scaleY(.42)}30%{transform:scaleY(1)}54%{transform:scaleY(.57)}75%{transform:scaleY(.83)}}
+}
 </style>
 </head>
 <body>
@@ -82,6 +91,7 @@ header b{display:flex;align-items:center;gap:10px;letter-spacing:-.04em}
 <footer>Voiceleaf · Adapted from <a href="https://github.com/dkaraush/tinyasr">dkaraush/tinyasr</a> · <a href="LICENSE">Apache 2.0</a></footer>
 </main>
 <script>
+document.querySelectorAll('aside i').forEach((bar,index)=>bar.style.setProperty('--n',index))
 for(const id of ['copyText','exportText']){
  const btn=document.getElementById(id),label=btn.innerText;
  btn.onclick=async()=>{
