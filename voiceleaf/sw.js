@@ -1,10 +1,9 @@
-// Cross-origin isolation for a static host (GitHub Pages can't set headers): every response this page and its workers
-// get comes back with COOP / COEP, so SharedArrayBuffer and WebAssembly threads work (index.html registers it).
+// 문서 탐색 응답에만 스레드 격리 헤더를 추가합니다.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", ev => ev.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", ev => {
   const r = ev.request;
-  if (r.cache === "only-if-cached" && r.mode !== "same-origin") return;
+  if (r.mode !== "navigate" || new URL(r.url).origin !== self.location.origin) return;
   ev.respondWith(fetch(r).then(res => {
     if (res.status === 0) return res;  // opaque: as it is
     const h = new Headers(res.headers);

@@ -645,6 +645,14 @@ function engineWorker(id) {
   w.addEventListener("error", release, { once: true });
   return w;
 }
+async function startupModel(file) {
+  try {
+    return await gunzip(await get(file + ".gz"));
+  } catch {
+    const response = await fetchModelFile(BASE + file);
+    return gunzip(await response.arrayBuffer());
+  }
+}
 async function boot() {
   $("model").insertAdjacentHTML("beforeend", `<option value="auto">언어 자동 감지</option>`);
   for (const [i, M] of MODELS.entries()) $("model").insertAdjacentHTML("beforeend", `<option value="${i}">${esc(M.name)}</option>`);
@@ -654,8 +662,8 @@ async function boot() {
   lidBoot().catch(err => console.warn("tinylid:", err));
   const [wasm, vad, para, mt] = await Promise.all([
     pick("tinyasr"),
-    fetchModelFile(BASE + "silero_vad.onnx").then(r => r.arrayBuffer()).then(gunzip),
-    fetchModelFile(BASE + "tinypar.tpar").then(r => r.arrayBuffer()).then(gunzip).catch(() => null),
+    startupModel("silero_vad.onnx"),
+    startupModel("tinypar.tpar").catch(() => null),
     threads > 1 ? pick("tinyasr-mt").catch(() => null) : null,
   ]);
   worker = engineWorker("worker-src");
@@ -759,7 +767,7 @@ async function lidBoot() {
   // tinylid is in tinyasr's WebAssembly (the same files the recognizer loads: cached after the first)
   const [wasm, model, mt] = await Promise.all([
     pick("tinyasr"),
-    fetchModelFile(BASE + "tinylid.bin").then(r => r.arrayBuffer()).then(gunzip),
+    startupModel("tinylid.bin"),
     threads > 1 ? pick("tinyasr-mt").catch(() => null) : null,
   ]);
   lid = engineWorker("lid-src");
@@ -1040,12 +1048,13 @@ $("player").addEventListener("timeupdate", () => {
 });
 
 // threads need the page cross-origin isolated (COOP / COEP headers), which a static host (GitHub Pages) can't send:
-// sw.js adds them to every response; the first visit reloads once it controls the page (once: if isolation still
+// sw.js adds them to navigations; the first visit reloads once it controls the page (once: if isolation still
 // fails, e.g. service workers off, the page runs on one thread)
-if (!self.crossOriginIsolated && window.isSecureContext && "serviceWorker" in navigator) {
+if (window.isSecureContext && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+    if (self.crossOriginIsolated || navigator.maxTouchPoints > 0) return;
     let tried = false;
-    try { tried = sessionStorage.getItem("tinyasr.coi") === "1"; sessionStorage.setItem("tinyasr.coi", "1"); } catch {}
+    try { tried = sessionStorage.getItem("tinyasr.coi") === "1"; sessionStorage.setItem("tinyasr.coi", "1"); } catch { return; }
     if (!tried) location.reload();
   }).catch(err => console.warn("sw.js:", err));
 }
