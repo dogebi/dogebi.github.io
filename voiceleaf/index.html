@@ -41,17 +41,15 @@ progress { width: 160px; height: 8px; vertical-align: middle; }
 
 [hidden]{display:none!important}
 body{font:14px/1.55 Inter,"Segoe UI",Arial,"Noto Sans KR",sans-serif}
-main{max-width:none;padding:0;display:grid;grid-template-columns:50px minmax(0,1fr) clamp(330px,29vw,510px);grid-template-rows:auto 1fr auto;min-height:100dvh}
+main{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,29vw,510px);grid-template-rows:auto 1fr auto;min-height:100dvh}
 header,footer,nav,.heading{display:flex;align-items:center;justify-content:space-between}
 header,footer{grid-column:1/-1;background:#0a111b;padding:10px 20px}
 header{border-bottom:1px solid var(--line);gap:12px}
 header b{display:flex;align-items:center;gap:12px;font:26px Georgia,serif}
 em{color:var(--accent)}
-small,footer,.rail,.tag{font:10px var(--mono);letter-spacing:1px;color:#93afd1}
+small,footer,.tag{font:10px var(--mono);letter-spacing:1px;color:#93afd1}
 header b small{display:block;font-size:9px;letter-spacing:1.6px}
-.rail,article{border-right:1px solid var(--line)}
-.rail{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:24px}
-.rail a{padding:10px;background:#121d2b;text-decoration:none;border-radius:4px}
+article{border-right:1px solid var(--line)}
 article{padding:20px;display:flex;flex-direction:column;min-width:0}
 h1{font-size:27px;letter-spacing:-1px;margin:4px 0 16px}
 section{position:relative;display:flex;flex:1;align-items:center;justify-content:center;min-height:330px;background:radial-gradient(ellipse,#1b345485,transparent 72%),linear-gradient(#7399ff09 1px,transparent 1px),linear-gradient(90deg,#7399ff09 1px,transparent 1px),#09111c;background-size:auto,36px 36px,36px 36px,auto;border:1px solid var(--line);border-radius:6px}
@@ -72,7 +70,7 @@ nav b{margin-right:auto;color:var(--accent)}
 #status,#lid,#dl{overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);justify-content:flex-start;gap:6px;flex-wrap:wrap}
 @media(max-width:850px){
- main{display:block}.rail,header>small:first-of-type{display:none}
+ main{display:block}header>small:first-of-type{display:none}
  article{padding:14px;border:0}header{padding:10px 14px}
  h1{font-size:23px;margin-bottom:10px}section{min-height:210px}aside{height:110px}
  .bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}
@@ -96,7 +94,6 @@ footer{border-top:1px solid var(--line);justify-content:flex-start;gap:6px;flex-
 <body>
 <main>
 <header><b><img src="logo.svg" width="38" height="38" alt=""><span><small>ON-DEVICE AUDIO</small>Voice<em>leaf</em></span></b><small>TINYASR · WEBASSEMBLY</small><small><em>●</em> LOCAL</small><div id="languages" role="group" aria-label="Language"><button lang="ko">KO</button><button lang="zh-CN">CN</button><button lang="ja">JP</button><button lang="en">EN</button></div></header>
-<div class="rail">VIEW<a href="#studio" aria-label="녹음 도구">01</a><a href="#text" aria-label="전사문">02</a></div>
 <article id="studio"><small>01 / AUDIO STUDIO</small><h1>음성을 <em>텍스트로</em></h1>
 <section><span class="tag">VOICELEAF / WAVEFORM</span><div class="sub">음성은 이 기기에서 처리됩니다.</div><aside aria-hidden="true"><i style="height:8%"></i><i style="height:14%"></i><i style="height:24%"></i><i style="height:14%"></i><i style="height:39%"></i><i style="height:57%"></i><i style="height:28%"></i><i style="height:16%"></i><i style="height:32%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:70%"></i><i style="height:41%"></i><i style="height:24%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:59%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:31%"></i><i style="height:42%"></i><i style="height:23%"></i><i style="height:14%"></i><i style="height:8%"></i></aside></section>
   <div class="bar">
@@ -399,7 +396,6 @@ function setUI(index){
  }
  $('filebtn').firstChild.textContent=tr('file');
  for(const id of ['lang','model'])$(id).setAttribute('aria-label',tr(id));
- document.querySelectorAll('.rail a').forEach((el,i)=>el.setAttribute('aria-label',tr(i?'text':'record')));
  for(const o of $('lang').options)o.textContent=langName(o.value);
  for(const o of $('model').options)if(o.value!=='auto')o.textContent=[...new Set(MODELS[o.value].langs.map(l=>langName(base(l))))].join(' · ');
  for(const update of Object.values(updates))update();
