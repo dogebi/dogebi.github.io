@@ -372,3 +372,39 @@ code.inline, code { font-family: var(--mono); font-size: .88em; background: var(
 html[lang="ja"] body, html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] p,
 html[lang="ja"] dt, html[lang="ja"] dd, html[lang="ja"] td, html[lang="ja"] th,
 html[lang="ja"] .kpi .v, html[lang="ja"] .lede { word-break: normal; overflow-wrap: anywhere; }
+
+/* ---------- motion layer (see motion.js; opt-in via html.motion) ---------- */
+.mprogress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--accent); opacity: .75; pointer-events: none; z-index: 60;
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+html.motion .rv { opacity: 0; transform: translateY(14px); }
+html.motion .rv.in {
+  opacity: 1; transform: none;
+  transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--dl, 0ms);
+}
+html.motion .chartwrap .mbar {
+  transform-box: fill-box; transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform .95s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms);
+}
+html.motion .chartwrap.in .mbar { transform: scaleX(1); }
+html.motion .chartwrap .marc {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s ease-out var(--d, 0ms);
+}
+html.motion .chartwrap.in .marc { stroke-dashoffset: 0; }
+html.motion .chartwrap .mcell {
+  transform-box: fill-box; transform-origin: center;
+  transform: translateY(10px);
+  transition: transform .55s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms);
+}
+html.motion .chartwrap.in .mcell { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.motion .rv { opacity: 1; transform: none; }
+  html.motion .chartwrap .mbar, html.motion .chartwrap .mcell { transform: none; }
+  html.motion .chartwrap .marc { stroke-dashoffset: 0; }
+  .mprogress { display: none; }
+}

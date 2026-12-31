@@ -782,10 +782,10 @@ def memory_svg(lang):
     # bars: scale 36 GiB = 540 px ; weights 5.6 -> 84
     x0, scale = 160, 540 / 36.0
     s.append(f'<text x="18" y="62" font-size="11" fill="var(--ink-3)">{esc(S["s4a"])}</text>')
-    s.append(f'<rect x="{x0}" y="50" width="{5.6 * scale:.1f}" height="20" rx="3" fill="var(--ink-2)" opacity="0.75"/>')
+    s.append(f'<rect class="mbar" x="{x0}" y="50" width="{5.6 * scale:.1f}" height="20" rx="3" fill="var(--ink-2)" opacity="0.75"/>')
     s.append(f'<text x="{x0 + 5.6 * scale + 8:.1f}" y="65" font-size="12.5" font-weight="700" fill="var(--ink)">5.6 GiB</text>')
     s.append(f'<text x="18" y="104" font-size="11" fill="var(--ink-3)">{esc(S["s4b"])}</text>')
-    s.append(f'<rect x="{x0}" y="92" width="{36 * scale:.1f}" height="20" rx="3" fill="var(--accent)"/>')
+    s.append(f'<rect class="mbar" x="{x0}" y="92" width="{36 * scale:.1f}" height="20" rx="3" fill="var(--accent)"/>')
     s.append(f'<text x="{x0 + 36 * scale - 8:.1f}" y="107" font-size="12.5" font-weight="700" text-anchor="end" fill="var(--paper)">36 GiB</text>')
     s.append(f'<text x="{x0}" y="132" font-size="10.5" fill="var(--ink-3)">{esc(S["s4d"])}</text>')
     # 32 post-its grid 8 x 4
@@ -853,9 +853,9 @@ def formula_svg(lang):
     s.append(f'<text x="400" y="299" font-size="12.5" text-anchor="middle" fill="var(--paper)">{esc(S["s5bot"])}</text>')
     # mini bars: 36 -> 3.75
     s.append(f'<text x="18" y="352" font-size="11" fill="var(--ink-3)">{esc(S["s5bar"])}</text>')
-    s.append('<rect x="18" y="364" width="600" height="18" rx="3" fill="var(--accent)" opacity="0.9"/>')
+    s.append('<rect class="mbar" x="18" y="364" width="600" height="18" rx="3" fill="var(--accent)" opacity="0.9"/>')
     s.append('<text x="628" y="378" font-size="12" font-weight="700" fill="var(--accent)">36 GiB</text>')
-    s.append('<rect x="18" y="388" width="62.5" height="18" rx="3" fill="var(--accent)" opacity="0.9"/>')
+    s.append('<rect class="mbar" x="18" y="388" width="62.5" height="18" rx="3" fill="var(--accent)" opacity="0.9"/>')
     s.append('<text x="90" y="402" font-size="12" font-weight="700" fill="var(--accent)">3.75 GiB</text>')
     s.append("</svg>")
     return "".join(s)
@@ -864,14 +864,14 @@ def formula_svg(lang):
 def lastkv_svg(lang):
     t = T[lang]
     S = t["svg"]
-    s = [f'<svg viewBox="0 0 800 470" role="img" aria-label="{esc(S["s6"])}" xmlns="http://www.w3.org/2000/svg" {FONT}>']
+    s = [f'<svg viewBox="0 0 800 470" role="img" aria-label="{esc(S["s6"])}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" {FONT}>']
     s.append(f'<text x="18" y="26" font-size="14.5" font-weight="700" fill="var(--ink)">{esc(S["s6head"])}</text>')
     # chunk strip
     cw_, gap = 170, 14
     for i, lab in enumerate(S["chunks"]):
         x = 18 + i * (cw_ + gap)
         old = i < 2
-        s.append(f'<rect x="{x}" y="44" width="{cw_}" height="52" rx="7" fill="{"var(--paper-2)" if old else "var(--card)"}" stroke="var(--rule)" stroke-width="1"/>')
+        s.append(f'<rect class="mcell" x="{x}" y="44" width="{cw_}" height="52" rx="7" fill="{"var(--paper-2)" if old else "var(--card)"}" stroke="var(--rule)" stroke-width="1"/>')
         s.append(f'<text x="{x + 10}" y="64" font-size="10.8" font-weight="700" fill="var(--ink)">{esc(lab)}</text>')
         sub = S["chunk_old"] if old else S["chunk_recent"]
         s.append(f'<text x="{x + 10}" y="82" font-size="10.2" fill="{("var(--accent)" if old else "var(--ink-3)")}">{esc(sub)}</text>')
@@ -899,7 +899,8 @@ def lastkv_svg(lang):
         y = ys[i]
         s.append(f'<rect x="716" y="{y}" width="46" height="16" rx="3" fill="var(--accent-2)" opacity="{0.9 if i < 3 else 0.55}"/>')
         s.append(f'<text x="739" y="{y + 12}" font-size="9" text-anchor="middle" fill="var(--paper)">L{l}</text>')
-        s.append(f'<path d="M472,168 C 560,{168 + (y - 168) * 0.35:.0f} 620,{y + 8} 716,{y + 8}" fill="none" stroke="var(--accent)" stroke-width="1.1" opacity="0.85"/>')
+        s.append(f'<path id="arc{i}" class="marc" pathLength="1" d="M472,168 C 560,{168 + (y - 168) * 0.35:.0f} 620,{y + 8} 716,{y + 8}" fill="none" stroke="var(--accent)" stroke-width="1.1" opacity="0.85"/>')
+        s.append(f'<circle r="2.4" fill="var(--accent)" opacity="0.95"><animateMotion dur="{2.2 + i * 0.12:.2f}s" repeatCount="indefinite" begin="{i * 0.18:.2f}s"><mpath href="#arc{i}" xlink:href="#arc{i}"/></animateMotion></circle>')
     s.append(f'<text x="426" y="342" font-size="10" fill="var(--ink-3)">{esc(S["past"])}</text>')
     s.append(f'<text x="716" y="342" font-size="10" fill="var(--ink-3)">{esc(S["now"])}</text>')
     # feedback path
@@ -939,10 +940,10 @@ def bench_svg(lang):
         wa = max(2.0, a / 100.0 * bw_max)
         wb = max(2.0, b / 100.0 * bw_max)
         s.append(f'<rect x="{x0}" y="{y + 4}" width="{bw_max:.0f}" height="14" rx="3" fill="var(--card)" stroke="var(--rule)" stroke-width="0.8"/>')
-        s.append(f'<rect x="{x0}" y="{y + 4}" width="{wa:.1f}" height="14" rx="3" fill="var(--ink-3)" opacity="0.75"/>')
+        s.append(f'<rect class="mbar" x="{x0}" y="{y + 4}" width="{wa:.1f}" height="14" rx="3" fill="var(--ink-3)" opacity="0.75"/>')
         s.append(f'<text x="{x0 + wa + 6:.1f}" y="{y + 15}" font-size="10.5" {MONO} fill="var(--ink-3)">{alab}</text>')
         s.append(f'<rect x="{x0}" y="{y + 22}" width="{bw_max:.0f}" height="14" rx="3" fill="var(--card)" stroke="var(--rule)" stroke-width="0.8"/>')
-        s.append(f'<rect x="{x0}" y="{y + 22}" width="{wb:.1f}" height="14" rx="3" fill="var(--accent)"/>')
+        s.append(f'<rect class="mbar" x="{x0}" y="{y + 22}" width="{wb:.1f}" height="14" rx="3" fill="var(--accent)"/>')
         s.append(f'<text x="{x0 + wb + 6:.1f}" y="{y + 33}" font-size="10.5" {MONO} fill="var(--accent)">{blab}</text>')
         y += 52
     s.append(f'<text x="18" y="{y + 12}" font-size="10" fill="var(--ink-3)">{esc(S["s7foot"])}</text>')
@@ -962,9 +963,9 @@ def cost_svg(lang):
     for i, (m, a, b, pct) in enumerate(rows):
         y = 70 + i * 74
         s.append(f'<text x="18" y="{y + 12}" font-size="11" font-weight="700" fill="var(--ink)">{esc(S["s8rows"][i])}</text>')
-        s.append(f'<rect x="{x0}" y="{y}" width="{a * scale:.1f}" height="16" rx="3" fill="var(--ink-3)" opacity="0.75"/>')
+        s.append(f'<rect class="mbar" x="{x0}" y="{y}" width="{a * scale:.1f}" height="16" rx="3" fill="var(--ink-3)" opacity="0.75"/>')
         s.append(f'<text x="{x0 + a * scale + 6:.1f}" y="{y + 12}" font-size="10.5" {MONO} fill="var(--ink-3)">{a:.2f}</text>')
-        s.append(f'<rect x="{x0}" y="{y + 20}" width="{b * scale:.1f}" height="16" rx="3" fill="var(--accent)"/>')
+        s.append(f'<rect class="mbar" x="{x0}" y="{y + 20}" width="{b * scale:.1f}" height="16" rx="3" fill="var(--accent)"/>')
         s.append(f'<text x="{x0 + b * scale + 6:.1f}" y="{y + 32}" font-size="10.5" {MONO} fill="var(--accent)">{b:.2f}</text>')
         s.append(f'<text x="{x0 + wmax + 54:.1f}" y="{y + 24}" font-size="11.5" font-weight="700" fill="var(--accent-2)">{pct}</text>')
     # right: what remains
@@ -990,12 +991,12 @@ def hbm_svg(lang):
     # left: Jevons board
     s.append(f'<text x="18" y="56" font-size="11" fill="var(--ink-3)">{esc(S["s9a"])}</text>')
     for i in range(10):
-        s.append(f'<rect x="{18 + i * 20}" y="64" width="14" height="14" rx="2" fill="var(--accent)"/>')
+        s.append(f'<rect class="mcell" x="{18 + i * 20}" y="64" width="14" height="14" rx="2" fill="var(--accent)"/>')
     s.append(f'<text x="18" y="108" font-size="11" fill="var(--ink-3)">{esc(S["s9b"])}</text>')
     for g in range(10):
         gx = 18 + g * 20
         for r in range(4):
-            s.append(f'<rect x="{gx}" y="{118 + r * 14}" width="12" height="10" rx="2" fill="var(--accent-2)" opacity="0.85"/>')
+            s.append(f'<rect class="mcell" x="{gx}" y="{118 + r * 14}" width="12" height="10" rx="2" fill="var(--accent-2)" opacity="0.85"/>')
     s.append('<rect x="18" y="184" width="330" height="38" rx="7" fill="var(--ink)"/>')
     s.append(f'<text x="183" y="208" font-size="11.5" text-anchor="middle" fill="var(--paper)">{esc(S["s9c"])}</text>')
     # right: hierarchy
@@ -1005,7 +1006,7 @@ def hbm_svg(lang):
     for i, (lab, fill) in enumerate(box):
         x = 390 + i * 130
         for j in range(4):
-            s.append(f'<rect x="{x}" y="{118 - j * 15}" width="112" height="11" rx="2" fill="{fill}" opacity="{0.9 - j * 0.16:.2f}"/>')
+            s.append(f'<rect class="mcell" x="{x}" y="{118 - j * 15}" width="112" height="11" rx="2" fill="{fill}" opacity="{0.9 - j * 0.16:.2f}"/>')
         s.append(f'<text x="{x + 56}" y="138" font-size="10.8" font-weight="700" text-anchor="middle" fill="var(--ink)">{esc(lab)}</text>')
         if i < 2:
             s.append(f'<line x1="{x + 114}" y1="112" x2="{x + 128}" y2="112" stroke="var(--ink-3)" stroke-width="1.2"/>')
@@ -1215,6 +1216,7 @@ def page(lang):
           "</div></footer>",
           f"<script>window.LANG='{lang}';</script>",
           f'<script src="{pre}theme.js" defer></script>',
+          f'<script src="{pre}motion.js" defer></script>',
           "</body>", "</html>"]
     return "\n".join(h)
 
