@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f3f6ef">
+<meta name="theme-color" content="#080d15">
 <link rel="icon" href="favicon.png" sizes="32x32">
 <link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,14 +12,7 @@
 <link rel="manifest" href="app.webmanifest">
 <title>Voiceleaf · 음성 전사</title>
 <style>
-:root {
-  --bg: #f6f6f4; --surface: #ffffff; --text: #1c1c1a; --muted: #6b6b66; --faint: #a3a39d; --line: #e4e3df;
-  --accent: #2f6fde; --live: #c23b2b; --hl: #fff1b8;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #151514; --surface: #1e1e1c; --text: #ececea; --muted: #a3a39d; --faint: #6b6b66; --line: #2e2e2b;
-          --accent: #6b9cf0; --live: #e06a5b; --hl: #4a4220; }
-}
+ :root{color-scheme:dark;--bg:#080d15;--surface:#0c1420;--line:#203044;--text:#eaf0fb;--muted:#91a0b6;--faint:#91a0b6;--accent:#55d7c1;--blue:#7399ff;--live:#b03650;--hl:#3d477e;--mono:ui-monospace,Consolas,monospace}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
@@ -44,25 +37,49 @@ label.file input { display: none; }
 .w.now { background: var(--hl); }
 .empty { color: var(--faint); font-size: 15px; }
 progress { width: 160px; height: 8px; vertical-align: middle; }
- :root{--accent:#136750;--bg:#f3f6ef;--surface:white;--text:#153d32;--line:#d4dfd6;--muted:#526d62;--faint:#63786e;--hl:#ccf6ae}
-main{max-width:940px}header,section,nav,aside{display:flex;align-items:center;justify-content:space-between}header{padding:10px 0 22px;border-bottom:1px solid var(--line);font-size:21px}small,footer{font:12px monospace;color:var(--muted)}section{margin:48px 0 32px}h1{font-size:clamp(27px,5vw,48px);letter-spacing:-.06em}.sub{font-size:15px}aside{width:29%;height:86px}i{background:var(--accent);width:2.4%;border-radius:10px}i:nth-child(n+16){background:#82b741}
-.bar{background:#e3ecdf;padding:18px;border-radius:18px}button,select,label.file{padding:11px 15px;border-radius:11px}nav{margin:32px 0 10px;gap:6px}nav b{margin-right:auto}nav button{font-size:13px}#out{padding:24px;min-height:260px;border-radius:18px;box-shadow:0 9px 28px #25472d08}footer{margin-top:20px} @media(max-width:620px){aside{display:none}section{margin:26px 0}.bar>*{flex:auto;text-align:center;min-width:0}}
-header b{display:flex;align-items:center;gap:10px;letter-spacing:-.04em}
-@media(max-width:620px){
- main{padding:12px 16px calc(32px + env(safe-area-inset-bottom))}
- header{padding:4px 0 14px}section{margin:22px 0 18px}.sub{font-size:14px;word-break:keep-all}
- .bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
- #filebtn{grid-column:2;grid-row:1;box-sizing:border-box}
- #model,#lang{grid-column:1/-1}
- #clear:has(+ #save[hidden]){grid-column:1/-1}
- button,select,label.file{min-height:46px;padding:10px 6px;font-size:16px;touch-action:manipulation}
- select{width:100%}nav{margin:20px 0 8px}nav button{padding:8px 11px;font-size:14px}
- #out{min-height:32svh;padding:17px;word-break:keep-all}
- #out,#dl,#status,footer{overflow-wrap:anywhere}
-}
-@media(max-width:620px){
- section{display:block}aside{display:flex;width:100%;height:42px;margin-top:16px}
- aside i{width:1.55%}
+
+[hidden]{display:none!important}
+body{font:14px/1.55 Inter,"Segoe UI",Arial,"Noto Sans KR",sans-serif}
+main{max-width:none;padding:0;display:grid;grid-template-columns:50px minmax(0,1fr) clamp(330px,29vw,510px);grid-template-rows:auto 1fr auto;min-height:100dvh}
+header,footer,nav,.heading{display:flex;align-items:center;justify-content:space-between}
+header,footer{grid-column:1/-1;background:#0a111b;padding:10px 20px}
+header{border-bottom:1px solid var(--line);gap:12px}
+header b{display:flex;align-items:center;gap:12px;font:26px Georgia,serif}
+em{color:var(--accent)}
+small,footer,.rail,.tag{font:10px var(--mono);letter-spacing:1px;color:#93afd1}
+header b small{display:block;font-size:9px;letter-spacing:1.6px}
+.rail,article{border-right:1px solid var(--line)}
+.rail{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:24px}
+.rail a{padding:10px;background:#121d2b;text-decoration:none;border-radius:4px}
+article{padding:20px;display:flex;flex-direction:column;min-width:0}
+h1{font-size:27px;letter-spacing:-1px;margin:4px 0 16px}
+section{position:relative;display:flex;flex:1;align-items:center;justify-content:center;min-height:330px;background:radial-gradient(ellipse,#1b345485,transparent 72%),linear-gradient(#7399ff09 1px,transparent 1px),linear-gradient(90deg,#7399ff09 1px,transparent 1px),#09111c;background-size:auto,36px 36px,36px 36px,auto;border:1px solid var(--line);border-radius:6px}
+.tag,.sub{position:absolute;left:18px}
+.tag{top:18px;color:var(--accent)}.sub{bottom:16px}
+aside{display:flex;align-items:center;justify-content:space-between;width:82%;height:clamp(170px,31vh,380px);transform:skewY(-5deg)}
+aside i{width:3%;border:1px solid #69dece99;background:linear-gradient(#55d7c178,#217e943b);border-radius:4px}
+aside i:nth-child(-n+9){background:linear-gradient(#9b8cffaa,#7552cc44);border-color:#aa99ff}
+.bar,nav{background:var(--surface);padding:12px;gap:8px;margin:8px 0;border:1px solid var(--line)}
+button,select,label.file{background:#121d2b;border-radius:5px;cursor:pointer}
+button.primary{background:var(--accent);color:#081b20;font-weight:bold}
+button.on{background:var(--live);color:white}
+button:hover,label.file:hover,select:hover{border-color:var(--accent)}
+.panel{background:var(--surface);min-width:0;display:flex;flex-direction:column}
+nav{margin:0;border-width:0 0 1px;justify-content:flex-start}
+nav b{margin-right:auto;color:var(--accent)}
+#out{border:0;border-radius:0;flex:1;max-height:75dvh;padding:20px;overflow-wrap:anywhere}
+#status,#lid,#dl{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);justify-content:flex-start;gap:6px;flex-wrap:wrap}
+@media(max-width:850px){
+ main{display:block}.rail,header>small:first-of-type{display:none}
+ article{padding:14px;border:0}header{padding:10px 14px}
+ h1{font-size:23px;margin-bottom:10px}section{min-height:210px}aside{height:110px}
+ .bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}
+ #filebtn{grid-column:2;grid-row:1;text-align:center}
+ #model,#lang,#clear:has(+ #save[hidden]){grid-column:1/-1}
+ button,select,label.file{min-height:46px;min-width:0;padding:10px 6px;font-size:16px}
+ nav button{font-size:14px;padding:8px 12px}
+ #out{min-height:34svh}footer{padding:16px 12px calc(16px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:no-preference){
  aside i{animation:pulse 2.4s ease-in-out infinite;animation-delay:calc(var(--n) * -95ms)}
@@ -73,8 +90,10 @@ header b{display:flex;align-items:center;gap:10px;letter-spacing:-.04em}
 </head>
 <body>
 <main>
-<header><b><img src="logo.svg" width="40" height="40" alt="">Voiceleaf</b><small> DOGEBI / 01</small></header>
-<section><div><h1>음성을 텍스트로</h1><div class="sub">음성은 이 기기에서 처리됩니다.</div></div><aside aria-hidden="true"><i style="height:8%"></i><i style="height:14%"></i><i style="height:24%"></i><i style="height:14%"></i><i style="height:39%"></i><i style="height:57%"></i><i style="height:28%"></i><i style="height:16%"></i><i style="height:32%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:70%"></i><i style="height:41%"></i><i style="height:24%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:59%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:31%"></i><i style="height:42%"></i><i style="height:23%"></i><i style="height:14%"></i><i style="height:8%"></i></aside></section>
+<header><b><img src="logo.svg" width="38" height="38" alt=""><span><small>ON-DEVICE AUDIO</small>Voice<em>leaf</em></span></b><small>TINYASR · WEBASSEMBLY</small><small><em>●</em> LOCAL</small></header>
+<div class="rail">VIEW<a href="#studio" aria-label="녹음 도구">01</a><a href="#text" aria-label="전사문">02</a></div>
+<article id="studio"><small>01 / AUDIO STUDIO</small><h1>음성을 <em>텍스트로</em></h1>
+<section><span class="tag">VOICELEAF / WAVEFORM</span><div class="sub">음성은 이 기기에서 처리됩니다.</div><aside aria-hidden="true"><i style="height:8%"></i><i style="height:14%"></i><i style="height:24%"></i><i style="height:14%"></i><i style="height:39%"></i><i style="height:57%"></i><i style="height:28%"></i><i style="height:16%"></i><i style="height:32%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:70%"></i><i style="height:41%"></i><i style="height:24%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:59%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:31%"></i><i style="height:42%"></i><i style="height:23%"></i><i style="height:14%"></i><i style="height:8%"></i></aside></section>
   <div class="bar">
     <button id="mic" class="primary" disabled>● 녹음 시작</button>
     <select id="model" aria-label="인식 모델" disabled></select>
@@ -87,8 +106,8 @@ header b{display:flex;align-items:center;gap:10px;letter-spacing:-.04em}
   <div id="status">준비 중…</div>
   <div id="lid" hidden></div>
   <video id="player" controls></video>
-  <nav><b>전사문</b><button id="copyText">복사</button><button id="exportText">TXT 저장</button></nav><div id="out"><span class="empty">녹음을 시작하거나 오디오·동영상 파일을 여기로 끌어오세요.</span></div>
-<footer>Voiceleaf · Adapted from <a href="https://github.com/dkaraush/tinyasr">dkaraush/tinyasr</a> · <a href="LICENSE">Apache 2.0</a></footer>
+  </article><div class="panel" id="text"><nav><b>전사문</b><button id="copyText">복사</button><button id="exportText">TXT 저장</button></nav><div id="out"><span class="empty">녹음을 시작하거나 오디오·동영상 파일을 여기로 끌어오세요.</span></div>
+</div><footer>Voiceleaf · Adapted from <a href="https://github.com/dkaraush/tinyasr">dkaraush/tinyasr</a> · <a href="LICENSE">Apache 2.0</a></footer>
 </main>
 <script>
 document.querySelectorAll('aside i').forEach((bar,index)=>bar.style.setProperty('--n',index))
