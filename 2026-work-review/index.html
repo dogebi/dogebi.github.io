@@ -1,0 +1,62 @@
+<!-- 2026년 작업 기록을 살펴보는 연간 회고 사이트 -->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#edf1ef">
+    <meta name="description" content="2026년에 기록된 AI 시스템, 운영 진단, Rust 학습, 콘텐츠와 자동화 작업을 월별로 돌아봅니다.">
+    <title>2026 작업 회고 — 연결하고, 추적하고, 기록하다</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#timeline">회고 목록으로 건너뛰기</a>
+    <header class="masthead">
+      <a class="wordmark" href="#top" aria-label="2026 작업 회고 처음으로">D / 26</a>
+      <p>작업의 흔적 · 연간 회고</p>
+      <a class="masthead-link" href="#record-note">기록 범위 보기</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="kicker">2026 / WORK REVIEW</p>
+          <h1 id="page-title">AI를 연결하고,<br>운영을 추적하고,<br><span>배운 것을 남겼다.</span></h1>
+          <p class="dek">시도한 기술과 프로젝트를 날짜순으로 펼쳐 봅니다. 완성한 것과 아직 확인이 필요한 것을 나눠 적었습니다.</p>
+        </div>
+        <div class="hero-note" aria-label="기록 요약">
+          <div><strong>9</strong><span>개월의 기록</span></div>
+          <div><strong>6</strong><span>반복된 작업 축</span></div>
+          <p>위키에 남아 있는 4월 말부터 12월까지</p>
+        </div>
+        <nav class="month-nav" id="month-nav" aria-label="월별 이동"></nav>
+      </section>
+
+      <section class="filters" aria-label="회고 필터">
+        <label class="search-label" for="search">기록에서 찾기</label>
+        <input id="search" type="search" placeholder="예: Rust, 프록시, 영상" autocomplete="off">
+        <div class="theme-filters" id="theme-filters" aria-label="주제 필터"></div>
+        <button class="reset-button" id="reset" type="button">필터 초기화</button>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </section>
+
+      <section class="timeline" id="timeline" aria-label="2026 월별 작업"></section>
+
+      <section class="record-note" id="record-note" aria-labelledby="record-title">
+        <p class="kicker">기록을 읽는 법</p>
+        <h2 id="record-title">보이는 기록의 범위와 한계</h2>
+        <div class="note-columns">
+          <p>이 회고는 개인 위키의 날짜별 결과물과 작업 로그를 바탕으로 만들었습니다. 현재 확인한 위키 결과물은 2026년 4월 29일부터 시작하며, 1~3월 자료는 이 저장소에서 찾지 못했습니다.</p>
+          <p>여기에는 사용자의 요청과 판단, AI가 수행한 분석·구현, 계획 문서가 함께 나옵니다. 각각을 사용자의 독립 구현이나 검증된 사업 성과로 간주하지 않습니다.</p>
+          <p>회사와 프로젝트의 내부 세부 정보는 공개 회고에 필요한 수준으로 줄였습니다. 공개 자료에 없는 세부 사항은 덧붙이지 않았습니다.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>2026 / 기록을 바탕으로 만든 회고</span>
+      <a href="#top">처음으로</a>
+    </footer>
+  </body>
+</html>
