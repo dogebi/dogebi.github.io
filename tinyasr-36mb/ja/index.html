@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36MB の文字起こし AI、1.6GB と同じ精度か —— TinyASR 2分50秒の実測解剖</title>
+<meta name="description" content="Solostack の 2 分 50 秒ショートを解剖。Telegram の 36MB TinyASR は FLEURS 韓国語 120 文で文字誤り率 2.96%、Whisper large-v3-turbo 1.6GB は 2.72% —— 1/40 のサイズでほぼ同じ精度。10dB/5dB の雑音条件、7分13秒の音声を 18.7 秒、ライセンス変更まで。画面はすべて SVG 再構成。">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=o?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://dogebi.github.io/tinyasr-36mb/ja/">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/tinyasr-36mb/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/tinyasr-36mb/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/tinyasr-36mb/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/tinyasr-36mb/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/tinyasr-36mb/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<span>動画解剖ノート · YouTube Solostack · 2026.12.31</span>
+<span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a class="on" href="../ja/">日本語</a></span></span>
+</div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">動画解剖ノート · YouTube Solostack · 2026.12.31</p>
+<h1>36MB の文字起こし AI、<br>1.6GB と同等の精度か ——<br><em>TinyASR 2分50秒の実測解剖</em></h1>
+<p class="lede">Solostack が Telegram の 36MB 文字起こしモデル TinyASR を韓国語 120 文で実測した。100 文字に約 3 文字の誤り（2.96%）——1.6GB の Whisper large-v3-turbo（2.72%）と実質同じで、サイズは 1/40。縦画面は夜の 3D デスクにカード・スマホ・棒グラフを乗せる同じ型を繰り返す。</p>
+</div>
+<dl class="hero-meta">
+<dt>出典</dt><dd>YouTube · Solostack<br>「36MB 받아쓰기 AI, 1.6GB만큼 정확할까」</dd>
+<dt>公開</dt><dd>2026.12.30 · 2 分 50 秒（169.9 秒）<br>1080×1920 縦 · 30fps</dd>
+<dt>反応</dt><dd>表示 7,027 · いいね 189（2.7%）· コメント 3 · 登録者 17,900（取得時点）</dd>
+<dt>音声</dt><dd>男性ナレーション + 音楽（≈126 BPM）· 平均 −19.2 dBFS</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell">
+<aside class="toc"><div class="toc-title">目次</div><a href="#s1">一目で</a><a href="#s2">動画の解剖</a><a href="#s3">8幕のタイムライン</a><a href="#s4">精度 —— 36MB 対 1.6GB</a><a href="#s5">雑音条件</a><a href="#s6">速度とサイズ</a><a href="#s7">3つの弱点とライセンス</a><a href="#s8">出典と注意</a></aside>
+<main>
+<section id="s1">
+<h2><span class="num">01</span>一目で</h2>
+<p>12 月 30 日、Solostack は Telegram の 36MB 文字起こしモデル TinyASR を FLEURS 韓国語 120 文で実測した。100 文字に約 3 文字の誤り（文字誤り率 2.96%）。1.6GB の Whisper large-v3-turbo は 2.72% でほぼ同じ、サイズは 40 分の 1 だ。</p>
+<p>小さいモデル同士では差が大きい。Whisper tiny 78MB 18.03%、base 148MB 11.01%、small 488MB 5.22%。声を混ぜた条件では 10dB で 6.13% / 21.2% / 3.56%、5dB で 24.5% / 56.5% / 17.8% に広がる。7分13秒の音声を Android スマホで 18.7 秒、Mac mini の 1 コアで 23.3 秒。12 月 29 日にライセンスが Apache 2.0 に変わった（crates.io 0.1.0 は GPL 表示のまま）。</p>
+<div class="kpis"><div class="kpi"><span class="v">36 MB</span><span class="k">TinyASR · Whisper turbo 1.6GB の 1/40</span></div><div class="kpi"><span class="v">2.96%</span><span class="k">FLEURS 韓国語 120 文の文字誤り率（作者実測）</span></div><div class="kpi"><span class="v">18.7 秒</span><span class="k">7分13秒の音声を Android スマホで</span></div><div class="kpi"><span class="v">3つ</span><span class="k">弱点 —— 5dB 雑音 · 知らない名前 · 話者分離なし</span></div></div>
+<p class="note">精度と速度の数値は作者が概要欄で自作測定と記した値。反応の数字は取得時点。</p>
+</section>
+<section id="s2">
+<h2><span class="num">02</span>動画の解剖</h2>
+<p>画面の型は 1 つ。暗い部屋の 3D デスク（照明・モニター・ソファ）の上に大きな 2 行見出しが乗り、その下にカード・スマホ・棒グラフが置かれる。見出しは白 + アンバー（#ffc86a）、背景は紺（#0e101d）、カード #151821、棒はアンバー（#ffbe65）と青（#92a7e0）。左上に「Solostack」のウォーターマークが常時固定される。</p>
+<p>字幕は高さ約 77〜79% の下中央、白文字で枠なし。その上（約 73%）に大きな 1 行キャプション、下（81〜83%）に測定条件と数値を小さく書いた出典行が常時付く。発話は 2 分 50 秒ずっと 1 人のナレーション、毎分 408 字。</p>
+<table><thead><tr><th>項目</th><th>実測</th><th>手段</th></tr></thead><tbody>
+<tr><td>長さ</td><td>169.8 秒（2:50）· 1080×1920 縦 · 30fps</td><td class="small">ffprobe</td></tr>
+<tr><td>コーデック / ビットレート</td><td>VP9 + Opus · 1.44 Mbps · 30.6 MB（ダウンロード版）</td><td class="small">ffprobe</td></tr>
+<tr><td>カット</td><td>17 カット · 平均 10.0 秒 · 最長 22.5 秒 · 最短 3.0 秒</td><td class="small">自動分解</td></tr>
+<tr><td>制作方式（参考）</td><td>Mixed production: code / template render 87% + 3D render 13% · conf 0.645</td><td class="small">自動分類 · ヒント</td></tr>
+<tr><td>発話</td><td>1 人ナレーション · 1,155 字 · 毎分 408 字</td><td class="small">字幕 json3</td></tr>
+<tr><td>音声</td><td>平均 −19.2 dBFS · ピーク −1.5 dBFS · 音楽 ≈126 BPM</td><td class="small">ffmpeg / 自動分析</td></tr>
+<tr><td>主な色</td><td>#0e101d 紺背景 · #ffbe62 アンバー棒 · #92a7e0 青棒 · #151821 カード</td><td class="small">フレーム画素</td></tr>
+<tr><td>画面型</td><td>見出し（10〜17%）· 3D デスク上のカード/スマホ · Solostack 透かし（左上 2〜4%）</td><td class="small">フレーム判読</td></tr>
+<tr><td>字幕</td><td>下中央 y≈77〜79% · 白文字・枠なし</td><td class="small">フレーム判読</td></tr>
+<tr><td>出典行</td><td>y≈81〜83% に測定条件・数値を小さく常時表示</td><td class="small">フレーム判読</td></tr>
+</tbody></table>
+<p class="small">制作方式の比率は自動分類の推定で参考程度。長さ・ビットレート・カット数・音量・字幕位置は実測値。</p>
+</section>
+<section id="s3">
+<h2><span class="num">03</span>8幕のタイムライン</h2>
+<p>概要欄にチャプターはない。字幕の話題が切り替わる点で切ると 8 つの塊になる——フック、精度比較、声を混ぜる、リアルタイムと速度、小さい理由と旧機種、3 つの弱点、ライセンス変更、用途とデモ。</p>
+<p>最長の幕は「小さい理由と旧機種」（37 秒）。0:00 の 36MB が 0:07 に 100 マス格子（赤 3 マス）で示され、0:31 雑音、1:03 リアルタイム、1:19 構造へと続く。最後の 20 秒はライセンス例外と「インストール不要デモ」の案内で締める。</p>
+<div class="chartwrap"><svg viewBox="0 0 800 536" role="img" aria-label="8幕のタイムライン：フック、精度比較、声を混ぜる、リアルタイムと速度、小さい理由と旧機種、3つの弱点、ライセンス変更、用途とデモ。" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Noto Sans CJK SC,Noto Sans CJK JP,Noto Sans CJK KR,sans-serif"><text x="18" y="26" font-size="14.5" font-weight="700" fill="var(--ink)">8幕のタイムライン</text><rect x="16" y="44" width="768" height="52" rx="7" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/><text x="30" y="64" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="var(--accent)">0:00</text><text x="30" y="80" font-size="10" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">7s · 25語節</text><text x="140" y="65" font-size="12.6" font-weight="700" fill="var(--ink)">フック</text><text x="140" y="81" font-size="10.4" fill="var(--ink-2)">Telegram 36MB TinyASR · 100文字に約3文字の誤り · 1.6GB turbo も 3文字</text><rect x="16" y="104" width="768" height="52" rx="7" fill="var(--card)" stroke="var(--rule)" stroke-width="1"/><text x="30" y="124" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="var(--accent)">0:07</text><text x="30" y="140" font-size="10" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">24s · 106語節</text><text x="140" y="125" font-size="12.6" font-weight="700" fill="var(--ink)">精度比較</text><text x="140" y="141" font-size="10.4" fill="var(--ink-2)">100マス格子：TinyASR 3マス vs Whisper tiny 18マス · small 5 · turbo 3</text><rect x="16" y="164" width="768" height="52" rx="7" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/><text x="30" y="184" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="var(--accent)">0:31</text><text x="30" y="200" font-size="10" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">32s · 212語節</text><text x="140" y="185" font-size="12.6" font-weight="700" fill="var(--ink)">声を混ぜる</text><text x="140" y="201" font-size="10.4" fill="var(--ink-2)">複数の声を混合 · 10dB：6/21/4文字 · 「소방→초반」例 · turbo のみより正確</text><rect x="16" y="224" width="768" height="52" rx="7" fill="var(--card)" stroke="var(--rule)" stroke-width="1"/><text x="30" y="244" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="var(--accent)">1:03</text><text x="30" y="260" font-size="10" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">16s · 97語節</text><text x="140" y="245" font-size="12.6" font-weight="700" fill="var(--ink)">リアルタイム・速度</text><text x="140" y="261" font-size="10.4" fill="var(--ink-2)">話している途中で文字が出て自己修正 · 7分音声を19秒 · ネット不要</text><rect x="16" y="284" width="768" height="52" rx="7" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/><text x="30" y="304" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="var(--accent)">1:19</text><text x="30" y="320" font-size="10" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">37s · 236語節</text><text x="140" y="305" font-size="12.6" font-weight="700" fill="var(--ink)">小さい理由・旧機種</text><text x="140" y="321" font-size="10.4" fill="var(--ink-2)">言語別モデル 10〜17MB + 圧縮 · メモリ 200MB · 旧 ARM コード · Mac mini 1コア 23秒</text><rect x="16" y="344" width="768" height="52" rx="7" fill="var(--card)" stroke="var(--rule)" stroke-width="1"/><text x="30" y="364" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="var(--accent)">1:56</text><text x="30" y="380" font-size="10" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">17s · 104語節</text><text x="140" y="365" font-size="12.6" font-weight="700" fill="var(--ink)">3つの弱点</text><text x="140" y="381" font-size="10.4" fill="var(--ink-2)">5dB 24.5%（turbo 18）· 知らない名前 チベット→티벡 · 話者分離なし</text><rect x="16" y="404" width="768" height="52" rx="7" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/><text x="30" y="424" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="var(--accent)">2:13</text><text x="30" y="440" font-size="10" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">16s · 111語節</text><text x="140" y="425" font-size="12.6" font-weight="700" fill="var(--ink)">ライセンス変更</text><text x="140" y="441" font-size="10.4" fill="var(--ink-2)">12月29日 Apache 2.0 へ · 有料アプリに同梱しソース非公開可 · crates.io 0.1.0 は GPL</text><rect x="16" y="464" width="768" height="52" rx="7" fill="var(--card)" stroke="var(--rule)" stroke-width="1"/><text x="30" y="484" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="var(--accent)">2:29</text><text x="30" y="500" font-size="10" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">21s · 143語節</text><text x="140" y="485" font-size="12.6" font-weight="700" fill="var(--ink)">用途・デモ</text><text x="140" y="501" font-size="10.4" fill="var(--ink-2)">オフライン講座・相談録音 · 文字ごとの時刻で字幕作成 · インストール不要のウェブデモ</text></svg></div>
+<p class="note">8 幕の長さと語節数、一行要約。境界は字幕の話題の切り替わりから。</p>
+<p class="note">幕の境界（秒）：0 / 7 / 31 / 63 / 79 / 116 / 133 / 149 / 170。語節数は字幕区間ごとに合算。</p>
+</section>
+<section id="s4">
+<h2><span class="num">04</span>精度 —— 36MB 対 1.6GB</h2>
+<p>作者が概要欄に載せた表。FLEURS 韓国語 120 文、12 月 30 日実測：TinyASR 36MB 2.96%、Whisper large-v3-turbo 1.6GB 2.72%。静かな条件でのこの差は誤差の範囲だと動画は言う。続いて Whisper small 488MB 5.22%、base 148MB 11.01%、tiny 78MB 18.03%。</p>
+<p>動画はこれを 100 マス格子で見せる。TinyASR カードは 3 マス、Whisper tiny は 18 マスが赤——「100 文字に 3 文字対 18 文字」。下のシーンでモデルを切り替えて塗られる様子を見られる。</p>
+<div class="chartwrap"><svg viewBox="0 0 800 350" role="img" aria-label="文字誤り率の横棒：TinyASR 36MB 2.96%、Whisper large-v3-turbo 1.6GB 2.72%、small 5.22%、base 11.01%、tiny 18.03%。" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Noto Sans CJK SC,Noto Sans CJK JP,Noto Sans CJK KR,sans-serif"><text x="18" y="26" font-size="14.5" font-weight="700" fill="var(--ink)">文字誤り率 —— 低いほど正確</text><text x="782" y="26" font-size="10.5" text-anchor="end" fill="var(--ink-3)">100文字あたりの誤りマス</text><text x="16" y="58" font-size="11.6" font-weight="700" fill="var(--ink)">TinyASR 36MB</text><text x="782" y="58" font-size="10.5" text-anchor="end" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">3 / 100</text><rect x="16" y="66" width="600.0" height="16" rx="3" fill="var(--card)" stroke="var(--rule)" stroke-width="0.8"/><rect class="mbar" x="16" y="66" width="88.8" height="16" rx="3" fill="var(--accent)"/><text x="112.8" y="79" font-size="11.5" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">2.96%</text><text x="16" y="114" font-size="11.6" font-weight="700" fill="var(--ink)">Whisper large-v3-turbo 1.6GB</text><text x="782" y="114" font-size="10.5" text-anchor="end" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">3 / 100</text><rect x="16" y="122" width="600.0" height="16" rx="3" fill="var(--card)" stroke="var(--rule)" stroke-width="0.8"/><rect class="mbar" x="16" y="122" width="81.6" height="16" rx="3" fill="var(--accent-2)"/><text x="105.6" y="135" font-size="11.5" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">2.72%</text><text x="16" y="170" font-size="11.6" font-weight="700" fill="var(--ink)">Whisper small 488MB</text><text x="782" y="170" font-size="10.5" text-anchor="end" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">5 / 100</text><rect x="16" y="178" width="600.0" height="16" rx="3" fill="var(--card)" stroke="var(--rule)" stroke-width="0.8"/><rect class="mbar" x="16" y="178" width="156.6" height="16" rx="3" fill="var(--ink-3)"/><text x="180.6" y="191" font-size="11.5" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">5.22%</text><text x="16" y="226" font-size="11.6" font-weight="700" fill="var(--ink)">Whisper base 148MB</text><text x="782" y="226" font-size="10.5" text-anchor="end" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">11 / 100</text><rect x="16" y="234" width="600.0" height="16" rx="3" fill="var(--card)" stroke="var(--rule)" stroke-width="0.8"/><rect class="mbar" x="16" y="234" width="330.3" height="16" rx="3" fill="var(--ink-3)"/><text x="354.3" y="247" font-size="11.5" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">11.01%</text><text x="16" y="282" font-size="11.6" font-weight="700" fill="var(--ink)">Whisper tiny 78MB</text><text x="782" y="282" font-size="10.5" text-anchor="end" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">18 / 100</text><rect x="16" y="290" width="600.0" height="16" rx="3" fill="var(--card)" stroke="var(--rule)" stroke-width="0.8"/><rect class="mbar" x="16" y="290" width="540.9" height="16" rx="3" fill="var(--ink-3)"/><text x="564.9" y="303" font-size="11.5" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">18.03%</text><text x="18" y="336" font-size="10.2" fill="var(--ink-3)">出典：概要欄の表（12月30日 · FLEURS 韓国語 120 文 · 作者実測）</text></svg></div>
+<p class="note">概要欄の表と画面の数字から描いた横棒。棒の長さは文字誤り率（0〜20%）、右側は 100 文字あたりの誤りマス数。</p>
+<p class="note">数値はすべて作者の実測値で、本ノートが FLEURS で再実行したものではない。</p>
+<div class="scene" data-scene="cells"><script type="application/json">{"kicker": "シーン再生", "title": "100文字に何文字の誤りか", "sub": "動画の100マス格子。モデルを切り替えて、誤りマスが赤く塗られるのを見る（FLEURS韓国語120文・作者実測）。", "counter": "100文字あたり {n} 文字", "play": "▶ 再生", "pause": "⏸ 停止", "reset": "⟲ 最初へ", "models": [{"name": "TinyASR 36MB", "err": 3, "pct": "2.96%"}, {"name": "Whisper large-v3-turbo 1.6GB", "err": 3, "pct": "2.72%"}, {"name": "Whisper small 488MB", "err": 5, "pct": "5.22%"}, {"name": "Whisper base 148MB", "err": 11, "pct": "11.01%"}, {"name": "Whisper tiny 78MB", "err": 18, "pct": "18.03%"}]}</script></div>
+</section>
+<section id="s5">
+<h2><span class="num">05</span>雑音条件 —— 10dB と 5dB</h2>
+<p>複数の声を混ぜた条件。10dB では TinyASR 6.13%、Whisper small 21.2%、turbo 3.56% で「小さいモデルの中では先行」。5dB に上がると TinyASR 24.5%、small 56.5%、turbo 17.8% に広がる。</p>
+<p>画面は 1 文を例に出す——「소방 구조대원들이 결국 오후 11시 35분까지 불을 껐다」。TinyASR は正しく書き、2 倍サイズの Whisper tiny は 소방 を「초반」、껐다 を「건다」と書いたと動画は言う。TinyASR カードには「✓ 正解」マークが付く。</p>
+<div class="chartwrap"><svg viewBox="0 0 800 330" role="img" aria-label="10dB と 5dB の雑音条件における TinyASR、Whisper small、Whisper turbo の文字誤り率。" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Noto Sans CJK SC,Noto Sans CJK JP,Noto Sans CJK KR,sans-serif"><text x="18" y="26" font-size="14.5" font-weight="700" fill="var(--ink)">雑音条件ごとの誤り</text><rect x="18" y="44" width="372" height="250" rx="8" fill="var(--card)" stroke="var(--rule)" stroke-width="1"/><text x="32" y="70" font-size="12" font-weight="700" fill="var(--ink)">10dB 混合</text><text x="32" y="96" font-size="10.6" fill="var(--ink-2)">TinyASR</text><rect x="32" y="104" width="300" height="14" rx="3" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="0.7"/><rect class="mbar" x="32" y="104" width="30.7" height="14" rx="3" fill="var(--accent)"/><text x="70.7" y="116" font-size="11" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">6.13%</text><text x="32" y="160" font-size="10.6" fill="var(--ink-2)">Whisper small</text><rect x="32" y="168" width="300" height="14" rx="3" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="0.7"/><rect class="mbar" x="32" y="168" width="106.0" height="14" rx="3" fill="var(--ink-3)"/><text x="146.0" y="180" font-size="11" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">21.2%</text><text x="32" y="224" font-size="10.6" fill="var(--ink-2)">Whisper turbo</text><rect x="32" y="232" width="300" height="14" rx="3" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="0.7"/><rect class="mbar" x="32" y="232" width="17.8" height="14" rx="3" fill="var(--accent-2)"/><text x="57.8" y="244" font-size="11" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">3.56%</text><rect x="410" y="44" width="372" height="250" rx="8" fill="var(--card)" stroke="var(--rule)" stroke-width="1"/><text x="424" y="70" font-size="12" font-weight="700" fill="var(--ink)">5dB 混合</text><text x="424" y="96" font-size="10.6" fill="var(--ink-2)">TinyASR</text><rect x="424" y="104" width="300" height="14" rx="3" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="0.7"/><rect class="mbar" x="424" y="104" width="122.5" height="14" rx="3" fill="var(--accent)"/><text x="554.5" y="116" font-size="11" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">24.5%</text><text x="424" y="160" font-size="10.6" fill="var(--ink-2)">Whisper small</text><rect x="424" y="168" width="300" height="14" rx="3" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="0.7"/><rect class="mbar" x="424" y="168" width="282.5" height="14" rx="3" fill="var(--ink-3)"/><text x="714.5" y="180" font-size="11" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">56.5%</text><text x="424" y="224" font-size="10.6" fill="var(--ink-2)">Whisper turbo</text><rect x="424" y="232" width="300" height="14" rx="3" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="0.7"/><rect class="mbar" x="424" y="232" width="89.0" height="14" rx="3" fill="var(--accent-2)"/><text x="521.0" y="244" font-size="11" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">17.8%</text><text x="18" y="316" font-size="10.2" fill="var(--ink-3)">10dB：6.13% · 21.2% · 3.56% — 5dB：24.5% · 56.5% · 17.8%（作者実測）</text></svg></div>
+<p class="note">10dB と 5dB の 2 条件の文字誤り率。画面の棒グラフは丸めた 100 文字あたりのマス数（6·21·4 / 24·18）。</p>
+<p class="note">10dB・5dB は音声と背景音を混ぜた比率。画面の字幕は自動字幕なので固有名詞は誤る可能性がある。</p>
+</section>
+<section id="s6">
+<h2><span class="num">06</span>速度とサイズ</h2>
+<p>録音済みのファイルはもっと速い。7 分 13 秒（433 秒）の音声を Android スマホ Chrome で 18.7 秒、Mac mini で最新チップ機能を切り 1 コアにして 23.3 秒（作者実測）。モデルを置けばネットなしで動き、メモリは 200MB 程度、旧 ARM 向けコードも含む。</p>
+<p>小さい理由は言語ごとのモデル分割と圧縮。画面の言語チップは韓国語 14.5MB、日本語 17.2MB、Tiếng Việt 14.8MB、Français 10MB、Español 10MB、中文 15MB、Türkçe 16MB、English 15.6MB。韓国語だけ使うならそのモデルだけ落とせばよい。見出しの「36MB」は動画が紹介した数字で、画面の韓国語チップは 14.5MB —— 別のビルドを指しているようだ。</p>
+<div class="chartwrap"><svg viewBox="0 0 800 380" role="img" aria-label="433 秒の音声処理時間 18.7 秒と 23.3 秒、および 36MB〜1.6GB のモデルサイズのはしご。" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Noto Sans CJK SC,Noto Sans CJK JP,Noto Sans CJK KR,sans-serif"><text x="18" y="26" font-size="14.5" font-weight="700" fill="var(--ink)">速度とサイズ</text><text x="18" y="52" font-size="11" fill="var(--ink-3)">7分13秒（433秒）の音声処理時間</text><text x="18" y="76" font-size="11" fill="var(--ink)">Android スマホ Chrome</text><rect x="18" y="84" width="330" height="14" rx="3" fill="var(--card)" stroke="var(--rule)" stroke-width="0.8"/><rect class="mbar" x="18" y="84" width="246.8" height="14" rx="3" fill="var(--accent)"/><text x="272.8" y="96" font-size="11" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">18.7s</text><text x="18" y="122" font-size="11" fill="var(--ink)">Mac mini 1コア</text><rect x="18" y="130" width="330" height="14" rx="3" fill="var(--card)" stroke="var(--rule)" stroke-width="0.8"/><rect class="mbar" x="18" y="130" width="307.6" height="14" rx="3" fill="var(--accent-2)"/><text x="333.6" y="142" font-size="11" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--ink)">23.3s</text><text x="18" y="182" font-size="10.4" fill="var(--ink-3)">モデルサイズ</text><text x="18" y="205" font-size="10.6" fill="var(--ink-2)">TinyASR</text><rect class="mbar" x="190" y="194" width="49.5" height="14" rx="3" fill="var(--accent)" opacity="0.85"/><text x="247.5" y="206" font-size="10.6" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">36MB</text><text x="18" y="237" font-size="10.6" fill="var(--ink-2)">Whisper tiny</text><rect class="mbar" x="190" y="226" width="72.9" height="14" rx="3" fill="var(--ink-3)" opacity="0.85"/><text x="270.9" y="238" font-size="10.6" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">78MB</text><text x="18" y="269" font-size="10.6" fill="var(--ink-2)">Whisper base</text><rect class="mbar" x="190" y="258" width="100.4" height="14" rx="3" fill="var(--ink-3)" opacity="0.85"/><text x="298.4" y="270" font-size="10.6" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">148MB</text><text x="18" y="301" font-size="10.6" fill="var(--ink-2)">Whisper small</text><rect class="mbar" x="190" y="290" width="182.2" height="14" rx="3" fill="var(--ink-3)" opacity="0.85"/><text x="380.2" y="302" font-size="10.6" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">488MB</text><text x="18" y="333" font-size="10.6" fill="var(--ink-2)">Whisper turbo</text><rect class="mbar" x="190" y="322" width="330.0" height="14" rx="3" fill="var(--accent-2)" opacity="0.85"/><text x="528.0" y="334" font-size="10.6" font-family="ui-monospace,Consolas,monospace" fill="var(--ink-3)">1.6GB</text><text x="18" y="360" font-size="10.2" fill="var(--ink-3)">メモリ 200MB · オフライン動作 · 旧 ARM コードを含む</text></svg></div>
+<p class="note">左：433 秒の音声を処理した時間（秒）。右：同じ区間で比べたモデルサイズのはしご（棒は平方根目盛り）。</p>
+<p class="note">速度は Android スマホ Chrome と Mac mini（最新チップ機能オフ・1 コア）での値。旧機種と Raspberry Pi は測っていないと動画は明記している。</p>
+</section>
+<section id="s7">
+<h2><span class="num">07</span>3つの弱点とライセンス変更</h2>
+<p>① 非常にうるさい 5dB では TinyASR も 100 文字に 24 文字誤る（turbo も 18 文字）。② 知らない名前に弱く、チベットを「티벡」と書いた。③ 複数の人が話すとき、誰の発話かを分ける機能はない。</p>
+<p>12 月 29 日にライセンスが変わった。以前はアプリに同梱して配布するならアプリのソースも公開が必要だったが、今は GitHub の最新コードが Apache 2.0 で、条件を守ればソース非公開の有料アプリに組み込める。ただし crates.io の 0.1.0 は 12 月 30 日時点で GPL 表示で、GitHub の最新コードとバージョン番号が同じなので確認してから使うよう動画は添える。</p>
+<p class="note">3 つの弱点とライセンスの比較。ライセンスの記述は動画の説明を要約したもので法的判断ではない。</p>
+<p class="note">作者は概要欄で「売上データは例示で、スマホと Mac の画面は実際の記録をもとに再現した」と明記している。</p>
+</section>
+<section id="s8">
+<h2><span class="num">08</span>出典と注意</h2>
+<dl>
+<dt><b>元の動画</b></dt><dd><a href="https://www.youtube.com/shorts/MpXxJuKWH40" target="_blank" rel="noopener">youtube.com/shorts/MpXxJuKWH40</a> · チャンネル Solostack · 2026.12.30 公開 · 2 分 50 秒。</dd>
+<dt><b>リンク</b></dt><dd>デモ（インストール不要）dkaraush.github.io/tinyasr/web · GitHub github.com/dkaraush/tinyasr · モデル huggingface.co/TelegramMessenger/TinyASR · ライセンス変更コミット ded454fb88。</dd>
+<dt><b>引用</b></dt><dd>内容は韓国語自動字幕（json3、81 行）と画面の読み取りから要約した。引用符のない文は要約・言い換え。</dd>
+<dt><b>作者の実測</b></dt><dd>文字誤り率・雑音条件・速度は作者が 12 月 30 日に自作測定と記した値で、本ノートは再現していない。</dd>
+<dt><b>動画の告知</b></dt><dd>概要欄に「売上データは例示、スマホと Mac の画面は実際の記録をもとに再現」とある。</dd>
+<dt><b>素材</b></dt><dd>試験文 FLEURS（Google、CC BY 4.0、音声を混合編集）· 朗読 현진건「술 권하는 사회」LibriVox（パブリックドメイン）· 3D 素材の一部 Poly Haven（CC0）。</dd>
+<dt><b>権利</b></dt><dd>画面はすべて SVG の描き直し。動画ファイル、キャプチャ、スマホ画面、人物の画像は載せていない。権利者の申し出があれば下げる。</dd>
+</dl>
+<p class="note">数値は字幕・画面・概要欄から。ナレーションと画面が違う箇所は本文に記した。</p>
+</section>
+</main></div></div>
+<footer><div class='wrap'>
+<div><span>元の動画</span>: <a href="https://www.youtube.com/shorts/MpXxJuKWH40" target="_blank" rel="noopener">YouTube · Solostack</a><br>解剖・整理：dogebi · 2026.12.31</div>
+<div>数値はダウンロード版とフレームの実測。非公式の個人ノート。<br>2026.12.31</div>
+</div></footer>
+<script>window.LANG='ja';</script>
+<script src="../theme.js" defer></script>
+<script src="../motion.js" defer></script>
+<script src="../scenes.js" defer></script>
+</body>
+</html>
