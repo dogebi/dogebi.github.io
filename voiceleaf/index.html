@@ -1050,17 +1050,35 @@ $("player").addEventListener("timeupdate", () => {
 // threads need the page cross-origin isolated (COOP / COEP headers), which a static host (GitHub Pages) can't send:
 // sw.js adds them to navigations; the first visit reloads once it controls the page (once: if isolation still
 // fails, e.g. service workers off, the page runs on one thread)
-if (window.isSecureContext && "serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
-    if (self.crossOriginIsolated || navigator.maxTouchPoints > 0) return;
-    let tried = false;
-    try { tried = sessionStorage.getItem("tinyasr.coi") === "1"; sessionStorage.setItem("tinyasr.coi", "1"); } catch { return; }
-    if (!tried) location.reload();
-  }).catch(err => console.warn("sw.js:", err));
+async function prepareWorker() {
+  if (!window.isSecureContext || !("serviceWorker" in navigator)) return;
+  const sw = navigator.serviceWorker;
+  const webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium/.test(navigator.userAgent);
+  if (webkit || navigator.maxTouchPoints > 0 || /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) {
+    const scope = new URL("./",location.href).href;
+    const reg = await sw.getRegistration(scope);
+    if (reg?.scope === scope && reg.active?.scriptURL === scope + "sw.js") {
+      const controlled = sw.controller?.scriptURL === reg.active.scriptURL;
+      if (await reg.unregister() && controlled) {
+        location.reload();
+        return true;
+      }
+    }
+    return false;
+  }
+  await sw.register("sw.js");
+  if (!self.crossOriginIsolated && !sessionStorage.getItem("tinyasr.coi")) {
+    await sw.ready;
+    sessionStorage.setItem("tinyasr.coi","1");
+    location.reload();
+    return true;
+  }
 }
 initUI();
 status('loading');
-boot().catch(err => status('startError',esc(err.message)));
+prepareWorker().catch(err => console.warn("sw.js:",err))
+  .then(reloading => reloading || boot())
+  .catch(err => status('startError',esc(err.message)));
 </script>
 </body>
 </html>
