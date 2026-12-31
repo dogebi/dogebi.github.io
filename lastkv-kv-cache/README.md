@@ -11,6 +11,8 @@ Teardown note of a 14m12s Korean explainer: 안될공학 (host 패치), 「AI판
   (nine-act timeline, 36 GiB memory board, formula + five knobs, LastKV structure, benchmark bars,
   cost / training-step bars, Jevons + HBM–L2–SRAM hierarchy).
 - `styles.css`, `theme.js` — paper sheet, light/dark tokens, theme toggle, wide-table scrollers.
+- `scenes.js` — two playable scenes: KV-cache post-its piling up per token (cache / no-cache toggle) and LastKV chunks (old chunks keep only L32, memory counts 36 → 3.75 GiB). Labels come from a per-locale JSON block emitted by `build.py`.
+- `motion.js` (+ the motion block at the end of `styles.css`) — scroll reveal, animated chart bars, LastKV arc draw-in with travelling dots, top scroll-progress line; opt-in behind `html.motion` and fully disabled under `prefers-reduced-motion`.
 - `src/meta.json`, `src/subs_json.ko.json3` — yt-dlp metadata and the Korean auto-caption track (video not committed).
 - `out/breakdown.json` — automatic shot breakdown (hint only).
 

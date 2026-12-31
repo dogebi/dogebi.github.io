@@ -685,6 +685,129 @@ FILL = {
         "s9foot": "出典：画面 12:25・13:35",
     },
 }
+SCENES = {
+  "ko": {
+    "kv": {
+      "kicker": "장면 재생 1",
+      "title": "KV 캐시 — 포스트잇이 쌓이는 과정",
+      "sub": "토큰이 하나 들어올 때마다 32개 레이어가 각자 포스트잇(키·밸류)을 하나씩 붙인다. 캐시가 없으면 매번 1번째 토큰부터 다시 읽는다.",
+      "tokens": "생성된 토큰",
+      "sheets": "포스트잇",
+      "unit": "장",
+      "mode_cache": "KV 캐시 있음",
+      "mode_nocache": "캐시 없음 (매번 다시 읽기)",
+      "cacheTitle": "저장된 포스트잇에서 꺼내 쓴다",
+      "cacheHint": "앞 토큰에서 만든 32장을 그대로 재사용 — 토큰마다 각 층에 1장씩만 추가된다.",
+      "nocacheTitle": "1번째 토큰부터 다시 읽는다",
+      "nocacheHint": "지금까지 {n}개 토큰을 다시 읽었다 — 100쪽 보고서를 매번 처음부터 읽는 셈.",
+      "tokDone": "토큰 {n}개",
+      "play": "▶ 재생", "pause": "⏸ 정지", "reset": "⟲ 처음으로",
+    },
+    "lastkv": {
+      "kicker": "장면 재생 2",
+      "title": "LastKV — 오래된 구간은 L32 노트 하나로",
+      "sub": "최근 청크는 32층이 모두 기록하고, 오래된 청크는 L1~L31을 지워 L32만 남긴다. 같은 실험에서 KV 캐시는 36 GiB에서 3.75 GiB로 내려간다(89.6% 감소).",
+      "memory": "KV 캐시 메모리",
+      "chunks": ["청크 1 (오래됨)", "최근 청크", "새 토큰"],
+      "chunkOld": "L32만 공유", "chunkRecent": "32층 모두",
+      "stateRecent": "최근 청크: 32층 모두 기록",
+      "stateOld": "오래된 청크: L1~L31 삭제 · L32만 공유",
+      "savedLabel": "−89.6% · 3.75 GiB",
+      "play": "▶ 재생", "pause": "⏸ 정지", "reset": "⟲ 처음으로",
+    },
+  },
+  "en": {
+    "kv": {
+      "kicker": "Scene 1",
+      "title": "KV cache — post-its piling up",
+      "sub": "Every new token makes 32 layers write their own post-it (key and value). Without a cache the model re-reads from token one each time.",
+      "tokens": "generated tokens",
+      "sheets": "post-its",
+      "unit": "sheets",
+      "mode_cache": "KV cache on",
+      "mode_nocache": "no cache (re-read every time)",
+      "cacheTitle": "Reads from the saved post-its",
+      "cacheHint": "Reuses the 32 sheets earlier tokens produced — one new sheet per layer per token.",
+      "nocacheTitle": "Re-reads from the first token",
+      "nocacheHint": "Tokens re-read so far: {n} — like re-reading a 100-page report from page one every time.",
+      "tokDone": "{n} tokens",
+      "play": "▶ Play", "pause": "⏸ Pause", "reset": "⟲ Reset",
+    },
+    "lastkv": {
+      "kicker": "Scene 2",
+      "title": "LastKV — old chunks share a single L32 note",
+      "sub": "The recent chunk keeps all 32 layers; an old chunk drops L1–L31 and shares only L32. In the experiment the KV cache falls from 36 GiB to 3.75 GiB (89.6% less).",
+      "memory": "KV cache memory",
+      "chunks": ["chunk 1 (old)", "recent chunk", "new token"],
+      "chunkOld": "L32 only", "chunkRecent": "all 32 layers",
+      "stateRecent": "recent chunk: all 32 layers",
+      "stateOld": "old chunk: L1–L31 removed · L32 shared",
+      "savedLabel": "−89.6% · 3.75 GiB",
+      "play": "▶ Play", "pause": "⏸ Pause", "reset": "⟲ Reset",
+    },
+  },
+  "zh": {
+    "kv": {
+      "kicker": "场景播放 1",
+      "title": "KV 缓存 —— 便利贴逐张累积",
+      "sub": "每进来一个 token，32 个层各自写一张便利贴（键与值）。没有缓存，就要每次从第 1 个 token 重新读。",
+      "tokens": "已生成的 token",
+      "sheets": "便利贴",
+      "unit": "张",
+      "mode_cache": "开启 KV 缓存",
+      "mode_nocache": "无缓存（每次重读）",
+      "cacheTitle": "直接从已存的便利贴读取",
+      "cacheHint": "复用前面 token 写好的 32 张 —— 每个 token 每层只加一张。",
+      "nocacheTitle": "从第 1 个 token 重新读",
+      "nocacheHint": "已经重读了 {n} 个 token —— 像每次都从第一页重读一百页报告。",
+      "tokDone": "token {n} 个",
+      "play": "▶ 播放", "pause": "⏸ 暂停", "reset": "⟲ 重置",
+    },
+    "lastkv": {
+      "kicker": "场景播放 2",
+      "title": "LastKV —— 旧区块只共享 L32 一份记录",
+      "sub": "最近区块保留 32 层，旧区块删掉 L1~L31 只共享 L32。同一实验中 KV 缓存从 36 GiB 降到 3.75 GiB（减少 89.6%）。",
+      "memory": "KV 缓存内存",
+      "chunks": ["区块 1（旧）", "最近区块", "新 token"],
+      "chunkOld": "仅 L32", "chunkRecent": "32 层全部",
+      "stateRecent": "最近区块：32 层全部记录",
+      "stateOld": "旧区块：L1~L31 删除 · 只共享 L32",
+      "savedLabel": "−89.6% · 3.75 GiB",
+      "play": "▶ 播放", "pause": "⏸ 暂停", "reset": "⟲ 重置",
+    },
+  },
+  "ja": {
+    "kv": {
+      "kicker": "シーン再生 1",
+      "title": "KV キャッシュ —— ポストイットが積み上がる",
+      "sub": "トークンが 1 つ入るたび、32 の層がそれぞれポストイット（キー・バリュー）を 1 枚貼る。キャッシュが無ければ毎回 1 番目のトークンから読み直す。",
+      "tokens": "生成されたトークン",
+      "sheets": "ポストイット",
+      "unit": "枚",
+      "mode_cache": "KV キャッシュあり",
+      "mode_nocache": "キャッシュなし（毎回読み直し）",
+      "cacheTitle": "保存済みのポストイットから読む",
+      "cacheHint": "前のトークンが作った 32 枚を再利用 —— トークンごとに各層 1 枚だけ追加。",
+      "nocacheTitle": "1 番目のトークンから読み直す",
+      "nocacheHint": "これまでに {n} 個のトークンを読み直した —— 100 ページの報告書を毎回 1 ページ目から読むようなもの。",
+      "tokDone": "トークン {n} 個",
+      "play": "▶ 再生", "pause": "⏸ 停止", "reset": "⟲ 最初へ",
+    },
+    "lastkv": {
+      "kicker": "シーン再生 2",
+      "title": "LastKV —— 古いチャンクは L32 のメモ 1 枚を共有",
+      "sub": "直近チャンクは 32 層すべてが記録し、古いチャンクは L1〜L31 を消して L32 だけを共有する。同じ実験で KV キャッシュは 36 GiB から 3.75 GiB に下がる（89.6% 減）。",
+      "memory": "KV キャッシュのメモリ",
+      "chunks": ["チャンク 1（古い）", "直近チャンク", "新しいトークン"],
+      "chunkOld": "L32 のみ", "chunkRecent": "32 層すべて",
+      "stateRecent": "直近チャンク：32 層すべて記録",
+      "stateOld": "古いチャンク：L1〜L31 削除 · L32 を共有",
+      "savedLabel": "−89.6% · 3.75 GiB",
+      "play": "▶ 再生", "pause": "⏸ 停止", "reset": "⟲ 最初へ",
+    },
+  },
+}
+
 for _l in LANGS:
     T[_l]["svg"].update(FILL[_l])
 
@@ -694,6 +817,11 @@ MONO = 'font-family="ui-monospace,Consolas,monospace"'
 
 def esc(x):
     return html.escape(str(x))
+
+
+def scene_json(lang, key):
+    raw = json.dumps(SCENES[lang][key], ensure_ascii=False)
+    return raw.replace("</", "<\\/")
 
 
 def cw(ch):
@@ -1145,6 +1273,7 @@ def page(lang):
         h.append(f"<p>{esc(p)}</p>")
     h.append(f'<div class="chartwrap">{memory_svg(lang)}</div>')
     h.append(f'<p class="note">{esc(t["s4_cap"])}</p>')
+    h.append(f'<div class="scene" data-scene="kv"><script type="application/json">{scene_json(lang, "kv")}</script></div>')
     h.append("</section>")
 
     # 05
@@ -1165,6 +1294,7 @@ def page(lang):
     h.append(f'<div class="chartwrap">{lastkv_svg(lang)}</div>')
     h.append(f'<p class="note">{esc(t["s6_cap"])}</p>')
     h.append(f'<p class="note">{esc(t["s6_note"])}</p>')
+    h.append(f'<div class="scene" data-scene="lastkv"><script type="application/json">{scene_json(lang, "lastkv")}</script></div>')
     h.append("</section>")
 
     # 07
@@ -1217,6 +1347,7 @@ def page(lang):
           f"<script>window.LANG='{lang}';</script>",
           f'<script src="{pre}theme.js" defer></script>',
           f'<script src="{pre}motion.js" defer></script>',
+          f'<script src="{pre}scenes.js" defer></script>',
           "</body>", "</html>"]
     return "\n".join(h)
 

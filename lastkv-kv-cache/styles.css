@@ -408,3 +408,22 @@ html.motion .chartwrap.in .mcell { transform: none; }
   html.motion .chartwrap .marc { stroke-dashoffset: 0; }
   .mprogress { display: none; }
 }
+
+/* ---------- animated scene players (scenes.js) ---------- */
+.scene { margin: 26px 0; padding: 18px 18px 14px; border: 1px solid var(--rule); border-radius: 4px; background: var(--card); }
+.scene-head { margin-bottom: 4px; }
+.scene-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.scene-head h3 { font-family: var(--serif); font-size: 1.12rem; margin: 6px 0 4px; letter-spacing: -.02em; }
+.scene-sub { font-size: .9rem; color: var(--ink-3); margin: 0; line-height: 1.55; max-width: 68ch; }
+.scene-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
+.scene-scroll > svg { display: block; width: 100%; height: auto; }
+.scene-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sbtn { font-family: var(--mono); font-size: 11.5px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); cursor: pointer; line-height: 1.4; }
+.sbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sbtn.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.sbtn.primary:hover { background: var(--accent-2); border-color: var(--accent-2); color: var(--paper); }
+.sbtn:disabled { opacity: .45; cursor: default; }
+@media (max-width: 560px) {
+  .scene { padding: 14px 12px 10px; }
+  .scene-scroll > svg { min-width: 620px; }
+}
