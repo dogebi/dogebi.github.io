@@ -1,0 +1,1 @@
+Voiceleaf incorporates TinyASR by dkaraush (https://github.com/dkaraush/tinyasr), Apache License 2.0. See LICENSE. Modified web interface, localization, model routing and export by dogebi.

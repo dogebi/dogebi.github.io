@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Voiceleaf">
 <link rel="manifest" href="app.webmanifest">
+<link rel="license" href="LICENSE"><link rel="author" href="NOTICE.txt">
 <title>Voiceleaf · 음성 전사</title>
 <style>
  :root{color-scheme:dark;--bg:#080d15;--surface:#0c1420;--line:#203044;--text:#eaf0fb;--muted:#91a0b6;--faint:#91a0b6;--accent:#55d7c1;--blue:#7399ff;--live:#b03650;--hl:#3d477e;--mono:ui-monospace,Consolas,monospace}
@@ -86,11 +87,15 @@ footer{border-top:1px solid var(--line);justify-content:flex-start;gap:6px;flex-
  body:has(#mic.on) aside i{animation-duration:.8s}
  @keyframes pulse{0%,100%{transform:scaleY(.42)}30%{transform:scaleY(1)}54%{transform:scaleY(.57)}75%{transform:scaleY(.83)}}
 }
+#languages{display:flex;gap:3px}
+#languages button{font:12px var(--mono);padding:8px;color:var(--muted)}
+#languages [aria-pressed=true]{background:#203957;color:var(--accent)}
+@media(max-width:600px){header{flex-wrap:wrap;gap:6px}#languages{width:100%;order:3}#languages button{flex:1;min-height:40px}nav{flex-wrap:wrap}#filebtn,#mic{font-size:14px}}
 </style>
 </head>
 <body>
 <main>
-<header><b><img src="logo.svg" width="38" height="38" alt=""><span><small>ON-DEVICE AUDIO</small>Voice<em>leaf</em></span></b><small>TINYASR · WEBASSEMBLY</small><small><em>●</em> LOCAL</small></header>
+<header><b><img src="logo.svg" width="38" height="38" alt=""><span><small>ON-DEVICE AUDIO</small>Voice<em>leaf</em></span></b><small>TINYASR · WEBASSEMBLY</small><small><em>●</em> LOCAL</small><div id="languages" role="group" aria-label="Language"><button lang="ko">KO</button><button lang="zh-CN">CN</button><button lang="ja">JP</button><button lang="en">EN</button></div></header>
 <div class="rail">VIEW<a href="#studio" aria-label="녹음 도구">01</a><a href="#text" aria-label="전사문">02</a></div>
 <article id="studio"><small>01 / AUDIO STUDIO</small><h1>음성을 <em>텍스트로</em></h1>
 <section><span class="tag">VOICELEAF / WAVEFORM</span><div class="sub">음성은 이 기기에서 처리됩니다.</div><aside aria-hidden="true"><i style="height:8%"></i><i style="height:14%"></i><i style="height:24%"></i><i style="height:14%"></i><i style="height:39%"></i><i style="height:57%"></i><i style="height:28%"></i><i style="height:16%"></i><i style="height:32%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:70%"></i><i style="height:41%"></i><i style="height:24%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:59%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:31%"></i><i style="height:42%"></i><i style="height:23%"></i><i style="height:14%"></i><i style="height:8%"></i></aside></section>
@@ -107,21 +112,21 @@ footer{border-top:1px solid var(--line);justify-content:flex-start;gap:6px;flex-
   <div id="lid" hidden></div>
   <video id="player" controls></video>
   </article><div class="panel" id="text"><nav><b>전사문</b><button id="copyText">복사</button><button id="exportText">TXT 저장</button></nav><div id="out"><span class="empty">녹음을 시작하거나 오디오·동영상 파일을 여기로 끌어오세요.</span></div>
-</div><footer>Voiceleaf · Adapted from <a href="https://github.com/dkaraush/tinyasr">dkaraush/tinyasr</a> · <a href="LICENSE">Apache 2.0</a></footer>
+</div><footer>Voiceleaf · <a href="https://github.com/dogebi">github.com/dogebi</a></footer>
 </main>
 <script>
 document.querySelectorAll('aside i').forEach((bar,index)=>bar.style.setProperty('--n',index))
 for(const id of ['copyText','exportText']){
- const btn=document.getElementById(id),label=btn.innerText;
+ const btn=document.getElementById(id);
  btn.onclick=async()=>{
  const box=document.getElementById('out'),txt=box.querySelector('.empty')?'':box.innerText.trim();
- if(!txt)btn.innerText='내용 없음';
+ if(!txt)btn.innerText=tr('none');
  else if(id==='copyText'){
- try{await navigator.clipboard.writeText(txt);btn.innerText='복사됨'}catch{btn.innerText='복사 실패'}
+ try{await navigator.clipboard.writeText(txt);btn.innerText=tr('copied')}catch{btn.innerText=tr('fail')}
  }else{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download='voiceleaf.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  }
- setTimeout(()=>btn.innerText=label,1600)
+ setTimeout(()=>btn.innerText=tr(id),1600)
  }
 }
 </script>
@@ -336,7 +341,86 @@ onmessage = async ev => {
 
 <script>
 const $ = id => document.getElementById(id);
-const status = s => $("status").innerHTML = s;
+const messages={
+title:['음성 전사','语音转文字','文字起こし','Transcription'],
+head:['음성을 |텍스트로','语音|转文字','音声を|テキストに','Speech to |text'],
+local:['음성은 이 기기에서 처리됩니다.','音频仅在此设备上处理。','音声はこの端末内で処理されます。','Audio is processed on this device.'],
+record:['● 녹음 시작','● 开始录音','● 録音開始','● Record'],
+stop:['■ 정지','■ 停止','■ 停止','■ Stop'],
+file:['파일 열기','打开文件','ファイルを開く','Open file'],
+clear:['지우기','清空','クリア','Clear'],
+save:['녹음 저장','保存录音','録音を保存','Save audio'],
+text:['전사문','转写文本','文字起こし','Transcript'],
+copyText:['복사','复制','コピー','Copy'],
+exportText:['TXT 저장','保存 TXT','TXT 保存','Save TXT'],
+empty:['녹음을 시작하거나 오디오·동영상 파일을 여기로 끌어오세요.','开始录音，或将音频或视频文件拖到这里。','録音を開始するか、音声・動画ファイルをここにドロップしてください。','Start recording or drop an audio or video file here.'],
+auto:['언어 자동 감지','自动检测语言','言語を自動検出','Auto-detect language'],
+model:['인식 모델','识别模型','認識モデル','Speech model'],
+lang:['인식 언어','识别语言','認識言語','Speech language'],
+none:['내용 없음','暂无内容','内容なし','No text'],
+copied:['복사됨','已复制','コピー済み','Copied'],
+fail:['복사 실패','复制失败','コピー失敗','Copy failed'],
+loading:['준비 중…','准备中…','準備中…','Starting…'],
+ready:['준비 완료. 최초 사용 시 언어 모델을 내려받습니다.','已就绪。首次使用时会下载语言模型。','準備完了。初回は言語モデルをダウンロードします。','Ready. The language model downloads on first use.'],
+error:['오류','错误','エラー','Error'],
+busy:['전사 중…','正在转写…','文字起こし中…','Transcribing…'],
+done:['완료','完成','完了','Done'],
+play:['단어를 누르면 해당 위치부터 재생합니다.','点击单词即可从该处播放。','単語を押すとそこから再生します。','Select a word to play from there.'],
+down:['모델 다운로드 중…','正在下载模型…','モデルをダウンロード中…','Downloading model…'],
+load:['모델 로딩 중…','正在加载模型…','モデルを読み込み中…','Loading model…'],
+downloadError:['다운로드 실패','下载失败','ダウンロード失敗','Download failed'],
+mic:['마이크','麦克风','マイク','Microphone'],
+silent:['소리가 없습니다. 음소거와 입력 장치를 확인하세요.','未检测到声音，请检查静音设置和输入设备。','音声がありません。ミュートと入力機器を確認してください。','No sound. Check mute and input device.'],
+listen:['녹음 중…','录音中…','録音中…','Recording…'],
+detect:['언어 감지 중','正在检测语言','言語を検出中','Detecting language'],
+detected:['감지됨','已检测','検出済み','Detected'],
+guess:['추정 언어','推测语言','推定言語','Likely language'],
+unsupported:['미지원 언어','暂不支持的语言','未対応の言語','Unsupported language'],
+using:['사용 언어','使用语言','使用言語','Using'],
+ended:['녹음을 종료했습니다.','录音已停止。','録音を停止しました。','Recording stopped.'],
+decode:['파일 읽는 중','正在读取文件','ファイル読み込み中','Reading file'],
+badFile:['파일을 읽을 수 없습니다','无法读取文件','ファイルを読み込めません','Cannot decode file'],
+startError:['시작 실패','启动失败','起動失敗','Startup failed']
+};
+const locales=['ko','zh-CN','ja','en'];
+const codes=['ko','cn','jp','en'];
+let locale=0;
+function tr(key){return messages[key][locale]}
+function setUI(index){
+ locale=index;
+ document.documentElement.lang=locales[index];
+ document.title='Voiceleaf · '+tr('title');
+ document.querySelectorAll('#languages button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ const [title,accent]=tr('head').split('|');
+ document.querySelector('h1').firstChild.textContent=title;
+ document.querySelector('h1 em').textContent=accent;
+ for(const [selector,key] of Object.entries({'.sub':'local','#mic':$('mic').classList.contains('on')?'stop':'record','#clear':'clear','#save':'save','nav b':'text','#copyText':'copyText','#exportText':'exportText','#out .empty':'empty','#model option[value="auto"]':'auto'})){
+ const el=document.querySelector(selector);if(el)el.textContent=tr(key)
+ }
+ $('filebtn').firstChild.textContent=tr('file');
+ for(const id of ['lang','model'])$(id).setAttribute('aria-label',tr(id));
+ document.querySelectorAll('.rail a').forEach((el,i)=>el.setAttribute('aria-label',tr(i?'text':'record')));
+ for(const o of $('lang').options)o.textContent=langName(o.value);
+ for(const o of $('model').options)if(o.value!=='auto')o.textContent=[...new Set(MODELS[o.value].langs.map(l=>langName(base(l))))].join(' · ');
+ for(const update of Object.values(updates))update();
+}
+const updates={};
+function showUI(id,key,...args){
+ const render=()=>$(id).innerHTML=[tr(key),...args.map(v=>typeof v==='function'?v():v)].join(' ');
+ updates[id]=render;render()
+}
+function initUI(){
+ const query=new URLSearchParams(location.search).get('lang')?.toLowerCase();
+ let saved;try{saved=localStorage.getItem('voiceleaf.ui')}catch{}
+ const pref=query||saved||'ko';
+ setUI(Math.max(0,codes.indexOf(({'zh':'cn','zh-cn':'cn',ja:'jp'})[pref]||pref)));
+ document.querySelectorAll('#languages button').forEach((b,i)=>b.onclick=()=>{
+ setUI(i);try{localStorage.setItem('voiceleaf.ui',codes[i]);const u=new URL(location);u.searchParams.set('lang',codes[i]);history.replaceState(null,'',u)}catch{}
+ })
+}
+
+const status=(key,...args)=>showUI('status',key,...args);
+
 const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
 // models next to the page (repository root: models/); downloaded on first use. They're stored gzip-compressed
@@ -418,6 +502,17 @@ const MODELS = [
 ];
 // fetches name.gz, or name itself when there's no .gz
 async function fetchModelFile(name) {
+  const mirror = 'https://hf-mirror.com/TelegramMessenger/TinyASR/resolve/main/models/';
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (locale === 1 || ['Asia/Shanghai','Asia/Urumqi','Asia/Chongqing'].includes(zone) || navigator.language === 'zh-CN') {
+    try {
+      const response = await fetch(mirror + name.slice(BASE.length) + '.gz',{signal:AbortSignal.timeout(90000)});
+      if(response.ok && !response.headers.get('content-type')?.includes('text/html')){
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        if(bytes[0]===31 && bytes[1]===139) return new Response(bytes,{headers:{'Content-Length':String(bytes.length)}});
+      }
+    } catch { /* 미러 연결 실패 시 원본으로 재시도 */ }
+  }
   const r = await fetch(name + ".gz");
   if (r.ok) return r;
   const plain = await fetch(name);
@@ -481,7 +576,7 @@ const base = t => t.split("-")[0].toLowerCase();
 function variantName(tag) {
   const p = tag.split("-").slice(1);
   if (!p.length) return null;
-  const ui = navigator.language || "en";
+  const ui = locales[locale];
   const dn = type => { try { return new Intl.DisplayNames([ui], { type, fallback: "none" }); } catch { return null; } };
   const known = p.map(s => { try { return /^[A-Za-z]{4}$/.test(s) ? dn("script")?.of(s) : /^([A-Za-z]{2}|\d{3})$/.test(s) ? dn("region")?.of(s) : undefined; } catch { return undefined; } });
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
@@ -489,7 +584,7 @@ function variantName(tag) {
 }
 const langName = l => {
   const b = base(l), v = variantName(l);
-  const name = NAMES[b] || (() => { try { return new Intl.DisplayNames(["en"], { type: "language" }).of(b); } catch { return b; } })();
+  const name = (() => { try { return new Intl.DisplayNames([locales[locale]], { type: "language" }).of(b); } catch { return NAMES[b] || b; } })();
   return v ? `${name} (${v})` : name;
 };
 const auto = () => $("model").value === "auto";
@@ -555,6 +650,7 @@ async function boot() {
   for (const [i, M] of MODELS.entries()) $("model").insertAdjacentHTML("beforeend", `<option value="${i}">${esc(M.name)}</option>`);
   $("model").value = "auto";
   fillLangs();
+  setUI(locale);
   lidBoot().catch(err => console.warn("tinylid:", err));
   const [wasm, vad, para, mt] = await Promise.all([
     pick("tinyasr"),
@@ -575,16 +671,16 @@ function getModel(i) {
   let done; const p = new Promise(r => done = r); loading[M.file] = { p, done };
   (async () => {
     const dl = $("dl"); dl.hidden = false;
-    const show = (a, b) => dl.innerHTML = `Downloading the ${esc(M.name)} model… <progress value="${a}" max="${b || 1}"></progress> ${(a / 1e6).toFixed(1)} / ${(b / 1e6).toFixed(1)} MB`;
+    const show = (a, b) => showUI("dl","down",`${esc(M.file)} <progress value="${a}" max="${b || 1}"></progress> ${(a / 1e6).toFixed(1)} / ${(b / 1e6).toFixed(1)} MB`);
     try {
       const r = await fetchModelFile(BASE + M.file);
       const total = +r.headers.get("content-length") || M.mb * 1e6, rd = r.body.getReader(), parts = [];
       let got = 0; show(0, total);
       for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; show(got, total); }
-      dl.innerHTML = `Loading the ${esc(M.name)} model…`;
+      showUI("dl","load",esc(M.file));
       const buf = await gunzip(await new Blob(parts).arrayBuffer());
       worker.postMessage({ type: "model", file: M.file, buf }, [buf]);
-    } catch (err) { dl.innerHTML = `Could not download ${esc(BASE + M.file)}: ${esc(err.message)}`; }
+    } catch (err) { showUI("dl","downloadError",esc(M.file),esc(err.message)); }
   })();
   return p;
 }
@@ -605,7 +701,7 @@ const frozenEl = document.createElement("span"), openEl = document.createElement
 tailEl.className = "tail";
 function show() {
   const out = $("out");
-  if (!frozen.length && !openW.length && !tail.length) { out.innerHTML = '<span class="empty">녹음을 시작하거나 오디오·동영상 파일을 여기로 끌어오세요.</span>'; return; }
+  if (!frozen.length && !openW.length && !tail.length) { out.innerHTML = '<span class="empty">'+tr('empty')+'</span>'; return; }
   if (!out.contains(frozenEl)) { out.innerHTML = ""; out.append(frozenEl, openEl, tailEl); }
   openEl.innerHTML = (frozen.length && openW.length && !openW[0].join ? " " : "") + spans(openW);
   tailEl.innerHTML = tail.length ? ((frozen.length || openW.length) && !tail[0].join ? " " : "") + spans(tail) : "";
@@ -628,11 +724,11 @@ function onWorker(ev) {
   const m = ev.data;
   if (m.type === "ready") {
     ready = true; ["mic", "model", "lang", "clear", "file"].forEach(id => $(id).disabled = false);
-    status(`준비 완료${m.threads > 1 ? ` (${m.threads} threads)` : ""}. 처음 사용할 때 언어 모델을 내려받습니다 (약 30~40 MB).`);
+    status("ready","(30–40 MB)");
   } else if (m.type === "loaded") {
     loaded[m.file] = true; $("dl").hidden = true; loading[m.file].done();
   } else if (m.type === "error") {
-    status("Error: " + esc(m.text));
+    status("error", esc(m.text));
   } else if (m.type === "events") {
     if (m.reset) { paras[paras.length - 1].length = 0; openW = []; tail = []; renderFrozen(); }  // in place: rec.para stays this array
     for (const e of m.ev) {
@@ -644,9 +740,9 @@ function onWorker(ev) {
     }
     show();
   } else if (m.type === "progress") {
-    status(`전사 중… <progress value="${m.done}" max="1"></progress> ${(100 * m.done).toFixed(0)}%`);
+    status("busy",`<progress value="${m.done}" max="1"></progress> ${(100 * m.done).toFixed(0)}%`);
   } else if (m.type === "filedone") {
-    status(`Done (${esc(langName(m.lang))}): ${(1 / m.rtf).toFixed(1)}× faster than real time on this device. Click a word to play from it.`);
+    status("done",esc(langName(m.lang)),(1/m.rtf).toFixed(1)+"×",()=>tr("play"));
     busy(false);
   }
 }
@@ -722,8 +818,8 @@ const likeliest = r => r.top.find(t => t.lang in MODEL_OF && t.p >= 0.1) || null
 // tinylid's last answer: its top 5 languages, the speech it heard, and whether that counted
 function showLid(r, sec, minP) {
   const el = $("lid"); el.hidden = false;
-  el.textContent = `tinylid, ${sec.toFixed(1)} s of speech: ` + r.top.map(t => `${t.lang} ${Math.round(100 * t.p)}%`).join(" · ")
-    + (r.p >= minP && r.lang !== "other" ? "" : `  (not sure: needs ${Math.round(100 * minP)}%)`);
+  el.textContent = `tinylid, ${sec.toFixed(1)} s · ` + r.top.map(t => `${t.lang} ${Math.round(100 * t.p)}%`).join(" · ")
+    + (r.p >= minP && r.lang !== "other" ? "" : `  (< ${Math.round(100 * minP)}%)`);
 }
 
 
@@ -735,7 +831,7 @@ $("mic").onclick = async () => {
   const mi = auto() ? MODEL_OF[startLang] : +$("model").value;
   busy(true);
   try {
-    if (!loaded[MODELS[mi].file]) status("Downloading the model…");
+    if (!loaded[MODELS[mi].file]) status('down');
     await getModel(mi);
     recAudio = [];
     newPara();  // a new recording, a new paragraph
@@ -751,10 +847,10 @@ $("mic").onclick = async () => {
           raw = false; heard = 0;
           closeMic(recording);
           openMic(false, onChunk).then(m => { if (recording?.rec === rec) Object.assign(recording, m); else closeMic(m); })
-            .catch(err => status("Microphone: " + esc(err.message)));
+            .catch(err => status("mic", esc(err.message)));
         } else if (heard < 2 * 16000 + x.length) {
           const t = recording.stream.getAudioTracks()[0], st = t?.getSettings?.() || {};
-          status(`No sound from the microphone "${esc(t?.label || "default")}" (${st.sampleRate || recording.ctx.sampleRate} Hz, peak ${peak ? (20 * Math.log10(peak)).toFixed(0) + " dBFS" : "exactly 0"}): it may be muted, or not the input you speak into.`);
+          status("silent",esc(t?.label || ""),st.sampleRate || recording.ctx.sampleRate,"Hz");
         }
       }
       recAudio.push(x.slice()); worker.postMessage({ type: "audio", x }, [x.buffer]);
@@ -763,9 +859,9 @@ $("mic").onclick = async () => {
     const { stream, ctx } = await openMic(true, onChunk);
     worker.postMessage({ type: "start", file: MODELS[mi].file, lang: code(MODELS[mi].file, startLang || theLang()) });
     recording = { stream, ctx, rec };
-    $("mic").disabled = false; $("mic").textContent = "■ 정지"; $("mic").classList.add("on");
-    status(auto() ? `Listening… (${esc(langName(startLang))}, detecting the language)` : "Listening…");
-  } catch (err) { busy(false); status("Microphone: " + esc(err.message)); }
+    $("mic").disabled = false; $("mic").textContent = tr('stop'); $("mic").classList.add("on");
+    status("listen",auto()?()=>tr("detect"):"");
+  } catch (err) { busy(false); status("mic", esc(err.message)); }
 };
 // one detection at a time, at 1, 2 and 5 s of speech (pauses do not count); a sure answer that is not the current language switches
 // (the model downloads if needed; the recording so far is replayed into it)
@@ -781,12 +877,12 @@ function autoStep(rec) {
     if (!r) return;
     if (!r.sure) return;  // not sure: keep going (the next check hears more; at Stop the likeliest may be taken)
     if (!(r.lang in MODEL_OF)) {
-      if (recording?.rec === rec) status(`Listening… this sounds like ${esc(langName(r.lang))} (${Math.round(100 * r.p)}%), which no model recognizes yet; staying with ${esc(langName(rec.lang))}`);
+      if (recording?.rec === rec) status("listen",()=>tr("unsupported"),esc(langName(r.lang)),()=>tr("using"),esc(langName(rec.lang)));
       return;
     }
     if (r.lang === rec.lang) {
       rec.confirmed = true; saveLang(r.lang);
-      if (recording?.rec === rec) status(`Listening… ${esc(langName(r.lang))} (detected, ${Math.round(100 * r.p)}%)`);
+      if (recording?.rec === rec) status("listen",esc(langName(r.lang)),Math.round(100*r.p)+"%");
       return;
     }
     if (rec.confirmed && r.p < 0.8) return;  // a confirmed language moves only on a clearly surer answer (no ru/uk flip-flop)
@@ -816,14 +912,14 @@ async function finalCheck(rec) {
 }
 async function switchTo(rec, r, sure = true) {
   const mi = MODEL_OF[r.lang];
-  if (recording?.rec === rec) status(`Listening… switching to ${esc(langName(r.lang))} (${Math.round(100 * r.p)}%)${loaded[MODELS[mi].file] ? "" : ", downloading its model"}`);
+  if (recording?.rec === rec) status("listen",esc(langName(r.lang)),loaded[MODELS[mi].file]?"":()=>tr("down"));
   await getModel(mi);
   if ((recording && recording.rec !== rec) || fileMode || rec.cleared || (rec.done && paras[paras.length - 1] !== rec.para)) return;  // something newer started meanwhile
   rec.lang = r.lang; rec.file = MODELS[mi].file;
   const live = recording?.rec === rec;
   worker.postMessage({ type: "replay", file: rec.file, lang: code(rec.file, r.lang), chunks: recAudio.map(c => c.slice()), finish: !live });
-  const what = `${esc(langName(r.lang))} (${sure ? "detected" : "likeliest, not sure"}, ${Math.round(100 * r.p)}%)`;
-  status(live ? `Listening… ${what}` : `Done: ${what}`);
+
+  status(live?"listen":"done",esc(langName(r.lang)),()=>tr(sure?"detected":"guess"),Math.round(100*r.p)+"%");
 }
 // The microphone at the device's own rate (a 16 kHz AudioContext on a 48 kHz input gives silence on some setups),
 // resampled to 16 kHz in the worklet (linear interpolation over a 3-tap average), 40 ms pieces to onChunk.
@@ -852,8 +948,8 @@ function stopMic() {
   closeMic(r);
   if (auto() && r.rec && !r.rec.cleared) finalCheck(r.rec);
   worker.postMessage({ type: "stop" });
-  $("mic").textContent = "● 녹음 시작"; $("mic").classList.remove("on"); busy(false);
-  status("녹음을 종료했습니다.");
+  $("mic").textContent = tr('record'); $("mic").classList.remove("on"); busy(false);
+  status('ended');
   $("save").hidden = !recAudio.length;
   // the recording becomes playable: click a word to hear it from there, words light up as it plays
   const pi = r.rec ? paras.indexOf(r.rec.para) : -1;
@@ -892,7 +988,7 @@ async function transcribeFile(f) {
   busy(true);
   try {
     const mi = +$("model").value;
-    status(`Decoding ${esc(f.name)}…`);
+    status("decode",esc(f.name));
     const tmp = new AudioContext(), dec = await tmp.decodeAudioData(await f.arrayBuffer()); tmp.close();
     const off = new OfflineAudioContext(1, Math.ceil(dec.duration * 16000), 16000);
     const s = off.createBufferSource(); s.buffer = dec; s.connect(off.destination); s.start();
@@ -911,19 +1007,19 @@ async function transcribeFile(f) {
         if (r?.sure) break;
       }
       let mi2;
-      if (r?.sure && r.lang in MODEL_OF) { L = r.lang; mi2 = MODEL_OF[L]; saveLang(L); status(`Detected ${esc(langName(L))} (${Math.round(100 * r.p)}%)…`); }
+      if (r?.sure && r.lang in MODEL_OF) { L = r.lang; mi2 = MODEL_OF[L]; saveLang(L); status("detected",esc(langName(L)),Math.round(100*r.p)+"%"); }
       else {
         // not sure: the likeliest, unless that is little more than a guess (LID_MOVE) and there is a remembered language
         const t = first && !first.sure ? likeliest(first) : null;
-        if (t && (t.p >= LID_MOVE || !savedLang())) { L = t.lang; mi2 = MODEL_OF[L]; status(`Language not clear; using the likeliest, ${esc(langName(L))} (${Math.round(100 * t.p)}%)…`); }
-        else { L = lastLang(); mi2 = MODEL_OF[L]; status(r?.sure ? `This sounds like ${esc(langName(r.lang))}, which no model recognizes yet; using ${esc(langName(L))}…` : `Language not clear; using ${esc(langName(L))}…`); }
+        if (t && (t.p >= LID_MOVE || !savedLang())) { L = t.lang; mi2 = MODEL_OF[L]; status("guess",esc(langName(L)),Math.round(100*t.p)+"%"); }
+        else { L = lastLang(); mi2 = MODEL_OF[L]; status(r?.sure?"unsupported":"guess",()=>tr("using"),esc(langName(L))); }
       }
       file = MODELS[mi2].file;
       await getModel(mi2);
     } else await getModel(mi);
-    status("전사 중…");
+    status('busy');
     worker.postMessage({ type: "file", file, x, lang: code(file, L) }, [x.buffer]);
-  } catch (err) { busy(false); status("Could not decode the file: " + esc(err.message)); }
+  } catch (err) { busy(false); status("badFile", esc(err.message)); }
 }
 $("file").onchange = () => $("file").files[0] && transcribeFile($("file").files[0]);
 document.addEventListener("dragover", ev => ev.preventDefault());
@@ -953,7 +1049,9 @@ if (!self.crossOriginIsolated && window.isSecureContext && "serviceWorker" in na
     if (!tried) location.reload();
   }).catch(err => console.warn("sw.js:", err));
 }
-boot().catch(err => status("Failed to start: " + esc(err.message)));
+initUI();
+status('loading');
+boot().catch(err => status('startError',esc(err.message)));
 </script>
 </body>
 </html>
