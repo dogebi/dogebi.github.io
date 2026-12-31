@@ -1,4 +1,4 @@
-// 2026년 회고 항목과 월별 검색 및 주제 필터를 관리
+// 2026년 월별 기록과 검색, 주제 필터, 목차 상태를 관리
 const entries = [
   { month: "04", label: "4월", range: "29일 기록부터", heading: "활동을 되짚고 기록의 틀을 잡다", items: [
     ["생각 정리", "4월 말부터 개인 활동과 생각을 요약한 회고 기록이 남기 시작했습니다.", "기록"]
@@ -66,46 +66,62 @@ const searchInput = document.querySelector("#search");
 const resultCount = document.querySelector("#result-count");
 let activeCategory = "전체";
 
-function makeMonthNav() {
+function renderMonthNav() {
   monthNav.innerHTML = entries.map(month => `<a href="#month-${month.month}">${month.label}</a>`).join("");
 }
 
-function makeFilters() {
-  filters.innerHTML = categories.map(category => `<button type="button" data-category="${category}" aria-pressed="${category === activeCategory}">${category}</button>`).join("");
-  filters.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
-    activeCategory = button.dataset.category;
-    makeFilters();
-    render();
-  }));
+function renderFilters() {
+  filters.innerHTML = categories.map(category => `<button type="button" data-category="${category}" class="${category === activeCategory ? "on" : ""}" aria-pressed="${category === activeCategory}">${category}</button>`).join("");
 }
 
-function render() {
+function renderTimeline() {
   const query = searchInput.value.trim().toLocaleLowerCase("ko");
   let visibleItems = 0;
-  const sections = entries.map(month => {
+  let visibleMonths = 0;
+  const html = entries.map(month => {
     const items = month.items.filter(([title, description, category]) => {
-      const categoryMatches = activeCategory === "전체" || category === activeCategory;
-      const textMatches = !query || `${month.label} ${month.heading} ${title} ${description} ${category}`.toLocaleLowerCase("ko").includes(query);
-      return categoryMatches && textMatches;
+      const matchesCategory = activeCategory === "전체" || category === activeCategory;
+      const searchable = `${month.label} ${month.heading} ${title} ${description} ${category}`.toLocaleLowerCase("ko");
+      return matchesCategory && (!query || searchable.includes(query));
     });
     visibleItems += items.length;
-    if (items.length === 0) return "";
+    if (!items.length) return "";
+    visibleMonths += 1;
     const list = items.map(([title, description, category]) => `<li class="work-item"><h4>${title}</h4><p>${description}</p><span class="tag">${category}</span></li>`).join("");
-    return `<article class="month-entry" id="month-${month.month}"><div class="month-date"><span class="year">2026 / ${month.month}</span><h2>${month.label}</h2><p>${month.range}</p></div><div class="month-content"><h3>${month.heading}</h3><ul class="work-list">${list}</ul></div></article>`;
+    return `<article class="month-block" id="month-${month.month}"><div class="month-date">2026 / ${month.month}<strong>${month.label}</strong><span>${month.range}</span></div><div class="month-content"><h3>${month.heading}</h3><ul class="work-list">${list}</ul></div></article>`;
   }).join("");
-  timeline.innerHTML = sections || `<p class="empty-state">조건에 맞는 기록이 없어요. 다른 검색어나 주제를 선택해 보세요.</p>`;
-  resultCount.textContent = `${visibleItems}개 작업 기록 · ${entries.filter(month => month.items.some(item => (activeCategory === "전체" || item[2] === activeCategory) && (!query || `${month.label} ${month.heading} ${item.join(" ")}`.toLocaleLowerCase("ko").includes(query)))).length}개월`;
+  timeline.innerHTML = html || `<p class="empty-state">조건에 맞는 기록이 없습니다. 검색어나 주제를 바꿔 보세요.</p>`;
+  resultCount.textContent = `${visibleItems}개 기록 · ${visibleMonths}개월`;
 }
 
-searchInput.addEventListener("input", render);
+monthNav.addEventListener("click", event => {
+  if (event.target.closest("a")) document.querySelectorAll(".toc a").forEach(link => link.classList.toggle("on", link.hash === "#s3"));
+});
+filters.addEventListener("click", event => {
+  const button = event.target.closest("button[data-category]");
+  if (!button) return;
+  activeCategory = button.dataset.category;
+  renderFilters();
+  renderTimeline();
+});
+searchInput.addEventListener("input", renderTimeline);
 document.querySelector("#reset").addEventListener("click", () => {
   searchInput.value = "";
   activeCategory = "전체";
-  makeFilters();
-  render();
+  renderFilters();
+  renderTimeline();
   searchInput.focus();
 });
 
-makeMonthNav();
-makeFilters();
-render();
+if ("IntersectionObserver" in window) {
+  const tocLinks = [...document.querySelectorAll(".toc a")];
+  const observer = new IntersectionObserver(observations => {
+    const active = observations.filter(item => item.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (active) tocLinks.forEach(link => link.classList.toggle("on", link.hash === `#${active.target.id}`));
+  }, { rootMargin: "-10% 0px -72% 0px" });
+  document.querySelectorAll("main > section").forEach(section => observer.observe(section));
+}
+
+renderMonthNav();
+renderFilters();
+renderTimeline();

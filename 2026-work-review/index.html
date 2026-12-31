@@ -1,62 +1,195 @@
-<!-- 2026년 작업 기록을 살펴보는 연간 회고 사이트 -->
+<!-- 2026년 개인 작업을 월별과 주제별로 돌아보는 연간 회고 -->
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#edf1ef">
-    <meta name="description" content="2026년에 기록된 AI 시스템, 운영 진단, Rust 학습, 콘텐츠와 자동화 작업을 월별로 돌아봅니다.">
-    <title>2026 작업 회고 — 연결하고, 추적하고, 기록하다</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script src="./app.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#timeline">회고 목록으로 건너뛰기</a>
-    <header class="masthead">
-      <a class="wordmark" href="#top" aria-label="2026 작업 회고 처음으로">D / 26</a>
-      <p>작업의 흔적 · 연간 회고</p>
-      <a class="masthead-link" href="#record-note">기록 범위 보기</a>
-    </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="2026년에 기록된 AI 시스템, 운영 진단, Rust 학습과 제품 실험을 돌아보는 개인 연간 회고입니다.">
+  <title>2026 작업 회고 — 연결하고, 추적하고, 기록하다</title>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem("2026-work-review-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span>연간 작업 회고 · 2026.12.31</span>
+      <div class="right">
+        <button class="themebtn" type="button" data-theme-toggle aria-label="다크 모드로 전환" aria-pressed="false" title="기기 설정을 따릅니다">
+          <span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span>
+        </button>
+        <span class="topbar-note">개인 위키 기록에서 구성</span>
+      </div>
+    </div>
+  </div>
 
-    <main id="top">
-      <section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy">
-          <p class="kicker">2026 / WORK REVIEW</p>
-          <h1 id="page-title">AI를 연결하고,<br>운영을 추적하고,<br><span>배운 것을 남겼다.</span></h1>
-          <p class="dek">시도한 기술과 프로젝트를 날짜순으로 펼쳐 봅니다. 완성한 것과 아직 확인이 필요한 것을 나눠 적었습니다.</p>
+  <header class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">2026 / YEAR IN REVIEW</p>
+        <h1>AI를 연결하고,<br>운영을 추적하고,<br><em>배운 것을 남겼다</em></h1>
+        <p class="lede">프로젝트를 만들고, 실패 원인을 좁히고, 기술을 일에 붙이는 방법을 찾았습니다. 기록에 남은 결과와 아직 확인이 필요한 경계를 같이 봅니다.</p>
+      </div>
+      <dl class="hero-meta">
+        <dt>기록 기간</dt><dd>2026년 4월 말 — 12월</dd>
+        <dt>다룬 분야</dt><dd>AI 시스템 · 운영 · Rust · 제품 · 콘텐츠</dd>
+        <dt>기록 항목</dt><dd>9개월 · 38개 작업 요약</dd>
+        <dt>중요한 경계</dt><dd>분석·계획·구현·검증을 구분해 기록</dd>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap shell">
+    <aside class="toc" aria-label="페이지 목차">
+      <span class="toc-title">목차</span>
+      <a href="#s1">한눈에</a>
+      <a href="#s2">연간 흐름</a>
+      <a href="#s3">월별 기록</a>
+      <a href="#s4">반복된 주제</a>
+      <a href="#s5">주요 결과물</a>
+      <a href="#s6">배운 기술</a>
+      <a href="#s7">운영 진단</a>
+      <a href="#s8">가치와 수익</a>
+      <a href="#s9">남은 검증</a>
+      <a href="#s10">범위와 출처</a>
+    </aside>
+
+    <main>
+      <section id="s1">
+        <h2><span class="num">01</span>한눈에</h2>
+        <p>한 해의 기록은 여러 기술을 접하는 데서 시작해, 서로 다른 도구와 운영 상태를 연결하고 그 결과를 확인하는 방향으로 모였습니다. 가장 자주 다룬 일은 AI 시스템 통합, 운영 문제 분석, 학습 내용을 실행 가능한 작업으로 좁히는 일이었습니다.</p>
+        <div class="kpis">
+          <div class="kpi"><span class="v">9개월</span><span class="k">4월 말부터 확인되는 기록</span></div>
+          <div class="kpi"><span class="v">38<small> 항목</small></span><span class="k">월별로 묶은 작업 요약</span></div>
+          <div class="kpi"><span class="v">12<small> 주제</small></span><span class="k">회고 안의 분류 태그</span></div>
+          <div class="kpi"><span class="v">3개월</span><span class="k">1~3월은 현재 위키에 자료 없음</span></div>
         </div>
-        <div class="hero-note" aria-label="기록 요약">
-          <div><strong>9</strong><span>개월의 기록</span></div>
-          <div><strong>6</strong><span>반복된 작업 축</span></div>
-          <p>위키에 남아 있는 4월 말부터 12월까지</p>
-        </div>
-        <nav class="month-nav" id="month-nav" aria-label="월별 이동"></nav>
+        <p class="note"><b>올해의 반복 질문</b> 모델이 무엇을 할 수 있는가에서 멈추지 않고, 도구·데이터·사람·운영 흐름과 어떻게 연결되고 실제로 작동했는지를 어떻게 확인할까.</p>
       </section>
 
-      <section class="filters" aria-label="회고 필터">
-        <label class="search-label" for="search">기록에서 찾기</label>
-        <input id="search" type="search" placeholder="예: Rust, 프록시, 영상" autocomplete="off">
-        <div class="theme-filters" id="theme-filters" aria-label="주제 필터"></div>
-        <button class="reset-button" id="reset" type="button">필터 초기화</button>
-        <p id="result-count" class="result-count" aria-live="polite"></p>
+      <section id="s2">
+        <h2><span class="num">02</span>연간 흐름</h2>
+        <p>기록에 나타난 흐름은 기술 탐색, 시스템 설계, 연결 경계 점검, 결과의 검증으로 이동합니다. 날짜별 자료가 없는 구간은 추세를 이어 붙이지 않았습니다.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>기간</th><th>초점</th><th>기록에서 보이는 이동</th></tr></thead>
+          <tbody>
+            <tr><td>4~5월</td><td>기록 시작과 정보 정리</td><td>AI 뉴스·클리핑, 회의 메모와 위키 운영을 정리했습니다.</td></tr>
+            <tr><td>6~8월</td><td>제품·에이전트 설계</td><td>생활 편의와 수익 후보를 검토하고 기업 AI 배포, 에이전트 구조를 살펴봤습니다.</td></tr>
+            <tr><td>9~10월</td><td>통합과 운영 경계</td><td>브라우저 도구, 메모리, 모델 서빙, 프록시와 WSL 연결을 구체적으로 분석했습니다.</td></tr>
+            <tr><td>11~12월</td><td>전달물과 검증</td><td>Rust·영상·비상 대비·모바일 방향을 다루고, 로그와 근거가 부족한 부분을 표시했습니다.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">기간별 요약은 확인 가능한 위키 기록의 범위에 한정됩니다.</p>
       </section>
 
-      <section class="timeline" id="timeline" aria-label="2026 월별 작업"></section>
-
-      <section class="record-note" id="record-note" aria-labelledby="record-title">
-        <p class="kicker">기록을 읽는 법</p>
-        <h2 id="record-title">보이는 기록의 범위와 한계</h2>
-        <div class="note-columns">
-          <p>이 회고는 개인 위키의 날짜별 결과물과 작업 로그를 바탕으로 만들었습니다. 현재 확인한 위키 결과물은 2026년 4월 29일부터 시작하며, 1~3월 자료는 이 저장소에서 찾지 못했습니다.</p>
-          <p>여기에는 사용자의 요청과 판단, AI가 수행한 분석·구현, 계획 문서가 함께 나옵니다. 각각을 사용자의 독립 구현이나 검증된 사업 성과로 간주하지 않습니다.</p>
-          <p>회사와 프로젝트의 내부 세부 정보는 공개 회고에 필요한 수준으로 줄였습니다. 공개 자료에 없는 세부 사항은 덧붙이지 않았습니다.</p>
+      <section id="s3">
+        <h2><span class="num">03</span>월별 기록</h2>
+        <p>월을 선택해 이동하거나 주제와 검색어로 기록을 좁혀 볼 수 있습니다.</p>
+        <div class="month-nav" id="month-nav" aria-label="월별 이동"></div>
+        <div class="filterbar">
+          <label for="search">기록 검색</label>
+          <input id="search" type="search" placeholder="예: Rust, 프록시, 영상" autocomplete="off">
+          <div class="theme-filters" id="theme-filters" aria-label="주제 선택"></div>
+          <button class="reset-button" id="reset" type="button">초기화</button>
+          <p id="result-count" class="small" aria-live="polite"></p>
         </div>
+        <div id="timeline" aria-label="월별 작업 요약"></div>
+      </section>
+
+      <section id="s4">
+        <h2><span class="num">04</span>반복된 주제</h2>
+        <div class="tablewrap"><table>
+          <thead><tr><th>주제</th><th>올해 다룬 질문</th><th>이어진 곳</th></tr></thead>
+          <tbody>
+            <tr><td>AI 시스템 통합</td><td>모델 호출, 에이전트, 브라우저 도구와 데이터 흐름의 계약을 어떻게 확인할까.</td><td>WebMCP · ESM/Worker · 서빙</td></tr>
+            <tr><td>운영과 신뢰성</td><td>실패가 발생한 위치와 로그가 없는 구간을 어떻게 나눠 볼까.</td><td>Hermes · 프록시 · WSL · LiteLLM</td></tr>
+            <tr><td>Rust와 개발 학습</td><td>학습 내용을 작은 도구와 테스트 가능한 동작으로 어떻게 옮길까.</td><td>Rust · Tauri · CLI</td></tr>
+            <tr><td>제품과 수익</td><td>기술을 어떤 좁은 업무 문제에 적용하고, 돈을 내는 수요로 어떻게 확인할까.</td><td>AI 업무 보조 · 고객 검증</td></tr>
+            <tr><td>콘텐츠와 전달</td><td>분석과 아이디어를 사람들이 확인하고 사용할 수 있는 형태로 어떻게 만들까.</td><td>영상 · 안내 사이트 · 위키</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="s5">
+        <h2><span class="num">05</span>주요 결과물</h2>
+        <div class="claims">
+          <div class="claim"><b>기업 AI 구조 분석</b><span>여러 저장소의 계층과 실행 흐름을 정리했습니다. 실제 운영 배포의 연결 상태는 별도 확인이 필요하다고 남겼습니다.</span></div>
+          <div class="claim"><b>Specs 캐릭터 영상</b><span>원래 인물을 인페인팅으로 지운 뒤 캐릭터를 합성하는 기준으로 수정해 영상을 만들었습니다. 일부 장면의 복원은 부드럽게 보일 수 있습니다.</span></div>
+          <div class="claim"><b>가족 비상 대비 Q&amp;A</b><span>정전·물·식량 대비 내용을 여러 언어의 단계별 계획 사이트로 구성해 공개했습니다.</span></div>
+          <div class="claim"><b>iPhone 자체 상태 점검</b><span>PC 원격 상태 확인에서 iPhone 자체 배터리와 RAM 확인 방향으로 바꿨습니다. iOS 실기기 빌드와 설치는 아직 검증되지 않았습니다.</span></div>
+          <div class="claim"><b>스킬 출력 검증 도구</b><span>스킬 템플릿과 실제 출력 간 차이를 확인할 로컬 검증 흐름을 정리했습니다. 실제 런타임 배포 여부는 별도 상태로 남겼습니다.</span></div>
+        </div>
+      </section>
+
+      <section id="s6">
+        <h2><span class="num">06</span>배운 기술</h2>
+        <p>기술 이름을 늘리는 것보다 입력, 상태, 출력과 실패 조건을 함께 살피는 학습이 이어졌습니다.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>영역</th><th>살펴본 개념</th><th>다음에 확인할 것</th></tr></thead>
+          <tbody>
+            <tr><td>Rust</td><td>채널, 동시성, 에러 처리, CLI와 Tauri 앱 학습 경로</td><td>작은 프로그램의 독립 구현과 반복 가능한 실행 결과</td></tr>
+            <tr><td>에이전트 연결</td><td>MCP, WebMCP, 브라우저 도구 호출, 결과 이벤트</td><td>실제 UI에서 도구 호출과 반환 상태가 끝까지 이어지는지</td></tr>
+            <tr><td>메모리와 결정</td><td>Mem0 저장 흐름, Jev의 제한된 판정 계층</td><td>중복·오류·권한 조건을 포함한 운영 테스트</td></tr>
+            <tr><td>모델 운영</td><td>Qwen, LiteLLM, 모델 서빙 경계와 성능 측정</td><td>요청 단위 추적, 큐 대기, 연결과 읽기 시간을 분리한 관측</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">이 기록은 학습과 분석 활동을 보여 줍니다. 특정 기술의 숙련도는 사용자가 직접 작성한 코드와 검증 결과로 따로 확인해야 합니다.</p>
+      </section>
+
+      <section id="s7">
+        <h2><span class="num">07</span>운영 진단</h2>
+        <p>운영 작업에서는 한 번 성공한 연결을 전체 상태가 정상이라는 증거로 확대하지 않고, 로그와 요청 추적이 없는 구간을 따로 남기는 방식이 반복됐습니다.</p>
+        <ul class="plain-list">
+          <li>Windows·WSL 사이에서 디스크, Git 예약 작업, 네트워크와 프록시를 점검했습니다.</li>
+          <li>Hermes 런타임과 LiteLLM 오류를 분석하고, 원래 상류 오류와 게이트웨이 처리 오류를 구분했습니다.</li>
+          <li>모델 응답 지연과 동시성 결과를 비교했지만, 게이트웨이 로그가 부족한 사례는 근본 원인을 확정하지 않았습니다.</li>
+          <li>CSC AI 구조에서는 동기 실행과 큐 실행, 도구 권한, 추적 ID 등 시스템 간 계약을 주요 점검 지점으로 기록했습니다.</li>
+        </ul>
+      </section>
+
+      <section id="s8">
+        <h2><span class="num">08</span>가치와 수익</h2>
+        <p>가장 현실적인 후보로 반복적으로 돌아온 것은 AI를 기존 업무 흐름에 붙여 지연이나 누락을 줄이는 서비스였습니다. 일반 챗봇이나 큰 SaaS를 먼저 만들기보다 한 고객, 한 흐름, 한 측정 기준으로 유료 실험을 제안했습니다.</p>
+        <div class="big-quote">기술의 가치는 도구 수가 아니라<br><span>줄어든 대기와 재작업으로 확인한다.</span></div>
+        <p>다만 2026년 기록에는 유료 고객, 매출, 도입 전후 절감 효과가 확인되지 않습니다. 제안된 가격과 고객 후보는 검증된 시장 수요가 아니라 실험 가설입니다.</p>
+      </section>
+
+      <section id="s9">
+        <h2><span class="num">09</span>남은 검증</h2>
+        <div class="tablewrap"><table>
+          <thead><tr><th>항목</th><th>현재 근거</th><th>다음 확인</th></tr></thead>
+          <tbody>
+            <tr><td>Rust 역량</td><td>학습 순서와 과제 기록</td><td>기능을 직접 구현하고 결과를 재현</td></tr>
+            <tr><td>수익화</td><td>서비스 제안과 실험 설계</td><td>고객 대화, 지불, 측정 가능한 전후 결과</td></tr>
+            <tr><td>iPhone 앱</td><td>기기 점검 화면의 초기 방향</td><td>iOS 빌드, 서명, 실기기 설치와 상태 갱신</td></tr>
+            <tr><td>LLM 타임아웃</td><td>실패 시각과 일부 테스트 데이터</td><td>게이트웨이 진입·완료 로그와 요청별 correlation ID</td></tr>
+            <tr><td>연간 이력</td><td>4월 말 이후 날짜별 위키 산출물</td><td>1~3월의 원본 기록이 있는지 별도 확인</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="s10">
+        <h2><span class="num">10</span>범위와 출처</h2>
+        <dl class="source-list">
+          <dt>주요 기록</dt><dd>개인 위키의 월별 결과물, 대화 기록과 작업 로그. 확인 기준일은 2026년 12월 31일입니다.</dd>
+          <dt>누락 구간</dt><dd>현재 조회한 날짜별 결과물은 2026년 4월 29일부터 확인됩니다. 1~3월에 아무 일도 없었다는 뜻은 아닙니다.</dd>
+          <dt>작성 원칙</dt><dd>직접 기록, AI가 만든 산출물, 계획, 미검증 가설을 같은 종류의 성과처럼 쓰지 않았습니다.</dd>
+          <dt>공개 범위</dt><dd>내부 회사·고객 세부 정보, 접근 정보와 원문 로그는 싣지 않았습니다.</dd>
+        </dl>
       </section>
     </main>
+  </div>
 
-    <footer class="footer">
-      <span>2026 / 기록을 바탕으로 만든 회고</span>
-      <a href="#top">처음으로</a>
-    </footer>
-  </body>
+  <footer><div class="wrap"><span>2026 / 기록을 바탕으로 만든 회고</span><a href="#top">처음으로</a></div></footer>
+</body>
 </html>
